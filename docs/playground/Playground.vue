@@ -1,19 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { AspectRatio, Button } from '@nono/ui'
-import landscapeImage from '@docs/assets/landscape.svg'
+import { Button, Icon, Marker, markerVariantNames } from '@nono/ui'
 import { dark } from '@docs/components/useDocsTheme'
 
-const ratios = [
-  { label: '21 / 9', value: 21 / 9 },
-  { label: '16 / 9', value: 16 / 9 },
-  { label: '4 / 3', value: 4 / 3 },
-  { label: '1', value: 1 },
-  { label: '3 / 4', value: 3 / 4 },
-  { label: '9 / 16', value: 9 / 16 },
-]
-
-const ratio = ref(16 / 9)
+const running = ref(true)
+const reverts = ref(0)
 </script>
 
 <template>
@@ -24,66 +15,143 @@ const ratio = ref(16 / 9)
     </header>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Reactive ratio</h2>
-      <div class="flex flex-wrap items-center gap-2">
+      <h2 class="font-medium">Variants</h2>
+      <div class="flex max-w-sm flex-col gap-6">
+        <Marker
+          v-for="variant in markerVariantNames"
+          :key="variant"
+          :variant="variant"
+          :label="`A ${variant} marker`"
+        />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Icons</h2>
+      <div class="flex max-w-sm flex-col gap-6">
+        <Marker
+          v-for="variant in markerVariantNames"
+          :key="variant"
+          :variant="variant"
+          icon="search"
+          label="Explored 4 files"
+        />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Loading and shimmer</h2>
+      <div class="flex items-center gap-2">
         <Button
-          v-for="option in ratios"
-          :key="option.label"
+          variant="outline"
           size="sm"
-          :variant="ratio === option.value ? 'solid' : 'outline'"
-          :label="option.label"
-          @click="ratio = option.value"
+          :label="running ? 'Finish' : 'Run again'"
+          @click="running = !running"
         />
       </div>
-      <AspectRatio :ratio="ratio" class="w-full max-w-md">
-        <img
-          :src="landscapeImage"
-          alt="Mountains at sunset"
-          class="size-full rounded-md object-cover"
+      <div class="flex max-w-sm flex-col gap-6">
+        <Marker
+          icon="check"
+          :loading="running"
+          :label="running ? 'Running tests' : 'Tests passed'"
         />
-      </AspectRatio>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Ratios</h2>
-      <div class="flex flex-wrap items-start gap-4">
-        <figure v-for="option in ratios" :key="option.label" class="flex w-40 flex-col gap-1">
-          <AspectRatio :ratio="option.value">
-            <img :src="landscapeImage" alt="" class="size-full rounded-md object-cover" />
-          </AspectRatio>
-          <figcaption class="text-sm text-muted-foreground">{{ option.label }}</figcaption>
-        </figure>
+        <Marker
+          icon="check"
+          loading-icon="star"
+          :loading="running"
+          :label="running ? 'Custom loadingIcon' : 'Done'"
+        />
+        <Marker
+          variant="separator"
+          :loading="running"
+          :label="running ? 'Reading 4 files' : 'Read 4 files'"
+        />
+        <Marker role="status" label="Thinking..." :ui="{ label: () => ({ class: 'shimmer' }) }" />
       </div>
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Rounded and clipped</h2>
-      <AspectRatio :ratio="4 / 3" class="w-full max-w-sm overflow-hidden rounded-xl">
-        <img :src="landscapeImage" alt="" class="size-full object-cover" />
-      </AspectRatio>
+      <h2 class="font-medium">Links and buttons</h2>
+      <div class="flex max-w-sm flex-col gap-6">
+        <Marker
+          as="a"
+          href="#links"
+          variant="separator"
+          icon="fileText"
+          label="View the pull request"
+        />
+        <Marker as="button" type="button" icon="x" @click="reverts++">
+          <template #label>Revert this change ({{ reverts }})</template>
+        </Marker>
+        <Marker as="a" href="#links" variant="border" icon="folder" label="Open the workspace" />
+      </div>
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Taller content overflows</h2>
-      <AspectRatio :ratio="3" class="w-full max-w-sm rounded-lg border">
-        <div class="h-48 rounded-lg bg-primary/20 p-2 text-sm">Content 192px tall in a 3:1 box</div>
-      </AspectRatio>
+      <h2 class="font-medium">Label slot</h2>
+      <div class="flex max-w-sm flex-col gap-6">
+        <Marker variant="border" icon="star">
+          <template #label> Starred by <strong class="text-foreground">Ada</strong> </template>
+        </Marker>
+        <Marker variant="separator">
+          <template #label>
+            <time datetime="2026-11-28">Today</time>
+          </template>
+        </Marker>
+        <Marker icon="success" label="Ignored: the label slot replaces it">
+          <template #label>
+            <span class="flex gap-2">
+              Synced 4 files
+              <span class="text-xs">2 min ago</span>
+            </span>
+          </template>
+        </Marker>
+        <Marker variant="separator">
+          <template #label>
+            <Button variant="plain" color="neutral" size="sm" label="Load earlier messages" />
+          </template>
+        </Marker>
+        <Marker variant="separator">
+          <template #label>
+            <span class="shimmer">Shimmer class in the label slot</span>
+          </template>
+        </Marker>
+        <Marker
+          as="button"
+          type="button"
+          variant="separator"
+          label="Loading button"
+          :loading="running"
+        />
+      </div>
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Invalid ratio falls back to 1</h2>
-      <AspectRatio :ratio="0" class="w-40 rounded-lg bg-muted" />
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">ui</h2>
-      <AspectRatio
-        :ratio="16 / 9"
-        class="w-full max-w-md"
-        :ui="{ root: () => ({ class: 'rounded-2xl bg-muted p-4', 'aria-label': 'Cover' }) }"
-      >
-        <img :src="landscapeImage" alt="" class="size-full rounded-lg object-cover" />
-      </AspectRatio>
+      <h2 class="font-medium">Icon and loading slots, ui</h2>
+      <div class="flex max-w-sm flex-col gap-6">
+        <Marker variant="border" label="Starred by Ada">
+          <template #icon>
+            <Icon name="star" class="size-4 text-warning" />
+          </template>
+        </Marker>
+        <Marker :loading="running" label="Custom loading slot">
+          <template #loading>
+            <span class="size-2 animate-pulse rounded-full bg-primary" />
+          </template>
+        </Marker>
+        <Marker
+          icon="info"
+          :loading="running"
+          label="Styled through ui"
+          :ui="{
+            root: () => ({ class: 'text-primary' }),
+            icon: () => ({ class: 'size-10' }),
+            loadingIcon: () => ({ class: 'size-10' }),
+            label: () => ({ class: 'font-bold uppercase tracking-wide' }),
+          }"
+        />
+        <Marker aria-label="Synced" icon="check" />
+      </div>
     </section>
   </main>
 </template>
