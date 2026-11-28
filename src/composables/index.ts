@@ -1,3 +1,5 @@
+export { useAnnouncer, type AnnouncerContext } from '@/composables/useAnnouncer'
+export type { AnnouncePriority } from '@ui-sdk/core'
 export type { Radius } from '@/composables/useTheme'
 export {
   shortcuts,
