@@ -19,7 +19,7 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<MarkerProps>(), {
   variant: markerDefaults.variant,
   loading: markerDefaults.loading,
-  shimmer: markerDefaults.shimmer,
+  loadingIcon: markerDefaults.loadingIcon,
   as: markerDefaults.as,
 })
 
@@ -27,12 +27,9 @@ const slots = defineSlots<MarkerSlots>()
 const attrs = useAttrs()
 
 const hasLeading = computed(() => Boolean(props.loading || props.icon || slots.icon))
-const hasLabel = computed(() => Boolean(props.label || slots.default))
+const hasLabel = computed(() => Boolean(props.label || slots.label))
 
-const leadingProps = computed(() => ({
-  class: markerLeadingVariants(),
-  'aria-hidden': 'true' as const,
-}))
+const leadingProps = computed(() => ({ class: markerLeadingVariants() }))
 
 const loadingIconProps = computed(() => ({
   ...useUi({
@@ -40,7 +37,7 @@ const loadingIconProps = computed(() => ({
     ui: props.ui?.loadingIcon?.(),
     exclude: markerUiExclude.loadingIcon,
   }),
-  name: 'spinner' as const,
+  name: props.loadingIcon,
 }))
 
 const iconProps = computed(() => ({
@@ -54,7 +51,7 @@ const iconProps = computed(() => ({
 
 const labelProps = computed(() =>
   useUi({
-    base: { class: markerLabelVariants({ shimmer: props.shimmer }) },
+    base: { class: markerLabelVariants({ loading: props.loading }) },
     ui: props.ui?.label?.(),
     exclude: markerUiExclude.label,
   }),
@@ -67,6 +64,7 @@ const rootProps = computed(() =>
         class: markerVariants({
           variant: oneOf(props.variant, markerVariantNames, markerDefaults.variant),
         }),
+        ...(props.loading && { role: 'status' }),
       },
       attrs,
     ],
@@ -87,7 +85,7 @@ const rootProps = computed(() =>
       </slot>
     </span>
     <span v-if="hasLabel" data-ui="marker-label" v-bind="labelProps">
-      <slot>{{ label }}</slot>
+      <slot name="label">{{ label }}</slot>
     </span>
   </component>
 </template>

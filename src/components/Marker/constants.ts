@@ -4,5 +4,5 @@ export const markerDefaults = {
   variant: 'plain',
   as: 'div',
   loading: false,
-  shimmer: false,
+  loadingIcon: 'spinner',
 } as const

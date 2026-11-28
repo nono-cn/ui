@@ -4,10 +4,9 @@ import type { MarkerVariant } from '@/components/Marker/types'
 
 export const markerVariants = cva(
   [
-    'flex min-w-0 items-start gap-2 text-start text-sm text-muted-foreground',
-    '[&:is(a,button)]:cursor-pointer [&:is(a,button)]:rounded-sm [&:is(a,button)]:outline-none [&:is(a,button)]:transition-[color,box-shadow]',
-    '[&:is(a,button)]:hover:text-foreground [&:is(a,button)]:focus-visible:text-foreground',
-    '[&:is(a,button)]:focus-visible:ring-[3px] [&:is(a,button)]:focus-visible:ring-neutral/30',
+    'flex min-w-0 items-start gap-2 rounded-sm text-start text-sm text-muted-foreground outline-none transition-[color,box-shadow]',
+    'focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-neutral/30',
+    '[&:is(a,button)]:cursor-pointer [&:is(a,button)]:hover:text-foreground [&:is(a,button)]:active:text-foreground',
     '[a&]:underline-offset-4 [a&]:hover:underline',
   ],
   {
@@ -32,13 +31,10 @@ export const markerIconVariants = cva('size-4')
 
 export const markerLabelVariants = cva('min-w-0 break-words', {
   variants: {
-    shimmer: {
-      true: [
-        'motion-safe:animate-marker-shimmer motion-safe:bg-size-[200%_100%] motion-safe:bg-clip-text motion-safe:text-transparent',
-        'motion-safe:bg-[linear-gradient(90deg,var(--color-muted-foreground)_40%,var(--color-foreground)_50%,var(--color-muted-foreground)_60%)]',
-      ],
+    loading: {
+      true: 'shimmer',
       false: '',
     },
   },
-  defaultVariants: { shimmer: markerDefaults.shimmer },
+  defaultVariants: { loading: markerDefaults.loading },
 })

@@ -34,10 +34,8 @@ const reverts = ref(0)
           :key="variant"
           :variant="variant"
           icon="search"
-        >
-          Explored 4 files
-        </Marker>
-        <Marker icon="success" label="Syncing completed" class="flex-col items-center" />
+          label="Explored 4 files"
+        />
       </div>
     </section>
 
@@ -53,54 +51,103 @@ const reverts = ref(0)
       </div>
       <div class="flex max-w-sm flex-col gap-6">
         <Marker
-          role="status"
           icon="check"
           :loading="running"
           :label="running ? 'Running tests' : 'Tests passed'"
         />
         <Marker
-          role="status"
+          icon="check"
+          loading-icon="star"
+          :loading="running"
+          :label="running ? 'Custom loadingIcon' : 'Done'"
+        />
+        <Marker
           variant="separator"
           :loading="running"
-          :shimmer="running"
           :label="running ? 'Reading 4 files' : 'Read 4 files'"
         />
-        <Marker role="status" shimmer label="Thinking..." />
+        <Marker role="status" label="Thinking..." :ui="{ label: () => ({ class: 'shimmer' }) }" />
       </div>
     </section>
 
     <section class="flex flex-col gap-3">
       <h2 class="font-medium">Links and buttons</h2>
       <div class="flex max-w-sm flex-col gap-6">
-        <Marker as="a" href="#links" icon="fileText" label="View the pull request" />
+        <Marker
+          as="a"
+          href="#links"
+          variant="separator"
+          icon="fileText"
+          label="View the pull request"
+        />
         <Marker as="button" type="button" icon="x" @click="reverts++">
-          Revert this change ({{ reverts }})
+          <template #label>Revert this change ({{ reverts }})</template>
         </Marker>
         <Marker as="a" href="#links" variant="border" icon="folder" label="Open the workspace" />
       </div>
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Slots and ui</h2>
+      <h2 class="font-medium">Label slot</h2>
       <div class="flex max-w-sm flex-col gap-6">
-        <Marker variant="border">
+        <Marker variant="border" icon="star">
+          <template #label> Starred by <strong class="text-foreground">Ada</strong> </template>
+        </Marker>
+        <Marker variant="separator">
+          <template #label>
+            <time datetime="2026-11-28">Today</time>
+          </template>
+        </Marker>
+        <Marker icon="success" label="Ignored: the label slot replaces it">
+          <template #label>
+            <span class="flex gap-2">
+              Synced 4 files
+              <span class="text-xs">2 min ago</span>
+            </span>
+          </template>
+        </Marker>
+        <Marker variant="separator">
+          <template #label>
+            <Button variant="plain" color="neutral" size="sm" label="Load earlier messages" />
+          </template>
+        </Marker>
+        <Marker variant="separator">
+          <template #label>
+            <span class="shimmer">Shimmer class in the label slot</span>
+          </template>
+        </Marker>
+        <Marker
+          as="button"
+          type="button"
+          variant="separator"
+          label="Loading button"
+          :loading="running"
+        />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Icon and loading slots, ui</h2>
+      <div class="flex max-w-sm flex-col gap-6">
+        <Marker variant="border" label="Starred by Ada">
           <template #icon>
             <Icon name="star" class="size-4 text-warning" />
           </template>
-          Starred by <strong class="text-foreground">Ada</strong>
         </Marker>
-        <Marker loading label="Custom loading slot">
+        <Marker :loading="running" label="Custom loading slot">
           <template #loading>
-            <span class="size-2 rounded-full bg-primary" />
+            <span class="size-2 animate-pulse rounded-full bg-primary" />
           </template>
         </Marker>
         <Marker
           icon="info"
+          :loading="running"
           label="Styled through ui"
           :ui="{
             root: () => ({ class: 'text-primary' }),
-            icon: () => ({ class: 'size-5' }),
-            label: () => ({ class: 'font-medium uppercase tracking-wide' }),
+            icon: () => ({ class: 'size-10' }),
+            loadingIcon: () => ({ class: 'size-10' }),
+            label: () => ({ class: 'font-bold uppercase tracking-wide' }),
           }"
         />
         <Marker aria-label="Synced" icon="check" />

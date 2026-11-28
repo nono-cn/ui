@@ -17,13 +17,13 @@ export interface MarkerProps {
   icon?: IconName
   variant?: MarkerVariant
   loading?: boolean
-  shimmer?: boolean
+  loadingIcon?: IconName
   as?: string | Component
   ui?: MarkerUi
 }
 
 export interface MarkerSlots {
-  default?(): unknown
+  label?(): unknown
   icon?(): unknown
   loading?(): unknown
 }

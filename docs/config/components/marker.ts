@@ -25,7 +25,7 @@ const marker: ComponentDocConfig = {
   usage: [
     {
       title: 'Basic usage',
-      description: 'Pass the text with the label prop, or put it in the default slot.',
+      description: 'Pass the text with the label prop, or put it in the label slot.',
       props: () => ({ label: 'A marker for inline notes.' }),
     },
   ],
@@ -58,9 +58,16 @@ const marker: ComponentDocConfig = {
     {
       title: 'Loading',
       description:
-        'Show a spinner in place of the icon while a step runs. Set role="status" so updates to the text are announced.',
+        'Show a spinner in place of the icon while a step runs; loadingIcon picks another icon. While loading the root has role="status", so updates to the text are announced.',
       controls: [
         { key: 'loading', label: 'Loading', type: 'select', options: booleans, default: 'true' },
+        {
+          key: 'loadingIcon',
+          label: 'Loading icon',
+          type: 'select',
+          options: iconNames,
+          default: markerDefaults.loadingIcon,
+        },
         {
           key: 'variant',
           label: 'Variant',
@@ -73,22 +80,19 @@ const marker: ComponentDocConfig = {
         label: state.loading === 'true' ? 'Running tests' : 'Tests passed',
         icon: 'check',
         loading: state.loading === 'true',
+        loadingIcon: state.loadingIcon,
         variant: state.variant!,
-        role: 'status',
         class: width,
       }),
     },
     {
       title: 'Shimmer',
       description:
-        'Sweep a highlight across the label for streaming text. It stays still when the user prefers reduced motion.',
-      controls: [
-        { key: 'shimmer', label: 'Shimmer', type: 'select', options: booleans, default: 'true' },
-      ],
-      props: (state) => ({
+        'While loading, the label gets the shimmer class, which sweeps a highlight across the text. Add the class yourself through ui or inside the label slot to use it without the spinner. It stays still when the user prefers reduced motion.',
+      props: () => ({
         label: 'Thinking...',
-        shimmer: state.shimmer === 'true',
         role: 'status',
+        ui: { label: () => ({ class: 'shimmer' }) },
       }),
     },
     {
@@ -113,34 +117,25 @@ const marker: ComponentDocConfig = {
         ...element(state),
       }),
     },
-    {
-      title: 'Stacked',
-      description: 'Add flex-col to the root to stack the icon above the label.',
-      props: () => ({
-        label: 'Syncing completed',
-        icon: 'success',
-        class: 'flex-col items-center',
-      }),
-    },
   ],
   accessibility: [
     {
       title: 'Roles and attributes',
       description:
-        'Marker renders a div with no role, read as part of the surrounding content. Pick a role by intent. Attributes passed to Marker reach the root.',
+        'Marker renders a div with no role, read as part of the surrounding content. While loading it gets role="status". Attributes passed to Marker reach the root and override it.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
-          ['div', 'Root', 'Element with no role, or the element set with as.'],
+          ['div', 'Root', 'Element of the root, or the element set with as.'],
           [
             'role="status"',
             'Root',
-            'Set it on markers whose text updates, such as a running step, so assistive technology announces the change.',
+            'Set while loading, so assistive technology announces updates to the text of a running step.',
           ],
           [
             'aria-hidden="true"',
-            'Leading',
-            'The icon, spinner or icon slot is decorative, so the label must carry the meaning.',
+            'Icon, loading icon',
+            'Decorative unless given an aria-label through ui, so the label must carry the meaning. Content of the icon and loading slots is up to you.',
           ],
         ],
       },
@@ -166,7 +161,7 @@ const marker: ComponentDocConfig = {
       {
         name: 'label',
         type: 'string',
-        description: 'Text of the marker. The default slot replaces it.',
+        description: 'Text of the marker. The label slot replaces it.',
       },
       {
         name: 'icon',
@@ -184,14 +179,14 @@ const marker: ComponentDocConfig = {
         name: 'loading',
         type: 'boolean',
         default: String(markerDefaults.loading),
-        description: 'Shows a spinner, or the loading slot, in place of the icon.',
+        description:
+          'Shows loadingIcon, or the loading slot, in place of the icon, adds the shimmer class to the label and sets role="status" on the root.',
       },
       {
-        name: 'shimmer',
-        type: 'boolean',
-        default: String(markerDefaults.shimmer),
-        description:
-          'Sweeps a highlight across the label, for streaming text. Off when the user prefers reduced motion.',
+        name: 'loadingIcon',
+        type: 'IconName',
+        default: `'${markerDefaults.loadingIcon}'`,
+        description: 'Spinning icon shown while loading.',
       },
       {
         name: 'as',
@@ -216,7 +211,7 @@ const marker: ComponentDocConfig = {
     ],
     slots: [
       {
-        name: 'default',
+        name: 'label',
         type: '-',
         description: 'Content of the label node; replaces the label text.',
       },
