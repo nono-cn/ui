@@ -2,6 +2,8 @@ export interface Messages {
   close: string
   clear: string
   ratingValue: string
+  remove: string
+  removeFile: string
   showPassword: string
 }
 

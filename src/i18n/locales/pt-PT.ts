@@ -4,5 +4,7 @@ export default {
   close: 'Fechar',
   clear: 'Limpar',
   ratingValue: '{value} de {max}',
+  remove: 'Remover',
+  removeFile: 'Remover {name}',
   showPassword: 'Mostrar palavra-passe',
 } satisfies Messages
