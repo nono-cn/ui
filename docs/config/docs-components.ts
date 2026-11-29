@@ -8,6 +8,7 @@ import badge from '@docs/config/components/badge'
 import bubble from '@docs/config/components/bubble'
 import button from '@docs/config/components/button'
 import buttonGroup from '@docs/config/components/button-group'
+import card from '@docs/config/components/card'
 import checkbox from '@docs/config/components/checkbox'
 import chip from '@docs/config/components/chip'
 import empty from '@docs/config/components/empty'
@@ -45,6 +46,7 @@ export const docsComponents: ComponentDocConfig[] = [
   bubble,
   button,
   buttonGroup,
+  card,
   checkbox,
   chip,
   empty,
