@@ -105,12 +105,18 @@ const code = computed(() => {
     'name' in content && typeof content.component !== 'string' ? [content.name] : [],
   )
   const imports = [...new Set([name, ...names])].sort().join(', ')
-  const children = slots.value.map((content) => {
+  const groups = new Map<string, string[]>()
+  for (const content of slots.value) {
     const markup =
       'text' in content ? content.text : `<${content.name}${attributesOf(content.props)} />`
-    if (!content.slot || content.slot === 'default') return `\n    ${markup}`
-    return `\n    <template #${content.slot}>\n      ${markup}\n    </template>`
-  })
+    const slot = content.slot || 'default'
+    groups.set(slot, [...(groups.get(slot) ?? []), markup])
+  }
+  const children = [...groups].map(([slot, markups]) =>
+    slot === 'default'
+      ? markups.map((markup) => `\n    ${markup}`).join('')
+      : `\n    <template #${slot}>${markups.map((markup) => `\n      ${markup}`).join('')}\n    </template>`,
+  )
   const element = children.length
     ? `<${name}${attributes}${listeners}>${children.join('')}\n  </${name}>`
     : `<${name}${attributes}${listeners} />`
