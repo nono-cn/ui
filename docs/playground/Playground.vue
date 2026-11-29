@@ -1,10 +1,41 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Button, Icon, Marker, markerVariantNames } from '@nono/ui'
+import { onBeforeUnmount, ref } from 'vue'
+import {
+  Attachment,
+  attachmentSizes,
+  attachmentStatuses,
+  attachmentVariantNames,
+  Button,
+  Progress,
+  type AttachmentStatus,
+} from '@nono/ui'
+import landscapeImage from '@docs/assets/landscape.svg'
 import { dark } from '@docs/components/useDocsTheme'
 
-const running = ref(true)
-const reverts = ref(0)
+const files = ref(['report.pdf', 'data.csv', 'photos.zip', 'notes.txt'])
+const closed = ref(0)
+
+function remove(name: string) {
+  files.value = files.value.filter((file) => file !== name)
+}
+
+const uploadStatus = ref<AttachmentStatus>('error')
+const percent = ref(0)
+let timer: ReturnType<typeof setInterval> | undefined
+
+function retry() {
+  clearInterval(timer)
+  uploadStatus.value = 'uploading'
+  percent.value = 0
+  timer = setInterval(() => {
+    percent.value += 10
+    if (percent.value < 100) return
+    clearInterval(timer)
+    uploadStatus.value = Math.random() < 0.5 ? 'error' : 'idle'
+  }, 300)
+}
+
+onBeforeUnmount(() => clearInterval(timer))
 </script>
 
 <template>
@@ -15,142 +46,196 @@ const reverts = ref(0)
     </header>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Variants</h2>
-      <div class="flex max-w-sm flex-col gap-6">
-        <Marker
-          v-for="variant in markerVariantNames"
-          :key="variant"
+      <h2 class="font-medium">Closable</h2>
+      <div class="flex flex-wrap gap-2">
+        <Attachment
+          v-for="file in files"
+          :key="file"
+          :label="file"
+          description="1.8 MB"
+          closable
+          @close="remove(file)"
+        />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Variants and sizes</h2>
+      <div v-for="variant in attachmentVariantNames" :key="variant" class="flex flex-wrap gap-2">
+        <Attachment
+          v-for="size in attachmentSizes"
+          :key="size"
           :variant="variant"
-          :label="`A ${variant} marker`"
+          :size="size"
+          :label="`${variant}-${size}.pdf`"
+          description="PDF · 1.8 MB"
+          closable
+          @close="closed++"
         />
+      </div>
+      <p class="text-sm text-muted-foreground">Closed {{ closed }} times</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Statuses</h2>
+      <div class="flex max-w-sm flex-col gap-2">
+        <Attachment
+          v-for="status in attachmentStatuses"
+          :key="status"
+          class="w-full"
+          :status="status"
+          label="quarterly-report-with-a-very-long-file-name.pdf"
+          :description="status === 'error' ? 'Upload failed, try again' : 'PDF · 1.8 MB'"
+          closable
+        >
+          <template v-if="status === 'uploading'" #content>
+            <Progress :value="45" size="xs" class="mt-1" aria-label="Uploading" />
+          </template>
+        </Attachment>
       </div>
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Icons</h2>
-      <div class="flex max-w-sm flex-col gap-6">
-        <Marker
-          v-for="variant in markerVariantNames"
-          :key="variant"
-          :variant="variant"
-          icon="search"
-          label="Explored 4 files"
+      <h2 class="font-medium">Thumbnail variant</h2>
+      <div class="flex items-end gap-3 p-2">
+        <Attachment
+          v-for="size in attachmentSizes"
+          :key="size"
+          variant="thumbnail"
+          :size="size"
+          label="landscape.svg"
+          :image="landscapeImage"
+          closable
         />
+        <Attachment variant="thumbnail" label="report.pdf" closable />
+        <Attachment
+          variant="thumbnail"
+          status="uploading"
+          label="landscape.svg"
+          :image="landscapeImage"
+        />
+        <Attachment variant="thumbnail" status="error" label="report.pdf" closable />
       </div>
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Loading and shimmer</h2>
-      <div class="flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          :label="running ? 'Finish' : 'Run again'"
-          @click="running = !running"
+      <h2 class="font-medium">Vertical cards</h2>
+      <div class="flex items-start gap-2 overflow-x-auto">
+        <Attachment
+          v-for="size in attachmentSizes"
+          :key="size"
+          orientation="vertical"
+          :size="size"
+          label="landscape.svg"
+          description="SVG · 1.3 KB"
+          :image="landscapeImage"
+          closable
+        />
+        <Attachment orientation="vertical" label="report.pdf" description="PDF" closable />
+        <Attachment
+          orientation="vertical"
+          status="uploading"
+          label="landscape.svg"
+          :image="landscapeImage"
+        />
+        <Attachment
+          orientation="vertical"
+          status="error"
+          label="landscape.svg"
+          description="Too large"
+          :image="landscapeImage"
+          closable
         />
       </div>
-      <div class="flex max-w-sm flex-col gap-6">
-        <Marker
-          icon="check"
-          :loading="running"
-          :label="running ? 'Running tests' : 'Tests passed'"
-        />
-        <Marker
-          icon="check"
-          loading-icon="star"
-          :loading="running"
-          :label="running ? 'Custom loadingIcon' : 'Done'"
-        />
-        <Marker
-          variant="separator"
-          :loading="running"
-          :label="running ? 'Reading 4 files' : 'Read 4 files'"
-        />
-        <Marker role="status" label="Thinking..." :ui="{ label: () => ({ class: 'shimmer' }) }" />
-      </div>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Links and buttons</h2>
-      <div class="flex max-w-sm flex-col gap-6">
-        <Marker
-          as="a"
-          href="#links"
-          variant="separator"
-          icon="fileText"
-          label="View the pull request"
-        />
-        <Marker as="button" type="button" icon="x" @click="reverts++">
-          <template #label>Revert this change ({{ reverts }})</template>
-        </Marker>
-        <Marker as="a" href="#links" variant="border" icon="folder" label="Open the workspace" />
+      <div class="flex flex-wrap gap-2">
+        <Attachment label="landscape.svg" description="SVG · 1.3 KB" :image="landscapeImage" />
       </div>
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Label slot</h2>
-      <div class="flex max-w-sm flex-col gap-6">
-        <Marker variant="border" icon="star">
-          <template #label> Starred by <strong class="text-foreground">Ada</strong> </template>
-        </Marker>
-        <Marker variant="separator">
-          <template #label>
-            <time datetime="2026-11-28">Today</time>
+      <h2 class="font-medium">Slots and ui</h2>
+      <div class="flex flex-wrap gap-2">
+        <Attachment label="report.pdf" closable>
+          <template #actions>
+            <Button size="xs" variant="outline" color="neutral" label="Download" />
           </template>
-        </Marker>
-        <Marker icon="success" label="Ignored: the label slot replaces it">
-          <template #label>
-            <span class="flex gap-2">
-              Synced 4 files
-              <span class="text-xs">2 min ago</span>
-            </span>
+          <template #close="{ close }">
+            <Button size="xs" variant="soft" color="error" label="Delete" @click="close" />
           </template>
-        </Marker>
-        <Marker variant="separator">
-          <template #label>
-            <Button variant="plain" color="neutral" size="sm" label="Load earlier messages" />
+        </Attachment>
+        <Attachment label="design.fig">
+          <template #media>
+            <span class="text-xs font-bold text-primary">FIG</span>
           </template>
-        </Marker>
-        <Marker variant="separator">
-          <template #label>
-            <span class="shimmer">Shimmer class in the label slot</span>
-          </template>
-        </Marker>
-        <Marker
-          as="button"
-          type="button"
-          variant="separator"
-          label="Loading button"
-          :loading="running"
-        />
-      </div>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Icon and loading slots, ui</h2>
-      <div class="flex max-w-sm flex-col gap-6">
-        <Marker variant="border" label="Starred by Ada">
-          <template #icon>
-            <Icon name="star" class="size-4 text-warning" />
-          </template>
-        </Marker>
-        <Marker :loading="running" label="Custom loading slot">
-          <template #loading>
-            <span class="size-2 animate-pulse rounded-full bg-primary" />
-          </template>
-        </Marker>
-        <Marker
-          icon="info"
-          :loading="running"
-          label="Styled through ui"
+          <template #description>Edited by <strong>Ada</strong></template>
+        </Attachment>
+        <Attachment
+          label="styled.pdf"
+          radius="full"
           :ui="{
-            root: () => ({ class: 'text-primary' }),
-            icon: () => ({ class: 'size-10' }),
-            loadingIcon: () => ({ class: 'size-10' }),
-            label: () => ({ class: 'font-bold uppercase tracking-wide' }),
+            root: () => ({ class: 'border-primary' }),
+            media: () => ({ class: 'bg-primary/10 text-primary' }),
+            label: () => ({ class: 'text-primary' }),
           }"
         />
-        <Marker aria-label="Synced" icon="check" />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Status slot</h2>
+      <p class="text-sm text-muted-foreground">
+        Percent while uploading and a retry button on error; it fails half of the time.
+      </p>
+      <div class="flex flex-wrap items-start gap-3 p-2">
+        <Attachment
+          v-for="variant in attachmentVariantNames"
+          :key="variant"
+          :variant="variant"
+          orientation="vertical"
+          size="lg"
+          label="landscape.svg"
+          :description="uploadStatus === 'error' ? 'Upload failed' : 'SVG · 1.3 KB'"
+          :image="landscapeImage"
+          :status="uploadStatus"
+        >
+          <template #status="{ status }">
+            <span
+              v-if="status === 'uploading'"
+              class="rounded-full bg-background/80 px-2 py-0.5 text-xs font-semibold tabular-nums"
+            >
+              {{ percent }}%
+            </span>
+            <Button
+              v-else
+              size="xs"
+              radius="full"
+              color="error"
+              icon="refresh"
+              aria-label="Retry upload"
+              @click="retry"
+            />
+          </template>
+        </Attachment>
+        <Attachment
+          label="report.pdf"
+          :description="uploadStatus === 'error' ? 'Upload failed' : 'PDF · 1.8 MB'"
+          :status="uploadStatus"
+        >
+          <template #status="{ status }">
+            <span v-if="status === 'uploading'" class="text-[10px] font-semibold tabular-nums">
+              {{ percent }}
+            </span>
+            <Button
+              v-else
+              size="xs"
+              variant="plain"
+              color="error"
+              icon="refresh"
+              aria-label="Retry upload"
+              @click="retry"
+            />
+          </template>
+        </Attachment>
       </div>
     </section>
   </main>
