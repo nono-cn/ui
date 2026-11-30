@@ -1,25 +1,50 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { AlertDialog, Button, type AlertDialogExpose } from '@nono/ui'
+import { computed, ref } from 'vue'
+import {
+  Button,
+  Icon,
+  MeterGroup,
+  meterGroupLegends,
+  meterGroupSizes,
+  themeColors,
+  type MeterGroupItem,
+} from '@nono/ui'
 import { dark } from '@docs/components/useDocsTheme'
 
-const log = ref<string[]>([])
-const open = ref(false)
-const fromCode = ref<AlertDialogExpose>()
-let attempts = 0
+const photos = ref(48)
 
-function record(entry: string) {
-  log.value = [entry, ...log.value].slice(0, 6)
-}
+const storage = computed<MeterGroupItem[]>(() => [
+  { label: 'Photos', value: photos.value, color: 'primary', icon: 'image' },
+  { label: 'Videos', value: 32, color: 'warning', icon: 'video' },
+  { label: 'Music', value: 14, color: 'success', icon: 'audio' },
+  { label: 'Documents', value: 6, color: 'info', icon: 'fileText' },
+])
 
-async function deleteProject() {
-  await new Promise((resolve) => setTimeout(resolve, 1500))
-  if (++attempts % 2) throw new Error('Network error')
-}
+const budget: MeterGroupItem[] = [
+  { label: 'Rent', value: 40, color: 'primary' },
+  { label: 'Food', value: 20, color: 'success' },
+  { label: 'Transport', value: 10, color: 'warning' },
+  { label: 'Leisure', value: 8, color: 'error' },
+]
 
-async function ask() {
-  const result = await fromCode.value?.open()
-  record(`open() resolved: ${result?.returnValue ?? result?.reason}`)
+const tokens: MeterGroupItem[] = [
+  { label: 'System prompt', value: 12, color: '#6366f1' },
+  { label: 'Messages', value: 38, color: '#0ea5e9' },
+  { label: 'Tools', value: 9, color: '#f59e0b' },
+]
+
+const uncolored: MeterGroupItem[] = [
+  { label: 'Done', value: 45 },
+  { label: 'Review', value: 20, color: 'warning' },
+]
+
+const overflow: MeterGroupItem[] = [
+  { label: 'Planned', value: 70 },
+  { label: 'Unplanned', value: 50, color: 'error' },
+]
+
+function usedOfTotal(value: number, { max }: { max: number }) {
+  return `${value} GB used of ${max} GB`
 }
 </script>
 
@@ -30,73 +55,121 @@ async function ask() {
       <Button variant="outline" size="sm" :label="dark ? 'Light' : 'Dark'" @click="dark = !dark" />
     </header>
 
-    <section class="flex flex-wrap gap-3">
-      <AlertDialog
-        label="Delete this project?"
-        description="This deletes the project and its files for everyone. You cannot undo it."
-        @confirm="record('basic: confirm')"
-        @cancel="record('basic: cancel')"
-        shortcut="mod+d"
-      >
-        <Button label="Basic" variant="outline" />
-      </AlertDialog>
-
-      <AlertDialog
-        label="Delete this project?"
-        description="It fails every other attempt, so the dialog stays open."
-        icon="trash2"
-        pending-announcement="Deleting project"
-        :confirm-button="{ label: 'Delete project', color: 'destructive' }"
-        @action="deleteProject"
-        @confirm="record('async: deleted')"
-      >
-        <Button label="Async destructive" variant="outline" />
-      </AlertDialog>
-
-      <AlertDialog
-        icon="info"
-        label="Allow notifications?"
-        description="We only notify you about mentions and replies."
-        :cancel-button="{ label: 'Don\'t allow' }"
-        :confirm-button="{ label: 'Allow' }"
-        @confirm="record('notifications: allow')"
-      >
-        <Button label="Notifications" variant="outline" />
-      </AlertDialog>
-
-      <AlertDialog
-        v-model:open="open"
-        label="Unsaved changes"
-        description="Escape does nothing here."
-        icon="warning"
-        :dismissible="false"
-        @dismiss-attempt="record('dismiss attempt')"
-      >
-        <template #content="{ close }">
-          <div class="rounded-lg bg-muted p-3">
-            Custom content. <Button size="xs" variant="link" label="Close" @click="close()" />
-          </div>
-        </template>
-      </AlertDialog>
-      <Button label="v-model, not dismissible" variant="outline" @click="open = true" />
-
-      <AlertDialog
-        ref="fromCode"
-        label="Opened from code"
-        description="open() resolves with the button that closed it."
-      >
-        <template #cancel>
-          <Button label="Later" variant="plain" color="neutral" />
-        </template>
-        <template #confirm="{ pending }">
-          <Button :label="pending ? 'Saving…' : 'Now'" />
-        </template>
-      </AlertDialog>
-      <Button label="open()" variant="outline" @click="ask" />
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Basic, max and getValueLabel</h2>
+      <div class="flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          label="-8 GB"
+          @click="photos = Math.max(0, photos - 8)"
+        />
+        <Button variant="outline" size="sm" label="+8 GB" @click="photos += 8" />
+        <span class="text-sm text-muted-foreground">photos: {{ photos }} GB</span>
+      </div>
+      <MeterGroup :items="budget" label="Monthly budget" :show-value="true" />
+      <MeterGroup
+        :items="storage"
+        :max="128"
+        :get-value-label="usedOfTotal"
+        label="Storage"
+        show-value
+      />
     </section>
 
-    <ul class="text-sm text-muted-foreground">
-      <li v-for="(entry, index) in log" :key="index">{{ entry }}</li>
-    </ul>
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Legend</h2>
+      <MeterGroup
+        v-for="legend in meterGroupLegends"
+        :key="legend"
+        :items="budget"
+        :legend="legend"
+        :label="`legend: ${legend}`"
+        :show-value="true"
+      />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Separated</h2>
+      <MeterGroup :items="storage" :max="128" size="lg" separated label="Storage" />
+      <MeterGroup :items="budget" size="xl" separated legend="inline" aria-label="Budget" />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Color and custom colors</h2>
+      <MeterGroup
+        v-for="color in themeColors"
+        :key="color"
+        :items="uncolored"
+        :color="color"
+        :label="color"
+        legend="inline"
+        show-value
+      />
+      <MeterGroup :items="tokens" label="Context window" show-value />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Size</h2>
+      <MeterGroup
+        v-for="size in meterGroupSizes"
+        :key="size"
+        :items="storage"
+        :max="128"
+        :size="size"
+        :label="size"
+        legend="inline"
+        show-value
+      />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Orientation and overflow</h2>
+      <div class="flex h-56 gap-10">
+        <MeterGroup :items="budget" orientation="vertical" label="Budget" show-value />
+        <MeterGroup
+          :items="storage"
+          :max="128"
+          orientation="vertical"
+          size="xl"
+          separated
+          label="Storage"
+          show-value
+          :legend="'list'"
+        />
+      </div>
+      <MeterGroup :items="overflow" label="Capacity" show-value />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Slots and ui</h2>
+      <MeterGroup
+        :items="storage"
+        :max="128"
+        show-value
+        :ui="{
+          root: () => ({ class: 'rounded-lg border p-4' }),
+          track: () => ({ class: 'h-3' }),
+          segment: ({ index }) => ({ title: `Segment ${index + 1}` }),
+          itemLabel: ({ percent }) => ({ class: percent > 30 ? 'font-semibold' : '' }),
+        }"
+      >
+        <template #label="{ max }">
+          <span class="flex items-center gap-1.5">
+            <Icon name="folder" class="size-4" /> Drive of {{ max }} GB
+          </span>
+        </template>
+        <template #value="{ value, max }">{{ max - value }} GB free</template>
+        <template #item-leading="{ index }">
+          <span class="text-xs tabular-nums text-muted-foreground">{{ index + 1 }}.</span>
+        </template>
+        <template #item-label="{ item }">
+          <strong>{{ item.label }}</strong>
+        </template>
+        <template #item-trailing="{ text, percent }">
+          {{ text }} · {{ Math.round(percent) }}%
+        </template>
+      </MeterGroup>
+    </section>
   </main>
 </template>
