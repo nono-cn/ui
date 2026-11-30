@@ -1,6 +1,7 @@
 import type { ComponentDocConfig } from '@docs/config/component-docs'
 import accordion from '@docs/config/components/accordion'
 import alert from '@docs/config/components/alert'
+import alertDialog from '@docs/config/components/alert-dialog'
 import aspectRatio from '@docs/config/components/aspect-ratio'
 import attachment from '@docs/config/components/attachment'
 import avatar from '@docs/config/components/avatar'
@@ -39,6 +40,7 @@ import tooltip from '@docs/config/components/tooltip'
 export const docsComponents: ComponentDocConfig[] = [
   accordion,
   alert,
+  alertDialog,
   aspectRatio,
   attachment,
   avatar,
