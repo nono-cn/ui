@@ -103,10 +103,18 @@ interface ExampleSlotTarget {
   slot?: string
 }
 
+export interface ExampleSlotListener {
+  event: string
+  source: string
+  handler: (slotProps: Record<string, unknown>) => unknown
+}
+
 export interface ExampleComponentSlot extends ExampleSlotTarget {
   name: string
   component: Component | string
   props: ExampleProps
+  slotProps?: string[]
+  listeners?: ExampleSlotListener[]
   children?: ExampleSlotContent[]
 }
 
