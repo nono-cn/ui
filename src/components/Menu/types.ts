@@ -10,7 +10,6 @@ import type {
 } from '@ui-sdk/core/menu'
 import type { menuAligns, menuSides, menuSizes } from '@/components/Menu/constants'
 import type { LinkTo } from '@/components/Link/types'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -144,7 +143,6 @@ export interface MenuProps {
   finalFocus?: MenuFinalFocus
   keepMounted?: boolean
   size?: MenuSize
-  radius?: Radius
   ui?: MenuUi
   onAction?: (value: string, details: MenuActionDetails) => unknown
 }

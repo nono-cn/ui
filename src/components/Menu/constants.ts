@@ -9,5 +9,4 @@ export const menuDefaults = {
   align: 'start',
   modal: 'pointer',
   size: 'md',
-  radius: 'md',
 } as const

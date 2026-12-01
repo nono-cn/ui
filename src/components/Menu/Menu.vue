@@ -3,7 +3,7 @@ import type { MenuCheckedChangeDetails, MenuValueChangeDetails } from '@ui-sdk/c
 import { createMenuController, Menu as MenuRoot, MenuContent, MenuTrigger } from '@ui-sdk/vue/menu'
 import { computed } from 'vue'
 import AsChild from '@/components/AsChild/AsChild'
-import { getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { oneOf } from '@/composables/useTheme'
 import { useShortcutHint } from '@/composables/useShortcut'
 import { useUi } from '@/composables/useUi'
 import { useLocale } from '@/i18n/useLocale'
@@ -38,7 +38,6 @@ const props = withDefaults(defineProps<MenuProps>(), {
   container: undefined,
   keepMounted: false,
   size: menuDefaults.size,
-  radius: menuDefaults.radius,
 })
 
 const emit = defineEmits<MenuEmits>()
@@ -100,7 +99,6 @@ function contentProps(attrs: Record<string, unknown>, state: MenuContentState) {
     base: [
       {
         class: menuContentVariants(),
-        style: getRadiusVariables(props.radius, 'menu', menuDefaults.radius),
       },
       attrs,
     ],

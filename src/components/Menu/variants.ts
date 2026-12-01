@@ -4,7 +4,7 @@ import type { MenuSize } from '@/components/Menu/types'
 
 export const menuContentVariants = cva([
   'z-50 m-0 flex max-h-(--available-height) max-w-(--available-width) min-w-40 flex-col overflow-y-auto',
-  'rounded-(--menu-radius) border bg-popover p-1 text-popover-foreground shadow-md outline-none',
+  'rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none',
   'origin-(--transform-origin) transition-[opacity,scale] duration-150 motion-reduce:transition-opacity',
   'data-starting-style:scale-95 data-starting-style:opacity-0',
   'data-ending-style:scale-95 data-ending-style:opacity-0',
@@ -30,7 +30,7 @@ export const menuSeparatorVariants = cva('-mx-1 my-1 h-px shrink-0 bg-border')
 export const menuItemVariants = cva(
   [
     'relative flex w-full cursor-default items-center text-start text-inherit no-underline outline-none select-none',
-    'rounded-[max(0px,calc(var(--menu-radius)-var(--spacing)))] transition-colors',
+    'rounded-sm transition-colors',
     'focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-progress',
   ],
@@ -79,7 +79,7 @@ export const menuItemDescriptionVariants = cva('truncate text-[0.875em] text-mut
 
 export const menuItemTrailingVariants = cva('ms-auto inline-flex shrink-0 items-center gap-1.5')
 
-export const menuItemShortcutVariants = cva('ps-2')
+export const menuItemShortcutVariants = cva('ps-2 h-[1.6em] min-w-[1.6em] text-[0.7em]')
 
 export const menuItemIndicatorVariants = cva('inline-flex shrink-0', {
   variants: { size: slotSizes },
@@ -90,11 +90,3 @@ export const menuItemChevronVariants = cva('shrink-0 rtl:-scale-x-100', {
   variants: { size: slotSizes },
   defaultVariants: { size: menuDefaults.size },
 })
-
-export const menuShortcutSizes = {
-  xs: 'sm',
-  sm: 'sm',
-  md: 'sm',
-  lg: 'md',
-  xl: 'lg',
-} as const satisfies Record<MenuSize, 'sm' | 'md' | 'lg'>

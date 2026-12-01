@@ -43,7 +43,6 @@ export {
   menuItemVariants,
   menuLabelVariants,
   menuSeparatorVariants,
-  menuShortcutSizes,
 } from '@/components/Menu/variants'
 export type {
   MenuActionDetails,

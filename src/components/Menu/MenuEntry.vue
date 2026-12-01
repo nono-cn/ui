@@ -32,7 +32,6 @@ import {
   menuItemTextVariants,
   menuItemTrailingVariants,
   menuItemVariants,
-  menuShortcutSizes,
 } from '@/components/Menu/variants'
 import Icon from '@/components/Icon/Icon.vue'
 import Kbd from '@/components/Kbd/Kbd.vue'
@@ -198,7 +197,6 @@ const leadingProps = computed(() => ({ class: menuItemLeadingVariants({ size: pr
                 data-ui="menu-item-shortcut"
                 aria-hidden="true"
                 :shortcut="action.shortcut"
-                :size="menuShortcutSizes[size]"
                 v-bind="nodeProps('itemShortcut', menuItemShortcutVariants(), context)"
               />
             </slot>

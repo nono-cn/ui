@@ -4,16 +4,7 @@ import type {
   ExampleValue,
 } from '@docs/config/component-docs'
 import { withSource } from '@docs/config/component-docs'
-import {
-  Button,
-  Menu,
-  menuAligns,
-  menuDefaults,
-  menuSides,
-  menuSizes,
-  themeColors,
-  themeRadii,
-} from '@nono/ui'
+import { Button, Menu, menuAligns, menuDefaults, menuSides, menuSizes, themeColors } from '@nono/ui'
 
 const trigger: ExampleSlotContent = {
   name: 'Button',
@@ -192,9 +183,9 @@ const menu: ComponentDocConfig = {
       props: (state) => ({ items: withColor(state.color!) }),
     },
     {
-      title: 'Size and radius',
+      title: 'Size',
       description:
-        'size sets the padding, text, icons and shortcuts of every item; radius rounds the panel and the highlight. The trigger keeps its own size.',
+        'size sets the padding, text, icons and shortcuts of every item. The trigger keeps its own size.',
       controls: [
         {
           key: 'size',
@@ -203,15 +194,8 @@ const menu: ComponentDocConfig = {
           options: menuSizes,
           default: menuDefaults.size,
         },
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: menuDefaults.radius,
-        },
       ],
-      props: (state) => ({ items: account, size: state.size!, radius: state.radius! }),
+      props: (state) => ({ items: account, size: state.size! }),
     },
     {
       title: 'Position',
@@ -444,13 +428,6 @@ const menu: ComponentDocConfig = {
         type: union(menuSizes),
         default: `'${menuDefaults.size}'`,
         description: 'Padding, text, icon and shortcut size of every item.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${menuDefaults.radius}'`,
-        description:
-          'Radius of the panel and the item highlight. A theme radius, a number of pixels or a CSS length.',
       },
       {
         name: 'ui',
