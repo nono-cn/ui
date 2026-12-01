@@ -46,7 +46,7 @@ function slotsOf(contents: ExampleSlotContent[]) {
   return Object.fromEntries(
     names.map((slot) => [
       slot,
-      () =>
+      (slotProps: Record<string, unknown> = {}) =>
         contents
           .filter((content) => (content.slot ?? 'default') === slot)
           .map((content) =>
@@ -54,7 +54,15 @@ function slotsOf(contents: ExampleSlotContent[]) {
               ? content.text
               : h(
                   content.component,
-                  runtimeValue(content.props) as ExampleProps,
+                  {
+                    ...(runtimeValue(content.props) as ExampleProps),
+                    ...Object.fromEntries(
+                      (content.listeners ?? []).map(({ event, handler }) => [
+                        `on${event[0]!.toUpperCase()}${event.slice(1)}`,
+                        () => handler(slotProps),
+                      ]),
+                    ),
+                  },
                   content.children ? slotsOf(content.children) : undefined,
                 ),
           ),
@@ -119,16 +127,24 @@ const code = computed(() => {
       groups.set(slot, [...(groups.get(slot) ?? []), content])
     }
     return [...groups]
-      .map(([slot, items]) =>
-        slot === 'default'
-          ? items.map((item) => markupOf(item, indent)).join('')
-          : `\n${indent}<template #${slot}>${items.map((item) => markupOf(item, `${indent}  `)).join('')}\n${indent}</template>`,
-      )
+      .map(([slot, items]) => {
+        const used = [
+          ...new Set(items.flatMap((item) => ('slotProps' in item ? (item.slotProps ?? []) : []))),
+        ]
+        if (slot === 'default' && !used.length) {
+          return items.map((item) => markupOf(item, indent)).join('')
+        }
+        const binding = used.length ? `="{ ${used.join(', ')} }"` : ''
+        return `\n${indent}<template #${slot}${binding}>${items.map((item) => markupOf(item, `${indent}  `)).join('')}\n${indent}</template>`
+      })
       .join('')
   }
   const markupOf = (content: ExampleSlotContent, indent: string): string => {
     if ('text' in content) return `\n${indent}${content.text}`
-    const open = `${content.name}${attributesOf(content.props)}`
+    const events = (content.listeners ?? [])
+      .map(({ event, source }) => ` @${event}="${source}"`)
+      .join('')
+    const open = `${content.name}${attributesOf(content.props)}${events}`
     return content.children?.length
       ? `\n${indent}<${open}>${childrenOf(content.children, `${indent}  `)}\n${indent}</${content.name}>`
       : `\n${indent}<${open} />`

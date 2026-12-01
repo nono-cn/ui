@@ -12,6 +12,7 @@ import buttonGroup from '@docs/config/components/button-group'
 import card from '@docs/config/components/card'
 import checkbox from '@docs/config/components/checkbox'
 import chip from '@docs/config/components/chip'
+import dialog from '@docs/config/components/dialog'
 import empty from '@docs/config/components/empty'
 import fieldSet from '@docs/config/components/field-set'
 import formField from '@docs/config/components/form-field'
@@ -53,6 +54,7 @@ export const docsComponents: ComponentDocConfig[] = [
   card,
   checkbox,
   chip,
+  dialog,
   empty,
   fieldSet,
   formField,
