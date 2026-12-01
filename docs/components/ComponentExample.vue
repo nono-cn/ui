@@ -41,24 +41,28 @@ const slots = computed<ExampleSlotContent[]>(() => {
   const slot = props.example.slot ?? props.component.slot
   return slot ? [slot].flat() : []
 })
-const renderedSlots = computed(() => {
-  const names = [...new Set(slots.value.map((content) => content.slot ?? 'default'))]
+function slotsOf(contents: ExampleSlotContent[]) {
+  const names = [...new Set(contents.map((content) => content.slot ?? 'default'))]
   return Object.fromEntries(
     names.map((slot) => [
       slot,
       () =>
-        slots.value
+        contents
           .filter((content) => (content.slot ?? 'default') === slot)
           .map((content) =>
             'text' in content
               ? content.text
-              : h(content.component, runtimeValue(content.props) as ExampleProps),
+              : h(
+                  content.component,
+                  runtimeValue(content.props) as ExampleProps,
+                  content.children ? slotsOf(content.children) : undefined,
+                ),
           ),
     ]),
   )
-})
+}
 const ExamplePreview = () =>
-  h(props.component.component, exampleBindings.value, renderedSlots.value)
+  h(props.component.component, exampleBindings.value, slotsOf(slots.value))
 const visibleControls = computed(() =>
   controls.value.filter((control) => control.visible?.(state) ?? true),
 )
@@ -101,24 +105,37 @@ const code = computed(() => {
     .map(({ event, name: handler }) => ` @${event}="${handler}"`)
     .join('')
   const sources = handlers.value.map(({ source }) => `\n${source}\n`).join('')
-  const names = slots.value.flatMap((content) =>
-    'name' in content && typeof content.component !== 'string' ? [content.name] : [],
-  )
-  const imports = [...new Set([name, ...names])].sort().join(', ')
-  const groups = new Map<string, string[]>()
-  for (const content of slots.value) {
-    const markup =
-      'text' in content ? content.text : `<${content.name}${attributesOf(content.props)} />`
-    const slot = content.slot || 'default'
-    groups.set(slot, [...(groups.get(slot) ?? []), markup])
+  const namesOf = (contents: ExampleSlotContent[]): string[] =>
+    contents.flatMap((content) =>
+      'name' in content && typeof content.component !== 'string'
+        ? [content.name, ...namesOf(content.children ?? [])]
+        : [],
+    )
+  const imports = [...new Set([name, ...namesOf(slots.value)])].sort().join(', ')
+  const childrenOf = (contents: ExampleSlotContent[], indent: string): string => {
+    const groups = new Map<string, ExampleSlotContent[]>()
+    for (const content of contents) {
+      const slot = content.slot || 'default'
+      groups.set(slot, [...(groups.get(slot) ?? []), content])
+    }
+    return [...groups]
+      .map(([slot, items]) =>
+        slot === 'default'
+          ? items.map((item) => markupOf(item, indent)).join('')
+          : `\n${indent}<template #${slot}>${items.map((item) => markupOf(item, `${indent}  `)).join('')}\n${indent}</template>`,
+      )
+      .join('')
   }
-  const children = [...groups].map(([slot, markups]) =>
-    slot === 'default'
-      ? markups.map((markup) => `\n    ${markup}`).join('')
-      : `\n    <template #${slot}>${markups.map((markup) => `\n      ${markup}`).join('')}\n    </template>`,
-  )
-  const element = children.length
-    ? `<${name}${attributes}${listeners}>${children.join('')}\n  </${name}>`
+  const markupOf = (content: ExampleSlotContent, indent: string): string => {
+    if ('text' in content) return `\n${indent}${content.text}`
+    const open = `${content.name}${attributesOf(content.props)}`
+    return content.children?.length
+      ? `\n${indent}<${open}>${childrenOf(content.children, `${indent}  `)}\n${indent}</${content.name}>`
+      : `\n${indent}<${open} />`
+  }
+  const children = childrenOf(slots.value, '    ')
+  const element = children
+    ? `<${name}${attributes}${listeners}>${children}\n  </${name}>`
     : `<${name}${attributes}${listeners} />`
 
   return `<script setup lang="ts">

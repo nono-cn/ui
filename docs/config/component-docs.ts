@@ -107,6 +107,7 @@ export interface ExampleComponentSlot extends ExampleSlotTarget {
   name: string
   component: Component | string
   props: ExampleProps
+  children?: ExampleSlotContent[]
 }
 
 export interface ExampleTextSlot extends ExampleSlotTarget {
