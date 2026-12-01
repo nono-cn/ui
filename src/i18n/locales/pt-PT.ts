@@ -4,6 +4,8 @@ export default {
   close: 'Fechar',
   clear: 'Limpar',
   loading: 'A carregar',
+  cancel: 'Cancelar',
+  confirm: 'Confirmar',
   ratingValue: '{value} de {max}',
   remove: 'Remover',
   removeFile: 'Remover {name}',

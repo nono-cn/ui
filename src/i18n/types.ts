@@ -2,6 +2,8 @@ export interface Messages {
   close: string
   clear: string
   loading: string
+  cancel: string
+  confirm: string
   ratingValue: string
   remove: string
   removeFile: string

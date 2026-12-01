@@ -4,6 +4,8 @@ export default {
   close: 'إغلاق',
   clear: 'مسح',
   loading: 'جارٍ التحميل',
+  cancel: 'إلغاء',
+  confirm: 'تأكيد',
   ratingValue: '{value} من {max}',
   remove: 'إزالة',
   removeFile: 'إزالة {name}',

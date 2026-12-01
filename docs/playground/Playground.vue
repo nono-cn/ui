@@ -1,9 +1,51 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Badge, Button, Card, cardVariantNames } from '@nono/ui'
+import { computed, ref } from 'vue'
+import {
+  Button,
+  Icon,
+  MeterGroup,
+  meterGroupLegends,
+  meterGroupSizes,
+  themeColors,
+  type MeterGroupItem,
+} from '@nono/ui'
 import { dark } from '@docs/components/useDocsTheme'
 
-const upgrades = ref(0)
+const photos = ref(48)
+
+const storage = computed<MeterGroupItem[]>(() => [
+  { label: 'Photos', value: photos.value, color: 'primary', icon: 'image' },
+  { label: 'Videos', value: 32, color: 'warning', icon: 'video' },
+  { label: 'Music', value: 14, color: 'success', icon: 'audio' },
+  { label: 'Documents', value: 6, color: 'info', icon: 'fileText' },
+])
+
+const budget: MeterGroupItem[] = [
+  { label: 'Rent', value: 40, color: 'primary' },
+  { label: 'Food', value: 20, color: 'success' },
+  { label: 'Transport', value: 10, color: 'warning' },
+  { label: 'Leisure', value: 8, color: 'error' },
+]
+
+const tokens: MeterGroupItem[] = [
+  { label: 'System prompt', value: 12, color: '#6366f1' },
+  { label: 'Messages', value: 38, color: '#0ea5e9' },
+  { label: 'Tools', value: 9, color: '#f59e0b' },
+]
+
+const uncolored: MeterGroupItem[] = [
+  { label: 'Done', value: 45 },
+  { label: 'Review', value: 20, color: 'warning' },
+]
+
+const overflow: MeterGroupItem[] = [
+  { label: 'Planned', value: 70 },
+  { label: 'Unplanned', value: 50, color: 'error' },
+]
+
+function usedOfTotal(value: number, { max }: { max: number }) {
+  return `${value} GB used of ${max} GB`
+}
 </script>
 
 <template>
@@ -14,45 +56,120 @@ const upgrades = ref(0)
     </header>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Variants</h2>
-      <div class="grid gap-4 sm:grid-cols-2">
-        <Card
-          v-for="variant in cardVariantNames"
-          :key="variant"
-          :variant="variant"
-          :label="`${variant} card`"
-          description="Billed monthly, cancel at any time."
-        >
-          Up to 10 members, shared projects and priority support.
-          <template #footer>
-            <Button label="Upgrade" size="sm" @click="upgrades++" />
-          </template>
-        </Card>
+      <h2 class="font-medium">Basic, max and getValueLabel</h2>
+      <div class="flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          label="-8 GB"
+          @click="photos = Math.max(0, photos - 8)"
+        />
+        <Button variant="outline" size="sm" label="+8 GB" @click="photos += 8" />
+        <span class="text-sm text-muted-foreground">photos: {{ photos }} GB</span>
       </div>
-      <p class="text-sm text-muted-foreground">Upgraded {{ upgrades }} times</p>
+      <MeterGroup :items="budget" label="Monthly budget" :show-value="true" />
+      <MeterGroup
+        :items="storage"
+        :max="128"
+        :get-value-label="usedOfTotal"
+        label="Storage"
+        show-value
+      />
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Actions and element</h2>
-      <ul class="grid gap-4 sm:grid-cols-2">
-        <Card
-          as="li"
-          variant="solid"
-          label="Monthly revenue"
-          description="Compared with the previous month."
-        >
-          <template #actions>
-            <Badge label="+12%" variant="soft" color="success" />
-          </template>
-          <p class="text-2xl font-semibold">$48,250</p>
-        </Card>
-        <Card as="li" variant="subtle">
-          <template #header>
-            <span class="font-medium">Custom header slot</span>
-          </template>
-          Only the header and the body.
-        </Card>
-      </ul>
+      <h2 class="font-medium">Legend</h2>
+      <MeterGroup
+        v-for="legend in meterGroupLegends"
+        :key="legend"
+        :items="budget"
+        :legend="legend"
+        :label="`legend: ${legend}`"
+        :show-value="true"
+      />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Separated</h2>
+      <MeterGroup :items="storage" :max="128" size="lg" separated label="Storage" />
+      <MeterGroup :items="budget" size="xl" separated legend="inline" aria-label="Budget" />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Color and custom colors</h2>
+      <MeterGroup
+        v-for="color in themeColors"
+        :key="color"
+        :items="uncolored"
+        :color="color"
+        :label="color"
+        legend="inline"
+        show-value
+      />
+      <MeterGroup :items="tokens" label="Context window" show-value />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Size</h2>
+      <MeterGroup
+        v-for="size in meterGroupSizes"
+        :key="size"
+        :items="storage"
+        :max="128"
+        :size="size"
+        :label="size"
+        legend="inline"
+        show-value
+      />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Orientation and overflow</h2>
+      <div class="flex h-56 gap-10">
+        <MeterGroup :items="budget" orientation="vertical" label="Budget" show-value />
+        <MeterGroup
+          :items="storage"
+          :max="128"
+          orientation="vertical"
+          size="xl"
+          separated
+          label="Storage"
+          show-value
+          :legend="'list'"
+        />
+      </div>
+      <MeterGroup :items="overflow" label="Capacity" show-value />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Slots and ui</h2>
+      <MeterGroup
+        :items="storage"
+        :max="128"
+        show-value
+        :ui="{
+          root: () => ({ class: 'rounded-lg border p-4' }),
+          track: () => ({ class: 'h-3' }),
+          segment: ({ index }) => ({ title: `Segment ${index + 1}` }),
+          itemLabel: ({ percent }) => ({ class: percent > 30 ? 'font-semibold' : '' }),
+        }"
+      >
+        <template #label="{ max }">
+          <span class="flex items-center gap-1.5">
+            <Icon name="folder" class="size-4" /> Drive of {{ max }} GB
+          </span>
+        </template>
+        <template #value="{ value, max }">{{ max - value }} GB free</template>
+        <template #item-leading="{ index }">
+          <span class="text-xs tabular-nums text-muted-foreground">{{ index + 1 }}.</span>
+        </template>
+        <template #item-label="{ item }">
+          <strong>{{ item.label }}</strong>
+        </template>
+        <template #item-trailing="{ text, percent }">
+          {{ text }} · {{ Math.round(percent) }}%
+        </template>
+      </MeterGroup>
     </section>
   </main>
 </template>
