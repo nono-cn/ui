@@ -3,6 +3,11 @@ export interface Messages {
   clear: string
   cancel: string
   confirm: string
+  pagination: string
+  firstPage: string
+  previousPage: string
+  nextPage: string
+  lastPage: string
   ratingValue: string
   remove: string
   removeFile: string

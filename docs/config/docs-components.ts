@@ -25,6 +25,7 @@ import label from '@docs/config/components/label'
 import link from '@docs/config/components/link'
 import marker from '@docs/config/components/marker'
 import meterGroup from '@docs/config/components/meter-group'
+import pagination from '@docs/config/components/pagination'
 import password from '@docs/config/components/password'
 import popover from '@docs/config/components/popover'
 import progress from '@docs/config/components/progress'
@@ -67,6 +68,7 @@ export const docsComponents: ComponentDocConfig[] = [
   link,
   marker,
   meterGroup,
+  pagination,
   password,
   popover,
   progress,

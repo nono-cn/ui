@@ -1,0 +1,17 @@
+export const paginationDefaults = {
+  variant: 'outline',
+  activeVariant: 'solid',
+  color: 'primary',
+  activeColor: 'primary',
+  size: 'md',
+  radius: 'md',
+  pageSize: 10,
+  siblings: 1,
+  boundaries: 1,
+  showControls: true,
+  firstIcon: 'chevronsLeft',
+  previousIcon: 'chevronLeft',
+  nextIcon: 'chevronRight',
+  lastIcon: 'chevronsRight',
+  ellipsisIcon: 'moreHorizontal',
+} as const
