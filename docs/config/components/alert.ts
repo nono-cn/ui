@@ -1,4 +1,9 @@
-import type { ComponentDocConfig, ExampleProps, ExampleState } from '@docs/config/component-docs'
+import {
+  uiInfo,
+  type ComponentDocConfig,
+  type ExampleProps,
+  type ExampleState,
+} from '@docs/config/component-docs'
 import { alertDefaults, alertVariantNames, Alert, iconNames, themeColors } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -97,16 +102,17 @@ const alert: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'An alert is announced as soon as it appears. Set decorative to true only for visual content that should not be announced. Attributes passed to Alert reach the root.',
+        'An alert is announced as soon as it appears. Pass role="status" to announce it without interrupting, or role="none" for purely visual content. Attributes passed to Alert reach the root.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
-          ['role="alert"', 'Root', 'Announces the content immediately.'],
-          ['role="none"', 'Root', 'Used instead of alert when decorative is true.'],
+          ['role="alert"', 'Root', 'Default. Announces the content immediately.'],
+          ['role="status"', 'Root', 'Announces the content when the screen reader is idle.'],
+          ['role="none"', 'Root', 'Not announced.'],
           [
             'aria-label',
             'Close button',
-            '"Close" in the locale from provideLocale; closeButton.ui.root overrides it. Left out when closeButton has a label.',
+            '"Close" in the locale from provideLocale, also when closeButton has a label; closeButton.ui.root overrides it.',
           ],
           ['aria-hidden="true"', 'Icon', 'The icon is decorative.'],
         ],
@@ -122,6 +128,11 @@ const alert: ComponentDocConfig = {
           ['Space, Enter', 'Closes the alert.'],
         ],
       },
+    },
+    {
+      title: 'Focus after closing',
+      description:
+        'Closing removes the alert, so focus would fall back to the page. When it can be closed from the keyboard, set finalFocus to the element where the person should continue.',
     },
     {
       title: 'Meaning',
@@ -140,7 +151,8 @@ const alert: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: alertVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'AlertVariant',
+        typeLink: '#alert-variant',
         default: `'${alertDefaults.variant}'`,
         description: 'Visual weight of the alert.',
       },
@@ -159,23 +171,24 @@ const alert: ComponentDocConfig = {
       },
       {
         name: 'closeButton',
-        type: 'ButtonProps',
-        typeLink: '/components/button#props',
+        type: 'AlertCloseButtonProps',
+        typeLink: '#alert-close-button-props',
         description:
-          'Props of the close Button, over the defaults (xs, full radius, the alert variant and color, x icon). Its accessible name is "Close" in the locale from provideLocale, unless it has a label or closeButton.ui.root returns an aria-label; the rest of closeButton.ui is kept. onClick is left out: the button always closes the alert.',
+          'Props of the close Button, over the defaults (xs, full radius, the alert variant and color, x icon). Its accessible name is always "Close" in the locale from provideLocale, unless closeButton.ui.root returns an aria-label; the rest of closeButton.ui is kept. onClick is left out: the button always closes the alert.',
       },
       {
-        name: 'decorative',
-        type: 'boolean',
-        default: String(alertDefaults.decorative),
+        name: 'finalFocus',
+        type: 'AlertFinalFocus',
+        typeLink: '#alert-final-focus',
+        default: "'none'",
         description:
-          'Uses role="none" instead of role="alert" for purely visual content. A role passed as an attribute takes precedence.',
+          'Where focus goes when the alert closes while focus is inside it. With none, focus falls back to the page.',
       },
       {
         name: 'ui',
         type: 'AlertUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#alert-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -184,12 +197,6 @@ const alert: ComponentDocConfig = {
         type: '[]',
         description: 'Emitted when the alert is closed with the button or the close slot.',
       },
-    ],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'icon', tag: 'svg' },
-      { node: 'label', tag: 'div' },
-      { node: 'description', tag: 'div' },
     ],
     slots: [
       {
@@ -212,7 +219,66 @@ const alert: ComponentDocConfig = {
         description: 'Close control. Receives close, which hides the alert and emits close.',
       },
     ],
-    expose: [],
+    expose: [
+      { name: 'open', type: '(options?) => boolean', description: 'Shows it again.' },
+      {
+        name: 'close',
+        type: '(options?) => boolean',
+        description:
+          'Hides it and emits close. Returns false when the change is canceled or unchanged.',
+      },
+      {
+        name: 'setOpen',
+        type: '(open: boolean, options?) => boolean',
+        description: 'Shows or hides it. Returns false when the change is canceled or unchanged.',
+      },
+      { name: 'isOpen', type: '() => boolean', description: 'Whether it is shown.' },
+    ],
+    types: [
+      {
+        name: 'AlertVariant',
+        type: alertVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description: 'Visual weight of the alert.',
+      },
+      {
+        name: 'AlertUi',
+        type: `{
+  root?: () => HTMLAttributes
+  leading?: () => HTMLAttributes
+  icon?: () => HTMLAttributes
+  label?: () => HTMLAttributes
+  description?: () => HTMLAttributes
+  action?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root, label, description and action are div, leading is span, icon is svg.',
+        info: uiInfo,
+        kept: [
+          {
+            node: 'root',
+            attrs: 'data-open, data-closed, data-ending-style',
+          },
+          { node: 'leading', attrs: '—' },
+          { node: 'icon', attrs: '—' },
+          { node: 'label', attrs: '—' },
+          { node: 'description', attrs: '—' },
+          { node: 'action', attrs: '—' },
+        ],
+      },
+      {
+        name: 'AlertCloseButtonProps',
+        type: "Omit<ButtonProps, 'onClick'>",
+        typeLink: '/components/button#props',
+        description: 'Button props without onClick: the close button always closes the alert.',
+      },
+      {
+        name: 'AlertFinalFocus',
+        type: "'none' | string | HTMLElement | (() => HTMLElement | null | undefined)",
+        description:
+          'A CSS selector, an element, or a function that returns one when the alert closes. Focus is only moved if it was inside the alert and nothing else took it.',
+      },
+    ],
   },
 }
 

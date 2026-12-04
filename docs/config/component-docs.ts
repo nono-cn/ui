@@ -8,7 +8,17 @@ export interface ApiTableRow {
   default?: string
   description: string
   required?: boolean
+  info?: string
+  kept?: ApiKeptRow[]
 }
+
+export interface ApiKeptRow {
+  node: string
+  attrs: string
+}
+
+export const uiInfo =
+  'Pass HTML attributes to each node with ui.<node>, a function that returns them. Target a node with its data-ui. Classes are merged with the defaults and win on conflict, styles are combined, and other attributes replace the default. Attributes passed to the component win over ui.root. Events (on*), data-ui and data-slot are always left out, and each node keeps the attributes listed below even when ui returns them.'
 
 export interface ApiTableConfig {
   id: string
@@ -33,6 +43,7 @@ export interface ComponentApiConfig {
   ui?: UiTableRow[]
   configs?: ApiTableConfig[]
   expose: ApiTableRow[]
+  types?: ApiTableRow[]
 }
 
 export type ExampleState = Record<string, string>

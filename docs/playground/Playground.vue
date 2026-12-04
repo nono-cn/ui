@@ -1,72 +1,18 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import {
-  Button,
-  Dialog,
-  dialogPresentations,
-  FormField,
-  Input,
-  type DialogExpose,
-  type DialogOpenChangeDetails,
-  type DialogPresentation,
-} from '@nono/ui'
+import { Alert, alertVariantNames, Button, type AlertExpose } from '@nono/ui'
 import { dark } from '@docs/components/useDocsTheme'
 
 const log = ref<string[]>([])
-const presentation = ref<DialogPresentation>('auto')
-const controlled = ref(false)
-const fromCode = ref<DialogExpose>()
-const name = ref('Hollis Grant')
-const draft = ref('')
-const saving = ref(false)
-
-const terms = Array.from(
-  { length: 30 },
-  (_, index) => `${index + 1}. You keep the rights to what you upload.`,
-)
+const alertColors = ['primary', 'neutral', 'info', 'success', 'warning', 'error', '#db2777']
+const closedAlerts = ref(0)
+const alertOpen = ref(true)
+const alertFromCode = ref<AlertExpose>()
+const focusAlerts = ref(0)
+const emailInput = ref<HTMLInputElement>()
 
 function record(entry: string) {
   log.value = [entry, ...log.value].slice(0, 8)
-}
-
-function logChange(label: string, open: boolean, details: DialogOpenChangeDetails) {
-  const value = details.returnValue ? `, ${details.returnValue}` : ''
-  record(`${label}: ${open ? 'open' : 'close'} (${details.reason}${value})`)
-}
-
-async function save(close: (value?: string) => void) {
-  saving.value = true
-  await new Promise((resolve) => setTimeout(resolve, 1200))
-  saving.value = false
-  close('save')
-}
-
-interface Invoice {
-  id: number
-  customer: string
-  amount: number
-  status: 'pending' | 'approved' | 'rejected'
-}
-
-const invoices = ref<Invoice[]>([
-  { id: 101, customer: 'Acme Corp', amount: 1250, status: 'pending' },
-  { id: 102, customer: 'Globex', amount: 480, status: 'pending' },
-  { id: 103, customer: 'Initech', amount: 3200, status: 'pending' },
-  { id: 104, customer: 'Umbrella', amount: 760, status: 'pending' },
-])
-const invoiceDialog = ref<DialogExpose>()
-
-function asInvoice(payload: unknown) {
-  return payload as Invoice | undefined
-}
-
-function review(invoice: Invoice) {
-  invoiceDialog.value?.open({ payload: invoice })
-}
-
-async function ask() {
-  const result = await fromCode.value?.open({ payload: { id: 42, name: 'Invoice #42' } })
-  record(`open() resolved: ${result?.returnValue ?? result?.reason}`)
 }
 </script>
 
@@ -78,224 +24,133 @@ async function ask() {
     </header>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Form with async save and presentation</h2>
-      <div class="flex flex-wrap items-center gap-2">
-        <Button
-          v-for="value in dialogPresentations"
-          :key="value"
-          size="sm"
-          :variant="presentation === value ? 'solid' : 'outline'"
-          :label="value"
-          @click="presentation = value"
-        />
-      </div>
-      <Dialog
-        label="Edit profile"
-        description="Change how others see you. Save when you are done."
-        :presentation="presentation"
-        shortcut="mod+e"
-        :pending="saving"
-        @open-change="(open, details) => logChange('profile', open, details)"
-      >
-        <Button label="Edit profile" variant="outline" class="self-start" />
-        <template #content="{ close }">
-          <div class="grid gap-4">
-            <FormField label="Name">
-              <Input v-model="name" />
-            </FormField>
-            <FormField label="Username">
-              <Input default-value="@hollis" />
-            </FormField>
-
-            <Button label="Cancel" variant="outline" color="neutral" @click="close('cancel')" />
-            <Button label="Save" @click="save(close)" />
-          </div>
-        </template>
-        <!-- <template #footer="{ close, presentation: shown }">
-          <span class="me-auto self-center text-xs text-muted-foreground">as {{ shown }}</span>
-
-        </template> -->
-      </Dialog>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Icon, fullscreen and long content</h2>
-      <div class="flex flex-wrap gap-2">
-        <Dialog
+      <h2 class="font-medium">Alert: variants and colors</h2>
+      <div v-for="variant in alertVariantNames" :key="variant" class="grid gap-2 sm:grid-cols-2">
+        <Alert
+          v-for="color in alertColors"
+          :key="color"
+          :variant="variant"
+          :color="color"
           icon="info"
-          label="Release notes"
-          description="What changed in version 2.0."
-          @open-change="(open, details) => logChange('icon', open, details)"
-        >
-          <Button label="Icon" variant="outline" />
-          <template #content>Dialogs now present as sheets on small touch screens.</template>
-          <template #footer="{ close }">
-            <Button label="Got it" @click="close()" />
-          </template>
-        </Dialog>
-
-        <Dialog
-          fullscreen
-          label="Editor"
-          description="A long task that needs the whole screen."
-          @open-change="(open, details) => logChange('fullscreen', open, details)"
-        >
-          <Button label="Fullscreen" variant="outline" />
-          <template #content>
-            <textarea
-              v-model="draft"
-              class="size-full min-h-64 rounded-md border p-3"
-              placeholder="Write something"
-            />
-          </template>
-          <template #footer="{ close }">
-            <Button label="Done" @click="close('done')" />
-          </template>
-        </Dialog>
-
-        <Dialog label="Terms of service" description="Scroll to read them all.">
-          <Button label="Long content" variant="outline" />
-          <template #content>
-            <p v-for="term in terms" :key="term" class="mb-2">{{ term }}</p>
-          </template>
-          <template #footer="{ close }">
-            <Button label="Accept" @click="close('accept')" />
-          </template>
-        </Dialog>
-      </div>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Dismissal and modality</h2>
-      <div class="flex flex-wrap gap-2">
-        <Dialog
-          label="Unsaved changes"
-          description="Escape, outside presses and swipes do nothing. Use the buttons."
-          :dismissible="false"
-          @dismiss-attempt="(details) => record(`dismiss attempt: ${details.reason}`)"
-        >
-          <Button label="Not dismissible" variant="outline" />
-          <template #footer="{ close }">
-            <Button
-              label="Discard"
-              variant="outline"
-              color="destructive"
-              @click="close('discard')"
-            />
-            <Button label="Keep editing" @click="close()" />
-          </template>
-        </Dialog>
-
-        <Dialog
-          label="Non-modal"
-          description="The page stays usable beside it."
-          :modal="false"
-          :ui="{ content: () => ({ class: 'm-0 ms-auto me-4 mt-4' }) }"
-        >
-          <Button label="modal=false" variant="outline" />
-        </Dialog>
-
-        <Dialog
-          label="Trap focus"
-          description="Tab stays inside, the page still scrolls and takes clicks."
-          modal="trap-focus"
-        >
-          <Button label="modal=trap-focus" variant="outline" />
-          <template #content>
-            <Input placeholder="Focus stays in here" />
-          </template>
-        </Dialog>
-
-        <Dialog
-          label="Custom close button"
-          description="closeButton takes Button props."
-          :close-button="{ variant: 'soft', radius: 'full', size: 'xs' }"
-        >
-          <Button label="closeButton props" variant="outline" />
-        </Dialog>
-
-        <Dialog label="Custom close" description="The close slot replaces the X.">
-          <Button label="#close slot" variant="outline" />
-          <template #close>
-            <Button label="Dismiss" size="xs" variant="soft" class="absolute end-4 top-4" />
-          </template>
-        </Dialog>
-      </div>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">List opening one dialog through its ref</h2>
-      <ul class="divide-y rounded-lg border">
-        <li
-          v-for="invoice in invoices"
-          :key="invoice.id"
-          class="flex items-center gap-4 px-4 py-3 text-sm"
-        >
-          <span class="w-16 font-mono text-muted-foreground">#{{ invoice.id }}</span>
-          <span class="flex-1 font-medium">{{ invoice.customer }}</span>
-          <span class="tabular-nums">{{ invoice.amount }} €</span>
-          <span class="w-20 text-xs text-muted-foreground">{{ invoice.status }}</span>
-          <Button
-            label="Review"
-            size="sm"
-            variant="outline"
-            :disabled="invoice.status !== 'pending'"
-            @click="review(invoice)"
-          />
-        </li>
-      </ul>
-      <Dialog ref="invoiceDialog" icon="fileText" description="Approve it to send it for payment.">
-        <template #label="{ payload }">Invoice #{{ asInvoice(payload)?.id }}</template>
-        <template #content="{ payload }">
-          <dl v-if="asInvoice(payload)" class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-            <dt class="text-muted-foreground">Customer</dt>
-            <dd>{{ asInvoice(payload)!.customer }}</dd>
-            <dt class="text-muted-foreground">Amount</dt>
-            <dd class="tabular-nums">{{ asInvoice(payload)!.amount }} €</dd>
-          </dl>
-        </template>
-        <template #footer="{ close }">
-          <Button label="Reject" variant="outline" color="neutral" @click="close('reject')" />
-          <Button label="Approve" @click="close('approve')" />
-        </template>
-      </Dialog>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Nested, v-model and from code</h2>
-      <div class="flex flex-wrap gap-2">
-        <Dialog label="Parent" description="Open another dialog from here.">
-          <Button label="Nested" variant="outline" />
-          <template #footer>
-            <Dialog label="Child" description="Escape closes only this one." presentation="auto">
-              <Button label="Open child" />
-            </Dialog>
-          </template>
-        </Dialog>
-
-        <Button label="v-model:open" variant="outline" @click="controlled = true" />
-        <Dialog
-          v-model:open="controlled"
-          label="Controlled"
-          description="Opened by setting a ref."
+          :label="`${variant} · ${color}`"
+          description="Supporting text below the label."
         />
-
-        <Button label="open() with payload" variant="outline" @click="ask" />
-        <Dialog ref="fromCode" label="From code">
-          <template #content="{ payload }">
-            <pre class="rounded-md bg-muted p-3 text-xs">{{ payload }}</pre>
-          </template>
-          <template #footer="{ close }">
-            <Button label="Reject" variant="outline" color="neutral" @click="close('reject')" />
-            <Button label="Approve" @click="close('approve')" />
-          </template>
-        </Dialog>
-
-        <Dialog label="Disabled" disabled>
-          <Button label="Disabled trigger" variant="outline" />
-        </Dialog>
       </div>
-      <p class="text-sm text-muted-foreground">v-model:open = {{ controlled }}</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Alert: content</h2>
+      <Alert label="Only a label" />
+      <Alert description="Only a description, without a label or icon." />
+      <Alert
+        icon="success"
+        color="success"
+        label="Saved"
+        description="Your changes are live for everyone in the workspace."
+      />
+      <Alert
+        icon="warning"
+        color="warning"
+        closable
+        label="A very long label that should be clamped to a single line even on wide screens and keep going"
+        description="A long description wraps over several lines. The close button stays at the top, aligned with the label, while the text keeps flowing underneath it without pushing anything around."
+      />
+      <Alert
+        icon="info"
+        role="presentation"
+        label="Status"
+        description="Announced without interrupting."
+      />
+      <Alert
+        icon="info"
+        role="none"
+        label="Not announced"
+        description="role=none, for purely visual content."
+      />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Alert: closing</h2>
+      <div :key="closedAlerts" class="grid gap-2">
+        <Alert
+          icon="info"
+          closable
+          label="Closable"
+          description="Fades out and emits close."
+          @close="record('alert: close')"
+        />
+        <Alert
+          icon="error"
+          color="error"
+          closable
+          label="closeButton props"
+          :close-button="{ variant: 'outline', label: 'Dismiss', icon: undefined }"
+        />
+        <Alert icon="info" closable label="#close slot" description="The slot replaces the X.">
+          <template #close="{ close }">
+            <Button label="Got it" size="xs" variant="soft" @click="close" />
+          </template>
+        </Alert>
+      </div>
+      <Button
+        label="Bring them back"
+        variant="outline"
+        class="self-start"
+        @click="closedAlerts++"
+      />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Alert: v-model:open and expose</h2>
+      <div class="flex flex-wrap gap-2">
+        <Button label="Toggle v-model" variant="outline" @click="alertOpen = !alertOpen" />
+        <Button label="open()" variant="outline" @click="alertFromCode?.open()" />
+        <Button label="close()" variant="outline" @click="alertFromCode?.close()" />
+        <Button
+          label="isOpen()"
+          variant="outline"
+          @click="record(`alert isOpen(): ${alertFromCode?.isOpen()}`)"
+        />
+      </div>
+      <Alert
+        ref="alertFromCode"
+        v-model:open="alertOpen"
+        icon="info"
+        closable
+        label="Controlled"
+        description="Closing it from the parent does not emit close; close() does."
+        @close="record('alert controlled: close')"
+      />
+      <p class="text-sm text-muted-foreground">v-model:open = {{ alertOpen }}</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Alert: finalFocus</h2>
+      <p class="text-sm text-muted-foreground">
+        Tab to a close button and press Enter: focus should land where each alert says.
+      </p>
+      <input
+        id="playground-email"
+        ref="emailInput"
+        class="rounded-md border px-3 py-1.5 text-sm"
+        placeholder="Email"
+      />
+      <div :key="focusAlerts" class="grid gap-2">
+        <Alert
+          closable
+          final-focus="#playground-email"
+          label="Selector"
+          description="finalFocus is #playground-email."
+        />
+        <Alert
+          closable
+          :final-focus="emailInput"
+          label="Function"
+          description="finalFocus returns the email input."
+        />
+        <Alert closable label="None" description="Focus falls back to the page." />
+      </div>
+      <Button label="Bring them back" variant="outline" class="self-start" @click="focusAlerts++" />
     </section>
 
     <section class="flex flex-col gap-2">
