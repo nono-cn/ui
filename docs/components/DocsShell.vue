@@ -79,6 +79,7 @@ const tocTree = computed<DocsTocItem[]>(() => {
     if (table.rows.length) apiChildren.push({ id: table.id, label: table.title })
   }
   if (api.ui?.length) apiChildren.push({ id: 'ui', label: 'UI' })
+  if (api.types?.length) apiChildren.push({ id: 'types', label: 'Types' })
 
   items.push({ id: 'api', label: 'API', children: apiChildren })
   return items

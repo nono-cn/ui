@@ -11,4 +11,5 @@ coverage
 .idea
 .DS_Store
 
-.claude/
+.claude/worktrees/
+.claude/settings.local.json

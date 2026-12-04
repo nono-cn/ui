@@ -4,5 +4,4 @@ export const alertDefaults = {
   variant: 'soft',
   color: 'primary',
   closable: false,
-  decorative: false,
 } as const

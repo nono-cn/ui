@@ -139,6 +139,14 @@ const sections = [
           />
         </template>
         <UiTable v-if="component.api.ui?.length" :slug="component.slug" :rows="component.api.ui" />
+        <ApiTable
+          v-if="component.api.types?.length"
+          id="types"
+          title="Types"
+          :rows="component.api.types"
+          :show-default="false"
+          row-anchors
+        />
       </div>
     </section>
   </article>
