@@ -78,8 +78,7 @@ function anchor(name: string) {
                   <tbody class="divide-y">
                     <tr v-for="field in row.fields" :key="field.name" class="align-top">
                       <th scope="row" class="px-3 py-2 font-mono font-normal whitespace-nowrap">
-                        {{ field.name
-                        }}<span v-if="field.required" class="text-destructive"> *</span>
+                        {{ field.name }}<span v-if="field.required" class="text-error"> *</span>
                       </th>
                       <td class="px-3 py-2">
                         <ApiType :type="field.type" :type-link="field.typeLink" />

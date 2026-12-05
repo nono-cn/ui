@@ -36,7 +36,7 @@ withDefaults(
         <tbody class="divide-y">
           <tr v-for="row in rows" :key="row.name" class="align-top">
             <td class="px-4 py-3 font-mono text-xs whitespace-nowrap sm:px-5">
-              {{ row.name }}<span v-if="row.required" class="text-destructive"> *</span>
+              {{ row.name }}<span v-if="row.required" class="text-error"> *</span>
             </td>
             <td class="px-4 py-3 sm:px-5">
               <ApiType :type="row.type" :type-link="row.typeLink" :pre="row.typePre" />

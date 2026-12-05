@@ -21,7 +21,7 @@ const header = {
 const destructive = {
   ...header,
   icon: 'trash2',
-  confirmButton: { label: 'Delete project', color: 'destructive' },
+  confirmButton: { label: 'Delete project', color: 'error' },
 }
 
 const contextSlot = { type: 'AlertDialogContext', typeLink: '#alert-dialog-context' }
@@ -43,7 +43,7 @@ const alertDialog: ComponentDocConfig = {
   examples: [
     {
       title: 'Destructive',
-      description: 'Give the confirm button the destructive color and name it after what it does.',
+      description: 'Give the confirm button the error color and name it after what it does.',
       controls: [],
       props: () => destructive,
     },

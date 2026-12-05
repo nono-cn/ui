@@ -60,9 +60,6 @@
   --warning-foreground: oklch(0.145 0 0);
   --error: light-dark(oklch(0.577 0.245 27.33), oklch(0.704 0.191 22.22));
   --error-foreground: oklch(0.985 0 0);
-  --destructive: var(--error);
-  --destructive-foreground: var(--error-foreground);
-  --enlace: light-dark(oklch(0.546 0.245 262.88), oklch(0.707 0.165 254.62));
 
   /* ui-sdk theme variables */
   --ui-background: var(--background);

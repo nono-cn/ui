@@ -41,9 +41,6 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-error: var(--error);
   --color-error-foreground: var(--error-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-enlace: var(--enlace);
 }
 
 /* The radius prop resolves to var(--radius-*), which Tailwind only emits when a class uses it. */
