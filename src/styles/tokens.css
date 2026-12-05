@@ -47,19 +47,19 @@
   --ring: light-dark(var(--neutral-400), var(--neutral-500));
 
   --primary: oklch(0.51 0.105 247.84);
-  --primary-foreground: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
+  --primary-foreground: oklch(0.985 0 0);
   --secondary: light-dark(oklch(0.52 0.16 250), oklch(0.7 0.15 250));
   --secondary-foreground: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
   --neutral: var(--foreground);
   --neutral-foreground: var(--background);
   --info: light-dark(oklch(0.546 0.215 262.88), oklch(0.707 0.165 254.62));
   --info-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
-  --success: light-dark(oklch(0.596 0.145 163.23), oklch(0.696 0.17 162.48));
+  --success: light-dark(oklch(0.52 0.145 163.23), oklch(0.696 0.17 162.48));
   --success-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
   --warning: light-dark(oklch(0.563 0.159 45.85), oklch(0.7 0.17 48));
-  --warning-foreground: oklch(0.145 0 0);
+  --warning-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
   --error: light-dark(oklch(0.577 0.245 27.33), oklch(0.704 0.191 22.22));
-  --error-foreground: oklch(0.985 0 0);
+  --error-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
 
   /* ui-sdk theme variables */
   --ui-background: var(--background);

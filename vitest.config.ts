@@ -43,6 +43,8 @@ function browserProject({
         viewport: { width: browserViewport.width, height: browserViewport.height },
         expect: {
           toMatchScreenshot: {
+            comparatorName: 'pixelmatch',
+            comparatorOptions: { threshold: 0 },
             resolveScreenshotPath: ({
               root,
               testFileDirectory,
