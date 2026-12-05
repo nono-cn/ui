@@ -19,7 +19,7 @@ Before writing a test, say which of our lines it protects. If none, don't write 
 
 `src/components/<Component>/__tests__/<Component>.spec.browser.tsx`, one file with both kinds. They run in Docker Chromium: Docker Desktop must be open, then `npm run browser:up`. Run one file with `npx vitest run <path>`.
 
-Import the component from `@nono/ui` and helpers from `@test/vue` (`render`, `userEvent`, `page`, `showcase`, `Part`, `invalidValueTests`), like an external consumer.
+Import the component from `@nono/ui`, like an external consumer; `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`, `showcase` and `Part` from `@test/showcase/showcase` and `@test/showcase/Part`, and `uiTests` and `attrsTests` from `@test/shared/ui`.
 
 ## Visual tests
 
@@ -32,9 +32,16 @@ Group by the component's API, in the order of its docs:
 ```ts
 describe('<Component>', () => {
   describe('props', () => {
+    describe('ui', () => {
+      uiTests({ name: '<component>', nodes: [/* every ui key */], render: view })
+    })
     describe('<prop>', () => {
       /* one describe per prop with logic of its own */
     })
+  })
+  describe('attrs', () => {
+    attrsTests({ name: '<component>', render: view })
+    /* one describe per attribute the component reads, like aria-label */
   })
   describe('emits', () => {})
   describe('slots', () => {})
@@ -43,7 +50,7 @@ describe('<Component>', () => {
 })
 ```
 
-Leave out a `describe` with nothing of ours to test.
+Leave out a `describe` with nothing of ours to test. Every component has `ui` and `attrs`: `view` renders it with the props it receives and whatever else makes all its nodes render.
 
 - Put the selectors at the top: `const ROOT = '[data-ui="alert-root"]'`, `const CLOSE_BUTTON = '[data-ui="alert-close-button"]'`.
 - Name the expose handle `expose`, typed with the component's `*Expose`.

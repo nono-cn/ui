@@ -1,6 +1,0 @@
-export { page, userEvent } from 'vitest/browser'
-export { attrsSuite, type AttrsSuiteOptions } from '@test/shared/attrs'
-export { invalidValueSuite, type InvalidValueSuiteOptions } from '@test/shared/invalidValue'
-export { showcaseSuite, type ShowcaseSuiteOptions } from '@test/shared/showcase'
-export { differences, measure, snapshot, type StyleProperty } from '@test/shared/styles'
-export { avatarImage, landscapeImage } from '@test/assets'
