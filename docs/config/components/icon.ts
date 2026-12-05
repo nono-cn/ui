@@ -1,4 +1,4 @@
-import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { Icon, iconDefaults, iconNames, iconSizes, themeColors } from '@nono/ui'
 
 const colors = [iconDefaults.color, ...themeColors]
@@ -143,22 +143,15 @@ const icon: ComponentDocConfig = {
       {
         name: 'IconName',
         type: 'keyof typeof icons',
-        description: 'Name of a registered icon. iconNames lists them all.',
       },
       {
         name: 'IconSize',
         type: iconSizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Visual size of the icon.',
       },
       {
         name: 'IconUi',
-        type: `{
-  root?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description: 'HTML attributes for the root, an svg.',
-        info: uiInfo,
-        kept: [{ node: 'root', attrs: '—' }],
+        type: 'interface',
+        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: '—' }],
       },
     ],
   },

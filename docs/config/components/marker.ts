@@ -1,5 +1,4 @@
 import {
-  uiInfo,
   type ComponentDocConfig,
   type ExampleProps,
   type ExampleState,
@@ -231,28 +230,16 @@ const marker: ComponentDocConfig = {
       {
         name: 'MarkerVariant',
         type: markerVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description:
-          'Layout of the marker: an inline row, a row with a rule under it, or a label between two lines.',
       },
       {
         name: 'MarkerUi',
-        type: `{
-  root?: () => HTMLAttributes
-  leading?: () => HTMLAttributes
-  icon?: () => HTMLAttributes
-  loadingIcon?: () => HTMLAttributes
-  label?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root is a div or the element set with as, leading and label are span, icon and loadingIcon are svg.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: 'role (while loading)' },
-          { node: 'leading', attrs: 'aria-hidden' },
-          { node: 'icon', attrs: '—' },
-          { node: 'loadingIcon', attrs: '—' },
-          { node: 'label', attrs: '—' },
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'role (while loading)' },
+          { name: 'leading', type: '() => HTMLAttributes', kept: 'aria-hidden' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'loadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

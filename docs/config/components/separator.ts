@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   Separator,
   separatorDefaults,
@@ -147,7 +147,8 @@ const separator: ComponentDocConfig = {
       },
       {
         name: 'orientation',
-        type: separatorOrientations.map((value) => `'${value}'`).join(' | '),
+        type: 'SeparatorOrientation',
+        typeLink: '#separator-orientation',
         default: `'${separatorDefaults.orientation}'`,
         description: 'Which way the line runs.',
       },
@@ -160,13 +161,15 @@ const separator: ComponentDocConfig = {
       },
       {
         name: 'type',
-        type: separatorTypes.map((value) => `'${value}'`).join(' | '),
+        type: 'SeparatorType',
+        typeLink: '#separator-type',
         default: `'${separatorDefaults.type}'`,
         description: 'Style of the line.',
       },
       {
         name: 'size',
-        type: separatorSizes.map((value) => `'${value}'`).join(' | '),
+        type: 'SeparatorSize',
+        typeLink: '#separator-size',
         default: `'${separatorDefaults.size}'`,
         description: 'Thickness of the line.',
       },
@@ -179,22 +182,19 @@ const separator: ComponentDocConfig = {
       },
       {
         name: 'position',
-        type: separatorPositions.map((value) => `'${value}'`).join(' | '),
+        type: 'SeparatorPosition',
+        typeLink: '#separator-position',
         default: `'${separatorDefaults.position}'`,
         description: 'Alignment of the label or default slot content along the line.',
       },
       {
         name: 'ui',
         type: 'SeparatorUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#separator-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div', kept: 'role' },
-      { node: 'label', tag: 'span' },
-    ],
     slots: [
       {
         name: 'default',
@@ -203,6 +203,32 @@ const separator: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'SeparatorOrientation',
+        type: separatorOrientations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'SeparatorType',
+        type: separatorTypes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'SeparatorSize',
+        type: separatorSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'SeparatorPosition',
+        type: separatorPositions.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'SeparatorUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+        ],
+      },
+    ],
   },
 }
 

@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { Label } from '@nono/ui'
 
 const label: ComponentDocConfig = {
@@ -49,8 +49,8 @@ const label: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'LabelUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root. See UI.',
+        typeLink: '#label-ui',
+        description: 'HTML attributes for the root.',
       },
     ],
     emits: [],
@@ -62,8 +62,14 @@ const label: ComponentDocConfig = {
           'Label content, such as text or a wrapped control; overrides the label fallback.',
       },
     ],
-    ui: [{ node: 'root', tag: 'label' }],
     expose: [],
+    types: [
+      {
+        name: 'LabelUi',
+        type: 'interface',
+        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: '—' }],
+      },
+    ],
   },
 }
 

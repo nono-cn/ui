@@ -3,7 +3,7 @@ import type { ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleAnchor } from '@docs/config/docs-anchors'
 import ComponentExample from '@docs/components/ComponentExample.vue'
 import ApiTable from '@docs/components/docs/ApiTable.vue'
-import UiTable from '@docs/components/docs/UiTable.vue'
+import ApiTypesTable from '@docs/components/docs/ApiTypesTable.vue'
 
 const props = defineProps<{
   component: ComponentDocConfig
@@ -126,27 +126,7 @@ const sections = [
           :rows="component.api.expose"
           :show-default="false"
         />
-        <template v-for="table in component.api.configs ?? []" :key="table.id">
-          <p v-if="table.description" class="text-sm leading-6 text-muted-foreground">
-            {{ table.description }}
-          </p>
-          <ApiTable
-            v-if="table.rows.length"
-            :id="table.id"
-            :title="table.title"
-            :rows="table.rows"
-            :show-default="table.showDefault"
-          />
-        </template>
-        <UiTable v-if="component.api.ui?.length" :slug="component.slug" :rows="component.api.ui" />
-        <ApiTable
-          v-if="component.api.types?.length"
-          id="types"
-          title="Types"
-          :rows="component.api.types"
-          :show-default="false"
-          row-anchors
-        />
+        <ApiTypesTable v-if="component.api.types?.length" :rows="component.api.types" />
       </div>
     </section>
   </article>

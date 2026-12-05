@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleSlotContent } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import {
   Avatar,
   HoverCard,
@@ -169,13 +169,15 @@ const hoverCard: ComponentDocConfig = {
       },
       {
         name: 'side',
-        type: hoverCardSides.map((side) => `'${side}'`).join(' | '),
+        type: 'HoverCardSide',
+        typeLink: '#hover-card-side',
         default: `'${hoverCardDefaults.side}'`,
         description: 'Side of the trigger it opens on. It flips when there is no room.',
       },
       {
         name: 'align',
-        type: hoverCardAligns.map((align) => `'${align}'`).join(' | '),
+        type: 'HoverCardAlign',
+        typeLink: '#hover-card-align',
         default: `'${hoverCardDefaults.align}'`,
         description: 'Alignment along the trigger. start and end follow the reading direction.',
       },
@@ -235,9 +237,8 @@ const hoverCard: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'HoverCardUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for each node. Attributes on the component itself go nowhere, since it has no root.',
+        typeLink: '#hover-card-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -257,15 +258,6 @@ const hoverCard: ComponentDocConfig = {
         type: '(open: boolean) => void',
         description: 'Runs once it has opened or closed, after the animation.',
       },
-    ],
-    ui: [
-      {
-        node: 'trigger',
-        tag: 'span',
-        state: contentState,
-      },
-      { node: 'content', tag: 'div', state: contentState, kept: 'id, tabindex, popover, style' },
-      { node: 'arrow', tag: 'div', state: contentState, kept: 'aria-hidden, style' },
     ],
     slots: [
       {
@@ -294,6 +286,50 @@ const hoverCard: ComponentDocConfig = {
         name: 'focus',
         type: '() => void',
         description: 'Moves focus to the trigger.',
+      },
+    ],
+    types: [
+      {
+        name: 'HoverCardSide',
+        type: hoverCardSides.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'HoverCardAlign',
+        type: hoverCardAligns.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'HoverCardUi',
+        type: 'interface',
+        ui: [
+          {
+            name: 'trigger',
+            type: '(state: HoverCardTriggerState) => HTMLAttributes',
+            typeLink: '#hover-card-trigger-state',
+            kept: '—',
+          },
+          {
+            name: 'content',
+            type: '(state: HoverCardContentState) => HTMLAttributes',
+            typeLink: '#hover-card-content-state',
+            kept: 'id, tabindex, popover, style',
+          },
+          {
+            name: 'arrow',
+            type: '(state: HoverCardContentState) => HTMLAttributes',
+            typeLink: '#hover-card-content-state',
+            kept: 'aria-hidden, style',
+          },
+        ],
+      },
+      {
+        name: 'HoverCardTriggerState',
+        type: contentState,
+        typePre: true,
+      },
+      {
+        name: 'HoverCardContentState',
+        type: contentState,
+        typePre: true,
       },
     ],
   },

@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleState } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
 import {
   Toggle,
   toggleDefaults,
@@ -11,8 +11,6 @@ import {
 
 const icons = ['none', ...iconNames]
 const booleans = ['false', 'true']
-const variants = (value: readonly string[]) => value.map((item) => `'${item}'`).join(' | ')
-
 function option(state: ExampleState, key: string) {
   return state[key] && state[key] !== 'none' ? { [key]: state[key] } : {}
 }
@@ -230,13 +228,15 @@ const toggle: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: variants(toggleVariantNames),
+        type: 'ToggleVariant',
+        typeLink: '#toggle-variant',
         default: `'${toggleDefaults.variant}'`,
         description: 'How the toggle looks while unpressed.',
       },
       {
         name: 'activeVariant',
-        type: variants(toggleVariantNames),
+        type: 'ToggleVariant',
+        typeLink: '#toggle-variant',
         default: `'${toggleDefaults.activeVariant}'`,
         description: 'How the toggle looks while pressed.',
       },
@@ -255,7 +255,8 @@ const toggle: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: variants(toggleSizes),
+        type: 'ToggleSize',
+        typeLink: '#toggle-size',
         default: `'${toggleDefaults.size}'`,
         description: 'Height, padding and text size.',
       },
@@ -289,8 +290,8 @@ const toggle: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'ToggleUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#toggle-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -305,16 +306,6 @@ const toggle: ComponentDocConfig = {
         description:
           'Runs before a change. details.reason says why (press or imperative), and details.cancel() stops it.',
       },
-    ],
-    ui: [
-      {
-        node: 'root',
-        tag: 'button',
-        kept: 'aria-pressed',
-      },
-      { node: 'leadingIcon', tag: 'svg' },
-      { node: 'label', tag: 'span' },
-      { node: 'trailingIcon', tag: 'svg' },
     ],
     slots: [
       {
@@ -358,6 +349,26 @@ const toggle: ComponentDocConfig = {
       },
       { name: 'isPressed', type: '() => boolean', description: 'Whether it is pressed.' },
       { name: 'focus', type: '() => void', description: 'Moves focus to it.' },
+    ],
+    types: [
+      {
+        name: 'ToggleVariant',
+        type: toggleVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ToggleSize',
+        type: toggleSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ToggleUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'aria-pressed' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
+        ],
+      },
     ],
   },
 }

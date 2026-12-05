@@ -1,4 +1,4 @@
-import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   IconTile,
   iconNames,
@@ -168,25 +168,17 @@ const iconTile: ComponentDocConfig = {
       {
         name: 'IconTileVariant',
         type: iconTileVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description: 'Visual weight of the tile.',
       },
       {
         name: 'IconTileSize',
         type: iconTileSizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Box and icon size of the tile.',
       },
       {
         name: 'IconTileUi',
-        type: `{
-  root?: () => HTMLAttributes
-  icon?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description: 'HTML attributes for each node. root is span, icon is svg.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: '—' },
-          { node: 'icon', attrs: '—' },
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

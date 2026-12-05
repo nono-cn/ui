@@ -1,9 +1,4 @@
-import {
-  uiInfo,
-  withSource,
-  type ComponentDocConfig,
-  type ExampleProps,
-} from '@docs/config/component-docs'
+import { withSource, type ComponentDocConfig, type ExampleProps } from '@docs/config/component-docs'
 import landscapeImage from '@docs/assets/landscape.svg'
 import {
   Attachment,
@@ -388,61 +383,40 @@ const attachment: ComponentDocConfig = {
       {
         name: 'AttachmentStatus',
         type: attachmentStatuses.map((status) => `'${status}'`).join(' | '),
-        description: 'Upload state of the file.',
       },
       {
         name: 'AttachmentVariant',
         type: attachmentVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description: 'A bordered card, or a thumbnail that shows only the media box.',
       },
       {
         name: 'AttachmentSize',
         type: attachmentSizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Padding, media box and text size.',
       },
       {
         name: 'AttachmentOrientation',
         type: attachmentOrientations.map((orientation) => `'${orientation}'`).join(' | '),
-        description: 'A row, or a square media box over the label. Only for card.',
       },
       {
         name: 'AttachmentUi',
-        type: `{
-  root?: () => HTMLAttributes
-  media?: () => HTMLAttributes
-  image?: () => HTMLAttributes
-  icon?: () => HTMLAttributes
-  status?: () => HTMLAttributes
-  loadingIcon?: () => HTMLAttributes
-  errorIcon?: () => HTMLAttributes
-  body?: () => HTMLAttributes
-  label?: () => HTMLAttributes
-  description?: () => HTMLAttributes
-  actions?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root, media, status, body and actions are div, image is img, label and description are span, and icon, loadingIcon and errorIcon are svg.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: 'aria-busy, data-status' },
-          { node: 'media', attrs: '—' },
-          { node: 'image', attrs: 'src' },
-          { node: 'icon', attrs: '—' },
-          { node: 'status', attrs: '—' },
-          { node: 'loadingIcon', attrs: '—' },
-          { node: 'errorIcon', attrs: '—' },
-          { node: 'body', attrs: '—' },
-          { node: 'label', attrs: 'id' },
-          { node: 'description', attrs: '—' },
-          { node: 'actions', attrs: '—' },
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'aria-busy, data-status' },
+          { name: 'media', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'image', type: '() => HTMLAttributes', kept: 'src' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'status', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'loadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'errorIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'body', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: 'id' },
+          { name: 'description', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'actions', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
       {
         name: 'AttachmentCloseButtonProps',
         type: "Omit<ButtonProps, 'onClick'>",
         typeLink: '/components/button#props',
-        description: 'Button props without onClick: the close button always emits close.',
       },
     ],
   },

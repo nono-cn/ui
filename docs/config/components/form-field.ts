@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   FormField,
   formFieldDefaults,
@@ -184,20 +184,23 @@ const formField: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: formFieldSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'FormFieldSize',
+        typeLink: '#form-field-size',
         default: `'${formFieldDefaults.size}'`,
         description: 'Text size of the parts, and size of a control that sets none.',
       },
       {
         name: 'orientation',
-        type: formFieldOrientations.map((value) => `'${value}'`).join(' | '),
+        type: 'FormFieldOrientation',
+        typeLink: '#form-field-orientation',
         default: `'${formFieldDefaults.orientation}'`,
         description:
           'vertical stacks the parts; horizontal puts the label and description beside the control.',
       },
       {
         name: 'variant',
-        type: formFieldVariantNames.map((value) => `'${value}'`).join(' | '),
+        type: 'FormFieldVariant',
+        typeLink: '#form-field-variant',
         default: `'${formFieldDefaults.variant}'`,
         description:
           'card frames the field and makes the whole card a target for the control. Meant for horizontal choice controls such as Switch.',
@@ -217,19 +220,11 @@ const formField: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'FormFieldUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#form-field-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div', kept: 'data-orientation, data-variant' },
-      { node: 'label', tag: 'label' },
-      { node: 'hint', tag: 'span' },
-      { node: 'container', tag: 'div' },
-      { node: 'error', tag: 'div' },
-      { node: 'description', tag: 'p' },
-    ],
     slots: [
       { name: 'default', type: '-', description: 'The control, such as Input or Textarea.' },
       { name: 'label', type: '-', description: 'Label content; overrides the label fallback.' },
@@ -250,6 +245,32 @@ const formField: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'FormFieldSize',
+        type: formFieldSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'FormFieldOrientation',
+        type: formFieldOrientations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'FormFieldVariant',
+        type: formFieldVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'FormFieldUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'data-orientation, data-variant' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'hint', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'container', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'error', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'description', type: '() => HTMLAttributes', kept: '—' },
+        ],
+      },
+    ],
   },
 }
 

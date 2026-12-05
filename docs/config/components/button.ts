@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleState } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
 import {
   Button,
   buttonDefaults,
@@ -251,7 +251,8 @@ const button: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: buttonVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'ButtonVariant',
+        typeLink: '#button-variant',
         default: `'${buttonDefaults.variant}'`,
         description: 'Visual weight of the button.',
       },
@@ -264,7 +265,8 @@ const button: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: buttonSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'ButtonSize',
+        typeLink: '#button-size',
         default: `'${buttonDefaults.size}'`,
         description:
           'Height, padding and text size. Inside a ButtonGroup, the group size applies when this is not set.',
@@ -306,8 +308,8 @@ const button: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'ButtonUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#button-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -316,13 +318,6 @@ const button: ComponentDocConfig = {
         type: '(event: MouseEvent, details: ButtonActionDetails) => unknown',
         description: 'Runs on press. Return a Promise to keep the button pending until it settles.',
       },
-    ],
-    ui: [
-      { node: 'root', tag: 'button' },
-      { node: 'icon', tag: 'svg' },
-      { node: 'label', tag: 'span' },
-      { node: 'trailingIcon', tag: 'svg' },
-      { node: 'loadingIcon', tag: 'svg' },
     ],
     slots: [
       {
@@ -348,6 +343,27 @@ const button: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'ButtonVariant',
+        type: buttonVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ButtonSize',
+        type: buttonSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ButtonUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'loadingIcon', type: '() => HTMLAttributes', kept: '—' },
+        ],
+      },
+    ],
   },
 }
 

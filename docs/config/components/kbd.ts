@@ -1,4 +1,4 @@
-import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { Kbd, kbdDefaults, kbdSizes, kbdVariantNames, themeColors } from '@nono/ui'
 
 const kbd: ComponentDocConfig = {
@@ -176,22 +176,15 @@ const kbd: ComponentDocConfig = {
       {
         name: 'KbdVariant',
         type: kbdVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description: 'Visual weight of the key.',
       },
       {
         name: 'KbdSize',
         type: kbdSizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Height and text size of the key.',
       },
       {
         name: 'KbdUi',
-        type: `{
-  root?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description: 'HTML attributes for each node of Kbd. root is kbd.',
-        info: uiInfo,
-        kept: [{ node: 'root', attrs: '—' }],
+        type: 'interface',
+        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: '—' }],
       },
     ],
   },

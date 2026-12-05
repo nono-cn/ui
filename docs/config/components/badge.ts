@@ -1,4 +1,4 @@
-import { uiInfo, type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
 import {
   Badge,
   badgeDefaults,
@@ -196,34 +196,21 @@ const badge: ComponentDocConfig = {
       {
         name: 'BadgeVariant',
         type: badgeVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description: 'Visual weight of the badge.',
       },
       {
         name: 'BadgeSize',
         type: badgeSizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Padding, text size and icon size of the badge.',
       },
       {
         name: 'BadgeUi',
-        type: `{
-  root?: () => HTMLAttributes
-  leading?: () => HTMLAttributes
-  leadingIcon?: () => HTMLAttributes
-  label?: () => HTMLAttributes
-  trailing?: () => HTMLAttributes
-  trailingIcon?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root, leading, label and trailing are span, leadingIcon and trailingIcon are svg.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: '—' },
-          { node: 'leading', attrs: '—' },
-          { node: 'leadingIcon', attrs: '—' },
-          { node: 'label', attrs: '—' },
-          { node: 'trailing', attrs: '—' },
-          { node: 'trailingIcon', attrs: '—' },
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailing', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

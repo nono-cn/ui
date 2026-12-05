@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleSlotContent } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import { FieldSet, FormField, Input, Switch, Textarea } from '@nono/ui'
 
 const legend = 'Shipping address'
@@ -158,17 +158,11 @@ const fieldSet: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'FieldSetUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#field-set-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'fieldset' },
-      { node: 'legend', tag: 'legend' },
-      { node: 'description', tag: 'p' },
-      { node: 'group', tag: 'div' },
-    ],
     slots: [
       { name: 'default', type: '-', description: 'The grouped FormField components.' },
       { name: 'legend', type: '-', description: 'Legend content; overrides the legend fallback.' },
@@ -179,6 +173,18 @@ const fieldSet: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'FieldSetUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'legend', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'description', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'group', type: '() => HTMLAttributes', kept: '—' },
+        ],
+      },
+    ],
   },
 }
 

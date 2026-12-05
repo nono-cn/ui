@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   Textarea,
   textareaDefaults,
@@ -168,7 +168,8 @@ const textarea: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: textareaVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'TextareaVariant',
+        typeLink: '#textarea-variant',
         default: `'${textareaDefaults.variant}'`,
         description: 'How the field stands out from the page.',
       },
@@ -181,7 +182,8 @@ const textarea: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: textareaSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'TextareaSize',
+        typeLink: '#textarea-size',
         default: `'${textareaDefaults.size}'`,
         description:
           'Padding, text size and minimum height. Inside a FormField, it defaults to the field size.',
@@ -221,8 +223,8 @@ const textarea: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'TextareaUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root. See UI.',
+        typeLink: '#textarea-ui',
+        description: 'HTML attributes for the root.',
       },
     ],
     emits: [
@@ -233,8 +235,22 @@ const textarea: ComponentDocConfig = {
       },
     ],
     slots: [],
-    ui: [{ node: 'root', tag: 'textarea' }],
     expose: [],
+    types: [
+      {
+        name: 'TextareaVariant',
+        type: textareaVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TextareaSize',
+        type: textareaSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TextareaUi',
+        type: 'interface',
+        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: '—' }],
+      },
+    ],
   },
 }
 

@@ -1,4 +1,8 @@
-import type { ComponentDocConfig, ExampleProps, ExampleState } from '@docs/config/component-docs'
+import {
+  type ComponentDocConfig,
+  type ExampleProps,
+  type ExampleState,
+} from '@docs/config/component-docs'
 import avatarImage from '@docs/assets/avatar.svg'
 import {
   Avatar,
@@ -203,7 +207,8 @@ const avatar: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: avatarVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'AvatarVariant',
+        typeLink: '#avatar-variant',
         default: `'${avatarDefaults.variant}'`,
         description: 'Visual weight of the fallback.',
       },
@@ -216,7 +221,8 @@ const avatar: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: avatarSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'AvatarSize',
+        typeLink: '#avatar-size',
         default: `'${avatarDefaults.size}'`,
         description: 'Box, text and icon size of the avatar.',
       },
@@ -237,8 +243,8 @@ const avatar: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'AvatarUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#avatar-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -248,13 +254,6 @@ const avatar: ComponentDocConfig = {
         description: 'Runs when the image status changes: idle, loading, loaded or error.',
       },
     ],
-    ui: [
-      { node: 'root', tag: 'span' },
-      { node: 'image', tag: 'img', kept: 'src, aria-hidden' },
-      { node: 'fallback', tag: 'span' },
-      { node: 'text', tag: 'span' },
-      { node: 'icon', tag: 'svg' },
-    ],
     slots: [
       {
         name: 'default',
@@ -263,6 +262,27 @@ const avatar: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'AvatarVariant',
+        type: avatarVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'AvatarSize',
+        type: avatarSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'AvatarUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'image', type: '() => HTMLAttributes', kept: 'src, aria-hidden' },
+          { name: 'fallback', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'text', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+        ],
+      },
+    ],
   },
 }
 

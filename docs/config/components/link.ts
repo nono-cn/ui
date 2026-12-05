@@ -1,4 +1,4 @@
-import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { buttonSizes, buttonVariantNames, Link, linkDefaults, themeColors } from '@nono/ui'
 
 const to = '/components/button'
@@ -119,7 +119,7 @@ const link: ComponentDocConfig = {
         type: 'LinkTo',
         typeLink: '#link-to',
         description:
-          'Route to navigate to through vue-router. Without a router, or for a URL with a protocol, it is used as the href.',
+          'Route to navigate to through vue-router: a path, a URL or a route location (RouteLocationRaw). Without a router, or for a URL with a protocol, it is used as the href.',
       },
       {
         name: 'href',
@@ -208,40 +208,29 @@ const link: ComponentDocConfig = {
       {
         name: 'ButtonVariant',
         type: buttonVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description: 'Button look the link takes. Without a variant it is inline text.',
       },
       {
         name: 'ButtonSize',
         type: buttonSizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Button size. Only applies with a variant.',
       },
       {
         name: 'LinkTo',
         type: 'string | Record<string, unknown>',
-        description:
-          'A path or URL, or a vue-router route location (RouteLocationRaw) when a router is installed.',
       },
       {
         name: 'LinkUi',
-        type: `{
-  root?: () => HTMLAttributes
-  leading?: () => HTMLAttributes
-  leadingIcon?: () => HTMLAttributes
-  label?: () => HTMLAttributes
-  trailing?: () => HTMLAttributes
-  trailingIcon?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root is a, leading, label and trailing are span, leadingIcon and trailingIcon are svg.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: 'href, data-active, data-disabled, aria-disabled, tabindex' },
-          { node: 'leading', attrs: '—' },
-          { node: 'leadingIcon', attrs: '—' },
-          { node: 'label', attrs: '—' },
-          { node: 'trailing', attrs: '—' },
-          { node: 'trailingIcon', attrs: '—' },
+        type: 'interface',
+        ui: [
+          {
+            name: 'root',
+            type: '() => HTMLAttributes',
+            kept: 'href, data-active, data-disabled, aria-disabled, tabindex',
+          },
+          { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailing', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

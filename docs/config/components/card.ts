@@ -1,8 +1,4 @@
-import {
-  uiInfo,
-  type ComponentDocConfig,
-  type ExampleSlotContent,
-} from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import { Button, Card, cardDefaults } from '@nono/ui'
 
 const text = {
@@ -114,27 +110,15 @@ const card: ComponentDocConfig = {
     types: [
       {
         name: 'CardUi',
-        type: `{
-  root?: () => HTMLAttributes
-  header?: () => HTMLAttributes
-  label?: () => HTMLAttributes
-  description?: () => HTMLAttributes
-  actions?: () => HTMLAttributes
-  body?: () => HTMLAttributes
-  footer?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root is the element given with as, div by default; the other nodes are div.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: '—' },
-          { node: 'header', attrs: '—' },
-          { node: 'label', attrs: '—' },
-          { node: 'description', attrs: '—' },
-          { node: 'actions', attrs: '—' },
-          { node: 'body', attrs: '—' },
-          { node: 'footer', attrs: '—' },
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'header', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'description', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'actions', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'body', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'footer', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

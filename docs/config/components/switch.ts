@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { Switch, switchDefaults, switchSizes, iconNames, themeColors, themeRadii } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
@@ -180,7 +180,8 @@ const switchDocs: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: switchSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'SwitchSize',
+        typeLink: '#switch-size',
         default: `'${switchDefaults.size}'`,
         description: 'Track and thumb size. Inside a FormField, it defaults to the field size.',
       },
@@ -239,8 +240,8 @@ const switchDocs: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'SwitchUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#switch-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -255,19 +256,6 @@ const switchDocs: ComponentDocConfig = {
         description:
           'Runs before a change. details.reason says why (press, reset, restore or imperative), and details.cancel() stops it. While loading, only imperative changes reach it.',
       },
-    ],
-    ui: [
-      {
-        node: 'root',
-        tag: 'button',
-        kept: 'role, tabindex, aria-checked, aria-disabled, aria-busy',
-      },
-      {
-        node: 'thumb',
-        tag: 'span',
-        state: thumbState,
-      },
-      { node: 'icon', tag: 'svg', state: thumbState },
     ],
     slots: [
       {
@@ -294,6 +282,40 @@ const switchDocs: ComponentDocConfig = {
       },
       { name: 'getChecked', type: '() => boolean', description: 'Whether it is on.' },
       { name: 'focus', type: '() => void', description: 'Moves focus to it.' },
+    ],
+    types: [
+      {
+        name: 'SwitchSize',
+        type: switchSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'SwitchUi',
+        type: 'interface',
+        ui: [
+          {
+            name: 'root',
+            type: '() => HTMLAttributes',
+            kept: 'role, tabindex, aria-checked, aria-disabled, aria-busy',
+          },
+          {
+            name: 'thumb',
+            type: '(state: SwitchThumbState) => HTMLAttributes',
+            typeLink: '#switch-thumb-state',
+            kept: '—',
+          },
+          {
+            name: 'icon',
+            type: '(state: SwitchThumbState) => HTMLAttributes',
+            typeLink: '#switch-thumb-state',
+            kept: '—',
+          },
+        ],
+      },
+      {
+        name: 'SwitchThumbState',
+        type: thumbState,
+        typePre: true,
+      },
     ],
   },
 }

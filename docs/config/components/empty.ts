@@ -1,8 +1,4 @@
-import {
-  uiInfo,
-  type ComponentDocConfig,
-  type ExampleSlotContent,
-} from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import {
   Avatar,
   Button,
@@ -191,36 +187,22 @@ const empty: ComponentDocConfig = {
       {
         name: 'EmptyVariant',
         type: emptyVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description: 'Frame around the state.',
       },
       {
         name: 'EmptySize',
         type: emptySizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Icon circle size and text size of the label and the description.',
       },
       {
         name: 'EmptyUi',
-        type: `{
-  root?: () => HTMLAttributes
-  header?: () => HTMLAttributes
-  media?: () => HTMLAttributes
-  icon?: () => HTMLAttributes
-  label?: () => HTMLAttributes
-  description?: () => HTMLAttributes
-  content?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root, header, media, label, description and content are div, icon is svg.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: '—' },
-          { node: 'header', attrs: '—' },
-          { node: 'media', attrs: '—' },
-          { node: 'icon', attrs: '—' },
-          { node: 'label', attrs: '—' },
-          { node: 'description', attrs: '—' },
-          { node: 'content', attrs: '—' },
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'header', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'media', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'description', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'content', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

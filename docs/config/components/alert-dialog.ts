@@ -24,13 +24,6 @@ const destructive = {
   confirmButton: { label: 'Delete project', color: 'destructive' },
 }
 
-const backdropContext = {
-  state: 'AlertDialogBackdropContext',
-  stateLink: '#alert-dialog-backdrop-context',
-}
-
-const context = { state: 'AlertDialogContext', stateLink: '#alert-dialog-context' }
-
 const contextSlot = { type: 'AlertDialogContext', typeLink: '#alert-dialog-context' }
 
 const alertDialog: ComponentDocConfig = {
@@ -253,64 +246,8 @@ const alertDialog: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'AlertDialogUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for each node. Attributes on the component itself go nowhere, since it has no root.',
-      },
-    ],
-    configs: [
-      {
-        id: 'alert-dialog-trigger-context',
-        title: 'AlertDialogTriggerContext',
-        rows: [
-          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
-          { name: 'disabled', type: 'boolean', description: 'Whether the trigger is disabled.' },
-          {
-            name: 'shortcut',
-            type: 'string',
-            description: 'The shortcut formatted for the platform, or an empty string.',
-          },
-        ],
-      },
-      {
-        id: 'alert-dialog-backdrop-context',
-        title: 'AlertDialogBackdropContext',
-        rows: [
-          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
-          {
-            name: 'nested',
-            type: 'boolean',
-            description: 'Whether it opened inside another dialog.',
-          },
-          {
-            name: 'nestedOpen',
-            type: 'boolean',
-            description: 'Whether a dialog opened inside it is open.',
-          },
-        ],
-      },
-      {
-        id: 'alert-dialog-context',
-        title: 'AlertDialogContext',
-        rows: [
-          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
-          {
-            name: 'nested',
-            type: 'boolean',
-            description: 'Whether it opened inside another dialog.',
-          },
-          {
-            name: 'nestedOpen',
-            type: 'boolean',
-            description: 'Whether a dialog opened inside it is open.',
-          },
-          { name: 'pending', type: 'boolean', description: 'Whether @action is running.' },
-          {
-            name: 'close',
-            type: '(value?: string) => void',
-            description: 'Closes it with that returnValue, so close("confirm") emits confirm.',
-          },
-        ],
+        typeLink: '#alert-dialog-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -352,17 +289,6 @@ const alertDialog: ComponentDocConfig = {
         description:
           'Runs when dismissible is false and Escape tried to close it, or an action is pending.',
       },
-    ],
-    ui: [
-      { node: 'backdrop', tag: 'div', ...backdropContext, kept: 'role, hidden' },
-      { node: 'content', tag: 'div', ...context, kept: 'id, role, tabindex, style' },
-      { node: 'header', tag: 'div', ...context },
-      { node: 'media', tag: 'div', ...context },
-      { node: 'icon', tag: 'svg', ...context },
-      { node: 'label', tag: 'h2', ...context, kept: 'id' },
-      { node: 'description', tag: 'p', ...context, kept: 'id' },
-      { node: 'body', tag: 'div', ...context },
-      { node: 'footer', tag: 'div', ...context },
     ],
     slots: [
       {
@@ -412,6 +338,121 @@ const alertDialog: ComponentDocConfig = {
       { name: 'toggle', type: '(options?) => boolean', description: 'Opens or closes it.' },
       { name: 'isOpen', type: '() => boolean', description: 'Whether it is open.' },
       { name: 'focus', type: '() => void', description: 'Moves focus to the trigger.' },
+    ],
+    types: [
+      {
+        name: 'AlertDialogTriggerContext',
+        type: 'interface',
+        fields: [
+          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
+          { name: 'disabled', type: 'boolean', description: 'Whether the trigger is disabled.' },
+          {
+            name: 'shortcut',
+            type: 'string',
+            description: 'The shortcut formatted for the platform, or an empty string.',
+          },
+        ],
+      },
+      {
+        name: 'AlertDialogBackdropContext',
+        type: 'interface',
+        fields: [
+          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
+          {
+            name: 'nested',
+            type: 'boolean',
+            description: 'Whether it opened inside another dialog.',
+          },
+          {
+            name: 'nestedOpen',
+            type: 'boolean',
+            description: 'Whether a dialog opened inside it is open.',
+          },
+        ],
+      },
+      {
+        name: 'AlertDialogContext',
+        type: 'interface',
+        fields: [
+          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
+          {
+            name: 'nested',
+            type: 'boolean',
+            description: 'Whether it opened inside another dialog.',
+          },
+          {
+            name: 'nestedOpen',
+            type: 'boolean',
+            description: 'Whether a dialog opened inside it is open.',
+          },
+          { name: 'pending', type: 'boolean', description: 'Whether @action is running.' },
+          {
+            name: 'close',
+            type: '(value?: string) => void',
+            description: 'Closes it with that returnValue, so close("confirm") emits confirm.',
+          },
+        ],
+      },
+      {
+        name: 'AlertDialogUi',
+        type: 'interface',
+        ui: [
+          {
+            name: 'backdrop',
+            type: '(state: AlertDialogBackdropContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-backdrop-context',
+            kept: 'role, hidden',
+          },
+          {
+            name: 'content',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: 'id, role, tabindex, style',
+          },
+          {
+            name: 'header',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: '—',
+          },
+          {
+            name: 'media',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: '—',
+          },
+          {
+            name: 'icon',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: '—',
+          },
+          {
+            name: 'label',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: 'id',
+          },
+          {
+            name: 'description',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: 'id',
+          },
+          {
+            name: 'body',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: '—',
+          },
+          {
+            name: 'footer',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: '—',
+          },
+        ],
+      },
     ],
   },
 }

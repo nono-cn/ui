@@ -8,42 +8,33 @@ export interface ApiTableRow {
   default?: string
   description: string
   required?: boolean
-  info?: string
-  kept?: ApiKeptRow[]
 }
 
-export interface ApiKeptRow {
-  node: string
-  attrs: string
+export interface ApiUiRow {
+  name: string
+  type: string
+  typeLink?: string
+  kept: string
+}
+
+export interface ApiTypeRow {
+  name: string
+  type: string
+  typeLink?: string
+  typePre?: boolean
+  fields?: ApiTableRow[]
+  ui?: ApiUiRow[]
 }
 
 export const uiInfo =
-  'Pass HTML attributes to each node with ui.<node>, a function that returns them. Target a node with its data-ui. Classes are merged with the defaults and win on conflict, styles are combined, and other attributes replace the default. Attributes passed to the component win over ui.root. Events (on*), data-ui and data-slot are always left out, and each node keeps the attributes listed below even when ui returns them.'
-
-export interface ApiTableConfig {
-  id: string
-  title: string
-  rows: ApiTableRow[]
-  description?: string
-  showDefault?: boolean
-}
-
-export interface UiTableRow {
-  node: string
-  tag: string
-  state?: string
-  stateLink?: string
-  kept?: string
-}
+  'Pass HTML attributes to each node with ui.<node>, a function that returns them. Target a node with its data-ui. Classes are merged with the defaults and win on conflict, styles are combined, and other attributes replace the default. Attributes passed to the component win over ui.root. Events (on*), data-ui and data-slot are always left out, and each node keeps the attributes in Not overridable even when ui returns them.'
 
 export interface ComponentApiConfig {
   props: ApiTableRow[]
   emits: ApiTableRow[]
   slots: ApiTableRow[]
-  ui?: UiTableRow[]
-  configs?: ApiTableConfig[]
   expose: ApiTableRow[]
-  types?: ApiTableRow[]
+  types?: ApiTypeRow[]
 }
 
 export type ExampleState = Record<string, string>

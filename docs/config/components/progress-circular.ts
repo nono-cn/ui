@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   ProgressCircular,
   progressCircularDefaults,
@@ -241,7 +241,8 @@ const progressCircular: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: progressCircularSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'ProgressCircularSize',
+        typeLink: '#progress-circular-size',
         default: `'${progressCircularDefaults.size}'`,
         description: 'Diameter and thickness of the ring and size of its text.',
       },
@@ -261,17 +262,11 @@ const progressCircular: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'ProgressCircularUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#progress-circular-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div', kept: 'role' },
-      { node: 'indicator', tag: 'circle', state },
-      { node: 'value', tag: 'span', state: valueState },
-      { node: 'label', tag: 'span', state, kept: 'id' },
-    ],
     slots: [
       {
         name: 'label',
@@ -287,6 +282,47 @@ const progressCircular: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'ProgressCircularSize',
+        type: progressCircularSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ProgressCircularUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
+          {
+            name: 'indicator',
+            type: '(state: ProgressState) => HTMLAttributes',
+            typeLink: '#progress-state',
+            kept: '—',
+          },
+          {
+            name: 'value',
+            type: '(state: ProgressValueState) => HTMLAttributes',
+            typeLink: '#progress-value-state',
+            kept: '—',
+          },
+          {
+            name: 'label',
+            type: '(state: ProgressState) => HTMLAttributes',
+            typeLink: '#progress-state',
+            kept: 'id',
+          },
+        ],
+      },
+      {
+        name: 'ProgressState',
+        type: state,
+        typePre: true,
+      },
+      {
+        name: 'ProgressValueState',
+        type: valueState,
+        typePre: true,
+      },
+    ],
   },
 }
 

@@ -1,4 +1,4 @@
-import { uiInfo, type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
 import { Time } from '@nono/ui'
 
 const datetime = '2026-04-22T08:30:00Z'
@@ -125,19 +125,12 @@ const time: ComponentDocConfig = {
     types: [
       {
         name: 'TimeUi',
-        type: `{
-  root?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description: 'HTML attributes for each node. root is time.',
-        info: uiInfo,
-        kept: [{ node: 'root', attrs: 'datetime' }],
+        type: 'interface',
+        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: 'datetime' }],
       },
       {
         name: 'DateFormatOptions',
         type: 'Intl.DateTimeFormatOptions & { locale?: string }',
-        description:
-          'Intl.DateTimeFormat options, plus locale: a BCP 47 tag that overrides the one given to provideLocale.',
       },
     ],
   },

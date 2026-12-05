@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleSlotContent } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import {
   Button,
   Input,
@@ -38,10 +38,6 @@ const contentSlotProps = `{
   open: boolean
   close: () => void
 }`
-
-function union(values: readonly string[]) {
-  return values.map((value) => `'${value}'`).join(' | ')
-}
 
 const popover: ComponentDocConfig = {
   slug: 'popover',
@@ -258,13 +254,15 @@ const popover: ComponentDocConfig = {
       },
       {
         name: 'side',
-        type: union(popoverSides),
+        type: 'PopoverSide',
+        typeLink: '#popover-side',
         default: `'${popoverDefaults.side}'`,
         description: 'Side of the trigger it opens on. It flips when there is no room.',
       },
       {
         name: 'align',
-        type: union(popoverAligns),
+        type: 'PopoverAlign',
+        typeLink: '#popover-align',
         default: `'${popoverDefaults.align}'`,
         description: 'Alignment along the trigger. start and end follow the reading direction.',
       },
@@ -337,9 +335,8 @@ const popover: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'PopoverUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for each node. Attributes on the component itself go nowhere, since it has no root.',
+        typeLink: '#popover-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -365,12 +362,6 @@ const popover: ComponentDocConfig = {
         description:
           'Runs when dismissible is false and Escape or an outside press tried to close it. details.reason says which.',
       },
-    ],
-    ui: [
-      { node: 'content', tag: 'div', state: contentState, kept: 'id, role, popover, style' },
-      { node: 'label', tag: 'h2', state: contentState, kept: 'id' },
-      { node: 'description', tag: 'p', state: contentState, kept: 'id' },
-      { node: 'arrow', tag: 'div', state: contentState, kept: 'aria-hidden, style' },
     ],
     slots: [
       {
@@ -400,6 +391,51 @@ const popover: ComponentDocConfig = {
       { name: 'toggle', type: '(options?) => boolean', description: 'Opens or closes it.' },
       { name: 'isOpen', type: '() => boolean', description: 'Whether it is open.' },
       { name: 'focus', type: '() => void', description: 'Moves focus to the trigger.' },
+    ],
+    types: [
+      {
+        name: 'PopoverSide',
+        type: popoverSides.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'PopoverAlign',
+        type: popoverAligns.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'PopoverUi',
+        type: 'interface',
+        ui: [
+          {
+            name: 'content',
+            type: '(state: PopoverContentState) => HTMLAttributes',
+            typeLink: '#popover-content-state',
+            kept: 'id, role, popover, style',
+          },
+          {
+            name: 'label',
+            type: '(state: PopoverContentState) => HTMLAttributes',
+            typeLink: '#popover-content-state',
+            kept: 'id',
+          },
+          {
+            name: 'description',
+            type: '(state: PopoverContentState) => HTMLAttributes',
+            typeLink: '#popover-content-state',
+            kept: 'id',
+          },
+          {
+            name: 'arrow',
+            type: '(state: PopoverContentState) => HTMLAttributes',
+            typeLink: '#popover-content-state',
+            kept: 'aria-hidden, style',
+          },
+        ],
+      },
+      {
+        name: 'PopoverContentState',
+        type: contentState,
+        typePre: true,
+      },
     ],
   },
 }

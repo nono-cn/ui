@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   Checkbox,
   checkboxDefaults,
@@ -186,7 +186,8 @@ const checkbox: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: checkboxSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'CheckboxSize',
+        typeLink: '#checkbox-size',
         default: `'${checkboxDefaults.size}'`,
         description: 'Box size. Inside a FormField, it defaults to the field size.',
       },
@@ -243,8 +244,8 @@ const checkbox: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'CheckboxUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#checkbox-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -259,19 +260,6 @@ const checkbox: ComponentDocConfig = {
         description:
           'Runs before a change. details.reason says why (press, reset, restore or imperative), and details.cancel() stops it.',
       },
-    ],
-    ui: [
-      {
-        node: 'root',
-        tag: 'button',
-        kept: 'role, tabindex, aria-checked, aria-disabled, aria-readonly',
-      },
-      {
-        node: 'indicator',
-        tag: 'span',
-        state: indicatorState,
-      },
-      { node: 'icon', tag: 'svg', state: indicatorState },
     ],
     slots: [
       {
@@ -303,6 +291,40 @@ const checkbox: ComponentDocConfig = {
         description: 'Its current state.',
       },
       { name: 'focus', type: '() => void', description: 'Moves focus to it.' },
+    ],
+    types: [
+      {
+        name: 'CheckboxSize',
+        type: checkboxSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'CheckboxUi',
+        type: 'interface',
+        ui: [
+          {
+            name: 'root',
+            type: '() => HTMLAttributes',
+            kept: 'role, tabindex, aria-checked, aria-disabled, aria-readonly',
+          },
+          {
+            name: 'indicator',
+            type: '(state: CheckboxIndicatorState) => HTMLAttributes',
+            typeLink: '#checkbox-indicator-state',
+            kept: '—',
+          },
+          {
+            name: 'icon',
+            type: '(state: CheckboxIndicatorState) => HTMLAttributes',
+            typeLink: '#checkbox-indicator-state',
+            kept: '—',
+          },
+        ],
+      },
+      {
+        name: 'CheckboxIndicatorState',
+        type: indicatorState,
+        typePre: true,
+      },
     ],
   },
 }
