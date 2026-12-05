@@ -1,15 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Alert, alertVariantNames, Button, type AlertExpose } from '@nono/ui'
+import { buttonSizes, buttonVariantNames, Button, Link } from '@nono/ui'
 import { dark } from '@docs/components/useDocsTheme'
 
+const colors = ['primary', 'neutral', 'info', 'success', 'warning', 'error', '#db2777']
 const log = ref<string[]>([])
-const alertColors = ['primary', 'neutral', 'info', 'success', 'warning', 'error', '#db2777']
-const closedAlerts = ref(0)
-const alertOpen = ref(true)
-const alertFromCode = ref<AlertExpose>()
-const focusAlerts = ref(0)
-const emailInput = ref<HTMLInputElement>()
+const disabled = ref(true)
 
 function record(entry: string) {
   log.value = [entry, ...log.value].slice(0, 8)
@@ -24,133 +20,116 @@ function record(entry: string) {
     </header>
 
     <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Alert: variants and colors</h2>
-      <div v-for="variant in alertVariantNames" :key="variant" class="grid gap-2 sm:grid-cols-2">
-        <Alert
-          v-for="color in alertColors"
-          :key="color"
-          :variant="variant"
-          :color="color"
-          icon="info"
-          :label="`${variant} · ${color}`"
-          description="Supporting text below the label."
-        />
+      <h2 class="font-medium">Link: text links and colors</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Link v-for="color in colors" :key="color" :color="color" href="#" :label="color" />
       </div>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Alert: content</h2>
-      <Alert label="Only a label" />
-      <Alert description="Only a description, without a label or icon." />
-      <Alert
-        icon="success"
-        color="success"
-        label="Saved"
-        description="Your changes are live for everyone in the workspace."
-      />
-      <Alert
-        icon="warning"
-        color="warning"
-        closable
-        label="A very long label that should be clamped to a single line even on wide screens and keep going"
-        description="A long description wraps over several lines. The close button stays at the top, aligned with the label, while the text keeps flowing underneath it without pushing anything around."
-      />
-      <Alert
-        icon="info"
-        role="presentation"
-        label="Status"
-        description="Announced without interrupting."
-      />
-      <Alert
-        icon="info"
-        role="none"
-        label="Not announced"
-        description="role=none, for purely visual content."
-      />
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Alert: closing</h2>
-      <div :key="closedAlerts" class="grid gap-2">
-        <Alert
-          icon="info"
-          closable
-          label="Closable"
-          description="Fades out and emits close."
-          @close="record('alert: close')"
-        />
-        <Alert
-          icon="error"
-          color="error"
-          closable
-          label="closeButton props"
-          :close-button="{ variant: 'outline', label: 'Dismiss', icon: undefined }"
-        />
-        <Alert icon="info" closable label="#close slot" description="The slot replaces the X.">
-          <template #close="{ close }">
-            <Button label="Got it" size="xs" variant="soft" @click="close" />
-          </template>
-        </Alert>
-      </div>
-      <Button
-        label="Bring them back"
-        variant="outline"
-        class="self-start"
-        @click="closedAlerts++"
-      />
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Alert: v-model:open and expose</h2>
-      <div class="flex flex-wrap gap-2">
-        <Button label="Toggle v-model" variant="outline" @click="alertOpen = !alertOpen" />
-        <Button label="open()" variant="outline" @click="alertFromCode?.open()" />
-        <Button label="close()" variant="outline" @click="alertFromCode?.close()" />
-        <Button
-          label="isOpen()"
-          variant="outline"
-          @click="record(`alert isOpen(): ${alertFromCode?.isOpen()}`)"
-        />
-      </div>
-      <Alert
-        ref="alertFromCode"
-        v-model:open="alertOpen"
-        icon="info"
-        closable
-        label="Controlled"
-        description="Closing it from the parent does not emit close; close() does."
-        @close="record('alert controlled: close')"
-      />
-      <p class="text-sm text-muted-foreground">v-model:open = {{ alertOpen }}</p>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-medium">Alert: finalFocus</h2>
-      <p class="text-sm text-muted-foreground">
-        Tab to a close button and press Enter: focus should land where each alert says.
+      <p class="max-w-prose text-sm text-muted-foreground">
+        Inline in a paragraph: read the
+        <Link to="/components/link" label="Link docs" />
+        or the
+        <Link href="https://vuejs.org" label="Vue site" trailing-icon="chevronRight" />
+        before you start.
       </p>
-      <input
-        id="playground-email"
-        ref="emailInput"
-        class="rounded-md border px-3 py-1.5 text-sm"
-        placeholder="Email"
-      />
-      <div :key="focusAlerts" class="grid gap-2">
-        <Alert
-          closable
-          final-focus="#playground-email"
-          label="Selector"
-          description="finalFocus is #playground-email."
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Link: as a button (variants and sizes)</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <Link
+          v-for="variant in buttonVariantNames"
+          :key="variant"
+          :variant="variant"
+          href="#"
+          :label="variant"
         />
-        <Alert
-          closable
-          :final-focus="emailInput"
-          label="Function"
-          description="finalFocus returns the email input."
-        />
-        <Alert closable label="None" description="Focus falls back to the page." />
       </div>
-      <Button label="Bring them back" variant="outline" class="self-start" @click="focusAlerts++" />
+      <div class="flex flex-wrap items-center gap-2">
+        <Link
+          v-for="size in buttonSizes"
+          :key="size"
+          :size="size"
+          variant="soft"
+          href="#"
+          icon="plus"
+          :label="size"
+        />
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <Link variant="outline" href="#" icon="search" square aria-label="Search" />
+      </div>
+      <Link variant="solid" href="#" block label="Block" />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Link: routing</h2>
+      <p class="text-sm text-muted-foreground">
+        to renders a RouterLink; href and external URLs render a plain anchor. The links to this
+        page should get data-active.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <Link to="/playground" label="This page (to)" />
+        <Link to="/playground" exact label="This page (exact)" />
+        <Link to="/components/link" label="Link docs (to)" />
+        <Link :to="{ path: '/components/button' }" label="Button docs (object to)" />
+        <Link to="/components/badge" replace label="Badge docs (replace)" />
+        <Link to="https://github.com" label="External to" trailing-icon="chevronRight" />
+        <Link href="/components/card" label="Card docs (href, full reload)" />
+        <Link to="/components/empty" external label="Forced external" />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Link: disabled</h2>
+      <p class="text-sm text-muted-foreground">
+        A disabled link keeps its href but should not navigate, should leave the tab order and
+        should set aria-disabled.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <Link
+          :disabled="disabled"
+          href="#disabled"
+          label="Text link"
+          @click="record('click: text link')"
+        />
+        <Link
+          :disabled="disabled"
+          to="/components/link"
+          label="Router link"
+          @click="record('click: router link')"
+        />
+        <Link
+          :disabled="disabled"
+          variant="solid"
+          href="#disabled"
+          label="Button link"
+          @click="record('click: button link')"
+        />
+        <Button
+          :label="disabled ? 'Enable' : 'Disable'"
+          variant="outline"
+          size="sm"
+          @click="disabled = !disabled"
+        />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Link: icons, slots and attrs</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Link href="#" icon="chevronLeft" label="Back" />
+        <Link href="#" trailing-icon="chevronRight" label="Next" />
+        <Link href="#">Default <strong>slot</strong></Link>
+        <Link href="#" label="Leading slot">
+          <template #leading><span aria-hidden="true">★</span></template>
+        </Link>
+        <Link href="https://vuejs.org" target="_blank" rel="noopener" label="target and rel" />
+        <Link
+          href="#"
+          label="ui.label"
+          :ui="{ label: () => ({ class: 'uppercase tracking-wide' }) }"
+        />
+      </div>
     </section>
 
     <section class="flex flex-col gap-2">

@@ -7,6 +7,7 @@ export type MarkerVariant = (typeof markerVariantNames)[number]
 
 export interface MarkerUi {
   root?: UiResolver
+  leading?: UiResolver
   icon?: UiResolver
   loadingIcon?: UiResolver
   label?: UiResolver

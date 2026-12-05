@@ -1,4 +1,8 @@
-import type { ComponentDocConfig, ExampleSlotContent } from '@docs/config/component-docs'
+import {
+  uiInfo,
+  type ComponentDocConfig,
+  type ExampleSlotContent,
+} from '@docs/config/component-docs'
 import {
   Avatar,
   Button,
@@ -6,9 +10,7 @@ import {
   emptyDefaults,
   emptySizes,
   emptyVariantNames,
-  IconTile,
   Input,
-  themeRadii,
 } from '@nono/ui'
 
 const text = {
@@ -44,21 +46,21 @@ const empty: ComponentDocConfig = {
     {
       title: 'Variant',
       description:
-        'Plain has no frame, for views that already have one. Outline draws a dashed border, soft a muted background, subtle both, and elevated a card with a shadow.',
+        'Solid inverts the colors, outline draws a border, soft gives it a muted background and subtle both. Plain has no frame, for views that already have one.',
       controls: [
         {
           key: 'variant',
           label: 'Variant',
           type: 'select',
           options: emptyVariantNames,
-          default: 'outline',
+          default: emptyDefaults.variant,
         },
       ],
       props: (state) => ({ ...text, variant: state.variant! }),
     },
     {
       title: 'Size',
-      description: 'Adjust the padding, the gaps, the text and the icon tile.',
+      description: 'Adjust the icon circle and the text size of the label and the description.',
       controls: [
         {
           key: 'size',
@@ -68,50 +70,12 @@ const empty: ComponentDocConfig = {
           default: emptyDefaults.size,
         },
       ],
-      props: (state) => ({ ...text, size: state.size!, variant: 'outline' }),
-    },
-    {
-      title: 'Radius',
-      description:
-        'Use a theme radius, none, full, or any CSS length. It shows with every variant but plain.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: emptyDefaults.radius,
-        },
-      ],
-      props: (state) => ({ ...text, radius: state.radius!, variant: 'soft' }),
+      props: (state) => ({ ...text, size: state.size! }),
     },
     {
       title: 'Media',
       description:
-        'Replace the icon with the media slot, such as an IconTile with another variant or an illustration.',
-      controls: [],
-      props: () => ({
-        label: 'Cloud storage is empty',
-        description: 'Upload files to your cloud storage to access them anywhere.',
-        variant: 'outline',
-      }),
-      slot: [
-        {
-          slot: 'media',
-          name: 'IconTile',
-          component: IconTile,
-          props: { icon: 'upload', variant: 'frame', size: 'lg' },
-        },
-        {
-          name: 'Button',
-          component: Button,
-          props: { label: 'Upload files', variant: 'outline', color: 'neutral' },
-        },
-      ],
-    },
-    {
-      title: 'Avatar',
-      description: 'Put an Avatar in the media slot for states about a person.',
+        'Replace the icon with the media slot, such as an Avatar for states about a person. The circle keeps its size and its content fills it.',
       controls: [],
       props: () => ({
         label: 'Ada is offline',
@@ -122,7 +86,7 @@ const empty: ComponentDocConfig = {
           slot: 'media',
           name: 'Avatar',
           component: Avatar,
-          props: { 'aria-label': 'Ada Lovelace', text: 'AL', size: 'xl' },
+          props: { 'aria-label': 'Ada Lovelace', text: 'AL' },
         },
         { name: 'Button', component: Button, props: { label: 'Leave a message' } },
       ],
@@ -183,47 +147,38 @@ const empty: ComponentDocConfig = {
   ],
   api: {
     props: [
-      { name: 'icon', type: 'IconName', description: 'Icon shown in an IconTile above the label.' },
+      { name: 'icon', type: 'IconName', description: 'Icon shown in a circle above the label.' },
       { name: 'label', type: 'string', description: 'Short line that says what is missing.' },
       { name: 'description', type: 'string', description: 'Text under the label.' },
       {
         name: 'variant',
-        type: emptyVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'EmptyVariant',
+        typeLink: '#empty-variant',
         default: `'${emptyDefaults.variant}'`,
         description: 'Frame around the state.',
       },
       {
         name: 'size',
-        type: emptySizes.map((size) => `'${size}'`).join(' | '),
+        type: 'EmptySize',
+        typeLink: '#empty-size',
         default: `'${emptyDefaults.size}'`,
-        description: 'Padding, gaps, text size and icon tile size.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${emptyDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
+        description: 'Icon circle size and text size of the label and the description.',
       },
       {
         name: 'ui',
         type: 'EmptyUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#empty-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'media', tag: 'div' },
-      { node: 'icon', tag: 'span' },
-      { node: 'label', tag: 'div' },
-      { node: 'description', tag: 'div' },
-      { node: 'content', tag: 'div' },
-    ],
     slots: [
       { name: 'default', type: '-', description: 'Actions, such as buttons, links or an input.' },
-      { name: 'media', type: '-', description: 'Media above the label; overrides the icon.' },
+      {
+        name: 'media',
+        type: '-',
+        description: 'Content of the circle above the label; overrides the icon.',
+      },
       { name: 'label', type: '-', description: 'Label content; overrides the label prop.' },
       {
         name: 'description',
@@ -232,6 +187,43 @@ const empty: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'EmptyVariant',
+        type: emptyVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description: 'Frame around the state.',
+      },
+      {
+        name: 'EmptySize',
+        type: emptySizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Icon circle size and text size of the label and the description.',
+      },
+      {
+        name: 'EmptyUi',
+        type: `{
+  root?: () => HTMLAttributes
+  header?: () => HTMLAttributes
+  media?: () => HTMLAttributes
+  icon?: () => HTMLAttributes
+  label?: () => HTMLAttributes
+  description?: () => HTMLAttributes
+  content?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root, header, media, label, description and content are div, icon is svg.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: '—' },
+          { node: 'header', attrs: '—' },
+          { node: 'media', attrs: '—' },
+          { node: 'icon', attrs: '—' },
+          { node: 'label', attrs: '—' },
+          { node: 'description', attrs: '—' },
+          { node: 'content', attrs: '—' },
+        ],
+      },
+    ],
   },
 }
 

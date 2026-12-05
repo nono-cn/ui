@@ -36,7 +36,7 @@ const defaultVariants = {
 export const attachmentVariants = cva('group/attachment relative flex max-w-full min-w-0', {
   variants: {
     variant: {
-      card: 'rounded-(--attachment-radius) border border-border bg-card text-card-foreground',
+      card: 'rounded-lg border border-border bg-card text-card-foreground',
       thumbnail: 'shrink-0 text-foreground',
     } satisfies Record<AttachmentVariant, string>,
     size: {
@@ -82,9 +82,8 @@ export const attachmentMediaVariants = cva(
   {
     variants: {
       variant: {
-        card: 'rounded-[max(0px,calc(var(--attachment-radius)-0.25rem))]',
-        thumbnail:
-          'aspect-square w-full rounded-(--attachment-radius) outline -outline-offset-1 outline-border',
+        card: 'rounded-[max(0px,calc(var(--radius-lg)-0.25rem))]',
+        thumbnail: 'aspect-square w-full rounded-lg outline -outline-offset-1 outline-border',
       } satisfies Record<AttachmentVariant, string>,
       size: sizes,
       orientation: orientations,

@@ -6,5 +6,4 @@ export const kbdDefaults = {
   variant: 'subtle',
   color: 'neutral',
   size: 'md',
-  radius: 'sm',
 } as const

@@ -3,6 +3,7 @@ import { computed, useAttrs } from 'vue'
 import { cn } from '@/composables/cn'
 import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
+import { MarkerIcon, MarkerLabel, MarkerRoot } from '@/components/Marker/anatomy'
 import { markerDefaults, markerVariantNames } from '@/components/Marker/constants'
 import { markerUiExclude } from '@/components/Marker/exclude'
 import type { MarkerProps, MarkerSlots } from '@/components/Marker/types'
@@ -29,7 +30,29 @@ const attrs = useAttrs()
 const hasLeading = computed(() => Boolean(props.loading || props.icon || slots.icon))
 const hasLabel = computed(() => Boolean(props.label || slots.label))
 
-const leadingProps = computed(() => ({ class: markerLeadingVariants() }))
+const rootProps = computed(() => ({
+  ...useUi({
+    base: [
+      {
+        class: markerVariants({
+          variant: oneOf(props.variant, markerVariantNames, markerDefaults.variant),
+        }),
+      },
+      attrs,
+    ],
+    ui: props.ui?.root?.(),
+    exclude: markerUiExclude.root,
+  }),
+  loading: props.loading,
+}))
+
+const leadingProps = computed(() =>
+  useUi({
+    base: { class: markerLeadingVariants() },
+    ui: props.ui?.leading?.(),
+    exclude: markerUiExclude.leading,
+  }),
+)
 
 const loadingIconProps = computed(() => ({
   ...useUi({
@@ -56,36 +79,25 @@ const labelProps = computed(() =>
     exclude: markerUiExclude.label,
   }),
 )
-
-const rootProps = computed(() =>
-  useUi({
-    base: [
-      {
-        class: markerVariants({
-          variant: oneOf(props.variant, markerVariantNames, markerDefaults.variant),
-        }),
-        ...(props.loading && { role: 'status' }),
-      },
-      attrs,
-    ],
-    ui: props.ui?.root?.(),
-    exclude: markerUiExclude.root,
-  }),
-)
 </script>
 
 <template>
-  <component :is="as" data-ui="marker-root" v-bind="rootProps">
-    <span v-if="hasLeading" data-ui="marker-leading" v-bind="leadingProps">
+  <MarkerRoot v-bind="rootProps">
+    <template #render="{ props: partAttrs, children }">
+      <component :is="as" data-ui="marker-root" v-bind="partAttrs">
+        <component :is="children" />
+      </component>
+    </template>
+    <MarkerIcon v-if="hasLeading" data-ui="marker-leading" v-bind="leadingProps">
       <slot v-if="loading" name="loading">
         <Icon data-ui="marker-loading-icon" v-bind="loadingIconProps" />
       </slot>
       <slot v-else name="icon">
         <Icon v-if="icon" data-ui="marker-icon" v-bind="iconProps" />
       </slot>
-    </span>
-    <span v-if="hasLabel" data-ui="marker-label" v-bind="labelProps">
+    </MarkerIcon>
+    <MarkerLabel v-if="hasLabel" data-ui="marker-label" v-bind="labelProps">
       <slot name="label">{{ label }}</slot>
-    </span>
-  </component>
+    </MarkerLabel>
+  </MarkerRoot>
 </template>

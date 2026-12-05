@@ -65,7 +65,7 @@ export const dialogDescriptionVariants = headerTextVariants(
   'm-0 text-sm text-muted-foreground [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground',
 )
 
-export const dialogCloseButtonVariants = cva('absolute end-4 top-4')
+export const dialogCloseButtonVariants = cva('absolute end-4 top-4 rounded-full')
 
 export const dialogBodyVariants = cva('-mx-6 min-h-0 flex-1 overflow-y-auto px-6')
 

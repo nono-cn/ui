@@ -106,8 +106,8 @@ const actionProps = computed(() =>
 
 const closeButtonProps = computed(() => ({
   'aria-label': t('close'),
+  class: 'rounded-full',
   size: 'xs' as const,
-  radius: 'full' as const,
   variant: variant.value,
   color: props.color,
   icon: 'x' as const,

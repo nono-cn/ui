@@ -1,5 +1,5 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
-import { Kbd, kbdDefaults, kbdSizes, kbdVariantNames, themeColors, themeRadii } from '@nono/ui'
+import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
+import { Kbd, kbdDefaults, kbdSizes, kbdVariantNames, themeColors } from '@nono/ui'
 
 const kbd: ComponentDocConfig = {
   slug: 'kbd',
@@ -98,24 +98,24 @@ const kbd: ComponentDocConfig = {
     },
     {
       title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
+      description:
+        'Kbd has no radius prop. Pass a rounded class: it wins over the default rounded-sm.',
       controls: [
         {
-          key: 'radius',
-          label: 'Radius',
+          key: 'class',
+          label: 'Class',
           type: 'select',
-          options: themeRadii,
-          default: kbdDefaults.radius,
+          options: ['rounded-none', 'rounded-sm', 'rounded-md', 'rounded-full'],
+          default: 'rounded-sm',
         },
       ],
-      props: (state) => ({ shortcut: 'k', radius: state.radius! }),
+      props: (state) => ({ shortcut: 'k', class: state.class! }),
     },
   ],
   accessibility: [
     {
       title: 'Roles and attributes',
-      description:
-        'Kbd renders a native kbd element. Attributes passed to Kbd reach that element. Wrap the keys of a shortcut in KbdGroup, which renders an outer kbd, the way HTML marks a key combination.',
+      description: 'Kbd renders a native kbd element. Attributes passed to Kbd reach that element.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [['kbd', 'Root', 'Marks the text as keyboard input.']],
@@ -137,7 +137,8 @@ const kbd: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: kbdVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'KbdVariant',
+        typeLink: '#kbd-variant',
         default: `'${kbdDefaults.variant}'`,
         description: 'Visual weight of the key.',
       },
@@ -150,22 +151,16 @@ const kbd: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: kbdSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'KbdSize',
+        typeLink: '#kbd-size',
         default: `'${kbdDefaults.size}'`,
         description: 'Height and text size of the key.',
       },
       {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${kbdDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
-      },
-      {
         name: 'ui',
         type: 'KbdUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root. See UI.',
+        typeLink: '#kbd-ui',
+        description: 'HTML attributes for the root.',
       },
     ],
     emits: [],
@@ -176,8 +171,29 @@ const kbd: ComponentDocConfig = {
         description: 'Content of the key; overrides the shortcut.',
       },
     ],
-    ui: [{ node: 'root', tag: 'kbd' }],
     expose: [],
+    types: [
+      {
+        name: 'KbdVariant',
+        type: kbdVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description: 'Visual weight of the key.',
+      },
+      {
+        name: 'KbdSize',
+        type: kbdSizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Height and text size of the key.',
+      },
+      {
+        name: 'KbdUi',
+        type: `{
+  root?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description: 'HTML attributes for each node of Kbd. root is kbd.',
+        info: uiInfo,
+        kept: [{ node: 'root', attrs: '—' }],
+      },
+    ],
   },
 }
 

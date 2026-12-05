@@ -1,14 +1,16 @@
+import type { LinkTo } from '@/components/Link/anatomy'
 import type { ButtonSize, ButtonVariant } from '@/components/Button/types'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
-export type LinkTo = string | Record<string, unknown>
+export type { LinkTo }
 
 export interface LinkUi {
   root?: UiResolver
+  leading?: UiResolver
   leadingIcon?: UiResolver
   label?: UiResolver
+  trailing?: UiResolver
   trailingIcon?: UiResolver
 }
 
@@ -23,7 +25,6 @@ export interface LinkProps {
   variant?: ButtonVariant
   color?: string
   size?: ButtonSize
-  radius?: Radius
   icon?: IconName
   trailingIcon?: IconName
   block?: boolean

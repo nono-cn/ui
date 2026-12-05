@@ -6,7 +6,6 @@ import {
   buttonVariantNames,
   iconNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
@@ -94,20 +93,6 @@ const button: ComponentDocConfig = {
         },
       ],
       props: (state) => ({ label: 'Button', icon: 'plus', size: state.size! }),
-    },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: buttonDefaults.radius,
-        },
-      ],
-      props: (state) => ({ label: 'Button', radius: state.radius! }),
     },
     {
       title: 'Icons',
@@ -283,13 +268,6 @@ const button: ComponentDocConfig = {
         default: `'${buttonDefaults.size}'`,
         description:
           'Height, padding and text size. Inside a ButtonGroup, the group size applies when this is not set.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${buttonDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
       { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },

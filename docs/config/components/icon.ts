@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
 import { Icon, iconDefaults, iconNames, iconSizes, themeColors } from '@nono/ui'
 
 const colors = [iconDefaults.color, ...themeColors]
@@ -105,12 +105,14 @@ const icon: ComponentDocConfig = {
       {
         name: 'name',
         type: 'IconName',
+        typeLink: '#icon-name',
         required: true,
         description: 'Name of the icon to render. iconNames lists every registered name.',
       },
       {
         name: 'size',
-        type: iconSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'IconSize',
+        typeLink: '#icon-size',
         default: `'${iconDefaults.size}'`,
         description: 'Visual size of the icon.',
       },
@@ -130,14 +132,35 @@ const icon: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'IconUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root. See UI.',
+        typeLink: '#icon-ui',
+        description: 'HTML attributes for the root.',
       },
     ],
     emits: [],
     slots: [],
-    ui: [{ node: 'root', tag: 'svg' }],
     expose: [],
+    types: [
+      {
+        name: 'IconName',
+        type: 'keyof typeof icons',
+        description: 'Name of a registered icon. iconNames lists them all.',
+      },
+      {
+        name: 'IconSize',
+        type: iconSizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Visual size of the icon.',
+      },
+      {
+        name: 'IconUi',
+        type: `{
+  root?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description: 'HTML attributes for the root, an svg.',
+        info: uiInfo,
+        kept: [{ node: 'root', attrs: '—' }],
+      },
+    ],
   },
 }
 

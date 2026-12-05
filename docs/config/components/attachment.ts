@@ -1,5 +1,9 @@
-import type { ComponentDocConfig, ExampleProps } from '@docs/config/component-docs'
-import { withSource } from '@docs/config/component-docs'
+import {
+  uiInfo,
+  withSource,
+  type ComponentDocConfig,
+  type ExampleProps,
+} from '@docs/config/component-docs'
 import landscapeImage from '@docs/assets/landscape.svg'
 import {
   Attachment,
@@ -192,11 +196,12 @@ const attachment: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'Attachment renders a div with no role; the label and description are read as text. Attributes passed to Attachment reach the root and override it.',
+        'Attachment renders a div with no role; the label and description are read as text. Attributes passed to Attachment reach the root and override it, except aria-busy, which follows status.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
           ['aria-busy="true"', 'Root', 'Set while uploading.'],
+          ['data-status', 'Root', 'The status: idle, uploading or error.'],
           [
             'alt=""',
             'Image',
@@ -210,7 +215,7 @@ const attachment: ComponentDocConfig = {
           [
             'aria-label',
             'Close button',
-            '"Remove {label}" in the locale from provideLocale, or "Remove" without a label; closeButton.ui.root overrides it. Left out when closeButton has a label.',
+            '"Remove" in the locale from provideLocale. With a label, aria-labelledby points to the button and the label, so it reads "Remove" followed by the label, from the prop or the slot. Left out when closeButton has a label.',
           ],
         ],
       },
@@ -259,34 +264,31 @@ const attachment: ComponentDocConfig = {
       },
       {
         name: 'status',
-        type: attachmentStatuses.map((status) => `'${status}'`).join(' | '),
+        type: 'AttachmentStatus',
+        typeLink: '#attachment-status',
         default: `'${attachmentDefaults.status}'`,
         description:
-          'Upload state. Uploading shows loadingIcon, makes the label shimmer and sets aria-busy; error shows errorIcon and colors the card and description.',
+          'Upload state. Uploading shows loadingIcon, makes the label shimmer and sets aria-busy; error shows errorIcon and colors the card and description. The root reflects it in data-status.',
       },
       {
         name: 'variant',
-        type: attachmentVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'AttachmentVariant',
+        typeLink: '#attachment-variant',
         default: `'${attachmentDefaults.variant}'`,
         description:
           'Card shows the media box and the text in a bordered box; thumbnail shows only the media box, with the text for screen readers.',
       },
       {
         name: 'size',
-        type: attachmentSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'AttachmentSize',
+        typeLink: '#attachment-size',
         default: `'${attachmentDefaults.size}'`,
         description: 'Padding, media box and text size.',
       },
       {
-        name: 'radius',
-        type: 'Radius',
-        default: `'${attachmentDefaults.radius}'`,
-        description:
-          'Corner radius: a theme radius such as md, a number of pixels or a CSS length. The media box follows it.',
-      },
-      {
         name: 'orientation',
-        type: attachmentOrientations.map((orientation) => `'${orientation}'`).join(' | '),
+        type: 'AttachmentOrientation',
+        typeLink: '#attachment-orientation',
         default: `'${attachmentDefaults.orientation}'`,
         description: 'A row, or a square media box over the label. Only for card.',
       },
@@ -298,8 +300,8 @@ const attachment: ComponentDocConfig = {
       },
       {
         name: 'closeButton',
-        type: 'ButtonProps',
-        typeLink: '/components/button#props',
+        type: 'AttachmentCloseButtonProps',
+        typeLink: '#attachment-close-button-props',
         description:
           'Props of the close Button, over the defaults (xs, or sm on lg and xl in card, full radius, plain, neutral, x icon, type="button"). onClick is left out: the button always emits close.',
       },
@@ -318,29 +320,17 @@ const attachment: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'AttachmentUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#attachment-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
       {
         name: 'close',
         type: '[]',
-        description: 'Emitted when the attachment is closed with the button or the close slot.',
+        description:
+          'Emitted when the attachment is closed with the button, the close slot or the exposed close.',
       },
-    ],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'media', tag: 'div' },
-      { node: 'image', tag: 'img', kept: 'src' },
-      { node: 'icon', tag: 'svg' },
-      { node: 'status', tag: 'div' },
-      { node: 'loadingIcon', tag: 'svg' },
-      { node: 'errorIcon', tag: 'svg' },
-      { node: 'body', tag: 'div' },
-      { node: 'label', tag: 'span' },
-      { node: 'description', tag: 'span' },
-      { node: 'actions', tag: 'div' },
     ],
     slots: [
       {
@@ -383,10 +373,78 @@ const attachment: ComponentDocConfig = {
   close: () => void
 }`,
         typePre: true,
-        description: 'Close control; replaces the close button. Receives close, which emits close.',
+        description:
+          'Close control; replaces the close button. Its first element takes the close part: it closes on press and is named after the label. Also receives close, which emits close.',
       },
     ],
-    expose: [],
+    expose: [
+      {
+        name: 'close',
+        type: '() => boolean',
+        description: 'Emits close when the attachment is closable. Returns false when it is not.',
+      },
+    ],
+    types: [
+      {
+        name: 'AttachmentStatus',
+        type: attachmentStatuses.map((status) => `'${status}'`).join(' | '),
+        description: 'Upload state of the file.',
+      },
+      {
+        name: 'AttachmentVariant',
+        type: attachmentVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description: 'A bordered card, or a thumbnail that shows only the media box.',
+      },
+      {
+        name: 'AttachmentSize',
+        type: attachmentSizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Padding, media box and text size.',
+      },
+      {
+        name: 'AttachmentOrientation',
+        type: attachmentOrientations.map((orientation) => `'${orientation}'`).join(' | '),
+        description: 'A row, or a square media box over the label. Only for card.',
+      },
+      {
+        name: 'AttachmentUi',
+        type: `{
+  root?: () => HTMLAttributes
+  media?: () => HTMLAttributes
+  image?: () => HTMLAttributes
+  icon?: () => HTMLAttributes
+  status?: () => HTMLAttributes
+  loadingIcon?: () => HTMLAttributes
+  errorIcon?: () => HTMLAttributes
+  body?: () => HTMLAttributes
+  label?: () => HTMLAttributes
+  description?: () => HTMLAttributes
+  actions?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root, media, status, body and actions are div, image is img, label and description are span, and icon, loadingIcon and errorIcon are svg.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: 'aria-busy, data-status' },
+          { node: 'media', attrs: '—' },
+          { node: 'image', attrs: 'src' },
+          { node: 'icon', attrs: '—' },
+          { node: 'status', attrs: '—' },
+          { node: 'loadingIcon', attrs: '—' },
+          { node: 'errorIcon', attrs: '—' },
+          { node: 'body', attrs: '—' },
+          { node: 'label', attrs: 'id' },
+          { node: 'description', attrs: '—' },
+          { node: 'actions', attrs: '—' },
+        ],
+      },
+      {
+        name: 'AttachmentCloseButtonProps',
+        type: "Omit<ButtonProps, 'onClick'>",
+        typeLink: '/components/button#props',
+        description: 'Button props without onClick: the close button always emits close.',
+      },
+    ],
   },
 }
 

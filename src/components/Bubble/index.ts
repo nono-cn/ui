@@ -6,7 +6,6 @@ export {
   bubbleReactionsSides,
   bubbleVariantNames,
 } from '@/components/Bubble/constants'
-export { bubbleUiExclude } from '@/components/Bubble/exclude'
 export type {
   BubbleAlign,
   BubbleEmits,
@@ -17,8 +16,3 @@ export type {
   BubbleUi,
   BubbleVariant,
 } from '@/components/Bubble/types'
-export {
-  bubbleContentVariants,
-  bubbleReactionsVariants,
-  bubbleVariants,
-} from '@/components/Bubble/variants'

@@ -5,7 +5,6 @@ export interface Messages {
   confirm: string
   ratingValue: string
   remove: string
-  removeFile: string
   showPassword: string
 }
 

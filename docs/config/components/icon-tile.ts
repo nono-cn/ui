@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   IconTile,
   iconNames,
@@ -6,7 +6,6 @@ import {
   iconTileSizes,
   iconTileVariantNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const iconTile: ComponentDocConfig = {
@@ -39,7 +38,8 @@ const iconTile: ComponentDocConfig = {
     },
     {
       title: 'Color',
-      description: 'Choose a palette token or use a hexadecimal color.',
+      description:
+        'Choose a palette token or use a hexadecimal color. Frame and elevated keep their neutral colors.',
       controls: [
         {
           key: 'color',
@@ -91,28 +91,6 @@ const iconTile: ComponentDocConfig = {
       props: (state) => ({ icon: 'heart', size: state.size!, variant: state.variant! }),
     },
     {
-      title: 'Radius',
-      description:
-        'Use a theme radius, none, full, or any CSS length. The inner card of frame follows it.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: iconTileDefaults.radius,
-        },
-        {
-          key: 'variant',
-          label: 'Variant',
-          type: 'select',
-          options: iconTileVariantNames,
-          default: 'frame',
-        },
-      ],
-      props: (state) => ({ icon: 'heart', radius: state.radius!, variant: state.variant! }),
-    },
-    {
       title: 'Icon',
       description: 'Pick any icon from the library. Its size follows the tile size.',
       controls: [
@@ -131,7 +109,7 @@ const iconTile: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'IconTile renders a native span with no role. Attributes passed to IconTile reach that element.',
+        'IconTile renders a span with no role. Attributes passed to IconTile reach that element.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
@@ -151,7 +129,8 @@ const iconTile: ComponentDocConfig = {
       { name: 'icon', type: 'IconName', description: 'Icon shown in the tile.' },
       {
         name: 'variant',
-        type: iconTileVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'IconTileVariant',
+        typeLink: '#icon-tile-variant',
         default: `'${iconTileDefaults.variant}'`,
         description: 'Visual weight of the tile.',
       },
@@ -160,33 +139,23 @@ const iconTile: ComponentDocConfig = {
         type: 'string',
         default: `'${iconTileDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast.',
+          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast. Frame and elevated ignore it.',
       },
       {
         name: 'size',
-        type: iconTileSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'IconTileSize',
+        typeLink: '#icon-tile-size',
         default: `'${iconTileDefaults.size}'`,
         description: 'Box and icon size of the tile.',
       },
       {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${iconTileDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
-      },
-      {
         name: 'ui',
         type: 'IconTileUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#icon-tile-ui',
+        description: 'HTML attributes for the root and the icon.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'span' },
-      { node: 'icon', tag: 'svg' },
-    ],
     slots: [
       {
         name: 'default',
@@ -195,6 +164,32 @@ const iconTile: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'IconTileVariant',
+        type: iconTileVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description: 'Visual weight of the tile.',
+      },
+      {
+        name: 'IconTileSize',
+        type: iconTileSizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Box and icon size of the tile.',
+      },
+      {
+        name: 'IconTileUi',
+        type: `{
+  root?: () => HTMLAttributes
+  icon?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description: 'HTML attributes for each node. root is span, icon is svg.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: '—' },
+          { node: 'icon', attrs: '—' },
+        ],
+      },
+    ],
   },
 }
 

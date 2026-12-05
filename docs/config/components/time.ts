@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleValue } from '@docs/config/component-docs'
+import { uiInfo, type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
 import { Time } from '@nono/ui'
 
 const datetime = '2026-04-22T08:30:00Z'
@@ -99,14 +99,15 @@ const time: ComponentDocConfig = {
       {
         name: 'options',
         type: 'DateFormatOptions',
+        typeLink: '#date-format-options',
         description:
           'Intl.DateTimeFormat options, such as dateStyle, timeStyle or timeZone, plus locale: a BCP 47 tag that overrides the one given to provideLocale.',
       },
       {
         name: 'ui',
         type: 'TimeUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root. See UI.',
+        typeLink: '#time-ui',
+        description: 'HTML attributes for the root.',
       },
     ],
     emits: [],
@@ -120,8 +121,25 @@ const time: ComponentDocConfig = {
         description: 'Content of the time element; overrides the formatted text it receives.',
       },
     ],
-    ui: [{ node: 'root', tag: 'time', kept: 'datetime' }],
     expose: [],
+    types: [
+      {
+        name: 'TimeUi',
+        type: `{
+  root?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description: 'HTML attributes for each node. root is time.',
+        info: uiInfo,
+        kept: [{ node: 'root', attrs: 'datetime' }],
+      },
+      {
+        name: 'DateFormatOptions',
+        type: 'Intl.DateTimeFormatOptions & { locale?: string }',
+        description:
+          'Intl.DateTimeFormat options, plus locale: a BCP 47 tag that overrides the one given to provideLocale.',
+      },
+    ],
   },
 }
 

@@ -2,7 +2,9 @@
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
+import { IconRoot } from '@/components/Icon/anatomy'
 import { iconDefaults, iconSizes } from '@/components/Icon/constants'
+import { iconUiExclude } from '@/components/Icon/exclude'
 import type { IconProps } from '@/components/Icon/types'
 import { iconVariants } from '@/components/Icon/variants'
 import { icons } from '@/icons'
@@ -32,6 +34,7 @@ const rootAttrs = computed(() => {
       attrs,
     ],
     ui: props.ui?.root?.(),
+    exclude: iconUiExclude.root,
   })
   const labelled = ui['aria-label'] != null || ui['aria-labelledby'] != null
 
@@ -49,12 +52,12 @@ const rootAttrs = computed(() => {
 </script>
 
 <template>
-  <svg data-ui="icon-root" v-bind="rootAttrs">
+  <IconRoot data-ui="icon-root" v-bind="rootAttrs">
     <component
       :is="tag"
       v-for="([tag, nodeAttrs], index) in node"
       :key="index"
       v-bind="nodeAttrs"
     />
-  </svg>
+  </IconRoot>
 </template>

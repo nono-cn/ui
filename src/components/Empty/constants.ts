@@ -1,9 +1,8 @@
-export const emptySizes = ['sm', 'md', 'lg'] as const
+export const emptySizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 
-export const emptyVariantNames = ['plain', 'outline', 'soft', 'subtle', 'elevated'] as const
+export const emptyVariantNames = ['solid', 'outline', 'soft', 'subtle', 'plain'] as const
 
 export const emptyDefaults = {
-  variant: 'plain',
+  variant: 'outline',
   size: 'md',
-  radius: 'xl',
 } as const

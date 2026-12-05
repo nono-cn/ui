@@ -13,5 +13,4 @@ export const iconTileDefaults = {
   variant: 'outline',
   color: 'neutral',
   size: 'md',
-  radius: 'lg',
 } as const

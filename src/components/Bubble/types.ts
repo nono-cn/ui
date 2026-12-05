@@ -4,7 +4,6 @@ import type {
   bubbleReactionsSides,
   bubbleVariantNames,
 } from '@/components/Bubble/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 
 export type BubbleVariant = (typeof bubbleVariantNames)[number]
@@ -25,7 +24,6 @@ export interface BubbleProps {
   text?: string
   variant?: BubbleVariant
   color?: string
-  radius?: Radius
   align?: BubbleAlign
   reactionsSide?: BubbleReactionsSide
   reactionsAlign?: BubbleReactionsAlign

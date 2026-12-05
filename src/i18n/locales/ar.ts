@@ -7,6 +7,5 @@ export default {
   confirm: 'تأكيد',
   ratingValue: '{value} من {max}',
   remove: 'إزالة',
-  removeFile: 'إزالة {name}',
   showPassword: 'إظهار كلمة المرور',
 } satisfies Messages

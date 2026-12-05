@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   Bubble,
   bubbleAligns,
@@ -9,7 +9,6 @@ import {
   Button,
   Link,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const text = 'Can you send me the report before Friday?'
@@ -62,7 +61,8 @@ const bubble: ComponentDocConfig = {
   examples: [
     {
       title: 'Variant',
-      description: 'Choose how much visual weight the bubble has.',
+      description:
+        'Choose how much visual weight the bubble has. Plain drops the frame and spans the full row, for assistant replies or rich content.',
       controls: [
         {
           key: 'variant',
@@ -123,20 +123,6 @@ const bubble: ComponentDocConfig = {
       props: (state) => ({ text, align: state.align! }),
     },
     {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: bubbleDefaults.radius,
-        },
-      ],
-      props: (state) => ({ text, radius: state.radius! }),
-    },
-    {
       title: 'Reactions',
       description:
         'Pin reactions to the top or bottom edge of the bubble. The bubble keeps room for them, so they do not cover the next message. Give static emoji role="img" and a label through ui.reactions.',
@@ -177,7 +163,13 @@ const bubble: ComponentDocConfig = {
           slot: 'reactions',
           name: 'Button',
           component: Button,
-          props: { label: 'Retry', size: 'xs', radius: 'full', variant: 'plain', color: 'error' },
+          props: {
+            label: 'Retry',
+            size: 'xs',
+            variant: 'plain',
+            color: 'error',
+            class: 'rounded-full',
+          },
         },
       ],
     },
@@ -213,9 +205,10 @@ const bubble: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: bubbleVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'BubbleVariant',
+        typeLink: '#bubble-variant',
         default: `'${bubbleDefaults.variant}'`,
-        description: 'Visual weight of the bubble.',
+        description: 'Visual weight of the bubble. plain has no frame and spans the full row.',
       },
       {
         name: 'color',
@@ -225,27 +218,23 @@ const bubble: ComponentDocConfig = {
           'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast.',
       },
       {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${bubbleDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
-      },
-      {
         name: 'align',
-        type: bubbleAligns.map((align) => `'${align}'`).join(' | '),
+        type: 'BubbleAlign',
+        typeLink: '#bubble-align',
         default: `'${bubbleDefaults.align}'`,
         description: 'Side of the row the bubble sits on.',
       },
       {
         name: 'reactionsSide',
-        type: bubbleReactionsSides.map((side) => `'${side}'`).join(' | '),
+        type: 'BubbleReactionsSide',
+        typeLink: '#bubble-reactions-side',
         default: `'${bubbleDefaults.reactionsSide}'`,
         description: 'Edge of the bubble the reactions sit on.',
       },
       {
         name: 'reactionsAlign',
-        type: bubbleReactionsAligns.map((align) => `'${align}'`).join(' | '),
+        type: 'BubbleReactionsAlign',
+        typeLink: '#bubble-reactions-align',
         default: `'${bubbleDefaults.reactionsAlign}'`,
         description: 'End of that edge the reactions sit at.',
       },
@@ -259,8 +248,8 @@ const bubble: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'BubbleUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#bubble-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -269,11 +258,6 @@ const bubble: ComponentDocConfig = {
         type: '(event: MouseEvent) => void',
         description: 'Runs on press when interactive.',
       },
-    ],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'content', tag: 'div | button' },
-      { node: 'reactions', tag: 'div' },
     ],
     slots: [
       {
@@ -289,6 +273,45 @@ const bubble: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'BubbleVariant',
+        type: bubbleVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description: 'Visual weight of the bubble. plain has no frame and spans the full row.',
+      },
+      {
+        name: 'BubbleAlign',
+        type: bubbleAligns.map((align) => `'${align}'`).join(' | '),
+        description: 'Side of the row the bubble sits on.',
+      },
+      {
+        name: 'BubbleReactionsSide',
+        type: bubbleReactionsSides.map((side) => `'${side}'`).join(' | '),
+        description: 'Edge of the bubble the reactions sit on.',
+      },
+      {
+        name: 'BubbleReactionsAlign',
+        type: bubbleReactionsAligns.map((align) => `'${align}'`).join(' | '),
+        description: 'End of that edge the reactions sit at.',
+      },
+      {
+        name: 'BubbleUi',
+        type: `{
+  root?: () => HTMLAttributes
+  content?: () => HTMLAttributes
+  reactions?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root and reactions are div; content is div, or button when interactive.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: '—' },
+          { node: 'content', attrs: '—' },
+          { node: 'reactions', attrs: '—' },
+        ],
+      },
+    ],
   },
 }
 

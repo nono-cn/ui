@@ -9,7 +9,6 @@ export const attachmentStatuses = ['idle', 'uploading', 'error'] as const
 export const attachmentDefaults = {
   variant: 'card',
   size: 'md',
-  radius: 'lg',
   orientation: 'horizontal',
   status: 'idle',
   icon: 'file',

@@ -7,8 +7,15 @@ import type {
   BubbleVariant,
 } from '@/components/Bubble/types'
 
-export const bubbleVariants = cva('relative flex w-fit max-w-[80%] min-w-0 flex-col', {
+export const bubbleVariants = cva('relative flex w-fit min-w-0 flex-col', {
   variants: {
+    variant: {
+      solid: 'max-w-[80%]',
+      outline: 'max-w-[80%]',
+      subtle: 'max-w-[80%]',
+      soft: 'max-w-[80%]',
+      plain: 'max-w-full',
+    } satisfies Record<BubbleVariant, string>,
     align: {
       start: 'me-auto',
       end: 'ms-auto',
@@ -20,13 +27,14 @@ export const bubbleVariants = cva('relative flex w-fit max-w-[80%] min-w-0 flex-
     } satisfies Record<BubbleReactionsSide | 'none', string>,
   },
   defaultVariants: {
+    variant: bubbleDefaults.variant,
     align: bubbleDefaults.align,
     reactions: 'none',
   },
 })
 
 export const bubbleContentVariants = cva(
-  'rounded-(--bubble-radius) border px-3 py-2 text-start text-sm break-words',
+  'rounded-2xl border px-3 py-2 text-start text-sm break-words',
   {
     variants: {
       variant: {
@@ -34,6 +42,7 @@ export const bubbleContentVariants = cva(
         outline: 'border-(--bubble-color)/40 bg-transparent text-(--bubble-color)',
         subtle: 'border-(--bubble-color)/20 bg-(--bubble-color)/10 text-(--bubble-color)',
         soft: 'border-transparent bg-(--bubble-color)/10 text-(--bubble-color)',
+        plain: 'rounded-none border-transparent bg-transparent p-0 text-(--bubble-color)',
       } satisfies Record<BubbleVariant, string>,
       interactive: {
         true: [
@@ -63,6 +72,11 @@ export const bubbleContentVariants = cva(
         variant: 'soft',
         interactive: true,
         class: 'hover:bg-(--bubble-color)/20 active:bg-(--bubble-color)/30',
+      },
+      {
+        variant: 'plain',
+        interactive: true,
+        class: 'hover:bg-(--bubble-color)/10 active:bg-(--bubble-color)/20',
       },
     ],
     defaultVariants: {

@@ -3,7 +3,7 @@ import { kbdDefaults } from '@/components/Kbd/constants'
 import type { KbdSize, KbdVariant } from '@/components/Kbd/types'
 
 export const kbdVariants = cva(
-  'inline-flex w-fit items-center justify-center gap-1 rounded-(--kbd-radius) border font-sans font-medium uppercase',
+  'inline-flex w-fit items-center justify-center gap-1 rounded-sm border font-sans font-medium uppercase',
   {
     variants: {
       size: {
@@ -24,5 +24,3 @@ export const kbdVariants = cva(
     },
   },
 )
-
-export const kbdGroupVariants = cva('inline-flex items-center gap-1')

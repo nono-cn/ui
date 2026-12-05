@@ -6,10 +6,10 @@ export {
   attachmentStatuses,
   attachmentVariantNames,
 } from '@/components/Attachment/constants'
-export { attachmentUiExclude } from '@/components/Attachment/exclude'
 export type {
   AttachmentCloseButtonProps,
   AttachmentEmits,
+  AttachmentExpose,
   AttachmentOrientation,
   AttachmentProps,
   AttachmentSize,
@@ -18,14 +18,3 @@ export type {
   AttachmentUi,
   AttachmentVariant,
 } from '@/components/Attachment/types'
-export {
-  attachmentActionsVariants,
-  attachmentBodyVariants,
-  attachmentDescriptionVariants,
-  attachmentIconVariants,
-  attachmentImageVariants,
-  attachmentLabelVariants,
-  attachmentMediaVariants,
-  attachmentStatusVariants,
-  attachmentVariants,
-} from '@/components/Attachment/variants'
