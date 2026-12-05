@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { defineComponent, ref } from 'vue'
 import { Alert, provideLocale, type AlertExpose } from '@nono/ui'
-import { render, userEvent } from '@test/vue'
+import { render } from 'vitest-browser-vue'
+import { userEvent } from 'vitest/browser'
 
 const ROOT = '[data-ui="alert-root"]'
 const CLOSE_BUTTON = '[data-ui="alert-close-button"]'

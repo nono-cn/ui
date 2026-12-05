@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { cdp, commands, page } from 'vitest/browser'
+import { render } from 'vitest-browser-vue'
+import { defineComponent, type VNodeChild } from 'vue'
+import { describeChanges, type ShowcaseBox } from '@test/showcase/changedRows'
 import { browserWindow, defaultViewport, viewports } from '@test/setup/viewports'
-import { describeChanges, type ShowcaseBox } from '@test/shared/changedRows'
-import '@test/shared/showcase.css'
+import '@test/showcase/showcase.css'
 
-export interface ShowcaseSuiteOptions {
-  mount: () => Promise<HTMLElement>
+interface ShowcaseOptions {
+  stories: Record<string, () => VNodeChild>
   mobile?: boolean
 }
 
@@ -72,7 +74,23 @@ async function forcePseudoStates(gallery: HTMLElement) {
   }
 }
 
-export function showcaseSuite({ mount, mobile = false }: ShowcaseSuiteOptions) {
+async function mountGallery(stories: ShowcaseOptions['stories']) {
+  const Gallery = defineComponent(() => () => (
+    <main data-showcase>
+      {Object.entries(stories).map(([title, story]) => (
+        <section data-showcase-row={title}>
+          <h3>{title}</h3>
+          {story()}
+        </section>
+      ))}
+    </main>
+  ))
+  const screen = await render(Gallery)
+
+  return screen.container.querySelector<HTMLElement>('[data-showcase]')!
+}
+
+export function showcase({ stories, mobile = false }: ShowcaseOptions) {
   const sizes = mobile ? [viewports.desktop, viewports.mobile] : [viewports[defaultViewport]]
   const matrix = themes.flatMap((theme) => sizes.map((viewport) => ({ theme, viewport })))
 
@@ -84,7 +102,7 @@ export function showcaseSuite({ mount, mobile = false }: ShowcaseSuiteOptions) {
         document.documentElement.dataset.colorScheme = theme.dark ? 'dark' : 'light'
 
         try {
-          const gallery = await mount()
+          const gallery = await mountGallery(stories)
           await document.fonts.ready
 
           const height = Math.ceil(gallery.getBoundingClientRect().bottom + window.scrollY)

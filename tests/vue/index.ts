@@ -1,6 +1,0 @@
-export { render } from 'vitest-browser-vue'
-export { avatarImage, landscapeImage, page, userEvent } from '@test/shared'
-export { attrsTests } from '@test/vue/attrsTests'
-export { invalidValueTests } from '@test/vue/invalidValueTests'
-export { Part } from '@test/vue/Part'
-export { showcase } from '@test/vue/showcase'
