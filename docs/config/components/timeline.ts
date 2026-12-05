@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleValue } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
 import { withSource } from '@docs/config/component-docs'
 import {
   Timeline,
@@ -12,10 +12,6 @@ import {
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
-const variants = (value: readonly string[]) => value.map((item) => `'${item}'`).join(' | ')
-
-const itemContext = { state: 'TimelineItemContext', stateLink: '#timeline-item-context' }
-
 const itemContextSlot = { type: 'TimelineItemContext', typeLink: '#timeline-item-context' }
 
 const order: ExampleValue = [
@@ -330,13 +326,15 @@ const timeline: ComponentDocConfig = {
       },
       {
         name: 'orientation',
-        type: variants(timelineOrientations),
+        type: 'TimelineOrientation',
+        typeLink: '#timeline-orientation',
         default: `'${timelineDefaults.orientation}'`,
         description: 'Lays the events out in a column or a row, and picks the arrow keys.',
       },
       {
         name: 'align',
-        type: variants(timelineAligns),
+        type: 'TimelineAlign',
+        typeLink: '#timeline-align',
         default: `'${timelineDefaults.align}'`,
         description:
           'Puts the content after the line, before it, or alternates the sides. The opposite slot fills the other side.',
@@ -369,79 +367,19 @@ const timeline: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: variants(timelineSizes),
+        type: 'TimelineSize',
+        typeLink: '#timeline-size',
         default: `'${timelineDefaults.size}'`,
         description: 'Size of the markers and text, and space between events.',
       },
       {
         name: 'ui',
         type: 'TimelineUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for the root and each node of every event, which receive the item context. See UI.',
-      },
-    ],
-    configs: [
-      {
-        id: 'timeline-item',
-        title: 'TimelineItem',
-        rows: [
-          {
-            name: 'value',
-            type: 'string',
-            description: 'Identifies the event for value and focus().',
-          },
-          {
-            name: 'date',
-            type: 'Date | number | string',
-            description: 'When it happened, shown under the label as a Time with dateOptions.',
-          },
-          { name: 'label', type: 'string', description: 'What happened. It names the event.' },
-          { name: 'description', type: 'string', description: 'More about the event.' },
-          { name: 'icon', type: 'IconName', description: 'Icon in the marker.' },
-          {
-            name: 'status',
-            type: variants(timelineStatuses),
-            description: 'Status of the event; wins over the one from value.',
-          },
-        ],
-      },
-      {
-        id: 'timeline-item-context',
-        title: 'TimelineItemContext',
-        rows: [
-          {
-            name: 'item',
-            type: 'TimelineItem',
-            typeLink: '#timeline-item',
-            description: 'The event, as passed in items.',
-          },
-          { name: 'index', type: 'number', description: 'Position of the event in items.' },
-          {
-            name: 'status',
-            type: `${variants(timelineStatuses)} | undefined`,
-            description: 'The status of the item, or the one value gives. Undefined without both.',
-          },
-          { name: 'last', type: 'boolean', description: 'Whether it is the last event.' },
-          {
-            name: 'formatted',
-            type: 'string',
-            description: 'Only in the date slot: the date as Time formats it.',
-          },
-        ],
+        typeLink: '#timeline-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div', kept: 'role' },
-      { node: 'item', tag: 'div', ...itemContext, kept: 'role, tabindex, aria-current' },
-      { node: 'marker', tag: 'div', ...itemContext, kept: 'aria-hidden' },
-      { node: 'icon', tag: 'svg', ...itemContext },
-      { node: 'connector', tag: 'div', ...itemContext, kept: 'aria-hidden' },
-      { node: 'label', tag: 'div', ...itemContext },
-      { node: 'date', tag: 'time', ...itemContext },
-      { node: 'description', tag: 'div', ...itemContext },
-    ],
     slots: [
       {
         name: 'marker',
@@ -482,6 +420,122 @@ const timeline: ComponentDocConfig = {
         name: 'focus',
         type: '(value?: string) => void',
         description: 'Moves focus to an event, or to the one holding the tab stop.',
+      },
+    ],
+    types: [
+      {
+        name: 'TimelineItem',
+        type: 'interface',
+        fields: [
+          {
+            name: 'value',
+            type: 'string',
+            description: 'Identifies the event for value and focus().',
+          },
+          {
+            name: 'date',
+            type: 'Date | number | string',
+            description: 'When it happened, shown under the label as a Time with dateOptions.',
+          },
+          { name: 'label', type: 'string', description: 'What happened. It names the event.' },
+          { name: 'description', type: 'string', description: 'More about the event.' },
+          { name: 'icon', type: 'IconName', description: 'Icon in the marker.' },
+          {
+            name: 'status',
+            type: 'TimelineStatus',
+            typeLink: '#timeline-status',
+            description: 'Status of the event; wins over the one from value.',
+          },
+        ],
+      },
+      {
+        name: 'TimelineItemContext',
+        type: 'interface',
+        fields: [
+          {
+            name: 'item',
+            type: 'TimelineItem',
+            typeLink: '#timeline-item',
+            description: 'The event, as passed in items.',
+          },
+          { name: 'index', type: 'number', description: 'Position of the event in items.' },
+          {
+            name: 'status',
+            type: `${timelineStatuses.map((value) => `'${value}'`).join(' | ')} | undefined`,
+            description: 'The status of the item, or the one value gives. Undefined without both.',
+          },
+          { name: 'last', type: 'boolean', description: 'Whether it is the last event.' },
+          {
+            name: 'formatted',
+            type: 'string',
+            description: 'Only in the date slot: the date as Time formats it.',
+          },
+        ],
+      },
+      {
+        name: 'TimelineOrientation',
+        type: timelineOrientations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TimelineAlign',
+        type: timelineAligns.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TimelineSize',
+        type: timelineSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TimelineStatus',
+        type: timelineStatuses.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TimelineUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
+          {
+            name: 'item',
+            type: '(state: TimelineItemContext) => HTMLAttributes',
+            typeLink: '#timeline-item-context',
+            kept: 'role, tabindex, aria-current',
+          },
+          {
+            name: 'marker',
+            type: '(state: TimelineItemContext) => HTMLAttributes',
+            typeLink: '#timeline-item-context',
+            kept: 'aria-hidden',
+          },
+          {
+            name: 'icon',
+            type: '(state: TimelineItemContext) => HTMLAttributes',
+            typeLink: '#timeline-item-context',
+            kept: '—',
+          },
+          {
+            name: 'connector',
+            type: '(state: TimelineItemContext) => HTMLAttributes',
+            typeLink: '#timeline-item-context',
+            kept: 'aria-hidden',
+          },
+          {
+            name: 'label',
+            type: '(state: TimelineItemContext) => HTMLAttributes',
+            typeLink: '#timeline-item-context',
+            kept: '—',
+          },
+          {
+            name: 'date',
+            type: '(state: TimelineItemContext) => HTMLAttributes',
+            typeLink: '#timeline-item-context',
+            kept: '—',
+          },
+          {
+            name: 'description',
+            type: '(state: TimelineItemContext) => HTMLAttributes',
+            typeLink: '#timeline-item-context',
+            kept: '—',
+          },
+        ],
       },
     ],
   },

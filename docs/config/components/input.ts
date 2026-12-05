@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   Input,
   inputDefaults,
@@ -206,7 +206,8 @@ const input: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: inputVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'InputVariant',
+        typeLink: '#input-variant',
         default: `'${inputDefaults.variant}'`,
         description: 'How the field stands out from the page.',
       },
@@ -219,7 +220,8 @@ const input: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: inputSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'InputSize',
+        typeLink: '#input-size',
         default: `'${inputDefaults.size}'`,
         description:
           'Height, padding, text and icon size. Inside a FormField, it defaults to the field size.',
@@ -262,8 +264,8 @@ const input: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'InputUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#input-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -272,14 +274,6 @@ const input: ComponentDocConfig = {
         type: '(value: string) => void',
         description: 'Runs as the text changes.',
       },
-    ],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'input', tag: 'input' },
-      { node: 'leadingIcon', tag: 'svg' },
-      { node: 'trailingIcon', tag: 'svg' },
-      { node: 'clear', tag: 'button' },
-      { node: 'clearIcon', tag: 'svg' },
     ],
     slots: [
       {
@@ -300,6 +294,28 @@ const input: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'InputVariant',
+        type: inputVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'InputSize',
+        type: inputSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'InputUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'input', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'clear', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'clearIcon', type: '() => HTMLAttributes', kept: '—' },
+        ],
+      },
+    ],
   },
 }
 

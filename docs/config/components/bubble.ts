@@ -1,4 +1,4 @@
-import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   Bubble,
   bubbleAligns,
@@ -277,38 +277,26 @@ const bubble: ComponentDocConfig = {
       {
         name: 'BubbleVariant',
         type: bubbleVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description: 'Visual weight of the bubble. plain has no frame and spans the full row.',
       },
       {
         name: 'BubbleAlign',
         type: bubbleAligns.map((align) => `'${align}'`).join(' | '),
-        description: 'Side of the row the bubble sits on.',
       },
       {
         name: 'BubbleReactionsSide',
         type: bubbleReactionsSides.map((side) => `'${side}'`).join(' | '),
-        description: 'Edge of the bubble the reactions sit on.',
       },
       {
         name: 'BubbleReactionsAlign',
         type: bubbleReactionsAligns.map((align) => `'${align}'`).join(' | '),
-        description: 'End of that edge the reactions sit at.',
       },
       {
         name: 'BubbleUi',
-        type: `{
-  root?: () => HTMLAttributes
-  content?: () => HTMLAttributes
-  reactions?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root and reactions are div; content is div, or button when interactive.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: '—' },
-          { node: 'content', attrs: '—' },
-          { node: 'reactions', attrs: '—' },
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'content', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'reactions', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

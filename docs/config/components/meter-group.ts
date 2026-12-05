@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleValue } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
 import { withSource } from '@docs/config/component-docs'
 import {
   MeterGroup,
@@ -10,14 +10,9 @@ import {
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
-const variants = (value: readonly string[]) => value.map((item) => `'${item}'`).join(' | ')
 const width = 'w-full max-w-md'
 
-const context = { state: 'MeterGroupContext', stateLink: '#meter-group-context' }
-
 const contextSlot = { type: 'MeterGroupContext', typeLink: '#meter-group-context' }
-
-const itemContext = { state: 'MeterGroupItemContext', stateLink: '#meter-group-item-context' }
 
 const itemContextSlot = { type: 'MeterGroupItemContext', typeLink: '#meter-group-item-context' }
 
@@ -325,7 +320,8 @@ const meterGroup: ComponentDocConfig = {
       },
       {
         name: 'legend',
-        type: variants(meterGroupLegends),
+        type: 'MeterGroupLegend',
+        typeLink: '#meter-group-legend',
         default: `'${meterGroupDefaults.legend}'`,
         description:
           'list stacks the items under the bar, inline wraps them in a row, none hides them. Vertical bars use list for inline.',
@@ -345,13 +341,15 @@ const meterGroup: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: variants(meterGroupSizes),
+        type: 'MeterGroupSize',
+        typeLink: '#meter-group-size',
         default: `'${meterGroupDefaults.size}'`,
         description: 'Thickness of the bar and size of the text, icons and dots.',
       },
       {
         name: 'orientation',
-        type: variants(meterGroupOrientations),
+        type: 'MeterGroupOrientation',
+        typeLink: '#meter-group-orientation',
         default: `'${meterGroupDefaults.orientation}'`,
         description:
           'horizontal fills from the start with the legend below; vertical fills from the bottom with the legend beside it.',
@@ -359,85 +357,11 @@ const meterGroup: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'MeterGroupUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for every node. The item keys receive each item context. See UI.',
-      },
-    ],
-    configs: [
-      {
-        id: 'meter-group-item',
-        title: 'MeterGroupItem',
-        rows: [
-          {
-            name: 'value',
-            type: 'number',
-            required: true,
-            description: 'How much of max the part takes. Below 0 counts as 0.',
-          },
-          { name: 'label', type: 'string', description: 'Name of the part in the legend.' },
-          {
-            name: 'color',
-            type: 'string',
-            description:
-              'Palette token or CSS color of the segment, dot and icon. Defaults to color.',
-          },
-          { name: 'icon', type: 'IconName', description: 'Icon in the legend instead of the dot.' },
-        ],
-      },
-      {
-        id: 'meter-group-item-context',
-        title: 'MeterGroupItemContext',
-        rows: [
-          {
-            name: 'item',
-            type: 'MeterGroupItem',
-            typeLink: '#meter-group-item',
-            description: 'The part, as passed in items.',
-          },
-          { name: 'index', type: 'number', description: 'Position of the part in items.' },
-          {
-            name: 'percent',
-            type: 'number',
-            description: 'Share of the bar the segment takes, from 0 to 100.',
-          },
-          {
-            name: 'text',
-            type: 'string',
-            description: 'The value of the part as a percentage of max.',
-          },
-        ],
-      },
-      {
-        id: 'meter-group-context',
-        title: 'MeterGroupContext',
-        rows: [
-          { name: 'value', type: 'number', description: 'Sum of the item values.' },
-          {
-            name: 'percent',
-            type: 'number',
-            description: 'Where the sum sits between 0 and max, from 0 to 100.',
-          },
-          { name: 'max', type: 'number', description: 'The max prop.' },
-          { name: 'text', type: 'string', description: 'The sum as a percentage of max.' },
-        ],
+        typeLink: '#meter-group-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'meter', tag: 'div', ...context, kept: 'role, aria-value*, aria-labelledby' },
-      { node: 'label', tag: 'span', ...context, kept: 'id' },
-      { node: 'value', tag: 'span', ...context },
-      { node: 'track', tag: 'div', ...context },
-      { node: 'segment', tag: 'span', ...itemContext },
-      { node: 'legend', tag: 'ul' },
-      { node: 'item', tag: 'li', ...itemContext },
-      { node: 'itemIcon', tag: 'svg', ...itemContext },
-      { node: 'itemDot', tag: 'span', ...itemContext },
-      { node: 'itemLabel', tag: 'span', ...itemContext },
-      { node: 'itemValue', tag: 'span', ...itemContext },
-    ],
     slots: [
       {
         name: 'label',
@@ -472,6 +396,145 @@ const meterGroup: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'MeterGroupItem',
+        type: 'interface',
+        fields: [
+          {
+            name: 'value',
+            type: 'number',
+            required: true,
+            description: 'How much of max the part takes. Below 0 counts as 0.',
+          },
+          { name: 'label', type: 'string', description: 'Name of the part in the legend.' },
+          {
+            name: 'color',
+            type: 'string',
+            description:
+              'Palette token or CSS color of the segment, dot and icon. Defaults to color.',
+          },
+          { name: 'icon', type: 'IconName', description: 'Icon in the legend instead of the dot.' },
+        ],
+      },
+      {
+        name: 'MeterGroupItemContext',
+        type: 'interface',
+        fields: [
+          {
+            name: 'item',
+            type: 'MeterGroupItem',
+            typeLink: '#meter-group-item',
+            description: 'The part, as passed in items.',
+          },
+          { name: 'index', type: 'number', description: 'Position of the part in items.' },
+          {
+            name: 'percent',
+            type: 'number',
+            description: 'Share of the bar the segment takes, from 0 to 100.',
+          },
+          {
+            name: 'text',
+            type: 'string',
+            description: 'The value of the part as a percentage of max.',
+          },
+        ],
+      },
+      {
+        name: 'MeterGroupContext',
+        type: 'interface',
+        fields: [
+          { name: 'value', type: 'number', description: 'Sum of the item values.' },
+          {
+            name: 'percent',
+            type: 'number',
+            description: 'Where the sum sits between 0 and max, from 0 to 100.',
+          },
+          { name: 'max', type: 'number', description: 'The max prop.' },
+          { name: 'text', type: 'string', description: 'The sum as a percentage of max.' },
+        ],
+      },
+      {
+        name: 'MeterGroupLegend',
+        type: meterGroupLegends.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'MeterGroupSize',
+        type: meterGroupSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'MeterGroupOrientation',
+        type: meterGroupOrientations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'MeterGroupUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          {
+            name: 'meter',
+            type: '(state: MeterGroupContext) => HTMLAttributes',
+            typeLink: '#meter-group-context',
+            kept: 'role, aria-value*, aria-labelledby',
+          },
+          {
+            name: 'label',
+            type: '(state: MeterGroupContext) => HTMLAttributes',
+            typeLink: '#meter-group-context',
+            kept: 'id',
+          },
+          {
+            name: 'value',
+            type: '(state: MeterGroupContext) => HTMLAttributes',
+            typeLink: '#meter-group-context',
+            kept: '—',
+          },
+          {
+            name: 'track',
+            type: '(state: MeterGroupContext) => HTMLAttributes',
+            typeLink: '#meter-group-context',
+            kept: '—',
+          },
+          {
+            name: 'segment',
+            type: '(state: MeterGroupItemContext) => HTMLAttributes',
+            typeLink: '#meter-group-item-context',
+            kept: '—',
+          },
+          { name: 'legend', type: '() => HTMLAttributes', kept: '—' },
+          {
+            name: 'item',
+            type: '(state: MeterGroupItemContext) => HTMLAttributes',
+            typeLink: '#meter-group-item-context',
+            kept: '—',
+          },
+          {
+            name: 'itemIcon',
+            type: '(state: MeterGroupItemContext) => HTMLAttributes',
+            typeLink: '#meter-group-item-context',
+            kept: '—',
+          },
+          {
+            name: 'itemDot',
+            type: '(state: MeterGroupItemContext) => HTMLAttributes',
+            typeLink: '#meter-group-item-context',
+            kept: '—',
+          },
+          {
+            name: 'itemLabel',
+            type: '(state: MeterGroupItemContext) => HTMLAttributes',
+            typeLink: '#meter-group-item-context',
+            kept: '—',
+          },
+          {
+            name: 'itemValue',
+            type: '(state: MeterGroupItemContext) => HTMLAttributes',
+            typeLink: '#meter-group-item-context',
+            kept: '—',
+          },
+        ],
+      },
+    ],
   },
 }
 

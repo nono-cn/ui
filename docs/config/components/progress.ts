@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   Progress,
   progressAnimations,
@@ -288,7 +288,8 @@ const progress: ComponentDocConfig = {
       },
       {
         name: 'valuePosition',
-        type: progressValuePositions.map((value) => `'${value}'`).join(' | '),
+        type: 'ProgressValuePosition',
+        typeLink: '#progress-value-position',
         default: `'${progressDefaults.valuePosition}'`,
         description:
           'outside shows the value next to the label; inside shows it in the bar, which grows to fit it. Vertical bars always use outside.',
@@ -302,13 +303,15 @@ const progress: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: progressSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'ProgressSize',
+        typeLink: '#progress-size',
         default: `'${progressDefaults.size}'`,
         description: 'Thickness of the bar and size of its text.',
       },
       {
         name: 'orientation',
-        type: progressOrientations.map((value) => `'${value}'`).join(' | '),
+        type: 'ProgressOrientation',
+        typeLink: '#progress-orientation',
         default: `'${progressDefaults.orientation}'`,
         description: 'horizontal fills from the start; vertical fills from the bottom.',
       },
@@ -321,7 +324,8 @@ const progress: ComponentDocConfig = {
       },
       {
         name: 'animation',
-        type: progressAnimations.map((value) => `'${value}'`).join(' | '),
+        type: 'ProgressAnimation',
+        typeLink: '#progress-animation',
         default: `'${progressDefaults.animation}'`,
         description:
           'How the bar moves while indeterminate, relative to the end it fills from: carousel runs the way it fills, carousel-inverse the opposite way.',
@@ -329,18 +333,11 @@ const progress: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'ProgressUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#progress-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div', kept: 'role' },
-      { node: 'label', tag: 'span', state, kept: 'id' },
-      { node: 'value', tag: 'span', state: valueState },
-      { node: 'track', tag: 'div', state },
-      { node: 'indicator', tag: 'div', state },
-    ],
     slots: [
       {
         name: 'label',
@@ -356,6 +353,65 @@ const progress: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'ProgressValuePosition',
+        type: progressValuePositions.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ProgressSize',
+        type: progressSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ProgressOrientation',
+        type: progressOrientations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ProgressAnimation',
+        type: progressAnimations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ProgressUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
+          {
+            name: 'label',
+            type: '(state: ProgressState) => HTMLAttributes',
+            typeLink: '#progress-state',
+            kept: 'id',
+          },
+          {
+            name: 'value',
+            type: '(state: ProgressValueState) => HTMLAttributes',
+            typeLink: '#progress-value-state',
+            kept: '—',
+          },
+          {
+            name: 'track',
+            type: '(state: ProgressState) => HTMLAttributes',
+            typeLink: '#progress-state',
+            kept: '—',
+          },
+          {
+            name: 'indicator',
+            type: '(state: ProgressState) => HTMLAttributes',
+            typeLink: '#progress-state',
+            kept: '—',
+          },
+        ],
+      },
+      {
+        name: 'ProgressState',
+        type: state,
+        typePre: true,
+      },
+      {
+        name: 'ProgressValueState',
+        type: valueState,
+        typePre: true,
+      },
+    ],
   },
 }
 

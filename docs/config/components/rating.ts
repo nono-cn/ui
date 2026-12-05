@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import {
   iconNames,
   Rating,
@@ -216,13 +216,15 @@ const rating: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: ratingSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'RatingSize',
+        typeLink: '#rating-size',
         default: `'${ratingDefaults.size}'`,
         description: 'Star size. Inside a FormField, it defaults to the field size.',
       },
       {
         name: 'orientation',
-        type: ratingOrientations.map((value) => `'${value}'`).join(' | '),
+        type: 'RatingOrientation',
+        typeLink: '#rating-orientation',
         default: `'${ratingDefaults.orientation}'`,
         description: 'horizontal puts the stars in a row; vertical stacks them in a column.',
       },
@@ -284,8 +286,8 @@ const rating: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'RatingUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#rating-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -299,24 +301,6 @@ const rating: ComponentDocConfig = {
         type: '(value: number | null, details: RatingChangeDetails) => void',
         description:
           'Runs before a change. details.reason says why (item-press, list-navigation, reset, restore or imperative), and details.cancel() stops it.',
-      },
-    ],
-    ui: [
-      { node: 'root', tag: 'div', kept: 'role' },
-      {
-        node: 'item',
-        tag: 'span',
-        state: itemState,
-      },
-      {
-        node: 'emptyIcon',
-        tag: 'svg',
-        state: itemState,
-      },
-      {
-        node: 'icon',
-        tag: 'svg',
-        state: itemState,
       },
     ],
     slots: [
@@ -351,6 +335,46 @@ const rating: ComponentDocConfig = {
         name: 'focus',
         type: '() => void',
         description: 'Moves focus to the checked star, or the first one.',
+      },
+    ],
+    types: [
+      {
+        name: 'RatingSize',
+        type: ratingSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'RatingOrientation',
+        type: ratingOrientations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'RatingUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
+          {
+            name: 'item',
+            type: '(state: RatingItemState) => HTMLAttributes',
+            typeLink: '#rating-item-state',
+            kept: '—',
+          },
+          {
+            name: 'emptyIcon',
+            type: '(state: RatingItemState) => HTMLAttributes',
+            typeLink: '#rating-item-state',
+            kept: '—',
+          },
+          {
+            name: 'icon',
+            type: '(state: RatingItemState) => HTMLAttributes',
+            typeLink: '#rating-item-state',
+            kept: '—',
+          },
+        ],
+      },
+      {
+        name: 'RatingItemState',
+        type: itemState,
+        typePre: true,
       },
     ],
   },

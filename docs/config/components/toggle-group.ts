@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleValue } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
 import { withSource } from '@docs/config/component-docs'
 import {
   ToggleGroup,
@@ -13,8 +13,6 @@ import {
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
-const variants = (value: readonly string[]) => value.map((item) => `'${item}'`).join(' | ')
-
 const itemState = `{
   item: ToggleGroupItem
   index: number
@@ -291,7 +289,8 @@ const toggleGroup: ComponentDocConfig = {
       },
       {
         name: 'orientation',
-        type: variants(toggleGroupOrientations),
+        type: 'ToggleGroupOrientation',
+        typeLink: '#toggle-group-orientation',
         default: `'${toggleGroupDefaults.orientation}'`,
         description: 'Lays the toggles out in a row or a column, and picks the arrow keys.',
       },
@@ -309,13 +308,15 @@ const toggleGroup: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: variants(toggleVariantNames),
+        type: 'ToggleVariant',
+        typeLink: '#toggle-variant',
         default: `'${toggleDefaults.variant}'`,
         description: 'Variant of every unpressed toggle.',
       },
       {
         name: 'activeVariant',
-        type: variants(toggleVariantNames),
+        type: 'ToggleVariant',
+        typeLink: '#toggle-variant',
         default: `'${toggleDefaults.activeVariant}'`,
         description: 'Variant of every pressed toggle.',
       },
@@ -333,7 +334,8 @@ const toggleGroup: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: variants(toggleSizes),
+        type: 'ToggleSize',
+        typeLink: '#toggle-size',
         default: `'${toggleDefaults.size}'`,
         description: 'Size of every toggle.',
       },
@@ -346,28 +348,8 @@ const toggleGroup: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'ToggleGroupUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for the root and every item. ui.item receives each item state. See UI.',
-      },
-    ],
-    configs: [
-      {
-        id: 'toggle-group-item',
-        title: 'ToggleGroupItem',
-        description: 'Each item renders a Toggle.',
-        rows: [
-          { name: 'value', type: 'string', required: true, description: 'Identifies the toggle.' },
-          { name: 'label', type: 'string', description: 'Text of the toggle.' },
-          { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
-          { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },
-          {
-            name: 'square',
-            type: 'boolean',
-            description: 'As wide as it is tall. On by default for icon-only items.',
-          },
-          { name: 'disabled', type: 'boolean', description: 'Stops presses on this toggle.' },
-        ],
+        typeLink: '#toggle-group-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -382,10 +364,6 @@ const toggleGroup: ComponentDocConfig = {
         description:
           'Runs before a change. details.reason says why (item-press or imperative), and details.cancel() stops it.',
       },
-    ],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'item', tag: 'button', state: itemState, kept: 'aria-pressed' },
     ],
     slots: [
       {
@@ -422,6 +400,54 @@ const toggleGroup: ComponentDocConfig = {
         name: 'focus',
         type: '(value?: string) => void',
         description: 'Moves focus to a toggle, or to the one holding the tab stop.',
+      },
+    ],
+    types: [
+      {
+        name: 'ToggleGroupItem',
+        type: 'interface',
+        fields: [
+          { name: 'value', type: 'string', required: true, description: 'Identifies the toggle.' },
+          { name: 'label', type: 'string', description: 'Text of the toggle.' },
+          { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
+          { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },
+          {
+            name: 'square',
+            type: 'boolean',
+            description: 'As wide as it is tall. On by default for icon-only items.',
+          },
+          { name: 'disabled', type: 'boolean', description: 'Stops presses on this toggle.' },
+        ],
+      },
+      {
+        name: 'ToggleGroupOrientation',
+        type: toggleGroupOrientations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ToggleVariant',
+        type: toggleVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ToggleSize',
+        type: toggleSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'ToggleGroupUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          {
+            name: 'item',
+            type: '(state: ToggleGroupItemState) => HTMLAttributes',
+            typeLink: '#toggle-group-item-state',
+            kept: 'aria-pressed',
+          },
+        ],
+      },
+      {
+        name: 'ToggleGroupItemState',
+        type: itemState,
+        typePre: true,
       },
     ],
   },

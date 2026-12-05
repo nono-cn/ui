@@ -1,5 +1,4 @@
 import {
-  uiInfo,
   withSource,
   type ComponentDocConfig,
   type ExampleSlotContent,
@@ -108,13 +107,8 @@ const aspectRatio: ComponentDocConfig = {
     types: [
       {
         name: 'AspectRatioUi',
-        type: `{
-  root?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description: 'HTML attributes for the root, a div.',
-        info: uiInfo,
-        kept: [{ node: 'root', attrs: '—' }],
+        type: 'interface',
+        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: '—' }],
       },
     ],
   },

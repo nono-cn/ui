@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleValue } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
 import {
   Accordion,
   accordionDefaults,
@@ -8,10 +8,7 @@ import {
 
 const booleans = ['false', 'true']
 const indicators = ['chevron', 'plus']
-const variants = (value: readonly string[]) => value.map((item) => `'${item}'`).join(' | ')
 const width = 'w-full max-w-lg'
-
-const itemContext = { state: 'AccordionItemContext', stateLink: '#accordion-item-context' }
 
 const itemContextSlot = { type: 'AccordionItemContext', typeLink: '#accordion-item-context' }
 
@@ -285,7 +282,8 @@ const accordion: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: variants(accordionVariantNames),
+        type: 'AccordionVariant',
+        typeLink: '#accordion-variant',
         default: `'${accordionDefaults.variant}'`,
         description:
           'plain divides the items with lines; outline frames them in one box; separated makes each item a bordered card; frame sets each card inside a muted box.',
@@ -303,72 +301,16 @@ const accordion: ComponentDocConfig = {
       },
       {
         name: 'indicatorPosition',
-        type: variants(accordionIndicatorPositions),
+        type: 'AccordionIndicatorPosition',
+        typeLink: '#accordion-indicator-position',
         default: `'${accordionDefaults.indicatorPosition}'`,
         description: 'Puts the indicator before the label or at the end of the trigger.',
       },
       {
         name: 'ui',
         type: 'AccordionUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for every node. The item keys receive each item context. See UI.',
-      },
-    ],
-    configs: [
-      {
-        id: 'accordion-item',
-        title: 'AccordionItem',
-        rows: [
-          {
-            name: 'value',
-            type: 'string',
-            description: 'Identifies the item in modelValue. Defaults to its index.',
-          },
-          { name: 'label', type: 'string', description: 'Text of the trigger.' },
-          { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
-          {
-            name: 'trailingIcon',
-            type: 'IconName',
-            description: 'Icon after the label, before the indicator.',
-          },
-          { name: 'content', type: 'string', description: 'Text of the panel.' },
-          {
-            name: 'slot',
-            type: 'string',
-            description:
-              'Renders this panel with the {slot}-content slot instead of the content slot.',
-          },
-          {
-            name: 'disabled',
-            type: 'boolean',
-            description: 'Keeps the trigger focusable but stops the item from opening or closing.',
-          },
-        ],
-      },
-      {
-        id: 'accordion-item-context',
-        title: 'AccordionItemContext',
-        rows: [
-          {
-            name: 'item',
-            type: 'AccordionItem',
-            typeLink: '#accordion-item',
-            description: 'The item, as passed in items.',
-          },
-          { name: 'index', type: 'number', description: 'Position of the item in items.' },
-          {
-            name: 'value',
-            type: 'string',
-            description: 'item.value, or the index as a string when it has none.',
-          },
-          { name: 'open', type: 'boolean', description: 'Whether the item is open.' },
-          {
-            name: 'disabled',
-            type: 'boolean',
-            description: 'Whether the item, or the whole accordion, is disabled.',
-          },
-        ],
+        typeLink: '#accordion-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -383,28 +325,6 @@ const accordion: ComponentDocConfig = {
         description:
           'Runs before a change. details.reason says why (trigger-press, find-in-page or imperative), and details.cancel() stops it.',
       },
-    ],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'item', tag: 'div', ...itemContext },
-      { node: 'header', tag: 'h3', ...itemContext },
-      {
-        node: 'trigger',
-        tag: 'button',
-        ...itemContext,
-        kept: 'id, type, aria-expanded, aria-controls, aria-disabled',
-      },
-      { node: 'leadingIcon', tag: 'svg', ...itemContext },
-      { node: 'label', tag: 'span', ...itemContext },
-      { node: 'trailingIcon', tag: 'svg', ...itemContext },
-      { node: 'indicatorIcon', tag: 'svg', ...itemContext },
-      {
-        node: 'panel',
-        tag: 'div',
-        ...itemContext,
-        kept: 'id, role, aria-labelledby, hidden',
-      },
-      { node: 'body', tag: 'div', ...itemContext },
     ],
     slots: [
       {
@@ -482,6 +402,131 @@ const accordion: ComponentDocConfig = {
         name: 'focus',
         type: '(value?: string) => void',
         description: 'Moves focus to the trigger of an item, or the first trigger.',
+      },
+    ],
+    types: [
+      {
+        name: 'AccordionItem',
+        type: 'interface',
+        fields: [
+          {
+            name: 'value',
+            type: 'string',
+            description: 'Identifies the item in modelValue. Defaults to its index.',
+          },
+          { name: 'label', type: 'string', description: 'Text of the trigger.' },
+          { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
+          {
+            name: 'trailingIcon',
+            type: 'IconName',
+            description: 'Icon after the label, before the indicator.',
+          },
+          { name: 'content', type: 'string', description: 'Text of the panel.' },
+          {
+            name: 'slot',
+            type: 'string',
+            description:
+              'Renders this panel with the {slot}-content slot instead of the content slot.',
+          },
+          {
+            name: 'disabled',
+            type: 'boolean',
+            description: 'Keeps the trigger focusable but stops the item from opening or closing.',
+          },
+        ],
+      },
+      {
+        name: 'AccordionItemContext',
+        type: 'interface',
+        fields: [
+          {
+            name: 'item',
+            type: 'AccordionItem',
+            typeLink: '#accordion-item',
+            description: 'The item, as passed in items.',
+          },
+          { name: 'index', type: 'number', description: 'Position of the item in items.' },
+          {
+            name: 'value',
+            type: 'string',
+            description: 'item.value, or the index as a string when it has none.',
+          },
+          { name: 'open', type: 'boolean', description: 'Whether the item is open.' },
+          {
+            name: 'disabled',
+            type: 'boolean',
+            description: 'Whether the item, or the whole accordion, is disabled.',
+          },
+        ],
+      },
+      {
+        name: 'AccordionVariant',
+        type: accordionVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'AccordionIndicatorPosition',
+        type: accordionIndicatorPositions.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'AccordionUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          {
+            name: 'item',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: '—',
+          },
+          {
+            name: 'header',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: '—',
+          },
+          {
+            name: 'trigger',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: 'id, type, aria-expanded, aria-controls, aria-disabled',
+          },
+          {
+            name: 'leadingIcon',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: '—',
+          },
+          {
+            name: 'label',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: '—',
+          },
+          {
+            name: 'trailingIcon',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: '—',
+          },
+          {
+            name: 'indicatorIcon',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: '—',
+          },
+          {
+            name: 'panel',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: 'id, role, aria-labelledby, hidden',
+          },
+          {
+            name: 'body',
+            type: '(state: AccordionItemContext) => HTMLAttributes',
+            typeLink: '#accordion-item-context',
+            kept: '—',
+          },
+        ],
       },
     ],
   },

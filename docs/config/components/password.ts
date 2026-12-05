@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { Password, inputSizes, inputVariantNames, passwordDefaults, themeColors } from '@nono/ui'
 
 const placeholder = 'Password'
@@ -160,7 +160,8 @@ const password: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: inputVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'InputVariant',
+        typeLink: '#input-variant',
         default: `'${passwordDefaults.variant}'`,
         description: 'How the field stands out from the page.',
       },
@@ -173,7 +174,8 @@ const password: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: inputSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'InputSize',
+        typeLink: '#input-size',
         default: `'${passwordDefaults.size}'`,
         description:
           'Height, padding, text, icon and toggle size. Inside a FormField, it defaults to the field size.',
@@ -213,8 +215,8 @@ const password: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'PasswordUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#password-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -229,13 +231,6 @@ const password: ComponentDocConfig = {
         description:
           'Runs when the password is shown or hidden, by the toggle, a form or the page.',
       },
-    ],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'input', tag: 'input', kept: 'type' },
-      { node: 'leadingIcon', tag: 'svg' },
-      { node: 'toggle', tag: 'button', kept: 'type, aria-pressed, aria-controls' },
-      { node: 'toggleIcon', tag: 'svg' },
     ],
     slots: [
       {
@@ -264,6 +259,31 @@ const password: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'InputVariant',
+        type: inputVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'InputSize',
+        type: inputSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'PasswordUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'input', type: '() => HTMLAttributes', kept: 'type' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          {
+            name: 'toggle',
+            type: '() => HTMLAttributes',
+            kept: 'type, aria-pressed, aria-controls',
+          },
+          { name: 'toggleIcon', type: '() => HTMLAttributes', kept: '—' },
+        ],
+      },
+    ],
   },
 }
 

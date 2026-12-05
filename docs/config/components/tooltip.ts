@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleSlotContent } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import {
   Button,
   themeRadii,
@@ -30,10 +30,6 @@ const shortcutState = `{
 }`
 
 const hint = 'Anyone with the link can view'
-
-function union(values: readonly string[]) {
-  return values.map((value) => `'${value}'`).join(' | ')
-}
 
 const tooltip: ComponentDocConfig = {
   slug: 'tooltip',
@@ -219,19 +215,22 @@ const tooltip: ComponentDocConfig = {
       },
       {
         name: 'type',
-        type: union(tooltipTypes),
+        type: 'TooltipType',
+        typeLink: '#tooltip-type',
         description:
           'Whether it names the trigger or describes it. By default it names a trigger without a name of its own.',
       },
       {
         name: 'side',
-        type: union(tooltipSides),
+        type: 'TooltipSide',
+        typeLink: '#tooltip-side',
         default: `'${tooltipDefaults.side}'`,
         description: 'Side of the trigger it opens on. It flips when there is no room.',
       },
       {
         name: 'align',
-        type: union(tooltipAligns),
+        type: 'TooltipAlign',
+        typeLink: '#tooltip-align',
         default: `'${tooltipDefaults.align}'`,
         description: 'Alignment along the trigger. start and end follow the reading direction.',
       },
@@ -285,9 +284,8 @@ const tooltip: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'TooltipUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for each node. Attributes on the component itself go nowhere, since it has no root.',
+        typeLink: '#tooltip-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -307,11 +305,6 @@ const tooltip: ComponentDocConfig = {
         type: '(open: boolean) => void',
         description: 'Runs once it has opened or closed, after the animation.',
       },
-    ],
-    ui: [
-      { node: 'content', tag: 'div', state: contentState, kept: 'id, role, popover, style' },
-      { node: 'shortcut', tag: 'kbd', state: contentState },
-      { node: 'arrow', tag: 'div', state: contentState, kept: 'aria-hidden, style' },
     ],
     slots: [
       {
@@ -345,6 +338,49 @@ const tooltip: ComponentDocConfig = {
       { name: 'toggle', type: '(options?) => boolean', description: 'Opens or closes it.' },
       { name: 'isOpen', type: '() => boolean', description: 'Whether it is open.' },
       { name: 'focus', type: '() => void', description: 'Moves focus to the trigger.' },
+    ],
+    types: [
+      {
+        name: 'TooltipType',
+        type: tooltipTypes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TooltipSide',
+        type: tooltipSides.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TooltipAlign',
+        type: tooltipAligns.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TooltipUi',
+        type: 'interface',
+        ui: [
+          {
+            name: 'content',
+            type: '(state: TooltipContentState) => HTMLAttributes',
+            typeLink: '#tooltip-content-state',
+            kept: 'id, role, popover, style',
+          },
+          {
+            name: 'shortcut',
+            type: '(state: TooltipContentState) => HTMLAttributes',
+            typeLink: '#tooltip-content-state',
+            kept: '—',
+          },
+          {
+            name: 'arrow',
+            type: '(state: TooltipContentState) => HTMLAttributes',
+            typeLink: '#tooltip-content-state',
+            kept: 'aria-hidden, style',
+          },
+        ],
+      },
+      {
+        name: 'TooltipContentState',
+        type: contentState,
+        typePre: true,
+      },
     ],
   },
 }

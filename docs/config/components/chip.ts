@@ -1,4 +1,4 @@
-import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { Avatar, Chip, chipDefaults, chipPositions, chipSizes, themeColors } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -189,28 +189,18 @@ const chip: ComponentDocConfig = {
       {
         name: 'ChipSize',
         type: chipSizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Size of the indicator.',
       },
       {
         name: 'ChipPosition',
         type: chipPositions.map((position) => `'${position}'`).join(' | '),
-        description: 'Corner where the indicator sits.',
       },
       {
         name: 'ChipUi',
-        type: `{
-  root?: () => HTMLAttributes
-  content?: () => HTMLAttributes
-  indicator?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root and content are div, indicator is span. content renders only with a default slot, and indicator only while show is true.',
-        info: uiInfo,
-        kept: [
-          { node: 'root', attrs: '—' },
-          { node: 'content', attrs: '—' },
-          { node: 'indicator', attrs: '—' },
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'content', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'indicator', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

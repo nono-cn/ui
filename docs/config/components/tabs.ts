@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleValue } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
 import { withSource } from '@docs/config/component-docs'
 import {
   Tabs,
@@ -13,10 +13,7 @@ import {
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
-const variants = (value: readonly string[]) => value.map((item) => `'${item}'`).join(' | ')
 const width = 'w-full max-w-md'
-
-const itemContext = { state: 'TabsItemContext', stateLink: '#tabs-item-context' }
 
 const itemContextSlot = { type: 'TabsItemContext', typeLink: '#tabs-item-context' }
 
@@ -273,14 +270,16 @@ const tabs: ComponentDocConfig = {
       },
       {
         name: 'orientation',
-        type: variants(tabsOrientations),
+        type: 'TabsOrientation',
+        typeLink: '#tabs-orientation',
         default: `'${tabsDefaults.orientation}'`,
         description:
           'Lays the tabs out in a row above the panels or a column beside them, and picks the arrow keys.',
       },
       {
         name: 'activation',
-        type: variants(tabsActivations),
+        type: 'TabsActivation',
+        typeLink: '#tabs-activation',
         default: `'${tabsDefaults.activation}'`,
         description:
           'automatic selects a tab when the arrow keys focus it; manual waits for Enter or Space.',
@@ -313,7 +312,8 @@ const tabs: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: variants(tabsVariantNames),
+        type: 'TabsVariant',
+        typeLink: '#tabs-variant',
         default: `'${tabsDefaults.variant}'`,
         description: 'pill fills the selected tab inside a track; link underlines it.',
       },
@@ -326,7 +326,8 @@ const tabs: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: variants(tabsSizes),
+        type: 'TabsSize',
+        typeLink: '#tabs-size',
         default: `'${tabsDefaults.size}'`,
         description: 'Height, text and icon size of every tab.',
       },
@@ -340,53 +341,8 @@ const tabs: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'TabsUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for every node. The item keys receive each item context. See UI.',
-      },
-    ],
-    configs: [
-      {
-        id: 'tabs-item',
-        title: 'TabsItem',
-        rows: [
-          {
-            name: 'value',
-            type: 'string',
-            required: true,
-            description: 'Identifies the tab and pairs it with its panel.',
-          },
-          { name: 'label', type: 'string', description: 'Text of the tab.' },
-          { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
-          { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },
-          { name: 'content', type: 'string', description: 'Text of the panel.' },
-          {
-            name: 'slot',
-            type: 'string',
-            description:
-              'Renders this panel with the {slot}-content slot instead of the content slot.',
-          },
-          {
-            name: 'disabled',
-            type: 'boolean',
-            description: 'Keeps the tab focusable but stops it from being selected.',
-          },
-        ],
-      },
-      {
-        id: 'tabs-item-context',
-        title: 'TabsItemContext',
-        rows: [
-          {
-            name: 'item',
-            type: 'TabsItem',
-            typeLink: '#tabs-item',
-            description: 'The tab, as passed in items.',
-          },
-          { name: 'index', type: 'number', description: 'Position of the tab in items.' },
-          { name: 'selected', type: 'boolean', description: 'Whether the tab is selected.' },
-          { name: 'disabled', type: 'boolean', description: 'Whether the tab is disabled.' },
-        ],
+        typeLink: '#tabs-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -400,26 +356,6 @@ const tabs: ComponentDocConfig = {
         type: '(value: string | null, details: TabsValueChangeDetails) => void',
         description:
           'Runs before a change. details.reason says why (item-press, list-navigation, find-in-page, item-removed or imperative), and details.cancel() stops it.',
-      },
-    ],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'list', tag: 'div', kept: 'role' },
-      { node: 'indicator', tag: 'span' },
-      {
-        node: 'tab',
-        tag: 'button',
-        ...itemContext,
-        kept: 'role, tabindex, aria-selected, aria-controls',
-      },
-      { node: 'leadingIcon', tag: 'svg', ...itemContext },
-      { node: 'label', tag: 'span', ...itemContext },
-      { node: 'trailingIcon', tag: 'svg', ...itemContext },
-      {
-        node: 'panel',
-        tag: 'div',
-        ...itemContext,
-        kept: 'role',
       },
     ],
     slots: [
@@ -472,6 +408,105 @@ const tabs: ComponentDocConfig = {
         name: 'focus',
         type: '() => void',
         description: 'Moves focus to the selected tab, or the tab holding the tab stop.',
+      },
+    ],
+    types: [
+      {
+        name: 'TabsItem',
+        type: 'interface',
+        fields: [
+          {
+            name: 'value',
+            type: 'string',
+            required: true,
+            description: 'Identifies the tab and pairs it with its panel.',
+          },
+          { name: 'label', type: 'string', description: 'Text of the tab.' },
+          { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
+          { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },
+          { name: 'content', type: 'string', description: 'Text of the panel.' },
+          {
+            name: 'slot',
+            type: 'string',
+            description:
+              'Renders this panel with the {slot}-content slot instead of the content slot.',
+          },
+          {
+            name: 'disabled',
+            type: 'boolean',
+            description: 'Keeps the tab focusable but stops it from being selected.',
+          },
+        ],
+      },
+      {
+        name: 'TabsItemContext',
+        type: 'interface',
+        fields: [
+          {
+            name: 'item',
+            type: 'TabsItem',
+            typeLink: '#tabs-item',
+            description: 'The tab, as passed in items.',
+          },
+          { name: 'index', type: 'number', description: 'Position of the tab in items.' },
+          { name: 'selected', type: 'boolean', description: 'Whether the tab is selected.' },
+          { name: 'disabled', type: 'boolean', description: 'Whether the tab is disabled.' },
+        ],
+      },
+      {
+        name: 'TabsOrientation',
+        type: tabsOrientations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TabsActivation',
+        type: tabsActivations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TabsVariant',
+        type: tabsVariantNames.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TabsSize',
+        type: tabsSizes.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'TabsUi',
+        type: 'interface',
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'list', type: '() => HTMLAttributes', kept: 'role' },
+          { name: 'indicator', type: '() => HTMLAttributes', kept: '—' },
+          {
+            name: 'tab',
+            type: '(state: TabsItemContext) => HTMLAttributes',
+            typeLink: '#tabs-item-context',
+            kept: 'role, tabindex, aria-selected, aria-controls',
+          },
+          {
+            name: 'leadingIcon',
+            type: '(state: TabsItemContext) => HTMLAttributes',
+            typeLink: '#tabs-item-context',
+            kept: '—',
+          },
+          {
+            name: 'label',
+            type: '(state: TabsItemContext) => HTMLAttributes',
+            typeLink: '#tabs-item-context',
+            kept: '—',
+          },
+          {
+            name: 'trailingIcon',
+            type: '(state: TabsItemContext) => HTMLAttributes',
+            typeLink: '#tabs-item-context',
+            kept: '—',
+          },
+          {
+            name: 'panel',
+            type: '(state: TabsItemContext) => HTMLAttributes',
+            typeLink: '#tabs-item-context',
+            kept: 'role',
+          },
+        ],
       },
     ],
   },

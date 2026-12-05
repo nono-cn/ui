@@ -1,8 +1,4 @@
-import {
-  uiInfo,
-  type ComponentDocConfig,
-  type ExampleSlotContent,
-} from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import {
   Button,
   ButtonGroup,
@@ -141,22 +137,15 @@ const buttonGroup: ComponentDocConfig = {
       {
         name: 'ButtonGroupSize',
         type: buttonGroupSizes.map((size) => `'${size}'`).join(' | '),
-        description: 'Size of every Button inside that has no size of its own.',
       },
       {
         name: 'ButtonGroupOrientation',
         type: buttonGroupOrientations.map((value) => `'${value}'`).join(' | '),
-        description: 'Lays the buttons out in a row or a column.',
       },
       {
         name: 'ButtonGroupUi',
-        type: `{
-  root?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description: 'HTML attributes for each node. root is div.',
-        info: uiInfo,
-        kept: [{ node: 'root', attrs: 'role, data-orientation' }],
+        type: 'interface',
+        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: 'role, data-orientation' }],
       },
     ],
   },

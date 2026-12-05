@@ -44,10 +44,6 @@ const terms = Array.from(
     `${index + 1}. You keep the rights to what you upload, and you let us store and show it to the people you share it with.`,
 ).join(' ')
 
-const backdropContext = { state: 'DialogBackdropContext', stateLink: '#dialog-backdrop-context' }
-
-const context = { state: 'DialogContext', stateLink: '#dialog-context' }
-
 const contextSlot = { type: 'DialogContext', typeLink: '#dialog-context' }
 
 const dialog: ComponentDocConfig = {
@@ -201,7 +197,8 @@ const dialog: ComponentDocConfig = {
       },
       {
         name: 'presentation',
-        type: "'dialog' | 'sheet' | 'auto'",
+        type: 'DialogPresentation',
+        typeLink: '#dialog-presentation',
         default: `'${dialogDefaults.presentation}'`,
         description:
           'How it presents: centered, as a sheet from the bottom, or a sheet on small touch screens only. Decided each time it opens.',
@@ -291,79 +288,8 @@ const dialog: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'DialogUi',
-        typeLink: '#ui',
-        description:
-          'HTML attributes for each node. Attributes on the component itself go nowhere, since it has no root.',
-      },
-    ],
-    configs: [
-      {
-        id: 'dialog-trigger-context',
-        title: 'DialogTriggerContext',
-        rows: [
-          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
-          { name: 'disabled', type: 'boolean', description: 'Whether the trigger is disabled.' },
-          {
-            name: 'shortcut',
-            type: 'string',
-            description: 'The shortcut formatted for the platform, or an empty string.',
-          },
-        ],
-      },
-      {
-        id: 'dialog-backdrop-context',
-        title: 'DialogBackdropContext',
-        rows: [
-          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
-          {
-            name: 'nested',
-            type: 'boolean',
-            description: 'Whether it opened inside another dialog.',
-          },
-          {
-            name: 'nestedOpen',
-            type: 'boolean',
-            description: 'Whether a dialog opened inside it is open.',
-          },
-        ],
-      },
-      {
-        id: 'dialog-context',
-        title: 'DialogContext',
-        rows: [
-          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
-          {
-            name: 'nested',
-            type: 'boolean',
-            description: 'Whether it opened inside another dialog.',
-          },
-          {
-            name: 'nestedOpen',
-            type: 'boolean',
-            description: 'Whether a dialog opened inside it is open.',
-          },
-          {
-            name: 'stack',
-            type: 'number',
-            description: 'How many dialogs opened inside it are open above it.',
-          },
-          {
-            name: 'payload',
-            type: 'unknown',
-            description: 'The payload of the last open(), or undefined.',
-          },
-          { name: 'pending', type: 'boolean', description: 'Whether the pending prop is set.' },
-          {
-            name: 'presentation',
-            type: "'dialog' | 'sheet'",
-            description: 'How it presents this time it is open.',
-          },
-          {
-            name: 'close',
-            type: '(value?: string) => void',
-            description: 'Closes it with that returnValue.',
-          },
-        ],
+        typeLink: '#dialog-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [
@@ -395,17 +321,6 @@ const dialog: ComponentDocConfig = {
         description:
           'Runs when Escape, an outside press or a swipe tried to close it while dismissible is false or it is pending.',
       },
-    ],
-    ui: [
-      { node: 'backdrop', tag: 'div', ...backdropContext, kept: 'role, hidden' },
-      { node: 'content', tag: 'div', ...context, kept: 'id, role, tabindex, style' },
-      { node: 'header', tag: 'div', ...context },
-      { node: 'media', tag: 'div', ...context },
-      { node: 'icon', tag: 'svg', ...context },
-      { node: 'label', tag: 'h2', ...context, kept: 'id' },
-      { node: 'description', tag: 'p', ...context, kept: 'id' },
-      { node: 'body', tag: 'div', ...context },
-      { node: 'footer', tag: 'div', ...context },
     ],
     slots: [
       {
@@ -456,6 +371,140 @@ const dialog: ComponentDocConfig = {
       { name: 'isOpen', type: '() => boolean', description: 'Whether it is open.' },
       { name: 'focus', type: '() => void', description: 'Moves focus to the trigger.' },
       { name: 'getPayload', type: '() => unknown', description: 'The payload of the last open.' },
+    ],
+    types: [
+      {
+        name: 'DialogTriggerContext',
+        type: 'interface',
+        fields: [
+          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
+          { name: 'disabled', type: 'boolean', description: 'Whether the trigger is disabled.' },
+          {
+            name: 'shortcut',
+            type: 'string',
+            description: 'The shortcut formatted for the platform, or an empty string.',
+          },
+        ],
+      },
+      {
+        name: 'DialogBackdropContext',
+        type: 'interface',
+        fields: [
+          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
+          {
+            name: 'nested',
+            type: 'boolean',
+            description: 'Whether it opened inside another dialog.',
+          },
+          {
+            name: 'nestedOpen',
+            type: 'boolean',
+            description: 'Whether a dialog opened inside it is open.',
+          },
+        ],
+      },
+      {
+        name: 'DialogContext',
+        type: 'interface',
+        fields: [
+          { name: 'open', type: 'boolean', description: 'Whether the dialog is open.' },
+          {
+            name: 'nested',
+            type: 'boolean',
+            description: 'Whether it opened inside another dialog.',
+          },
+          {
+            name: 'nestedOpen',
+            type: 'boolean',
+            description: 'Whether a dialog opened inside it is open.',
+          },
+          {
+            name: 'stack',
+            type: 'number',
+            description: 'How many dialogs opened inside it are open above it.',
+          },
+          {
+            name: 'payload',
+            type: 'unknown',
+            description: 'The payload of the last open(), or undefined.',
+          },
+          { name: 'pending', type: 'boolean', description: 'Whether the pending prop is set.' },
+          {
+            name: 'presentation',
+            type: "'dialog' | 'sheet'",
+            description: 'How it presents this time it is open.',
+          },
+          {
+            name: 'close',
+            type: '(value?: string) => void',
+            description: 'Closes it with that returnValue.',
+          },
+        ],
+      },
+      {
+        name: 'DialogPresentation',
+        type: dialogPresentations.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'DialogUi',
+        type: 'interface',
+        ui: [
+          {
+            name: 'backdrop',
+            type: '(state: DialogBackdropContext) => HTMLAttributes',
+            typeLink: '#dialog-backdrop-context',
+            kept: 'role, hidden',
+          },
+          {
+            name: 'content',
+            type: '(state: DialogContext) => HTMLAttributes',
+            typeLink: '#dialog-context',
+            kept: 'id, role, tabindex, style',
+          },
+          {
+            name: 'header',
+            type: '(state: DialogContext) => HTMLAttributes',
+            typeLink: '#dialog-context',
+            kept: '—',
+          },
+          {
+            name: 'media',
+            type: '(state: DialogContext) => HTMLAttributes',
+            typeLink: '#dialog-context',
+            kept: '—',
+          },
+          {
+            name: 'icon',
+            type: '(state: DialogContext) => HTMLAttributes',
+            typeLink: '#dialog-context',
+            kept: '—',
+          },
+          {
+            name: 'label',
+            type: '(state: DialogContext) => HTMLAttributes',
+            typeLink: '#dialog-context',
+            kept: 'id',
+          },
+          {
+            name: 'description',
+            type: '(state: DialogContext) => HTMLAttributes',
+            typeLink: '#dialog-context',
+            kept: 'id',
+          },
+          {
+            name: 'body',
+            type: '(state: DialogContext) => HTMLAttributes',
+            typeLink: '#dialog-context',
+            kept: '—',
+          },
+          {
+            name: 'footer',
+            type: '(state: DialogContext) => HTMLAttributes',
+            typeLink: '#dialog-context',
+            kept: '—',
+          },
+        ],
+      },
     ],
   },
 }

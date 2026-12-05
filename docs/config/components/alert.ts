@@ -1,5 +1,4 @@
 import {
-  uiInfo,
   type ComponentDocConfig,
   type ExampleProps,
   type ExampleState,
@@ -182,7 +181,7 @@ const alert: ComponentDocConfig = {
         typeLink: '#alert-final-focus',
         default: "'none'",
         description:
-          'Where focus goes when the alert closes while focus is inside it. With none, focus falls back to the page.',
+          'Where focus goes when the alert closes while focus is inside it and nothing else took it: a CSS selector, an element, or a function that returns one. With none, focus falls back to the page.',
       },
       {
         name: 'ui',
@@ -238,45 +237,31 @@ const alert: ComponentDocConfig = {
       {
         name: 'AlertVariant',
         type: alertVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        description: 'Visual weight of the alert.',
       },
       {
         name: 'AlertUi',
-        type: `{
-  root?: () => HTMLAttributes
-  leading?: () => HTMLAttributes
-  icon?: () => HTMLAttributes
-  label?: () => HTMLAttributes
-  description?: () => HTMLAttributes
-  action?: () => HTMLAttributes
-}`,
-        typePre: true,
-        description:
-          'HTML attributes for each node. root, label, description and action are div, leading is span, icon is svg.',
-        info: uiInfo,
-        kept: [
+        type: 'interface',
+        ui: [
           {
-            node: 'root',
-            attrs: 'data-open, data-closed, data-ending-style',
+            name: 'root',
+            type: '() => HTMLAttributes',
+            kept: 'data-open, data-closed, data-ending-style',
           },
-          { node: 'leading', attrs: '—' },
-          { node: 'icon', attrs: '—' },
-          { node: 'label', attrs: '—' },
-          { node: 'description', attrs: '—' },
-          { node: 'action', attrs: '—' },
+          { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'description', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'action', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
       {
         name: 'AlertCloseButtonProps',
         type: "Omit<ButtonProps, 'onClick'>",
         typeLink: '/components/button#props',
-        description: 'Button props without onClick: the close button always closes the alert.',
       },
       {
         name: 'AlertFinalFocus',
         type: "'none' | string | HTMLElement | (() => HTMLElement | null | undefined)",
-        description:
-          'A CSS selector, an element, or a function that returns one when the alert closes. Focus is only moved if it was inside the alert and nothing else took it.',
       },
     ],
   },
