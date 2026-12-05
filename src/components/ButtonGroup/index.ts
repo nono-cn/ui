@@ -11,4 +11,3 @@ export type {
   ButtonGroupSlots,
   ButtonGroupUi,
 } from '@/components/ButtonGroup/types'
-export { buttonGroupVariants } from '@/components/ButtonGroup/variants'

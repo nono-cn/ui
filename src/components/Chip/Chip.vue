@@ -2,9 +2,15 @@
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
+import { ChipContent, ChipIndicator, ChipRoot } from '@/components/Chip/anatomy'
 import { chipDefaults, chipPositions, chipSizes } from '@/components/Chip/constants'
+import { chipUiExclude } from '@/components/Chip/exclude'
 import type { ChipProps, ChipSlots } from '@/components/Chip/types'
-import { chipIndicatorVariants, chipVariants } from '@/components/Chip/variants'
+import {
+  chipContentVariants,
+  chipIndicatorVariants,
+  chipVariants,
+} from '@/components/Chip/variants'
 
 defineOptions({ inheritAttrs: false })
 
@@ -17,8 +23,31 @@ const props = withDefaults(defineProps<ChipProps>(), {
   standalone: chipDefaults.standalone,
 })
 
-defineSlots<ChipSlots>()
+const slots = defineSlots<ChipSlots>()
 const attrs = useAttrs()
+
+const rootProps = computed(() => ({
+  ...useUi({
+    base: [
+      {
+        class: chipVariants(),
+        style: getColorVariables(props.color, 'chip', chipDefaults.color),
+      },
+      attrs,
+    ],
+    ui: props.ui?.root?.(),
+    exclude: chipUiExclude.root,
+  }),
+  show: props.show,
+}))
+
+const contentProps = computed(() =>
+  useUi({
+    base: { class: chipContentVariants() },
+    ui: props.ui?.content?.(),
+    exclude: chipUiExclude.content,
+  }),
+)
 
 const indicatorProps = computed(() =>
   useUi({
@@ -33,26 +62,16 @@ const indicatorProps = computed(() =>
       }),
     },
     ui: props.ui?.indicator?.(),
-  }),
-)
-
-const rootProps = computed(() =>
-  useUi({
-    base: [
-      {
-        class: chipVariants(),
-        style: getColorVariables(props.color, 'chip', chipDefaults.color),
-      },
-      attrs,
-    ],
-    ui: props.ui?.root?.(),
+    exclude: chipUiExclude.indicator,
   }),
 )
 </script>
 
 <template>
-  <div data-ui="chip-root" v-bind="rootProps">
-    <slot />
-    <span v-if="show" data-ui="chip-indicator" v-bind="indicatorProps" />
-  </div>
+  <ChipRoot data-ui="chip-root" v-bind="rootProps">
+    <ChipContent v-if="slots.default" data-ui="chip-content" v-bind="contentProps">
+      <slot />
+    </ChipContent>
+    <ChipIndicator data-ui="chip-indicator" v-bind="indicatorProps" />
+  </ChipRoot>
 </template>

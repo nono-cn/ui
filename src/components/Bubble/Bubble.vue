@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
   bubbleAligns,
@@ -9,6 +9,7 @@ import {
   bubbleReactionsSides,
   bubbleVariantNames,
 } from '@/components/Bubble/constants'
+import { BubbleContent, BubbleReactions, BubbleRoot } from '@/components/Bubble/anatomy'
 import { bubbleUiExclude } from '@/components/Bubble/exclude'
 import type { BubbleEmits, BubbleProps, BubbleSlots } from '@/components/Bubble/types'
 import {
@@ -22,7 +23,6 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<BubbleProps>(), {
   variant: bubbleDefaults.variant,
   color: bubbleDefaults.color,
-  radius: bubbleDefaults.radius,
   align: bubbleDefaults.align,
   reactionsSide: bubbleDefaults.reactionsSide,
   reactionsAlign: bubbleDefaults.reactionsAlign,
@@ -39,19 +39,22 @@ const reactionsSide = computed(() =>
 )
 const hasReactions = computed(() => Boolean(slots.reactions))
 
-const contentProps = computed(() =>
-  useUi({
-    base: {
-      class: bubbleContentVariants({ variant: variant.value, interactive: props.interactive }),
-      ...(props.interactive && {
-        type: 'button',
-        onClick: (event: MouseEvent) => emit('click', event),
-      }),
-    },
+function contentProps(partAttrs: Record<string, unknown>) {
+  return useUi({
+    base: [
+      {
+        class: bubbleContentVariants({ variant: variant.value, interactive: props.interactive }),
+        ...(props.interactive && {
+          type: 'button',
+          onClick: (event: MouseEvent) => emit('click', event),
+        }),
+      },
+      partAttrs,
+    ],
     ui: props.ui?.content?.(),
     exclude: bubbleUiExclude.content,
-  }),
-)
+  })
+}
 
 const reactionsProps = computed(() =>
   useUi({
@@ -71,13 +74,11 @@ const rootProps = computed(() =>
     base: [
       {
         class: bubbleVariants({
+          variant: variant.value,
           align: align.value,
           reactions: hasReactions.value ? reactionsSide.value : 'none',
         }),
-        style: [
-          getColorVariables(props.color, 'bubble', bubbleDefaults.color),
-          getRadiusVariables(props.radius, 'bubble', bubbleDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'bubble', bubbleDefaults.color),
       },
       attrs,
     ],
@@ -88,12 +89,21 @@ const rootProps = computed(() =>
 </script>
 
 <template>
-  <div data-ui="bubble-root" v-bind="rootProps">
-    <component :is="interactive ? 'button' : 'div'" data-ui="bubble-content" v-bind="contentProps">
+  <BubbleRoot data-ui="bubble-root" v-bind="rootProps">
+    <BubbleContent>
+      <template #render="{ props: partAttrs, children }">
+        <component
+          :is="interactive ? 'button' : 'div'"
+          data-ui="bubble-content"
+          v-bind="contentProps(partAttrs)"
+        >
+          <component :is="children" />
+        </component>
+      </template>
       <slot>{{ text }}</slot>
-    </component>
-    <div v-if="hasReactions" data-ui="bubble-reactions" v-bind="reactionsProps">
+    </BubbleContent>
+    <BubbleReactions v-if="hasReactions" data-ui="bubble-reactions" v-bind="reactionsProps">
       <slot name="reactions" />
-    </div>
-  </div>
+    </BubbleReactions>
+  </BubbleRoot>
 </template>

@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
 import { Avatar, Chip, chipDefaults, chipPositions, chipSizes, themeColors } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -122,7 +122,10 @@ const chip: ComponentDocConfig = {
         'The indicator is a purely visual dot over the default slot. It has no text, role or name, so assistive technology does not notice it. Attributes passed to Chip reach the root.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
-        rows: [['div', 'Root', 'Generic container that wraps the default slot.']],
+        rows: [
+          ['div', 'Root', 'Generic container for the content and the indicator.'],
+          ['div', 'Content', 'Generic container that wraps the default slot.'],
+        ],
       },
     },
     {
@@ -142,13 +145,15 @@ const chip: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: chipSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'ChipSize',
+        typeLink: '#chip-size',
         default: `'${chipDefaults.size}'`,
         description: 'Size of the indicator.',
       },
       {
         name: 'position',
-        type: chipPositions.map((position) => `'${position}'`).join(' | '),
+        type: 'ChipPosition',
+        typeLink: '#chip-position',
         default: `'${chipDefaults.position}'`,
         description: 'Corner where the indicator sits. Ignored when standalone.',
       },
@@ -156,7 +161,7 @@ const chip: ComponentDocConfig = {
         name: 'show',
         type: 'boolean',
         default: String(chipDefaults.show),
-        description: 'Whether the indicator is rendered.',
+        description: 'Whether the indicator is rendered. When false it is removed from the page.',
       },
       {
         name: 'inset',
@@ -173,17 +178,42 @@ const chip: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'ChipUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#chip-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'indicator', tag: 'span' },
-    ],
     slots: [{ name: 'default', type: '-', description: 'Element the indicator sits over.' }],
     expose: [],
+    types: [
+      {
+        name: 'ChipSize',
+        type: chipSizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Size of the indicator.',
+      },
+      {
+        name: 'ChipPosition',
+        type: chipPositions.map((position) => `'${position}'`).join(' | '),
+        description: 'Corner where the indicator sits.',
+      },
+      {
+        name: 'ChipUi',
+        type: `{
+  root?: () => HTMLAttributes
+  content?: () => HTMLAttributes
+  indicator?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root and content are div, indicator is span. content renders only with a default slot, and indicator only while show is true.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: '—' },
+          { node: 'content', attrs: '—' },
+          { node: 'indicator', attrs: '—' },
+        ],
+      },
+    ],
   },
 }
 

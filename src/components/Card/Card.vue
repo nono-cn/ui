@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { cardDefaults, cardVariantNames } from '@/components/Card/constants'
+import { cardDefaults } from '@/components/Card/constants'
 import { cardUiExclude } from '@/components/Card/exclude'
 import type { CardProps, CardSlots } from '@/components/Card/types'
 import {
@@ -14,11 +13,19 @@ import {
   cardLabelVariants,
   cardVariants,
 } from '@/components/Card/variants'
+import {
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardRoot,
+  CardTitle,
+} from '@/components/Card/anatomy'
 
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<CardProps>(), {
-  variant: cardDefaults.variant,
   as: cardDefaults.as,
 })
 
@@ -88,9 +95,7 @@ const rootProps = computed(() =>
   useUi({
     base: [
       {
-        class: cardVariants({
-          variant: oneOf(props.variant, cardVariantNames, cardDefaults.variant),
-        }),
+        class: cardVariants(),
       },
       attrs,
     ],
@@ -101,25 +106,36 @@ const rootProps = computed(() =>
 </script>
 
 <template>
-  <component :is="as" data-ui="card-root" v-bind="rootProps">
-    <div v-if="hasHeader" data-ui="card-header" v-bind="headerProps">
-      <slot name="header">
-        <div v-if="hasLabel" data-ui="card-label" v-bind="labelProps">
-          <slot name="label">{{ label }}</slot>
-        </div>
-        <div v-if="hasDescription" data-ui="card-description" v-bind="descriptionProps">
-          <slot name="description">{{ description }}</slot>
-        </div>
-        <div v-if="hasActions" data-ui="card-actions" v-bind="actionsProps">
-          <slot name="actions" />
-        </div>
-      </slot>
-    </div>
-    <div v-if="slots.default" data-ui="card-body" v-bind="bodyProps">
-      <slot />
-    </div>
-    <div v-if="slots.footer" data-ui="card-footer" v-bind="footerProps">
-      <slot name="footer" />
-    </div>
-  </component>
+  <CardRoot data-ui="card-root" v-bind="rootProps">
+    <template #render="{ props: rootAttrs, children }">
+      <component :is="as" v-bind="rootAttrs">
+        <component :is="children" />
+      </component>
+    </template>
+    <template #default>
+      <CardHeader v-if="hasHeader" data-ui="card-header" v-bind="headerProps">
+        <slot name="header">
+          <CardTitle v-if="hasLabel" data-ui="card-label" v-bind="labelProps">
+            <slot name="label">{{ label }}</slot>
+          </CardTitle>
+          <CardDescription
+            v-if="hasDescription"
+            data-ui="card-description"
+            v-bind="descriptionProps"
+          >
+            <slot name="description">{{ description }}</slot>
+          </CardDescription>
+          <CardAction v-if="hasActions" data-ui="card-actions" v-bind="actionsProps">
+            <slot name="actions" />
+          </CardAction>
+        </slot>
+      </CardHeader>
+      <CardContent v-if="slots.default" data-ui="card-body" v-bind="bodyProps">
+        <slot />
+      </CardContent>
+      <CardFooter v-if="slots.footer" data-ui="card-footer" v-bind="footerProps">
+        <slot name="footer" />
+      </CardFooter>
+    </template>
+  </CardRoot>
 </template>

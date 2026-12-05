@@ -1,3 +1,4 @@
+import type { AttachmentController } from '@/components/Attachment/anatomy'
 import type {
   attachmentOrientations,
   attachmentSizes,
@@ -5,7 +6,6 @@ import type {
   attachmentVariantNames,
 } from '@/components/Attachment/constants'
 import type { ButtonProps } from '@/components/Button/types'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -41,7 +41,6 @@ export interface AttachmentProps {
   status?: AttachmentStatus
   variant?: AttachmentVariant
   size?: AttachmentSize
-  radius?: Radius
   orientation?: AttachmentOrientation
   closable?: boolean
   closeButton?: AttachmentCloseButtonProps
@@ -53,6 +52,8 @@ export interface AttachmentProps {
 export interface AttachmentEmits {
   close: []
 }
+
+export type AttachmentExpose = Pick<AttachmentController, 'close'>
 
 export interface AttachmentSlots {
   media?(): unknown

@@ -4,6 +4,8 @@ import type { ChipPosition, ChipSize } from '@/components/Chip/types'
 
 export const chipVariants = cva('relative inline-flex shrink-0 items-center justify-center')
 
+export const chipContentVariants = cva('inline-flex items-center justify-center')
+
 export const chipIndicatorVariants = cva('rounded-full bg-(--chip-color) ring-2 ring-background', {
   variants: {
     size: {

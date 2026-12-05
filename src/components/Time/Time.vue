@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { useDates } from '@/composables/useDates'
 import { useUi } from '@/composables/useUi'
+import { TimeRoot } from '@/components/Time/anatomy'
 import { timeUiExclude } from '@/components/Time/exclude'
 import type { TimeProps, TimeSlots } from '@/components/Time/types'
+import { toLocaleTag, useLocale } from '@/i18n/useLocale'
 
 defineOptions({ inheritAttrs: false })
 
@@ -11,21 +12,21 @@ const props = defineProps<TimeProps>()
 
 defineSlots<TimeSlots>()
 const attrs = useAttrs()
-const { toDate, format } = useDates()
+const { tag } = useLocale()
 
-const formatted = computed(() => format(props.datetime, props.options))
-
-const rootProps = computed(() =>
-  useUi({
-    base: [{ datetime: toDate(props.datetime)?.toISOString() }, attrs],
-    ui: props.ui?.root?.(),
-    exclude: timeUiExclude.root,
-  }),
-)
+const rootProps = computed(() => {
+  const { locale, ...formatOptions } = props.options ?? {}
+  return {
+    ...useUi({ base: attrs, ui: props.ui?.root?.(), exclude: timeUiExclude.root }),
+    datetime: props.datetime,
+    locale: toLocaleTag(locale) ?? tag.value,
+    formatOptions,
+  }
+})
 </script>
 
 <template>
-  <time data-ui="time-root" v-bind="rootProps">
-    <slot :formatted="formatted">{{ formatted }}</slot>
-  </time>
+  <TimeRoot v-slot="{ state }" data-ui="time-root" v-bind="rootProps">
+    <slot :formatted="state.formatted">{{ state.formatted }}</slot>
+  </TimeRoot>
 </template>

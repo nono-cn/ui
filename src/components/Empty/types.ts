@@ -1,5 +1,4 @@
 import type { emptySizes, emptyVariantNames } from '@/components/Empty/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -9,6 +8,7 @@ export type EmptyVariant = (typeof emptyVariantNames)[number]
 
 export interface EmptyUi {
   root?: UiResolver
+  header?: UiResolver
   media?: UiResolver
   icon?: UiResolver
   label?: UiResolver
@@ -22,7 +22,6 @@ export interface EmptyProps {
   description?: string
   variant?: EmptyVariant
   size?: EmptySize
-  radius?: Radius
   ui?: EmptyUi
 }
 

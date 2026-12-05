@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
   iconTileDefaults,
@@ -9,7 +9,8 @@ import {
 } from '@/components/IconTile/constants'
 import { iconTileUiExclude } from '@/components/IconTile/exclude'
 import type { IconTileProps, IconTileSlots } from '@/components/IconTile/types'
-import { iconTileIconVariants, iconTileVariants } from '@/components/IconTile/variants'
+import { iconTileVariants } from '@/components/IconTile/variants'
+import { IconTileRoot } from '@/components/IconTile/anatomy'
 import Icon from '@/components/Icon/Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -18,7 +19,6 @@ const props = withDefaults(defineProps<IconTileProps>(), {
   variant: iconTileDefaults.variant,
   color: iconTileDefaults.color,
   size: iconTileDefaults.size,
-  radius: iconTileDefaults.radius,
 })
 
 defineSlots<IconTileSlots>()
@@ -28,7 +28,7 @@ const size = computed(() => oneOf(props.size, iconTileSizes, iconTileDefaults.si
 
 const iconProps = computed(() => ({
   ...useUi({
-    base: { class: iconTileIconVariants({ size: size.value }) },
+    base: {},
     ui: props.ui?.icon?.(),
     exclude: iconTileUiExclude.icon,
   }),
@@ -43,10 +43,7 @@ const rootProps = computed(() =>
           size: size.value,
           variant: oneOf(props.variant, iconTileVariantNames, iconTileDefaults.variant),
         }),
-        style: [
-          getColorVariables(props.color, 'icon-tile', iconTileDefaults.color),
-          getRadiusVariables(props.radius, 'icon-tile', iconTileDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'icon-tile', iconTileDefaults.color),
       },
       attrs,
     ],
@@ -57,9 +54,9 @@ const rootProps = computed(() =>
 </script>
 
 <template>
-  <span data-ui="icon-tile-root" v-bind="rootProps">
+  <IconTileRoot data-ui="icon-tile-root" v-bind="rootProps">
     <slot>
       <Icon v-if="icon" data-ui="icon-tile-icon" v-bind="iconProps" />
     </slot>
-  </span>
+  </IconTileRoot>
 </template>

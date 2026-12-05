@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
 import { cn } from '@/composables/cn'
-import { getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
   attachmentDefaults,
@@ -13,6 +13,7 @@ import {
 import { attachmentUiExclude } from '@/components/Attachment/exclude'
 import type {
   AttachmentEmits,
+  AttachmentExpose,
   AttachmentProps,
   AttachmentSize,
   AttachmentSlots,
@@ -28,6 +29,17 @@ import {
   attachmentStatusVariants,
   attachmentVariants,
 } from '@/components/Attachment/variants'
+import {
+  AttachmentActions,
+  AttachmentClose,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentRoot,
+  AttachmentTitle,
+  createAttachmentController,
+} from '@/components/Attachment/anatomy'
+import AsChild from '@/components/AsChild/AsChild'
 import Button from '@/components/Button/Button.vue'
 import type { ButtonSize } from '@/components/Button/types'
 import Icon from '@/components/Icon/Icon.vue'
@@ -38,7 +50,6 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<AttachmentProps>(), {
   variant: attachmentDefaults.variant,
   size: attachmentDefaults.size,
-  radius: attachmentDefaults.radius,
   orientation: attachmentDefaults.orientation,
   status: attachmentDefaults.status,
   icon: attachmentDefaults.icon,
@@ -73,6 +84,30 @@ const status = computed(() => oneOf(props.status, attachmentStatuses, attachment
 const hasLabel = computed(() => Boolean(props.label || slots.label))
 const hasDescription = computed(() => Boolean(props.description || slots.description))
 const hasActions = computed(() => Boolean(props.closable || slots.actions))
+
+const controller = createAttachmentController()
+
+const rootProps = computed(() => ({
+  ...useUi({
+    base: [
+      {
+        class: attachmentVariants({
+          variant: variant.value,
+          size: size.value,
+          orientation: orientation.value,
+          status: status.value,
+        }),
+      },
+      attrs,
+    ],
+    ui: props.ui?.root?.(),
+    exclude: attachmentUiExclude.root,
+  }),
+  status: status.value,
+  closable: props.closable,
+  controller,
+  onClose: () => emit('close'),
+}))
 
 const mediaProps = computed(() =>
   useUi({
@@ -179,48 +214,33 @@ const actionsProps = computed(() =>
   }),
 )
 
-const closeButtonProps = computed(() => ({
-  ...(props.closeButton?.label
-    ? {}
-    : { 'aria-label': props.label ? t('removeFile', { name: props.label }) : t('remove') }),
-  type: 'button' as const,
-  size: variant.value === 'thumbnail' ? ('xs' as const) : closeButtonSizes[size.value],
-  radius: 'full' as const,
-  variant: 'plain' as const,
-  color: 'neutral',
-  icon: 'x' as const,
-  ...props.closeButton,
-  onClick: close,
+const closeProps = computed(() => ({
+  label: t('remove'),
 }))
 
-const rootProps = computed(() =>
-  useUi({
-    base: [
-      {
-        class: attachmentVariants({
-          variant: variant.value,
-          size: size.value,
-          orientation: orientation.value,
-          status: status.value,
-        }),
-        style: getRadiusVariables(props.radius, 'attachment', attachmentDefaults.radius),
-        ...(status.value === 'uploading' && { 'aria-busy': 'true' }),
-      },
-      attrs,
-    ],
-    ui: props.ui?.root?.(),
-    exclude: attachmentUiExclude.root,
-  }),
-)
+function closeButtonProps() {
+  return {
+    size: variant.value === 'thumbnail' ? ('xs' as const) : closeButtonSizes[size.value],
+    class: 'rounded-full',
+    variant: 'plain' as const,
+    color: 'neutral',
+    icon: 'x' as const,
+    ...props.closeButton,
+  }
+}
 
 function close() {
-  emit('close')
+  controller.close()
 }
+
+defineExpose<AttachmentExpose>({
+  close: () => controller.close(),
+})
 </script>
 
 <template>
-  <div data-ui="attachment-root" v-bind="rootProps">
-    <div data-ui="attachment-media" v-bind="mediaProps">
+  <AttachmentRoot data-ui="attachment-root" v-bind="rootProps">
+    <AttachmentMedia data-ui="attachment-media" v-bind="mediaProps">
       <slot name="media">
         <img v-if="image" data-ui="attachment-image" v-bind="imageProps" />
         <Icon v-else-if="status === 'idle'" data-ui="attachment-icon" v-bind="iconProps" />
@@ -235,21 +255,33 @@ function close() {
           <Icon v-else data-ui="attachment-error-icon" v-bind="errorIconProps" />
         </slot>
       </div>
-    </div>
-    <div data-ui="attachment-body" v-bind="bodyProps">
-      <span v-if="hasLabel" data-ui="attachment-label" v-bind="labelProps">
+    </AttachmentMedia>
+
+    <AttachmentContent data-ui="attachment-body" v-bind="bodyProps">
+      <AttachmentTitle v-if="hasLabel" data-ui="attachment-label" v-bind="labelProps">
         <slot name="label">{{ label }}</slot>
-      </span>
-      <span v-if="hasDescription" data-ui="attachment-description" v-bind="descriptionProps">
+      </AttachmentTitle>
+      <AttachmentDescription
+        v-if="hasDescription"
+        data-ui="attachment-description"
+        v-bind="descriptionProps"
+      >
         <slot name="description">{{ description }}</slot>
-      </span>
+      </AttachmentDescription>
       <slot name="content" />
-    </div>
-    <div v-if="hasActions" data-ui="attachment-actions" v-bind="actionsProps">
+    </AttachmentContent>
+
+    <AttachmentActions v-if="hasActions" data-ui="attachment-actions" v-bind="actionsProps">
       <slot name="actions" />
-      <slot v-if="closable" name="close" :close="close">
-        <Button data-ui="attachment-close-button" v-bind="closeButtonProps" />
-      </slot>
-    </div>
-  </div>
+      <AttachmentClose v-if="closable" v-bind="closeProps">
+        <template #render="{ props: partAttrs }">
+          <AsChild v-bind="partAttrs">
+            <slot name="close" :close="close">
+              <Button data-ui="attachment-close-button" v-bind="closeButtonProps()" />
+            </slot>
+          </AsChild>
+        </template>
+      </AttachmentClose>
+    </AttachmentActions>
+  </AttachmentRoot>
 </template>

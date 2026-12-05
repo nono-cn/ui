@@ -4,7 +4,7 @@ import type { ButtonSize, ButtonVariant } from '@/components/Button/types'
 
 export const buttonVariants = cva(
   [
-    'inline-flex shrink-0 cursor-pointer gap-2 items-center justify-center rounded-(--button-radius) border border-transparent font-medium whitespace-nowrap select-none',
+    'inline-flex shrink-0 cursor-pointer gap-2 items-center justify-center rounded-md border border-transparent font-medium whitespace-nowrap select-none',
     'transition-[color,background-color,border-color,box-shadow,opacity] outline-none',
     'focus-visible:border-(--button-color) focus-visible:ring-[3px] focus-visible:ring-(--button-color)/30',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50',

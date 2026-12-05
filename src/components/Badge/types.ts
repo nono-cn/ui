@@ -1,5 +1,4 @@
 import type { badgeSizes, badgeVariantNames } from '@/components/Badge/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -9,8 +8,10 @@ export type BadgeVariant = (typeof badgeVariantNames)[number]
 
 export interface BadgeUi {
   root?: UiResolver
+  leading?: UiResolver
   leadingIcon?: UiResolver
   label?: UiResolver
+  trailing?: UiResolver
   trailingIcon?: UiResolver
 }
 
@@ -19,7 +20,6 @@ export interface BadgeProps {
   variant?: BadgeVariant
   color?: string
   size?: BadgeSize
-  radius?: Radius
   icon?: IconName
   trailingIcon?: IconName
   ui?: BadgeUi

@@ -1,4 +1,4 @@
-import type { ComponentDocConfig } from '@docs/config/component-docs'
+import { uiInfo, type ComponentDocConfig } from '@docs/config/component-docs'
 import { buttonSizes, buttonVariantNames, Link, linkDefaults, themeColors } from '@nono/ui'
 
 const to = '/components/button'
@@ -83,7 +83,7 @@ const link: ComponentDocConfig = {
     {
       title: 'New tab',
       description:
-        'Set the native target attribute. With _blank, rel="noopener noreferrer" is added unless you pass your own rel.',
+        'Set the native target and rel attributes; they reach the a element as they are.',
       controls: [],
       props: () => ({ href: 'https://ui-sdk.dev', target: '_blank', label: 'ui-sdk' }),
     },
@@ -116,7 +116,8 @@ const link: ComponentDocConfig = {
       { name: 'label', type: 'string', description: 'Text of the link.' },
       {
         name: 'to',
-        type: 'string | RouteLocationRaw',
+        type: 'LinkTo',
+        typeLink: '#link-to',
         description:
           'Route to navigate to through vue-router. Without a router, or for a URL with a protocol, it is used as the href.',
       },
@@ -151,7 +152,8 @@ const link: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: buttonVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'ButtonVariant',
+        typeLink: '#button-variant',
         description:
           'Without it, inline text with no height or padding. With it, the look of a Button of that variant.',
       },
@@ -164,16 +166,11 @@ const link: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: buttonSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'ButtonSize',
+        typeLink: '#button-size',
         default: `'${linkDefaults.size}'`,
         description:
           'Button size. Only applies with a variant; inline, it takes the surrounding font size.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${linkDefaults.radius}'`,
-        description: 'Button radius. Only applies with a variant.',
       },
       { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
       { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },
@@ -192,17 +189,11 @@ const link: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'LinkUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#link-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'a', kept: 'href' },
-      { node: 'leadingIcon', tag: 'svg' },
-      { node: 'label', tag: 'span' },
-      { node: 'trailingIcon', tag: 'svg' },
-    ],
     slots: [
       {
         name: 'default',
@@ -213,6 +204,47 @@ const link: ComponentDocConfig = {
       { name: 'trailing', type: '{}', description: 'Content after the label.' },
     ],
     expose: [],
+    types: [
+      {
+        name: 'ButtonVariant',
+        type: buttonVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description: 'Button look the link takes. Without a variant it is inline text.',
+      },
+      {
+        name: 'ButtonSize',
+        type: buttonSizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Button size. Only applies with a variant.',
+      },
+      {
+        name: 'LinkTo',
+        type: 'string | Record<string, unknown>',
+        description:
+          'A path or URL, or a vue-router route location (RouteLocationRaw) when a router is installed.',
+      },
+      {
+        name: 'LinkUi',
+        type: `{
+  root?: () => HTMLAttributes
+  leading?: () => HTMLAttributes
+  leadingIcon?: () => HTMLAttributes
+  label?: () => HTMLAttributes
+  trailing?: () => HTMLAttributes
+  trailingIcon?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root is a, leading, label and trailing are span, leadingIcon and trailingIcon are svg.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: 'href, data-active, data-disabled, aria-disabled, tabindex' },
+          { node: 'leading', attrs: '—' },
+          { node: 'leadingIcon', attrs: '—' },
+          { node: 'label', attrs: '—' },
+          { node: 'trailing', attrs: '—' },
+          { node: 'trailingIcon', attrs: '—' },
+        ],
+      },
+    ],
   },
 }
 

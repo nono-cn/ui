@@ -1,5 +1,4 @@
 import type { iconTileSizes, iconTileVariantNames } from '@/components/IconTile/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -17,7 +16,6 @@ export interface IconTileProps {
   variant?: IconTileVariant
   color?: string
   size?: IconTileSize
-  radius?: Radius
   ui?: IconTileUi
 }
 

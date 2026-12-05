@@ -2,12 +2,14 @@
 import { computed, useAttrs } from 'vue'
 import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
+import { ButtonGroupRoot } from '@/components/ButtonGroup/anatomy'
 import {
   buttonGroupDefaults,
   buttonGroupOrientations,
   buttonGroupSizes,
 } from '@/components/ButtonGroup/constants'
 import { provideButtonGroup } from '@/components/ButtonGroup/context'
+import { buttonGroupUiExclude } from '@/components/ButtonGroup/exclude'
 import type { ButtonGroupProps, ButtonGroupSlots } from '@/components/ButtonGroup/types'
 import { buttonGroupVariants } from '@/components/ButtonGroup/variants'
 
@@ -29,22 +31,18 @@ provideButtonGroup({
   size: () => buttonGroupSizes.find((size) => size === props.size),
 })
 
-const rootProps = computed(() =>
-  useUi({
-    base: [
-      {
-        class: buttonGroupVariants({ orientation: orientation.value }),
-        role: 'group',
-      },
-      attrs,
-    ],
+const rootProps = computed(() => ({
+  ...useUi({
+    base: [{ class: buttonGroupVariants({ orientation: orientation.value }) }, attrs],
     ui: props.ui?.root?.(),
+    exclude: buttonGroupUiExclude.root,
   }),
-)
+  orientation: orientation.value,
+}))
 </script>
 
 <template>
-  <div data-ui="button-group-root" v-bind="rootProps">
+  <ButtonGroupRoot data-ui="button-group-root" v-bind="rootProps">
     <slot />
-  </div>
+  </ButtonGroupRoot>
 </template>

@@ -1,9 +1,10 @@
-import type {
-  ComponentDocConfig,
-  ExampleSlotContent,
-  ExampleValue,
+import {
+  uiInfo,
+  withSource,
+  type ComponentDocConfig,
+  type ExampleSlotContent,
+  type ExampleValue,
 } from '@docs/config/component-docs'
-import { withSource } from '@docs/config/component-docs'
 import landscapeImage from '@docs/assets/landscape.svg'
 import { AspectRatio, aspectRatioDefaults } from '@nono/ui'
 
@@ -91,12 +92,11 @@ const aspectRatio: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'AspectRatioUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root. See UI.',
+        typeLink: '#aspect-ratio-ui',
+        description: 'HTML attributes for the root.',
       },
     ],
     emits: [],
-    ui: [{ node: 'root', tag: 'div' }],
     slots: [
       {
         name: 'default',
@@ -105,6 +105,18 @@ const aspectRatio: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'AspectRatioUi',
+        type: `{
+  root?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description: 'HTML attributes for the root, a div.',
+        info: uiInfo,
+        kept: [{ node: 'root', attrs: '—' }],
+      },
+    ],
   },
 }
 

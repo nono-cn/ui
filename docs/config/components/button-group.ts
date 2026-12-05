@@ -1,4 +1,8 @@
-import type { ComponentDocConfig, ExampleSlotContent } from '@docs/config/component-docs'
+import {
+  uiInfo,
+  type ComponentDocConfig,
+  type ExampleSlotContent,
+} from '@docs/config/component-docs'
 import {
   Button,
   ButtonGroup,
@@ -82,11 +86,12 @@ const buttonGroup: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'ButtonGroup renders a native div with role="group". Attributes passed to ButtonGroup reach that element.',
+        'ButtonGroup renders a div with role="group" and data-orientation. Other attributes passed to ButtonGroup reach that element.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
-          ['role="group"', 'Root', 'Groups related controls. Override it with the role attribute.'],
+          ['role="group"', 'Root', 'Groups related controls. Always set.'],
+          ['data-orientation', 'Root', 'horizontal or vertical, from the orientation prop.'],
         ],
       },
     },
@@ -105,24 +110,25 @@ const buttonGroup: ComponentDocConfig = {
     props: [
       {
         name: 'size',
-        type: buttonGroupSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'ButtonGroupSize',
+        typeLink: '#button-group-size',
         description: 'Size of every Button inside that has no size of its own.',
       },
       {
         name: 'orientation',
-        type: buttonGroupOrientations.map((value) => `'${value}'`).join(' | '),
+        type: 'ButtonGroupOrientation',
+        typeLink: '#button-group-orientation',
         default: `'${buttonGroupDefaults.orientation}'`,
         description: 'Lays the buttons out in a row or a column.',
       },
       {
         name: 'ui',
         type: 'ButtonGroupUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root. See UI.',
+        typeLink: '#button-group-ui',
+        description: 'HTML attributes for the root.',
       },
     ],
     emits: [],
-    ui: [{ node: 'root', tag: 'div' }],
     slots: [
       {
         name: 'default',
@@ -131,6 +137,28 @@ const buttonGroup: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'ButtonGroupSize',
+        type: buttonGroupSizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Size of every Button inside that has no size of its own.',
+      },
+      {
+        name: 'ButtonGroupOrientation',
+        type: buttonGroupOrientations.map((value) => `'${value}'`).join(' | '),
+        description: 'Lays the buttons out in a row or a column.',
+      },
+      {
+        name: 'ButtonGroupUi',
+        type: `{
+  root?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description: 'HTML attributes for each node. root is div.',
+        info: uiInfo,
+        kept: [{ node: 'root', attrs: 'role, data-orientation' }],
+      },
+    ],
   },
 }
 

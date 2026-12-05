@@ -113,7 +113,6 @@ const closeButton = computed<ButtonProps & { class: string }>(() => ({
   variant: 'plain',
   color: 'primary',
   size: 'sm',
-  radius: 'full',
   icon: 'x',
   ...props.closeButton,
   disabled: props.pending || props.closeButton?.disabled,

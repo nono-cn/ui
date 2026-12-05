@@ -6,5 +6,4 @@ export const badgeDefaults = {
   variant: 'solid',
   color: 'primary',
   size: 'md',
-  radius: 'md',
 } as const

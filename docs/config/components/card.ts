@@ -1,5 +1,9 @@
-import type { ComponentDocConfig, ExampleSlotContent } from '@docs/config/component-docs'
-import { Button, Card, cardDefaults, cardVariantNames } from '@nono/ui'
+import {
+  uiInfo,
+  type ComponentDocConfig,
+  type ExampleSlotContent,
+} from '@docs/config/component-docs'
+import { Button, Card, cardDefaults } from '@nono/ui'
 
 const text = {
   label: 'Team plan',
@@ -40,21 +44,6 @@ const card: ComponentDocConfig = {
   ],
   examples: [
     {
-      title: 'Variant',
-      description:
-        'Solid fills the card, soft gives it a muted background, subtle adds a border to it and outline draws only the border.',
-      controls: [
-        {
-          key: 'variant',
-          label: 'Variant',
-          type: 'select',
-          options: cardVariantNames,
-          default: cardDefaults.variant,
-        },
-      ],
-      props: (state) => ({ ...text, variant: state.variant!, class: 'max-w-sm' }),
-    },
-    {
       title: 'Element',
       description:
         'Render the root as another element with as, such as article for a standalone piece of content or li inside a list.',
@@ -88,12 +77,6 @@ const card: ComponentDocConfig = {
       { name: 'label', type: 'string', description: 'Title of the card, in the header.' },
       { name: 'description', type: 'string', description: 'Text under the label.' },
       {
-        name: 'variant',
-        type: cardVariantNames.map((variant) => `'${variant}'`).join(' | '),
-        default: `'${cardDefaults.variant}'`,
-        description: 'Frame around the card.',
-      },
-      {
         name: 'as',
         type: 'string | Component',
         default: `'${cardDefaults.as}'`,
@@ -102,20 +85,11 @@ const card: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'CardUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#card-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'header', tag: 'div' },
-      { node: 'label', tag: 'div' },
-      { node: 'description', tag: 'div' },
-      { node: 'actions', tag: 'div' },
-      { node: 'body', tag: 'div' },
-      { node: 'footer', tag: 'div' },
-    ],
     slots: [
       { name: 'default', type: '-', description: 'Body of the card.' },
       {
@@ -137,6 +111,33 @@ const card: ComponentDocConfig = {
       { name: 'footer', type: '-', description: 'Content under the body, such as actions.' },
     ],
     expose: [],
+    types: [
+      {
+        name: 'CardUi',
+        type: `{
+  root?: () => HTMLAttributes
+  header?: () => HTMLAttributes
+  label?: () => HTMLAttributes
+  description?: () => HTMLAttributes
+  actions?: () => HTMLAttributes
+  body?: () => HTMLAttributes
+  footer?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root is the element given with as, div by default; the other nodes are div.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: '—' },
+          { node: 'header', attrs: '—' },
+          { node: 'label', attrs: '—' },
+          { node: 'description', attrs: '—' },
+          { node: 'actions', attrs: '—' },
+          { node: 'body', attrs: '—' },
+          { node: 'footer', attrs: '—' },
+        ],
+      },
+    ],
   },
 }
 

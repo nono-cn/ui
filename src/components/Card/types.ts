@@ -1,8 +1,5 @@
 import type { Component } from 'vue'
-import type { cardVariantNames } from '@/components/Card/constants'
 import type { UiResolver } from '@/composables/useUi'
-
-export type CardVariant = (typeof cardVariantNames)[number]
 
 export interface CardUi {
   root?: UiResolver
@@ -17,7 +14,6 @@ export interface CardUi {
 export interface CardProps {
   label?: string
   description?: string
-  variant?: CardVariant
   as?: string | Component
   ui?: CardUi
 }

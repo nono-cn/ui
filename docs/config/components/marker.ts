@@ -1,4 +1,9 @@
-import type { ComponentDocConfig, ExampleProps, ExampleState } from '@docs/config/component-docs'
+import {
+  uiInfo,
+  type ComponentDocConfig,
+  type ExampleProps,
+  type ExampleState,
+} from '@docs/config/component-docs'
 import { iconNames, Marker, markerDefaults, markerVariantNames } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -122,7 +127,7 @@ const marker: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'Marker renders a div with no role, read as part of the surrounding content. While loading it gets role="status". Attributes passed to Marker reach the root and override it.',
+        'Marker renders a div with no role, read as part of the surrounding content. While loading it gets role="status", which a role passed as an attribute or through ui does not replace. Other attributes passed to Marker reach the root and override it.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
@@ -130,12 +135,12 @@ const marker: ComponentDocConfig = {
           [
             'role="status"',
             'Root',
-            'Set while loading, so assistive technology announces updates to the text of a running step.',
+            'Set while loading, so assistive technology announces updates to the text of a running step. Without loading, a role you pass is used.',
           ],
           [
             'aria-hidden="true"',
-            'Icon, loading icon',
-            'Decorative unless given an aria-label through ui, so the label must carry the meaning. Content of the icon and loading slots is up to you.',
+            'Leading',
+            'The node around the icon, the loading icon and their slots is hidden, so the label must carry the meaning. An icon-only marker needs an aria-label on the root.',
           ],
         ],
       },
@@ -170,7 +175,8 @@ const marker: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: markerVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'MarkerVariant',
+        typeLink: '#marker-variant',
         default: `'${markerDefaults.variant}'`,
         description:
           'Layout of the marker: an inline row, a row with a rule under it, or a label between two lines.',
@@ -180,7 +186,7 @@ const marker: ComponentDocConfig = {
         type: 'boolean',
         default: String(markerDefaults.loading),
         description:
-          'Shows loadingIcon, or the loading slot, in place of the icon, adds the shimmer class to the label and sets role="status" on the root.',
+          'Shows loadingIcon, or the loading slot, in place of the icon, adds the shimmer class to the label and sets role="status" on the root, over any role you pass.',
       },
       {
         name: 'loadingIcon',
@@ -198,17 +204,11 @@ const marker: ComponentDocConfig = {
       {
         name: 'ui',
         type: 'MarkerUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#marker-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'div' },
-      { node: 'icon', tag: 'svg' },
-      { node: 'loadingIcon', tag: 'svg' },
-      { node: 'label', tag: 'span' },
-    ],
     slots: [
       {
         name: 'label',
@@ -227,6 +227,35 @@ const marker: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'MarkerVariant',
+        type: markerVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description:
+          'Layout of the marker: an inline row, a row with a rule under it, or a label between two lines.',
+      },
+      {
+        name: 'MarkerUi',
+        type: `{
+  root?: () => HTMLAttributes
+  leading?: () => HTMLAttributes
+  icon?: () => HTMLAttributes
+  loadingIcon?: () => HTMLAttributes
+  label?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root is a div or the element set with as, leading and label are span, icon and loadingIcon are svg.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: 'role (while loading)' },
+          { node: 'leading', attrs: 'aria-hidden' },
+          { node: 'icon', attrs: '—' },
+          { node: 'loadingIcon', attrs: '—' },
+          { node: 'label', attrs: '—' },
+        ],
+      },
+    ],
   },
 }
 

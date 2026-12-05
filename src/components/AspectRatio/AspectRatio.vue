@@ -5,6 +5,7 @@ import { aspectRatioDefaults } from '@/components/AspectRatio/constants'
 import { aspectRatioUiExclude } from '@/components/AspectRatio/exclude'
 import type { AspectRatioProps, AspectRatioSlots } from '@/components/AspectRatio/types'
 import { aspectRatioVariants } from '@/components/AspectRatio/variants'
+import { AspectRatioRoot } from '@/components/AspectRatio/anatomy'
 
 defineOptions({ inheritAttrs: false })
 
@@ -32,7 +33,7 @@ const rootProps = computed(() =>
 </script>
 
 <template>
-  <div data-ui="aspect-ratio-root" v-bind="rootProps">
+  <AspectRatioRoot data-ui="aspect-ratio-root" v-bind="rootProps">
     <slot />
-  </div>
+  </AspectRatioRoot>
 </template>

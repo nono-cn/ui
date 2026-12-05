@@ -4,7 +4,6 @@ export {
   iconTileSizes,
   iconTileVariantNames,
 } from '@/components/IconTile/constants'
-export { iconTileUiExclude } from '@/components/IconTile/exclude'
 export type {
   IconTileProps,
   IconTileSize,
@@ -12,4 +11,3 @@ export type {
   IconTileUi,
   IconTileVariant,
 } from '@/components/IconTile/types'
-export { iconTileIconVariants, iconTileVariants } from '@/components/IconTile/variants'

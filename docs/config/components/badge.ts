@@ -1,4 +1,4 @@
-import type { ComponentDocConfig, ExampleState } from '@docs/config/component-docs'
+import { uiInfo, type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
 import {
   Badge,
   badgeDefaults,
@@ -6,7 +6,6 @@ import {
   badgeVariantNames,
   iconNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
@@ -89,20 +88,6 @@ const badge: ComponentDocConfig = {
       props: (state) => ({ label: 'Badge', icon: 'check', size: state.size! }),
     },
     {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: badgeDefaults.radius,
-        },
-      ],
-      props: (state) => ({ label: 'Badge', radius: state.radius! }),
-    },
-    {
       title: 'Icons',
       description: 'Place an icon before or after the label.',
       controls: [
@@ -160,7 +145,8 @@ const badge: ComponentDocConfig = {
       },
       {
         name: 'variant',
-        type: badgeVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        type: 'BadgeVariant',
+        typeLink: '#badge-variant',
         default: `'${badgeDefaults.variant}'`,
         description: 'Visual weight of the badge.',
       },
@@ -173,33 +159,21 @@ const badge: ComponentDocConfig = {
       },
       {
         name: 'size',
-        type: badgeSizes.map((size) => `'${size}'`).join(' | '),
+        type: 'BadgeSize',
+        typeLink: '#badge-size',
         default: `'${badgeDefaults.size}'`,
         description: 'Padding, text size and icon size of the badge.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${badgeDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
       { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },
       {
         name: 'ui',
         type: 'BadgeUi',
-        typeLink: '#ui',
-        description: 'HTML attributes for the root and each inner node. See UI.',
+        typeLink: '#badge-ui',
+        description: 'HTML attributes for the root and each inner node.',
       },
     ],
     emits: [],
-    ui: [
-      { node: 'root', tag: 'span' },
-      { node: 'leadingIcon', tag: 'svg' },
-      { node: 'label', tag: 'span' },
-      { node: 'trailingIcon', tag: 'svg' },
-    ],
     slots: [
       {
         name: 'default',
@@ -218,6 +192,41 @@ const badge: ComponentDocConfig = {
       },
     ],
     expose: [],
+    types: [
+      {
+        name: 'BadgeVariant',
+        type: badgeVariantNames.map((variant) => `'${variant}'`).join(' | '),
+        description: 'Visual weight of the badge.',
+      },
+      {
+        name: 'BadgeSize',
+        type: badgeSizes.map((size) => `'${size}'`).join(' | '),
+        description: 'Padding, text size and icon size of the badge.',
+      },
+      {
+        name: 'BadgeUi',
+        type: `{
+  root?: () => HTMLAttributes
+  leading?: () => HTMLAttributes
+  leadingIcon?: () => HTMLAttributes
+  label?: () => HTMLAttributes
+  trailing?: () => HTMLAttributes
+  trailingIcon?: () => HTMLAttributes
+}`,
+        typePre: true,
+        description:
+          'HTML attributes for each node. root, leading, label and trailing are span, leadingIcon and trailingIcon are svg.',
+        info: uiInfo,
+        kept: [
+          { node: 'root', attrs: '—' },
+          { node: 'leading', attrs: '—' },
+          { node: 'leadingIcon', attrs: '—' },
+          { node: 'label', attrs: '—' },
+          { node: 'trailing', attrs: '—' },
+          { node: 'trailingIcon', attrs: '—' },
+        ],
+      },
+    ],
   },
 }
 

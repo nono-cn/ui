@@ -116,7 +116,7 @@ const dialog: ComponentDocConfig = {
       description:
         'closeButton takes Button props for the button in the corner, shown while the dialog is dismissible. The close slot replaces it.',
       controls: [],
-      props: () => ({ ...header, closeButton: { variant: 'soft', radius: 'full', size: 'xs' } }),
+      props: () => ({ ...header, closeButton: { variant: 'soft', size: 'xs' } }),
     },
     {
       title: 'Not dismissible',

@@ -7,6 +7,7 @@ export type ChipPosition = (typeof chipPositions)[number]
 
 export interface ChipUi {
   root?: UiResolver
+  content?: UiResolver
   indicator?: UiResolver
 }
 

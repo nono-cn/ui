@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useShortcutHint } from '@/composables/useShortcut'
 import { useUi } from '@/composables/useUi'
+import { KbdRoot } from '@/components/Kbd/anatomy'
 import { kbdDefaults, kbdSizes, kbdVariantNames } from '@/components/Kbd/constants'
+import { kbdUiExclude } from '@/components/Kbd/exclude'
 import type { KbdProps, KbdSlots } from '@/components/Kbd/types'
 import { kbdVariants } from '@/components/Kbd/variants'
 
@@ -13,7 +15,6 @@ const props = withDefaults(defineProps<KbdProps>(), {
   variant: kbdDefaults.variant,
   color: kbdDefaults.color,
   size: kbdDefaults.size,
-  radius: kbdDefaults.radius,
 })
 
 defineSlots<KbdSlots>()
@@ -28,20 +29,18 @@ const rootProps = computed(() =>
           size: oneOf(props.size, kbdSizes, kbdDefaults.size),
           variant: oneOf(props.variant, kbdVariantNames, kbdDefaults.variant),
         }),
-        style: [
-          getColorVariables(props.color, 'kbd', kbdDefaults.color),
-          getRadiusVariables(props.radius, 'kbd', kbdDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'kbd', kbdDefaults.color),
       },
       attrs,
     ],
     ui: props.ui?.root?.(),
+    exclude: kbdUiExclude.root,
   }),
 )
 </script>
 
 <template>
-  <kbd data-ui="kbd-root" v-bind="rootProps">
+  <KbdRoot data-ui="kbd-root" v-bind="rootProps">
     <slot>{{ text }}</slot>
-  </kbd>
+  </KbdRoot>
 </template>

@@ -2,7 +2,7 @@
 import { Button as ButtonRoot } from '@ui-sdk/vue/button'
 import { computed, useAttrs } from 'vue'
 import { cn } from '@/composables/cn'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { buttonDefaults, buttonSizes, buttonVariantNames } from '@/components/Button/constants'
 import { buttonUiExclude } from '@/components/Button/exclude'
@@ -22,7 +22,6 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   variant: buttonDefaults.variant,
   color: buttonDefaults.color,
   size: undefined,
-  radius: buttonDefaults.radius,
   square: undefined,
   type: undefined,
   pendingAnnouncement: undefined,
@@ -93,10 +92,7 @@ const rootProps = computed(() => ({
           block: props.block,
           square: square.value,
         }),
-        style: [
-          getColorVariables(props.color, 'button', buttonDefaults.color),
-          getRadiusVariables(props.radius, 'button', buttonDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'button', buttonDefaults.color),
       },
       attrs,
     ],
