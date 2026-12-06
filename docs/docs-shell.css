@@ -344,6 +344,20 @@
   border: 1px solid var(--border);
   border-radius: 5px;
 }
+.docs-radius-options {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.docs-radius-options .docs-neutral-option {
+  flex-direction: column;
+  text-align: center;
+}
+.docs-radius-swatch {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  border-top: 2px solid var(--muted-foreground);
+  border-left: 2px solid var(--muted-foreground);
+}
 .docs-popover-heading {
   display: flex;
   justify-content: space-between;
