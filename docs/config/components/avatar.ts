@@ -11,7 +11,6 @@ import {
   avatarVariantNames,
   iconNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const sources = ['image', 'broken', 'none']
@@ -143,25 +142,6 @@ const avatar: ComponentDocConfig = {
         size: state.size!,
       }),
     },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: avatarDefaults.radius,
-        },
-      ],
-      props: (state) => ({
-        image: avatarImage,
-        'aria-label': 'Ada Lovelace',
-        text: 'AL',
-        radius: state.radius!,
-      }),
-    },
   ],
   accessibility: [
     {
@@ -177,6 +157,11 @@ const avatar: ComponentDocConfig = {
             'The avatar is announced as one image, named by aria-label. Pass role="none" for a decorative avatar.',
           ],
           ['alt=""', 'Image', 'The name is on the root.'],
+          [
+            'aria-hidden="true"',
+            'Image',
+            'Until the image loads, so the hidden img is not announced.',
+          ],
           ['aria-hidden="true"', 'Text and icon', 'The root label carries the meaning.'],
         ],
       },
@@ -227,13 +212,6 @@ const avatar: ComponentDocConfig = {
         description: 'Box, text and icon size of the avatar.',
       },
       {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${avatarDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
-      },
-      {
         name: 'delay',
         type: 'number',
         default: String(avatarDefaults.delay),
@@ -250,7 +228,7 @@ const avatar: ComponentDocConfig = {
     emits: [
       {
         name: 'loadingStatusChange',
-        type: '(status: AvatarLoadingStatus, details: ChangeDetails) => void',
+        type: '(status: AvatarLoadingStatus, details: AvatarLoadingStatusChangeDetails) => void',
         description: 'Runs when the image status changes: idle, loading, loaded or error.',
       },
     ],

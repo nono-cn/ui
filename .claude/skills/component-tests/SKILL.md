@@ -50,7 +50,7 @@ describe('<Component>', () => {
 })
 ```
 
-Leave out a `describe` with nothing of ours to test. Every component has `ui` and `attrs`: `view` renders it with the props it receives and whatever else makes all its nodes render.
+Leave out a `describe` with nothing of ours to test. Every component has `ui` and `attrs`: `view` renders it with the props it receives and whatever else makes all its nodes render. Both helpers check that each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `class`, `style` and `data-*`. List what cannot be overridden in `kept`, any attribute (`uiTests({ kept: { image: ['src', 'aria-hidden'] } })`, `attrsTests({ kept: ['role'] })`), matching `kept` in the docs, and pass `node` to `attrsTests` when the attrs go to a node other than the root. So a component test checks only the default value it sets (`role` is `img` by default), never that it can be overridden.
 
 - Put the selectors at the top: `const ROOT = '[data-ui="alert-root"]'`, `const CLOSE_BUTTON = '[data-ui="alert-close-button"]'`.
 - Name the expose handle `expose`, typed with the component's `*Expose`.

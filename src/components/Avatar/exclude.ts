@@ -5,7 +5,7 @@ import Icon from '@/components/Icon/Icon.vue'
 
 export const avatarUiExclude = {
   root: propsOf(AvatarRoot),
-  image: [...propsOf(AvatarImage), 'src'],
+  image: [...propsOf(AvatarImage), 'src', 'ariaHidden'],
   fallback: propsOf(AvatarFallback),
   text: [],
   icon: propsOf(Icon),

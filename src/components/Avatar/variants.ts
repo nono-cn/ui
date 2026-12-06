@@ -3,7 +3,7 @@ import { avatarDefaults } from '@/components/Avatar/constants'
 import type { AvatarSize, AvatarVariant } from '@/components/Avatar/types'
 
 export const avatarVariants = cva(
-  'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-(--avatar-radius) align-middle select-none',
+  'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full align-middle select-none',
   {
     variants: {
       size: {
@@ -22,7 +22,7 @@ export const avatarVariants = cva(
 export const avatarImageVariants = cva('size-full object-cover')
 
 export const avatarFallbackVariants = cva(
-  'flex size-full items-center justify-center rounded-(--avatar-radius) border font-medium uppercase',
+  'flex size-full items-center justify-center rounded-full border font-medium uppercase',
   {
     variants: {
       variant: {

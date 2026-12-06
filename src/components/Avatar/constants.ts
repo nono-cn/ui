@@ -6,7 +6,6 @@ export const avatarDefaults = {
   variant: 'soft',
   color: 'neutral',
   size: 'md',
-  radius: 'full',
   icon: 'user',
   delay: 0,
 } as const
