@@ -42,6 +42,7 @@ const rootProps = computed(() =>
         class: iconTileVariants({
           size: size.value,
           variant: oneOf(props.variant, iconTileVariantNames, iconTileDefaults.variant),
+          neutral: (props.color?.trim() || iconTileDefaults.color) === 'neutral',
         }),
         style: getColorVariables(props.color, 'icon-tile', iconTileDefaults.color),
       },

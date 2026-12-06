@@ -39,7 +39,7 @@ const iconTile: ComponentDocConfig = {
     {
       title: 'Color',
       description:
-        'Choose a palette token or use a hexadecimal color. Frame and elevated keep their neutral colors.',
+        'Choose a palette token or use a hexadecimal color. Elevated fills with it, except neutral, which stays muted. Frame keeps its neutral colors.',
       controls: [
         {
           key: 'color',
@@ -139,7 +139,7 @@ const iconTile: ComponentDocConfig = {
         type: 'string',
         default: `'${iconTileDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast. Frame and elevated ignore it.',
+          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast. Elevated fills with it, except neutral, which stays muted. Frame ignores it.',
       },
       {
         name: 'size',
