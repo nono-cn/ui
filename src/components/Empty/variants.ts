@@ -21,7 +21,7 @@ export const emptyVariants = cva(
 export const emptyHeaderVariants = cva('flex max-w-sm flex-col items-center gap-2 text-center')
 
 export const emptyMediaVariants = cva(
-  'mb-2 flex shrink-0 items-center justify-center overflow-hidden rounded-full border *:size-full',
+  'mb-2 flex shrink-0 items-center justify-center overflow-hidden rounded-full border *:flex *:size-full *:items-center *:justify-center',
   {
     variants: {
       variant: {
