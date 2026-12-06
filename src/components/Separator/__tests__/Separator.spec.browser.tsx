@@ -103,7 +103,12 @@ describe('Separator', () => {
 
   describe('props', () => {
     describe('ui', () => {
-      uiTests({ name: 'separator', nodes: ['root', 'label'], render: view })
+      uiTests({
+        name: 'separator',
+        nodes: ['root', 'label'],
+        render: view,
+        kept: { root: ['role'] },
+      })
     })
 
     describe('decorative', () => {
@@ -118,6 +123,6 @@ describe('Separator', () => {
   })
 
   describe('attrs', () => {
-    attrsTests({ name: 'separator', render: view })
+    attrsTests({ name: 'separator', render: view, kept: ['role'] })
   })
 })

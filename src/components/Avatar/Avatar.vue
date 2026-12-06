@@ -1,11 +1,17 @@
 <script setup lang="ts">
 import { AvatarFallback, Avatar as AvatarRoot, AvatarImage } from '@ui-sdk/vue/avatar'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { avatarDefaults, avatarSizes, avatarVariantNames } from '@/components/Avatar/constants'
 import { avatarUiExclude } from '@/components/Avatar/exclude'
-import type { AvatarProps, AvatarSlots } from '@/components/Avatar/types'
+import type {
+  AvatarEmits,
+  AvatarLoadingStatus,
+  AvatarLoadingStatusChangeDetails,
+  AvatarProps,
+  AvatarSlots,
+} from '@/components/Avatar/types'
 import {
   avatarFallbackVariants,
   avatarIconVariants,
@@ -20,25 +26,23 @@ const props = withDefaults(defineProps<AvatarProps>(), {
   variant: avatarDefaults.variant,
   color: avatarDefaults.color,
   size: avatarDefaults.size,
-  radius: avatarDefaults.radius,
   icon: avatarDefaults.icon,
   delay: avatarDefaults.delay,
-  onLoadingStatusChange: undefined,
 })
 
+const emit = defineEmits<AvatarEmits>()
 defineSlots<AvatarSlots>()
 const attrs = useAttrs()
 
 const initials = computed(() => props.text?.trim())
 
-const imageProps = computed(() => ({
-  ...useUi({
-    base: { class: avatarImageVariants(), alt: '' },
+const imageProps = computed(() =>
+  useUi({
+    base: { class: avatarImageVariants(), alt: '', src: props.image },
     ui: props.ui?.image?.(),
     exclude: avatarUiExclude.image,
   }),
-  src: props.image,
-}))
+)
 
 const fallbackProps = computed(() => ({
   ...useUi({
@@ -72,17 +76,15 @@ const rootProps = computed(() => ({
       {
         role: 'img',
         class: avatarVariants({ size: oneOf(props.size, avatarSizes, avatarDefaults.size) }),
-        style: [
-          getColorVariables(props.color, 'avatar', avatarDefaults.color),
-          getRadiusVariables(props.radius, 'avatar', avatarDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'avatar', avatarDefaults.color),
       },
       attrs,
     ],
     ui: props.ui?.root?.(),
     exclude: avatarUiExclude.root,
   }),
-  onLoadingStatusChange: props.onLoadingStatusChange,
+  onLoadingStatusChange: (status: AvatarLoadingStatus, details: AvatarLoadingStatusChangeDetails) =>
+    emit('loadingStatusChange', status, details),
 }))
 </script>
 

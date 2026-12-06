@@ -1,10 +1,6 @@
-import type {
-  AvatarLoadingStatus,
-  AvatarLoadingStatusChangeReason,
-  AvatarOptions,
-} from '@ui-sdk/vue/avatar'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { AvatarLoadingStatus, AvatarLoadingStatusChangeReason } from '@ui-sdk/vue/avatar'
 import type { avatarSizes, avatarVariantNames } from '@/components/Avatar/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -13,6 +9,8 @@ export type AvatarSize = (typeof avatarSizes)[number]
 export type AvatarVariant = (typeof avatarVariantNames)[number]
 
 export type { AvatarLoadingStatus, AvatarLoadingStatusChangeReason }
+
+export type AvatarLoadingStatusChangeDetails = ChangeDetails<AvatarLoadingStatusChangeReason>
 
 export interface AvatarUi {
   root?: UiResolver
@@ -29,10 +27,12 @@ export interface AvatarProps {
   variant?: AvatarVariant
   color?: string
   size?: AvatarSize
-  radius?: Radius
   delay?: number
-  onLoadingStatusChange?: AvatarOptions['onLoadingStatusChange']
   ui?: AvatarUi
+}
+
+export interface AvatarEmits {
+  loadingStatusChange: [status: AvatarLoadingStatus, details: AvatarLoadingStatusChangeDetails]
 }
 
 export interface AvatarSlots {

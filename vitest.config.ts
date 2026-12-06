@@ -38,6 +38,7 @@ function browserProject({
       browser: {
         enabled: true,
         headless: true,
+        screenshotFailures: false,
         commands: browserCommands,
         instances: [{ browser: 'chromium' }],
         viewport: { width: browserViewport.width, height: browserViewport.height },
