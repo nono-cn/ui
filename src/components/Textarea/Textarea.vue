@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Textarea as TextareaRoot } from '@ui-sdk/vue/textarea'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { useFormField } from '@/components/FormField/context'
 import {
@@ -21,7 +21,6 @@ const props = withDefaults(defineProps<TextareaProps>(), {
   variant: textareaDefaults.variant,
   color: textareaDefaults.color,
   size: undefined,
-  radius: textareaDefaults.radius,
   autoResize: false,
   highlight: false,
   disabled: undefined,
@@ -46,10 +45,7 @@ const rootProps = computed(() => ({
           autoResize: props.autoResize,
           highlight: props.highlight,
         }),
-        style: [
-          getColorVariables(props.color, 'textarea', textareaDefaults.color),
-          getRadiusVariables(props.radius, 'textarea', textareaDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'textarea', textareaDefaults.color),
       },
       attrs,
     ],

@@ -180,13 +180,6 @@ const password: ComponentDocConfig = {
         description:
           'Height, padding, text, icon and toggle size. Inside a FormField, it defaults to the field size.',
       },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${passwordDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
-      },
       { name: 'icon', type: 'IconName', description: 'Icon before the text.' },
       {
         name: 'highlight',

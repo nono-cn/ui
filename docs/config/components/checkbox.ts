@@ -1,12 +1,5 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import {
-  Checkbox,
-  checkboxDefaults,
-  checkboxSizes,
-  iconNames,
-  themeColors,
-  themeRadii,
-} from '@nono/ui'
+import { Checkbox, checkboxDefaults, checkboxSizes, iconNames, themeColors } from '@nono/ui'
 
 const name = { 'aria-label': 'Accept terms and conditions' }
 
@@ -67,20 +60,6 @@ const checkbox: ComponentDocConfig = {
         },
       ],
       props: (state) => ({ ...name, defaultValue: true, size: state.size! }),
-    },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: checkboxDefaults.radius,
-        },
-      ],
-      props: (state) => ({ ...name, defaultValue: true, radius: state.radius! }),
     },
     {
       title: 'Indeterminate',
@@ -190,13 +169,6 @@ const checkbox: ComponentDocConfig = {
         typeLink: '#checkbox-size',
         default: `'${checkboxDefaults.size}'`,
         description: 'Box size. Inside a FormField, it defaults to the field size.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${checkboxDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       {
         name: 'icon',

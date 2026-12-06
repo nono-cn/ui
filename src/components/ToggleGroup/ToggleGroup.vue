@@ -87,7 +87,6 @@ function itemProps(itemState: ToggleGroupItemState) {
     color: props.color,
     activeColor: props.activeColor,
     size: props.size,
-    radius: props.radius,
   }
 }
 

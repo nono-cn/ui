@@ -5,7 +5,7 @@ import type { CheckboxSize } from '@/components/Checkbox/types'
 export const checkboxVariants = cva(
   [
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden',
-    'rounded-(--checkbox-radius) border border-input bg-background shadow-xs',
+    'rounded-sm border border-input bg-background shadow-xs',
     'transition-[background-color,border-color,box-shadow] outline-none',
     'data-checked:border-(--checkbox-color) data-checked:bg-(--checkbox-color)',
     'data-indeterminate:border-(--checkbox-color) data-indeterminate:bg-(--checkbox-color)',

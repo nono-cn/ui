@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const popoverContentVariants = cva([
-  'z-50 m-0 flex w-72 max-w-(--available-width) flex-col gap-1.5 overflow-visible rounded-(--popover-radius)',
+  'z-50 m-0 flex w-72 max-w-(--available-width) flex-col gap-1.5 overflow-visible rounded-md',
   'border bg-popover p-4 text-sm text-popover-foreground shadow-md outline-none',
   'origin-(--transform-origin) transition-[opacity,scale] duration-150 motion-reduce:transition-opacity',
   'data-starting-style:scale-95 data-starting-style:opacity-0',

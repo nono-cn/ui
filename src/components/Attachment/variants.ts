@@ -82,7 +82,7 @@ export const attachmentMediaVariants = cva(
   {
     variants: {
       variant: {
-        card: 'rounded-[max(0px,calc(var(--radius-lg)-0.25rem))]',
+        card: 'rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))]',
         thumbnail: 'aspect-square w-full rounded-lg outline -outline-offset-1 outline-border',
       } satisfies Record<AttachmentVariant, string>,
       size: sizes,

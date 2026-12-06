@@ -1,7 +1,6 @@
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { ToggleController, TogglePressedChangeReason } from '@ui-sdk/core/toggle'
 import type { toggleSizes, toggleVariantNames } from '@/components/Toggle/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -32,7 +31,6 @@ export interface ToggleProps {
   color?: string
   activeColor?: string
   size?: ToggleSize
-  radius?: Radius
   icon?: IconName
   trailingIcon?: IconName
   square?: boolean

@@ -1,5 +1,4 @@
 import type { InputSize, InputVariant } from '@/components/Input/types'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -24,7 +23,6 @@ export interface PasswordProps {
   variant?: InputVariant
   color?: string
   size?: InputSize
-  radius?: Radius
   icon?: IconName
   highlight?: boolean
   disabled?: boolean

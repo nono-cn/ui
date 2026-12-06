@@ -6,7 +6,6 @@ import {
   hoverCardDefaults,
   hoverCardSides,
   Link,
-  themeRadii,
 } from '@nono/ui'
 
 const preview: ExampleSlotContent = {
@@ -105,20 +104,6 @@ const hoverCard: ComponentDocConfig = {
         delay: Number(state.delay),
         closeDelay: Number(state.closeDelay),
       }),
-    },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: hoverCardDefaults.radius,
-        },
-      ],
-      props: (state) => ({ radius: state.radius! }),
     },
     {
       title: 'Disabled',
@@ -226,13 +211,6 @@ const hoverCard: ComponentDocConfig = {
         type: 'boolean',
         default: `${hoverCardDefaults.arrow}`,
         description: 'Shows an arrow that points at the trigger.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${hoverCardDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       {
         name: 'ui',

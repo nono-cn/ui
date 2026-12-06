@@ -1,7 +1,6 @@
 import type { ChangeDetails, PortalProps, PositionProps } from '@ui-sdk/core'
 import type { HoverCardController, HoverCardOpenChangeReason } from '@ui-sdk/core/hover-card'
 import type { hoverCardAligns, hoverCardSides } from '@/components/HoverCard/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 
 export type HoverCardSide = (typeof hoverCardSides)[number]
@@ -40,7 +39,6 @@ export interface HoverCardProps {
   container?: PortalProps['container']
   keepMounted?: boolean
   arrow?: boolean
-  radius?: Radius
   ui?: HoverCardUi
 }
 

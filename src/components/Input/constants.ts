@@ -6,5 +6,4 @@ export const inputDefaults = {
   variant: 'outline',
   color: 'primary',
   size: 'md',
-  radius: 'md',
 } as const

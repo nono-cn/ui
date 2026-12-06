@@ -2,7 +2,7 @@
 import { InputClear, InputGroup, Input as InputRoot } from '@ui-sdk/vue/input'
 import type { InputGroupState } from '@ui-sdk/vue/input'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { useFormField } from '@/components/FormField/context'
 import { inputDefaults, inputSizes, inputVariantNames } from '@/components/Input/constants'
@@ -27,7 +27,6 @@ const props = withDefaults(defineProps<InputProps>(), {
   variant: inputDefaults.variant,
   color: inputDefaults.color,
   size: undefined,
-  radius: inputDefaults.radius,
   clearable: false,
   highlight: false,
   disabled: undefined,
@@ -92,10 +91,7 @@ const rootProps = computed(() =>
     base: [
       {
         class: inputRootVariants(),
-        style: [
-          getColorVariables(props.color, 'input', inputDefaults.color),
-          getRadiusVariables(props.radius, 'input', inputDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'input', inputDefaults.color),
       },
       { class: attrs.class, style: attrs.style },
     ],

@@ -8,5 +8,4 @@ export const toggleDefaults = {
   color: 'neutral',
   activeColor: 'neutral',
   size: 'md',
-  radius: 'md',
 } as const

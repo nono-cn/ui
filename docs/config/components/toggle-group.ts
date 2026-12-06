@@ -9,7 +9,6 @@ import {
   toggleSizes,
   toggleVariantNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -145,7 +144,7 @@ const toggleGroup: ComponentDocConfig = {
     {
       title: 'Appearance',
       description:
-        'Set the variants, colors, size and radius of every toggle at once. variant and color apply while unpressed, activeVariant and activeColor while pressed.',
+        'Set the variants, colors and size of every toggle at once. variant and color apply while unpressed, activeVariant and activeColor while pressed.',
       controls: [
         {
           key: 'variant',
@@ -182,13 +181,6 @@ const toggleGroup: ComponentDocConfig = {
           options: toggleSizes,
           default: toggleDefaults.size,
         },
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: toggleDefaults.radius,
-        },
       ],
       props: (state) => ({
         items: periods,
@@ -198,7 +190,6 @@ const toggleGroup: ComponentDocConfig = {
         color: state.color!,
         activeColor: state.activeColor!,
         size: state.size!,
-        radius: state.radius!,
         'aria-label': 'Period',
       }),
     },
@@ -338,12 +329,6 @@ const toggleGroup: ComponentDocConfig = {
         typeLink: '#toggle-size',
         default: `'${toggleDefaults.size}'`,
         description: 'Size of every toggle.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${toggleDefaults.radius}'`,
-        description: 'Radius of every toggle. See Toggle.',
       },
       {
         name: 'ui',

@@ -7,7 +7,6 @@ import type {
   PopoverOpenChangeReason,
 } from '@ui-sdk/core/popover'
 import type { popoverAligns, popoverSides } from '@/components/Popover/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 
 export type PopoverSide = (typeof popoverSides)[number]
@@ -69,7 +68,6 @@ export interface PopoverProps {
   finalFocus?: PopoverFinalFocus
   keepMounted?: boolean
   arrow?: boolean
-  radius?: Radius
   ui?: PopoverUi
 }
 

@@ -6,7 +6,6 @@ import {
   toggleVariantNames,
   iconNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
@@ -102,20 +101,6 @@ const toggle: ComponentDocConfig = {
         },
       ],
       props: (state) => ({ label: 'Favorite', icon: 'heart', size: state.size! }),
-    },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: toggleDefaults.radius,
-        },
-      ],
-      props: (state) => ({ label: 'Favorite', defaultValue: true, radius: state.radius! }),
     },
     {
       title: 'Icons',
@@ -259,13 +244,6 @@ const toggle: ComponentDocConfig = {
         typeLink: '#toggle-size',
         default: `'${toggleDefaults.size}'`,
         description: 'Height, padding and text size.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${toggleDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
       { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },

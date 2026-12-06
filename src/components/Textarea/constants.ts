@@ -6,6 +6,5 @@ export const textareaDefaults = {
   variant: 'outline',
   color: 'primary',
   size: 'md',
-  radius: 'md',
   rows: 3,
 } as const

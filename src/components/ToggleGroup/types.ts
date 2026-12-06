@@ -2,7 +2,6 @@ import type { ChangeDetails } from '@ui-sdk/core'
 import type { ToggleGroupController, ToggleGroupValueChangeReason } from '@ui-sdk/core/toggle'
 import type { toggleGroupOrientations } from '@/components/ToggleGroup/constants'
 import type { ToggleProps, ToggleSize, ToggleVariant } from '@/components/Toggle/types'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 
 export type ToggleGroupOrientation = (typeof toggleGroupOrientations)[number]
@@ -43,7 +42,6 @@ export interface ToggleGroupProps {
   color?: string
   activeColor?: string
   size?: ToggleSize
-  radius?: Radius
   ui?: ToggleGroupUi
 }
 

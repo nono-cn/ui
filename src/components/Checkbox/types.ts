@@ -5,7 +5,6 @@ import type {
   CheckedState,
 } from '@ui-sdk/core/checkbox'
 import type { checkboxSizes } from '@/components/Checkbox/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -29,7 +28,6 @@ export interface CheckboxProps {
   defaultValue?: CheckedState
   color?: string
   size?: CheckboxSize
-  radius?: Radius
   icon?: IconName
   indeterminateIcon?: IconName
   disabled?: boolean

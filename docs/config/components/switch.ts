@@ -1,5 +1,5 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import { Switch, switchDefaults, switchSizes, iconNames, themeColors, themeRadii } from '@nono/ui'
+import { Switch, switchDefaults, switchSizes, iconNames, themeColors } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 const name = { 'aria-label': 'Email notifications' }
@@ -65,21 +65,6 @@ const switchDocs: ComponentDocConfig = {
         },
       ],
       props: (state) => ({ ...name, defaultValue: true, size: state.size! }),
-    },
-    {
-      title: 'Radius',
-      description:
-        'Use a theme radius, none, full, or any CSS length. The thumb follows the track.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: switchDefaults.radius,
-        },
-      ],
-      props: (state) => ({ ...name, defaultValue: true, radius: state.radius! }),
     },
     {
       title: 'Icons',
@@ -184,13 +169,6 @@ const switchDocs: ComponentDocConfig = {
         typeLink: '#switch-size',
         default: `'${switchDefaults.size}'`,
         description: 'Track and thumb size. Inside a FormField, it defaults to the field size.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${switchDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       { name: 'checkedIcon', type: 'IconName', description: 'Icon in the thumb while on.' },
       { name: 'uncheckedIcon', type: 'IconName', description: 'Icon in the thumb while off.' },
