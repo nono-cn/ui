@@ -1,5 +1,5 @@
 import { describe } from 'vitest'
-import { Button, Empty, emptySizes, emptyVariantNames } from '@nono/ui'
+import { Avatar, Button, Empty, emptySizes, emptyVariantNames } from '@nono/ui'
 import { attrsTests, uiTests } from '@test/shared/ui'
 import { Part } from '@test/showcase/Part'
 import { showcase } from '@test/showcase/showcase'
@@ -69,6 +69,9 @@ describe('Empty', () => {
       Slots: () => [
         <Part name="#media" caption>
           <Empty style={box}>{{ media: customMedia }}</Empty>
+        </Part>,
+        <Part name="#media Avatar" caption>
+          <Empty style={box}>{{ media: () => <Avatar text="AL" /> }}</Empty>
         </Part>,
         <Part name="#media + icon" caption>
           <Empty icon="heart" style={box}>
