@@ -4,7 +4,7 @@ import type { ToggleSize, ToggleVariant } from '@/components/Toggle/types'
 
 export const toggleVariants = cva(
   [
-    'inline-flex shrink-0 cursor-pointer gap-2 items-center justify-center rounded-(--toggle-radius) border border-transparent bg-transparent font-medium whitespace-nowrap select-none',
+    'inline-flex shrink-0 cursor-pointer gap-2 items-center justify-center rounded-md border border-transparent bg-transparent font-medium whitespace-nowrap select-none',
     '[--toggle-color:var(--toggle-inactive-color)] [--toggle-color-foreground:var(--toggle-inactive-color-foreground)]',
     'data-pressed:[--toggle-color:var(--toggle-active-color)] data-pressed:[--toggle-color-foreground:var(--toggle-active-color-foreground)]',
     'transition-[color,background-color,border-color,box-shadow,opacity] outline-none',

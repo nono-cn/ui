@@ -6,7 +6,6 @@ import {
   inputVariantNames,
   iconNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
@@ -81,20 +80,6 @@ const input: ComponentDocConfig = {
         },
       ],
       props: (state) => ({ placeholder, icon: 'search', size: state.size! }),
-    },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: inputDefaults.radius,
-        },
-      ],
-      props: (state) => ({ placeholder, radius: state.radius! }),
     },
     {
       title: 'Icons',
@@ -225,13 +210,6 @@ const input: ComponentDocConfig = {
         default: `'${inputDefaults.size}'`,
         description:
           'Height, padding, text and icon size. Inside a FormField, it defaults to the field size.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${inputDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       { name: 'icon', type: 'IconName', description: 'Icon before the text.' },
       { name: 'trailingIcon', type: 'IconName', description: 'Icon after the text.' },

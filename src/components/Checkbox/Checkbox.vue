@@ -2,7 +2,7 @@
 import { createCheckboxController, type CheckedState } from '@ui-sdk/core/checkbox'
 import { Checkbox as CheckboxRoot, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { useFormField } from '@/components/FormField/context'
 import { checkboxDefaults, checkboxSizes } from '@/components/Checkbox/constants'
@@ -29,7 +29,6 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   defaultValue: undefined,
   color: checkboxDefaults.color,
   size: undefined,
-  radius: checkboxDefaults.radius,
   icon: checkboxDefaults.icon,
   indeterminateIcon: checkboxDefaults.indeterminateIcon,
   disabled: undefined,
@@ -53,10 +52,7 @@ const rootProps = computed(() => ({
     base: [
       {
         class: checkboxVariants({ size: size.value }),
-        style: [
-          getColorVariables(props.color, 'checkbox', checkboxDefaults.color),
-          getRadiusVariables(props.radius, 'checkbox', checkboxDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'checkbox', checkboxDefaults.color),
       },
       attrs,
     ],

@@ -1,7 +1,6 @@
 import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import {
   Button,
-  themeRadii,
   Tooltip,
   tooltipAligns,
   tooltipDefaults,
@@ -122,20 +121,6 @@ const tooltip: ComponentDocConfig = {
         'Let a press open and close it, so touch screens can show it too. For info buttons whose only job is the tip.',
       controls: [],
       props: () => ({ text: hint, toggleable: true }),
-    },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: tooltipDefaults.radius,
-        },
-      ],
-      props: (state) => ({ text: hint, radius: state.radius! }),
     },
     {
       title: 'Disabled',
@@ -273,13 +258,6 @@ const tooltip: ComponentDocConfig = {
         type: 'boolean',
         default: `${tooltipDefaults.arrow}`,
         description: 'Shows an arrow that points at the trigger.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${tooltipDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       {
         name: 'ui',

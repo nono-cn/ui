@@ -10,7 +10,7 @@ import {
 import { computed } from 'vue'
 import Kbd from '@/components/Kbd/Kbd.vue'
 import AsChild from '@/components/AsChild/AsChild'
-import { getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
   tooltipAligns,
@@ -40,7 +40,6 @@ const props = withDefaults(defineProps<TooltipProps>(), {
   side: tooltipDefaults.side,
   align: tooltipDefaults.align,
   arrow: tooltipDefaults.arrow,
-  radius: tooltipDefaults.radius,
   anchor: undefined,
   container: undefined,
 })
@@ -87,7 +86,6 @@ function contentProps(attrs: Record<string, unknown>, state: TooltipContentState
     base: [
       {
         class: tooltipContentVariants(),
-        style: getRadiusVariables(props.radius, 'tooltip', tooltipDefaults.radius),
       },
       attrs,
     ],

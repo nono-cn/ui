@@ -4,7 +4,7 @@ import type { SwitchSize } from '@/components/Switch/types'
 
 export const switchVariants = cva(
   [
-    'inline-flex shrink-0 cursor-pointer items-center rounded-(--switch-radius) bg-input p-0.5',
+    'inline-flex shrink-0 cursor-pointer items-center rounded-full bg-input p-0.5',
     'transition-[background-color,box-shadow] outline-none',
     'data-checked:bg-(--switch-color)',
     'focus-visible:ring-[3px] focus-visible:ring-(--switch-color)/30',
@@ -28,7 +28,7 @@ export const switchVariants = cva(
 
 export const switchThumbVariants = cva(
   [
-    'pointer-events-none flex items-center justify-center rounded-(--switch-radius) bg-background shadow-sm',
+    'pointer-events-none flex items-center justify-center rounded-full bg-background shadow-sm',
     'text-muted-foreground transition-[translate,color] data-checked:text-(--switch-color)',
   ],
   {

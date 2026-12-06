@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 export const hoverCardTriggerVariants = cva('inline-flex max-w-full')
 
 export const hoverCardContentVariants = cva([
-  'z-50 m-0 max-w-(--available-width) overflow-visible rounded-(--hover-card-radius) border bg-popover p-4',
+  'z-50 m-0 max-w-(--available-width) overflow-visible rounded-md border bg-popover p-4',
   'text-sm text-popover-foreground shadow-md outline-none',
   'origin-(--transform-origin) transition-[opacity,scale] duration-150',
   'data-starting-style:scale-95 data-starting-style:opacity-0',

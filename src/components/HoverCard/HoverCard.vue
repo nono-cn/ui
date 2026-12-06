@@ -7,7 +7,7 @@ import {
   HoverCardTrigger,
 } from '@ui-sdk/vue/hover-card'
 import { computed } from 'vue'
-import { getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
   hoverCardAligns,
@@ -40,7 +40,6 @@ const props = withDefaults(defineProps<HoverCardProps>(), {
   align: hoverCardDefaults.align,
   keepMounted: false,
   arrow: hoverCardDefaults.arrow,
-  radius: hoverCardDefaults.radius,
   anchor: undefined,
   container: undefined,
 })
@@ -88,7 +87,6 @@ function contentProps(attrs: Record<string, unknown>, state: HoverCardContentSta
     base: [
       {
         class: hoverCardContentVariants(),
-        style: getRadiusVariables(props.radius, 'hover-card', hoverCardDefaults.radius),
       },
       attrs,
     ],

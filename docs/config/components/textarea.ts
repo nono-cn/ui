@@ -5,7 +5,6 @@ import {
   textareaSizes,
   textareaVariantNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -84,20 +83,6 @@ const textarea: ComponentDocConfig = {
         },
       ],
       props: (state) => ({ placeholder, size: state.size! }),
-    },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: textareaDefaults.radius,
-        },
-      ],
-      props: (state) => ({ placeholder, radius: state.radius! }),
     },
     {
       title: 'Auto resize',
@@ -187,13 +172,6 @@ const textarea: ComponentDocConfig = {
         default: `'${textareaDefaults.size}'`,
         description:
           'Padding, text size and minimum height. Inside a FormField, it defaults to the field size.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${textareaDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       {
         name: 'autoResize',

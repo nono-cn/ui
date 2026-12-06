@@ -10,7 +10,7 @@ import {
 } from '@ui-sdk/vue/popover'
 import { computed } from 'vue'
 import AsChild from '@/components/AsChild/AsChild'
-import { getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { oneOf } from '@/composables/useTheme'
 import { useShortcutHint } from '@/composables/useShortcut'
 import { useUi } from '@/composables/useUi'
 import { popoverAligns, popoverDefaults, popoverSides } from '@/components/Popover/constants'
@@ -46,7 +46,6 @@ const props = withDefaults(defineProps<PopoverProps>(), {
   container: undefined,
   keepMounted: false,
   arrow: popoverDefaults.arrow,
-  radius: popoverDefaults.radius,
 })
 
 const emit = defineEmits<PopoverEmits>()
@@ -102,7 +101,6 @@ function contentProps(attrs: Record<string, unknown>, state: PopoverContentState
     base: [
       {
         class: popoverContentVariants(),
-        style: getRadiusVariables(props.radius, 'popover', popoverDefaults.radius),
       },
       attrs,
     ],

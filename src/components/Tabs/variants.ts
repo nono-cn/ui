@@ -15,7 +15,7 @@ export const tabsVariants = cva('flex', {
 export const tabsListVariants = cva('relative flex shrink-0', {
   variants: {
     variant: {
-      pill: 'rounded-[min(calc(var(--tabs-radius)*9999),calc(var(--tabs-radius)+var(--spacing)))] bg-muted p-1',
+      pill: 'rounded-[min(calc(--theme(--radius-md)*9999),calc(--theme(--radius-md)+var(--spacing)))] bg-muted p-1',
       link: 'border-border',
     } satisfies Record<TabsVariant, string>,
     orientation: {
@@ -41,7 +41,7 @@ export const tabsIndicatorVariants = cva(
   {
     variants: {
       variant: {
-        pill: 'top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-(--tabs-radius) shadow-xs',
+        pill: 'top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-md shadow-xs',
         link: '',
       } satisfies Record<TabsVariant, string>,
       orientation: {
@@ -70,7 +70,7 @@ export const tabsIndicatorVariants = cva(
 
 export const tabsTabVariants = cva(
   [
-    'relative z-1 inline-flex min-w-0 shrink-0 cursor-pointer items-center rounded-(--tabs-radius) font-medium whitespace-nowrap text-muted-foreground select-none',
+    'relative z-1 inline-flex min-w-0 shrink-0 cursor-pointer items-center rounded-md font-medium whitespace-nowrap text-muted-foreground select-none',
     'transition-[color,box-shadow,opacity] outline-none',
     'interactive:not-data-selected:hover:text-foreground',
     'focus-visible:ring-[3px] focus-visible:ring-(--tabs-color)/30',
@@ -138,7 +138,7 @@ export const tabsTrailingVariants = cva('inline-flex shrink-0 items-center justi
 export const tabsIconVariants = cva('size-full')
 
 export const tabsPanelVariants = cva(
-  'rounded-(--tabs-radius) outline-none focus-visible:ring-[3px] focus-visible:ring-(--tabs-color)/30',
+  'rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-(--tabs-color)/30',
   {
     variants: {
       orientation: {

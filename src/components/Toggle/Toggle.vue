@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { createToggleController, Toggle as ToggleRoot } from '@ui-sdk/vue/toggle'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { toggleDefaults, toggleSizes, toggleVariantNames } from '@/components/Toggle/constants'
 import { toggleUiExclude } from '@/components/Toggle/exclude'
@@ -29,7 +29,6 @@ const props = withDefaults(defineProps<ToggleProps>(), {
   color: toggleDefaults.color,
   activeColor: toggleDefaults.activeColor,
   size: toggleDefaults.size,
-  radius: toggleDefaults.radius,
   square: undefined,
   disabled: undefined,
   focusableWhenDisabled: undefined,
@@ -92,7 +91,6 @@ const rootProps = computed(() => ({
         style: [
           getColorVariables(props.color, 'toggle-inactive', toggleDefaults.color),
           getColorVariables(props.activeColor, 'toggle-active', toggleDefaults.activeColor),
-          getRadiusVariables(props.radius, 'toggle', toggleDefaults.radius),
         ],
       },
       attrs,

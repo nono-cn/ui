@@ -6,7 +6,6 @@ import type {
   tabsSizes,
   tabsVariantNames,
 } from '@/components/Tabs/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -61,7 +60,6 @@ export interface TabsProps {
   variant?: TabsVariant
   color?: string
   size?: TabsSize
-  radius?: Radius
   ui?: TabsUi
 }
 

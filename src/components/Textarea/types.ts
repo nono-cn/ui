@@ -1,6 +1,5 @@
 import type { TextareaSubmitDetails } from '@ui-sdk/vue/textarea'
 import type { textareaSizes, textareaVariantNames } from '@/components/Textarea/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 
 export type TextareaSize = (typeof textareaSizes)[number]
@@ -17,7 +16,6 @@ export interface TextareaProps {
   variant?: TextareaVariant
   color?: string
   size?: TextareaSize
-  radius?: Radius
   autoResize?: boolean
   highlight?: boolean
   disabled?: boolean

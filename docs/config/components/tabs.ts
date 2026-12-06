@@ -9,7 +9,6 @@ import {
   tabsSizes,
   tabsVariantNames,
   themeColors,
-  themeRadii,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -103,9 +102,8 @@ const tabs: ComponentDocConfig = {
       }),
     },
     {
-      title: 'Size and radius',
-      description:
-        'size sets the height, text and icons of every tab; radius rounds the track, marker and focus ring.',
+      title: 'Size',
+      description: 'size sets the height, text and icons of every tab.',
       controls: [
         {
           key: 'size',
@@ -114,18 +112,10 @@ const tabs: ComponentDocConfig = {
           options: tabsSizes,
           default: tabsDefaults.size,
         },
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: tabsDefaults.radius,
-        },
       ],
       props: (state) => ({
         items: folders,
         size: state.size!,
-        radius: state.radius!,
         class: width,
         ui: { list: listLabel('Mail') },
       }),
@@ -330,13 +320,6 @@ const tabs: ComponentDocConfig = {
         typeLink: '#tabs-size',
         default: `'${tabsDefaults.size}'`,
         description: 'Height, text and icon size of every tab.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${tabsDefaults.radius}'`,
-        description:
-          'Radius of the tabs, the marker and the focus ring. A theme radius, a number of pixels or a CSS length.',
       },
       {
         name: 'ui',

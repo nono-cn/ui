@@ -19,7 +19,7 @@ export const iconTileVariants = cva(
         soft: 'border-transparent bg-(--icon-tile-color)/10 text-(--icon-tile-color)',
         subtle: 'border-(--icon-tile-color)/20 bg-(--icon-tile-color)/10 text-(--icon-tile-color)',
         frame:
-          'border-border bg-muted/50 p-(--icon-tile-inset) after:absolute after:inset-(--icon-tile-inset) after:-z-10 after:rounded-[calc(var(--radius-md)-var(--icon-tile-inset))] after:border after:border-border after:bg-card after:shadow-xs',
+          'border-border bg-muted/50 p-(--icon-tile-inset) after:absolute after:inset-(--icon-tile-inset) after:-z-10 after:rounded-[calc(--theme(--radius-md)-var(--icon-tile-inset))] after:border after:border-border after:bg-card after:shadow-xs',
         elevated: 'border-2 border-background shadow-[0_1px_3px_0_rgb(0_0_0/0.14)] dark:border',
       } satisfies Record<IconTileVariant, string>,
       neutral: {

@@ -5,7 +5,7 @@ import {
   PasswordInputToggle,
 } from '@ui-sdk/vue/password-input'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { useFormField } from '@/components/FormField/context'
 import { inputSizes, inputVariantNames } from '@/components/Input/constants'
@@ -39,7 +39,6 @@ const props = withDefaults(defineProps<PasswordProps>(), {
   variant: passwordDefaults.variant,
   color: passwordDefaults.color,
   size: undefined,
-  radius: passwordDefaults.radius,
   highlight: false,
   disabled: undefined,
   readOnly: undefined,
@@ -62,10 +61,7 @@ const rootProps = computed(() => ({
     base: [
       {
         class: inputRootVariants(),
-        style: [
-          getColorVariables(props.color, 'input', passwordDefaults.color),
-          getRadiusVariables(props.radius, 'input', passwordDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'input', passwordDefaults.color),
       },
       { class: attrs.class, style: attrs.style },
     ],

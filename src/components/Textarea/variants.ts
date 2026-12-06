@@ -4,7 +4,7 @@ import type { TextareaSize, TextareaVariant } from '@/components/Textarea/types'
 
 export const textareaVariants = cva(
   [
-    'flex w-full min-w-0 rounded-(--textarea-radius) border bg-transparent text-foreground',
+    'flex w-full min-w-0 rounded-md border bg-transparent text-foreground',
     'placeholder:text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none',
     'focus-visible:border-(--textarea-color) focus-visible:ring-[3px] focus-visible:ring-(--textarea-color)/30',
     'aria-invalid:border-error aria-invalid:focus-visible:ring-error/30',

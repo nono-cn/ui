@@ -1,5 +1,4 @@
 import type { inputSizes, inputVariantNames } from '@/components/Input/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -22,7 +21,6 @@ export interface InputProps {
   variant?: InputVariant
   color?: string
   size?: InputSize
-  radius?: Radius
   icon?: IconName
   trailingIcon?: IconName
   clearable?: boolean

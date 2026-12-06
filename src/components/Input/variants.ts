@@ -8,7 +8,7 @@ export const inputRootVariants = cva(
 
 export const inputVariants = cva(
   [
-    'w-full min-w-0 rounded-(--input-radius) border bg-transparent text-foreground',
+    'w-full min-w-0 rounded-md border bg-transparent text-foreground',
     'placeholder:text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none',
     'focus-visible:border-(--input-color) focus-visible:ring-[3px] focus-visible:ring-(--input-color)/30',
     'aria-invalid:border-error aria-invalid:focus-visible:ring-error/30',

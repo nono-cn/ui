@@ -1,13 +1,5 @@
 import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
-import {
-  Button,
-  Input,
-  Popover,
-  popoverAligns,
-  popoverDefaults,
-  popoverSides,
-  themeRadii,
-} from '@nono/ui'
+import { Button, Input, Popover, popoverAligns, popoverDefaults, popoverSides } from '@nono/ui'
 
 const button: ExampleSlotContent = {
   name: 'Button',
@@ -148,20 +140,6 @@ const popover: ComponentDocConfig = {
         'Open and close it from the keyboard, formatted for the platform: mod+i is ⌘I on Apple and Ctrl+I elsewhere. The trigger advertises it with aria-keyshortcuts.',
       controls: [],
       props: () => ({ ...header, shortcut: 'mod+i' }),
-    },
-    {
-      title: 'Radius',
-      description: 'Use a theme radius, none, full, or any CSS length.',
-      controls: [
-        {
-          key: 'radius',
-          label: 'Radius',
-          type: 'select',
-          options: themeRadii,
-          default: popoverDefaults.radius,
-        },
-      ],
-      props: (state) => ({ ...header, radius: state.radius! }),
     },
     {
       title: 'Disabled',
@@ -324,13 +302,6 @@ const popover: ComponentDocConfig = {
         type: 'boolean',
         default: `${popoverDefaults.arrow}`,
         description: 'Shows an arrow that points at the trigger.',
-      },
-      {
-        name: 'radius',
-        type: 'string | number',
-        default: `'${popoverDefaults.radius}'`,
-        description:
-          'Theme radius such as sm or lg, none, full, a number in pixels, or a CSS length.',
       },
       {
         name: 'ui',

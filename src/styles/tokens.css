@@ -23,13 +23,12 @@
   --neutral-800: var(--color-neutral-800, oklch(0.269 0 0));
   --neutral-900: var(--color-neutral-900, oklch(0.205 0 0));
   --neutral-950: var(--color-neutral-950, oklch(0.145 0 0));
+  --radius: 0.5rem;
 }
 
 /* Redeclared on every [data-color-scheme] so a nested scheme resolves light-dark() with its own. */
 :root,
 [data-color-scheme] {
-  --radius: 0.5rem;
-
   --background: light-dark(var(--neutral-50), var(--neutral-950));
   --foreground: light-dark(var(--neutral-950), var(--neutral-50));
   --card: light-dark(var(--neutral-50), var(--neutral-900));

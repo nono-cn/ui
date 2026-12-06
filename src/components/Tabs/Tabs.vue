@@ -9,7 +9,7 @@ import {
   TabsTab,
 } from '@ui-sdk/vue/tabs'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
   tabsActivations,
@@ -55,7 +55,6 @@ const props = withDefaults(defineProps<TabsProps>(), {
   variant: tabsDefaults.variant,
   color: tabsDefaults.color,
   size: tabsDefaults.size,
-  radius: tabsDefaults.radius,
 })
 
 const emit = defineEmits<TabsEmits>()
@@ -74,10 +73,7 @@ const rootProps = computed(() => ({
     base: [
       {
         class: tabsVariants({ orientation: orientation.value }),
-        style: [
-          getColorVariables(props.color, 'tabs', tabsDefaults.color),
-          getRadiusVariables(props.radius, 'tabs', tabsDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'tabs', tabsDefaults.color),
       },
       attrs,
     ],

@@ -12,7 +12,6 @@ export const tabsDefaults = {
   variant: 'pill',
   color: 'primary',
   size: 'md',
-  radius: 'md',
   content: true,
   keepMounted: false,
 } as const

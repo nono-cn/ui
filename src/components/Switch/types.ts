@@ -1,7 +1,6 @@
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { SwitchCheckedChangeReason, SwitchController } from '@ui-sdk/core/switch'
 import type { switchSizes } from '@/components/Switch/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
@@ -25,7 +24,6 @@ export interface SwitchProps {
   defaultValue?: boolean
   color?: string
   size?: SwitchSize
-  radius?: Radius
   checkedIcon?: IconName
   uncheckedIcon?: IconName
   loading?: boolean

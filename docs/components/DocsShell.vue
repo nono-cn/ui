@@ -10,7 +10,7 @@ import DocsDrawer from '@docs/components/DocsDrawer.vue'
 import DocsIcon from '@docs/components/DocsIcon.vue'
 import DocsToc, { type DocsTocItem } from '@docs/components/DocsToc.vue'
 import { useActiveSection } from '@docs/components/useActiveSection'
-import { dark, neutral, neutralColors } from '@docs/components/useDocsTheme'
+import { dark, neutral, neutralColors, radii, radius } from '@docs/components/useDocsTheme'
 
 const version = import.meta.env.NONO_UI_VERSION
 const route = useRoute()
@@ -138,6 +138,25 @@ watch(pageTitle, (value) => (document.title = value), { immediate: true })
                     }"
                   />
                   <span>{{ option.label }}</span>
+                </button>
+              </div>
+            </fieldset>
+            <fieldset class="docs-neutral-picker">
+              <legend>Radius</legend>
+              <div class="docs-neutral-options docs-radius-options">
+                <button
+                  v-for="value in radii"
+                  :key="value"
+                  type="button"
+                  class="docs-neutral-option"
+                  :aria-pressed="radius === value"
+                  @click="radius = value"
+                >
+                  <span
+                    class="docs-radius-swatch"
+                    :style="{ borderTopLeftRadius: `${value}rem` }"
+                  />
+                  <span>{{ value }}</span>
                 </button>
               </div>
             </fieldset>

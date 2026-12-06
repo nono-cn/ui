@@ -1,7 +1,6 @@
 import type { ChangeDetails, PortalProps, PositionProps } from '@ui-sdk/core'
 import type { TooltipController, TooltipOpenChangeReason } from '@ui-sdk/core/tooltip'
 import type { tooltipAligns, tooltipSides, tooltipTypes } from '@/components/Tooltip/constants'
-import type { Radius } from '@/composables/useTheme'
 import type { UiResolver } from '@/composables/useUi'
 
 export type TooltipSide = (typeof tooltipSides)[number]
@@ -50,7 +49,6 @@ export interface TooltipProps {
   anchor?: PositionProps['anchor']
   container?: PortalProps['container']
   arrow?: boolean
-  radius?: Radius
   ui?: TooltipUi
 }
 

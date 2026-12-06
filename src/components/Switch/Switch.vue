@@ -2,7 +2,7 @@
 import { createSwitchController } from '@ui-sdk/core/switch'
 import { Switch as SwitchRoot, SwitchThumb } from '@ui-sdk/vue/switch'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, getRadiusVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { useFormField } from '@/components/FormField/context'
 import { switchDefaults, switchSizes } from '@/components/Switch/constants'
@@ -29,7 +29,6 @@ const props = withDefaults(defineProps<SwitchProps>(), {
   defaultValue: undefined,
   color: switchDefaults.color,
   size: undefined,
-  radius: switchDefaults.radius,
   loading: false,
   loadingIcon: 'spinner',
   disabled: undefined,
@@ -61,10 +60,7 @@ const rootProps = computed(() => ({
     base: [
       {
         class: switchVariants({ size: size.value }),
-        style: [
-          getColorVariables(props.color, 'switch', switchDefaults.color),
-          getRadiusVariables(props.radius, 'switch', switchDefaults.radius),
-        ],
+        style: getColorVariables(props.color, 'switch', switchDefaults.color),
       },
       attrs,
     ],
