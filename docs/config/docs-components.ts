@@ -31,6 +31,7 @@ import progress from '@docs/config/components/progress'
 import progressCircular from '@docs/config/components/progress-circular'
 import rating from '@docs/config/components/rating'
 import separator from '@docs/config/components/separator'
+import status from '@docs/config/components/status'
 import switchDocs from '@docs/config/components/switch'
 import tabs from '@docs/config/components/tabs'
 import textarea from '@docs/config/components/textarea'
@@ -73,6 +74,7 @@ export const docsComponents: ComponentDocConfig[] = [
   progressCircular,
   rating,
   separator,
+  status,
   switchDocs,
   tabs,
   textarea,
