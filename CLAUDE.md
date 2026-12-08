@@ -19,4 +19,4 @@ Vue component library on top of ui-sdk, with Tailwind v4 styles: `src/components
 
 - `npm run dev`: docs with live reload.
 - `npm run check`: lint, format check, typecheck, tests and build. Run it before committing.
-- Browser tests run in Docker Chromium (`npm run browser:up`).
+- Browser tests run in Playwright's Chromium: install it once with `npx playwright install chromium`.
