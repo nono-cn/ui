@@ -73,7 +73,7 @@ export const fonts = {
   Inter: 'Inter, ui-sans-serif, system-ui, sans-serif',
   System: 'system-ui, sans-serif',
   Serif: 'ui-serif, Georgia, serif',
-  Mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+  Mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 } as const
 
 export type DocsFont = keyof typeof fonts
@@ -93,7 +93,7 @@ export interface DocsTypography {
 }
 
 export const defaultTypography: DocsTypography = {
-  body: 'Inter',
+  body: 'Mono',
   heading: 'Inherit',
   code: 'Inherit',
   size: 16,
