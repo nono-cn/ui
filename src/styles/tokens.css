@@ -25,7 +25,7 @@
   --neutral-950: var(--color-neutral-950, oklch(0.145 0 0));
   --radius: 0.5rem;
 
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-body: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-heading: var(--font-body);
   --font-code: var(--font-body);
   /* Unitless px: html takes it as a percentage of 16, so the reader's browser font size still scales the UI. */
