@@ -115,7 +115,7 @@ export const meterGroupLegendVariants = cva('flex min-w-0', {
 export const meterGroupItemVariants = cva('flex min-w-0 items-center gap-1.5')
 
 export const meterGroupLeadingVariants = cva(
-  'inline-flex shrink-0 items-center justify-center text-(--meter-group-color)',
+  'inline-flex shrink-0 items-center justify-center text-(--meter-group-color-text)',
   {
     variants: {
       size: {

@@ -24,6 +24,45 @@
   --neutral-900: var(--color-neutral-900, oklch(0.205 0 0));
   --neutral-950: var(--color-neutral-950, oklch(0.145 0 0));
   --radius: 0.5rem;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-heading: var(--font-body);
+  --font-code: var(--font-body);
+  /* Unitless px: html takes it as a percentage of 16, so the reader's browser font size still scales the UI. */
+  --font-size: 16;
+  --letter-spacing: 0em;
+  --line-height: 1.5;
+  --heading-transform: none;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 700;
+  --weight-bold: 800;
+
+  /* Each color is a fill, the foreground on it, and a -text shade for text, borders and rings on the surface.
+    WCAG AA (4.6:1) on every data-neutral, at rest and on hover: the foreground on the fill and its 90% hover, and -text on the background, the card and the fill's 10–20% tints. */
+  --primary: oklch(0.541 0.281 293);
+  --primary-foreground: var(--neutral-50);
+  --primary-text: light-dark(oklch(0.513 0.281 293), oklch(0.661 0.199 293));
+  --info: oklch(0.775 0.138 218);
+  --info-foreground: var(--neutral-950);
+  --info-text: light-dark(oklch(0.51 0.091 218), oklch(0.7 0.125 218));
+  --success: oklch(0.627 0.177 149);
+  --success-foreground: var(--neutral-950);
+  --success-text: light-dark(oklch(0.484 0.136 149), oklch(0.657 0.185 149));
+  --warning: oklch(0.88 0.24 88);
+  --warning-foreground: var(--neutral-950);
+  --warning-text: light-dark(oklch(0.532 0.108 88), oklch(0.738 0.15 88));
+  --error: oklch(0.565 0.23 27);
+  --error-foreground: var(--neutral-50);
+  --error-text: light-dark(oklch(0.491 0.2 27), oklch(0.665 0.221 27));
+}
+
+@layer base {
+  html {
+    font-size: calc(var(--font-size) / 16 * 100%);
+    letter-spacing: var(--letter-spacing);
+    line-height: var(--line-height);
+  }
 }
 
 /* Redeclared on every [data-color-scheme] so a nested scheme resolves light-dark() with its own. */
@@ -45,20 +84,9 @@
   --input: light-dark(var(--neutral-200), color-mix(in oklch, var(--neutral-50) 15%, transparent));
   --ring: light-dark(var(--neutral-400), var(--neutral-500));
 
-  --primary: oklch(0.51 0.105 247.84);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: light-dark(oklch(0.52 0.16 250), oklch(0.7 0.15 250));
-  --secondary-foreground: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
   --neutral: var(--foreground);
   --neutral-foreground: var(--background);
-  --info: light-dark(oklch(0.546 0.215 262.88), oklch(0.707 0.165 254.62));
-  --info-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
-  --success: light-dark(oklch(0.52 0.145 163.23), oklch(0.696 0.17 162.48));
-  --success-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
-  --warning: light-dark(oklch(0.563 0.159 45.85), oklch(0.7 0.17 48));
-  --warning-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
-  --error: light-dark(oklch(0.577 0.245 27.33), oklch(0.704 0.191 22.22));
-  --error-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+
 
   /* ui-sdk theme variables */
   --ui-background: var(--background);

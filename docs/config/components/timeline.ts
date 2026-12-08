@@ -1,4 +1,5 @@
 import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import { withSource } from '@docs/config/component-docs'
 import {
   Timeline,
@@ -8,7 +9,6 @@ import {
   timelineOrientations,
   timelineSizes,
   timelineStatuses,
-  themeColors,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -213,27 +213,20 @@ const timeline: ComponentDocConfig = {
     {
       title: 'Color',
       description:
-        'Choose a palette token or a hexadecimal color for the complete and current markers and the lines between complete events.',
+        'Choose a palette token or a custom one for the complete and current markers and the lines between complete events.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: 'success',
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
       ],
       props: (state) => ({
         items: project,
         value: 'build',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
         'aria-label': 'Project',
       }),
     },
@@ -363,7 +356,7 @@ const timeline: ComponentDocConfig = {
         type: 'string',
         default: `'${timelineDefaults.color}'`,
         description:
-          'Theme token such as primary or success, a custom token, or a CSS color such as #6366f1.',
+          'Theme token such as primary or success, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'size',

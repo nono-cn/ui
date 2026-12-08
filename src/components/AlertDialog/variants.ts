@@ -41,7 +41,7 @@ function headerTextVariants(base: string) {
 }
 
 export const alertDialogLabelVariants = headerTextVariants(
-  'm-0 text-lg leading-tight font-semibold',
+  'm-0 text-lg leading-tight font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]',
 )
 
 export const alertDialogDescriptionVariants = headerTextVariants(

@@ -31,7 +31,7 @@ const buttonGroup: ComponentDocConfig = {
     {
       title: 'Size',
       description:
-        'Set the size of every button at once. A size passed to a button wins over the group size.',
+        'Set the size of every button at once. Buttons in a group always share its size.',
       controls: [
         {
           key: 'size',
@@ -108,7 +108,8 @@ const buttonGroup: ComponentDocConfig = {
         name: 'size',
         type: 'ButtonGroupSize',
         typeLink: '#button-group-size',
-        description: 'Size of every Button inside that has no size of its own.',
+        default: `'${buttonGroupDefaults.size}'`,
+        description: 'Size of every Button inside. Their own size is ignored.',
       },
       {
         name: 'orientation',

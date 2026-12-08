@@ -1,5 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import { Password, inputSizes, inputVariantNames, passwordDefaults, themeColors } from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Password, inputSizes, inputVariantNames, passwordDefaults } from '@nono/ui'
 
 const placeholder = 'Password'
 
@@ -39,7 +40,7 @@ const password: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: themeColors,
+          options: exampleColors,
           default: passwordDefaults.color,
         },
       ],
@@ -170,7 +171,7 @@ const password: ComponentDocConfig = {
         type: 'string',
         default: `'${passwordDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. Only the focus border and ring use it.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Only the focus border and ring use it.',
       },
       {
         name: 'size',

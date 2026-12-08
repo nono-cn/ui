@@ -1,12 +1,6 @@
 import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
-import {
-  Button,
-  buttonDefaults,
-  buttonSizes,
-  buttonVariantNames,
-  iconNames,
-  themeColors,
-} from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Button, buttonDefaults, buttonSizes, buttonVariantNames, iconNames } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 const booleans = ['false', 'true']
@@ -50,21 +44,14 @@ const button: ComponentDocConfig = {
     },
     {
       title: 'Color',
-      description: 'Choose a palette token or use a hexadecimal color.',
+      description: 'Choose a palette token or a custom one.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: buttonDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
         {
           key: 'variant',
@@ -76,7 +63,7 @@ const button: ComponentDocConfig = {
       ],
       props: (state) => ({
         label: 'Button',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
         variant: state.variant!,
       }),
     },
@@ -261,7 +248,7 @@ const button: ComponentDocConfig = {
         type: 'string',
         default: `'${buttonDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'size',
@@ -269,7 +256,7 @@ const button: ComponentDocConfig = {
         typeLink: '#button-size',
         default: `'${buttonDefaults.size}'`,
         description:
-          'Height, padding and text size. Inside a ButtonGroup, the group size applies when this is not set.',
+          'Height, padding and text size. Ignored inside a ButtonGroup, which sets the size of its buttons.',
       },
       { name: 'icon', type: 'IconName', description: 'Icon before the label.' },
       { name: 'trailingIcon', type: 'IconName', description: 'Icon after the label.' },
@@ -278,7 +265,7 @@ const button: ComponentDocConfig = {
         name: 'square',
         type: 'boolean',
         description:
-          'Makes the button as wide as it is tall. On by default when it has an icon and no label or default slot.',
+          'Makes the button as wide as it is tall, for a single icon or a one-character label. On by default when it has an icon and no label or default slot.',
       },
       {
         name: 'disabled',
@@ -306,19 +293,18 @@ const button: ComponentDocConfig = {
           'What screen readers hear once the button has been pending for a second. An empty string says nothing.',
       },
       {
+        name: 'onClick',
+        type: '(event: MouseEvent, details: ButtonActionDetails) => unknown',
+        description: 'Runs on press. Return a Promise to keep the button pending until it settles.',
+      },
+      {
         name: 'ui',
         type: 'ButtonUi',
         typeLink: '#button-ui',
         description: 'HTML attributes for the root and each inner node.',
       },
     ],
-    emits: [
-      {
-        name: 'click',
-        type: '(event: MouseEvent, details: ButtonActionDetails) => unknown',
-        description: 'Runs on press. Return a Promise to keep the button pending until it settles.',
-      },
-    ],
+    emits: [],
     slots: [
       {
         name: 'default',

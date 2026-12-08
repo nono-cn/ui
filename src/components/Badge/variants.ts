@@ -15,10 +15,10 @@ export const badgeVariants = cva(
       } satisfies Record<BadgeSize, string>,
       variant: {
         solid: 'border-transparent bg-(--badge-color) text-(--badge-color-foreground)',
-        outline: 'border-(--badge-color)/40 bg-transparent text-(--badge-color)',
-        plain: 'border-transparent bg-transparent text-(--badge-color)',
-        subtle: 'border-(--badge-color)/20 bg-(--badge-color)/10 text-(--badge-color)',
-        soft: 'border-transparent bg-(--badge-color)/10 text-(--badge-color)',
+        outline: 'border-(--badge-color-text)/40 bg-transparent text-(--badge-color-text)',
+        plain: 'border-transparent bg-transparent text-(--badge-color-text)',
+        subtle: 'border-(--badge-color-text)/20 bg-(--badge-color)/10 text-(--badge-color-text)',
+        soft: 'border-transparent bg-(--badge-color)/10 text-(--badge-color-text)',
       } satisfies Record<BadgeVariant, string>,
     },
     defaultVariants: {

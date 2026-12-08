@@ -1,5 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import { buttonSizes, buttonVariantNames, Link, linkDefaults, themeColors } from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { buttonSizes, buttonVariantNames, Link, linkDefaults } from '@nono/ui'
 
 const to = '/components/button'
 
@@ -30,21 +31,14 @@ const link: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: linkDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
       ],
       props: (state) => ({
         to,
         label: 'Button docs',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
       }),
     },
     {
@@ -162,7 +156,7 @@ const link: ComponentDocConfig = {
         type: 'string',
         default: `'${linkDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'size',

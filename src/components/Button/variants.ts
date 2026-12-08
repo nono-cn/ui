@@ -6,7 +6,7 @@ export const buttonVariants = cva(
   [
     'inline-flex shrink-0 cursor-pointer gap-2 items-center justify-center rounded-md border border-transparent font-medium whitespace-nowrap select-none',
     'transition-[color,background-color,border-color,box-shadow,opacity] outline-none',
-    'focus-visible:border-(--button-color) focus-visible:ring-[3px] focus-visible:ring-(--button-color)/30',
+    'focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50',
   ],
   {
@@ -24,23 +24,23 @@ export const buttonVariants = cva(
           'interactive:hover:bg-(--button-color)/90 interactive:active:bg-(--button-color)/80',
         ],
         outline: [
-          'border-(--button-color)/40 bg-transparent text-(--button-color)',
-          'interactive:hover:bg-(--button-color)/10 interactive:active:border-(--button-color)/60 interactive:active:bg-(--button-color)/20',
+          'border-(--button-color-text)/40 bg-transparent text-(--button-color-text)',
+          'interactive:hover:bg-(--button-color)/10 interactive:active:border-(--button-color-text)/60 interactive:active:bg-(--button-color)/20',
         ],
         plain: [
-          'bg-transparent text-(--button-color)',
+          'bg-transparent text-(--button-color-text)',
           'interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20',
         ],
         subtle: [
-          'border-(--button-color)/20 bg-(--button-color)/10 text-(--button-color)',
+          'border-(--button-color-text)/20 bg-(--button-color)/10 text-(--button-color-text)',
           'interactive:hover:bg-(--button-color)/15 interactive:active:bg-(--button-color)/25',
         ],
         soft: [
-          'bg-(--button-color)/10 text-(--button-color)',
+          'bg-(--button-color)/10 text-(--button-color-text)',
           'interactive:hover:bg-(--button-color)/20 interactive:active:bg-(--button-color)/30',
         ],
         link: [
-          'bg-transparent text-(--button-color) underline underline-offset-4',
+          'bg-transparent text-(--button-color-text) underline underline-offset-4',
           'interactive:hover:no-underline',
         ],
       } satisfies Record<ButtonVariant, string[]>,

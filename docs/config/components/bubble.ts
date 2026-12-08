@@ -1,4 +1,5 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import {
   Bubble,
   bubbleAligns,
@@ -8,7 +9,6 @@ import {
   bubbleVariantNames,
   Button,
   Link,
-  themeColors,
 } from '@nono/ui'
 
 const text = 'Can you send me the report before Friday?'
@@ -77,21 +77,14 @@ const bubble: ComponentDocConfig = {
     {
       title: 'Color',
       description:
-        'Choose a palette token or use a hexadecimal color. neutral with soft reads as the other side of the conversation, error as a failed message.',
+        'Choose a palette token or a custom one. neutral with soft reads as the other side of the conversation, error as a failed message.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: bubbleDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
         {
           key: 'variant',
@@ -103,7 +96,7 @@ const bubble: ComponentDocConfig = {
       ],
       props: (state) => ({
         text,
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
         variant: state.variant!,
       }),
     },
@@ -215,7 +208,7 @@ const bubble: ComponentDocConfig = {
         type: 'string',
         default: `'${bubbleDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'align',

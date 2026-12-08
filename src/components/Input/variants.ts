@@ -10,7 +10,7 @@ export const inputVariants = cva(
   [
     'w-full min-w-0 rounded-md border bg-transparent text-foreground',
     'placeholder:text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none',
-    'focus-visible:border-(--input-color) focus-visible:ring-[3px] focus-visible:ring-(--input-color)/30',
+    'focus-visible:border-(--input-color-text) focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30',
     'aria-invalid:border-error aria-invalid:focus-visible:ring-error/30',
     'data-disabled:cursor-not-allowed',
   ],
@@ -30,7 +30,7 @@ export const inputVariants = cva(
         plain: 'border-transparent',
       } satisfies Record<InputVariant, string>,
       highlight: {
-        true: 'border-(--input-color)',
+        true: 'border-(--input-color-text)',
         false: '',
       },
       leading: { true: '', false: '' },
@@ -158,7 +158,7 @@ export const inputClearVariants = cva(
   [
     'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground',
     'transition-[color,box-shadow] outline-none interactive:hover:text-foreground',
-    'focus-visible:ring-[3px] focus-visible:ring-(--input-color)/30',
+    'focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30',
   ],
   {
     variants: {

@@ -1,11 +1,11 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import {
   IconTile,
   iconNames,
   iconTileDefaults,
   iconTileSizes,
   iconTileVariantNames,
-  themeColors,
 } from '@nono/ui'
 
 const iconTile: ComponentDocConfig = {
@@ -39,21 +39,14 @@ const iconTile: ComponentDocConfig = {
     {
       title: 'Color',
       description:
-        'Choose a palette token or use a hexadecimal color. Elevated fills with it, except neutral, which stays muted. Frame keeps its neutral colors.',
+        'Choose a palette token or a custom one. Elevated fills with it, except neutral, which stays muted. Frame keeps its neutral colors.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: iconTileDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
         {
           key: 'variant',
@@ -65,7 +58,7 @@ const iconTile: ComponentDocConfig = {
       ],
       props: (state) => ({
         icon: 'heart',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
         variant: state.variant!,
       }),
     },
@@ -139,7 +132,7 @@ const iconTile: ComponentDocConfig = {
         type: 'string',
         default: `'${iconTileDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast. Elevated fills with it, except neutral, which stays muted. Frame ignores it.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Elevated fills with it, except neutral, which stays muted. Frame ignores it.',
       },
       {
         name: 'size',

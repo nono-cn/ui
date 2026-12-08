@@ -6,7 +6,7 @@ export const textareaVariants = cva(
   [
     'flex w-full min-w-0 rounded-md border bg-transparent text-foreground',
     'placeholder:text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none',
-    'focus-visible:border-(--textarea-color) focus-visible:ring-[3px] focus-visible:ring-(--textarea-color)/30',
+    'focus-visible:border-(--textarea-color-text) focus-visible:ring-[3px] focus-visible:ring-(--textarea-color-text)/30',
     'aria-invalid:border-error aria-invalid:focus-visible:ring-error/30',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50',
   ],
@@ -30,7 +30,7 @@ export const textareaVariants = cva(
         false: 'resize-y',
       },
       highlight: {
-        true: 'border-(--textarea-color)',
+        true: 'border-(--textarea-color-text)',
         false: '',
       },
     },

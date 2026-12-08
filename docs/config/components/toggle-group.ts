@@ -1,4 +1,5 @@
 import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import { withSource } from '@docs/config/component-docs'
 import {
   ToggleGroup,
@@ -8,7 +9,6 @@ import {
   toggleGroupOrientations,
   toggleSizes,
   toggleVariantNames,
-  themeColors,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -164,14 +164,14 @@ const toggleGroup: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: themeColors,
+          options: exampleColors,
           default: toggleDefaults.color,
         },
         {
           key: 'activeColor',
           label: 'Active color',
           type: 'select',
-          options: themeColors,
+          options: exampleColors,
           default: toggleDefaults.activeColor,
         },
         {

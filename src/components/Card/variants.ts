@@ -14,7 +14,9 @@ export const cardHeaderVariants = cva('grid auto-rows-min items-start gap-y-1.5 
   defaultVariants: { actions: false },
 })
 
-export const cardLabelVariants = cva('col-start-1 text-base leading-none font-semibold')
+export const cardLabelVariants = cva(
+  'col-start-1 text-base leading-none font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]',
+)
 
 export const cardDescriptionVariants = cva('col-start-1 text-sm text-muted-foreground')
 

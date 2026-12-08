@@ -1,4 +1,5 @@
 import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import { withSource } from '@docs/config/component-docs'
 import {
   MeterGroup,
@@ -6,7 +7,6 @@ import {
   meterGroupLegends,
   meterGroupOrientations,
   meterGroupSizes,
-  themeColors,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -31,9 +31,9 @@ const budget: ExampleValue = [
 ]
 
 const tokens: ExampleValue = [
-  { label: 'System prompt', value: 12, color: '#6366f1' },
-  { label: 'Messages', value: 38, color: '#0ea5e9' },
-  { label: 'Tools', value: 9, color: '#f59e0b' },
+  { label: 'System prompt', value: 12, color: 'custom' },
+  { label: 'Messages', value: 38, color: 'info' },
+  { label: 'Tools', value: 9, color: 'warning' },
 ]
 
 const sprint: ExampleValue = [
@@ -151,13 +151,13 @@ const meterGroup: ComponentDocConfig = {
     {
       title: 'Color',
       description:
-        'Each item takes a palette token or a CSS color. color applies to the items without one.',
+        'Each item takes a palette token or a custom one. color applies to the items without one.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: themeColors,
+          options: exampleColors,
           default: meterGroupDefaults.color,
         },
       ],
@@ -171,7 +171,8 @@ const meterGroup: ComponentDocConfig = {
     },
     {
       title: 'Custom colors',
-      description: 'A hexadecimal color colors the segment, the dot and the icon of its item.',
+      description:
+        'Your own token colors the segment, the dot and the icon of its item: custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders.',
       controls: [],
       props: () => ({
         items: tokens,
@@ -337,7 +338,7 @@ const meterGroup: ComponentDocConfig = {
         type: 'string',
         default: `'${meterGroupDefaults.color}'`,
         description:
-          'Theme token such as primary or success, or a CSS color, for the items without a color.',
+          'Theme token such as primary or success, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders), for the items without a color.',
       },
       {
         name: 'size',
@@ -412,7 +413,7 @@ const meterGroup: ComponentDocConfig = {
             name: 'color',
             type: 'string',
             description:
-              'Palette token or CSS color of the segment, dot and icon. Defaults to color.',
+              'Palette token or your own token of the segment, dot and icon. Defaults to color.',
           },
           { name: 'icon', type: 'IconName', description: 'Icon in the legend instead of the dot.' },
         ],

@@ -1,5 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import { Checkbox, checkboxDefaults, checkboxSizes, iconNames, themeColors } from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Checkbox, checkboxDefaults, checkboxSizes, iconNames } from '@nono/ui'
 
 const name = { 'aria-label': 'Accept terms and conditions' }
 
@@ -30,21 +31,14 @@ const checkbox: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: checkboxDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
       ],
       props: (state) => ({
         ...name,
         defaultValue: true,
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
       }),
     },
     {
@@ -161,7 +155,7 @@ const checkbox: ComponentDocConfig = {
         type: 'string',
         default: `'${checkboxDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. Colors the box while checked or indeterminate, and the focus ring.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Colors the box while checked or indeterminate, and the focus ring.',
       },
       {
         name: 'size',

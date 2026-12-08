@@ -1,12 +1,6 @@
 import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
-import {
-  Badge,
-  badgeDefaults,
-  badgeSizes,
-  badgeVariantNames,
-  iconNames,
-  themeColors,
-} from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Badge, badgeDefaults, badgeSizes, badgeVariantNames, iconNames } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 
@@ -43,21 +37,14 @@ const badge: ComponentDocConfig = {
     },
     {
       title: 'Color',
-      description: 'Choose a palette token or use a hexadecimal color.',
+      description: 'Choose a palette token or a custom one.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: badgeDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
         {
           key: 'variant',
@@ -69,7 +56,7 @@ const badge: ComponentDocConfig = {
       ],
       props: (state) => ({
         label: 'Badge',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
         variant: state.variant!,
       }),
     },
@@ -155,7 +142,7 @@ const badge: ComponentDocConfig = {
         type: 'string',
         default: `'${badgeDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'size',

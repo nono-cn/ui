@@ -39,15 +39,15 @@ export const bubbleContentVariants = cva(
     variants: {
       variant: {
         solid: 'border-transparent bg-(--bubble-color) text-(--bubble-color-foreground)',
-        outline: 'border-(--bubble-color)/40 bg-transparent text-(--bubble-color)',
-        subtle: 'border-(--bubble-color)/20 bg-(--bubble-color)/10 text-(--bubble-color)',
-        soft: 'border-transparent bg-(--bubble-color)/10 text-(--bubble-color)',
-        plain: 'rounded-none border-transparent bg-transparent p-0 text-(--bubble-color)',
+        outline: 'border-(--bubble-color-text)/40 bg-transparent text-(--bubble-color-text)',
+        subtle: 'border-(--bubble-color-text)/20 bg-(--bubble-color)/10 text-(--bubble-color-text)',
+        soft: 'border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text)',
+        plain: 'rounded-none border-transparent bg-transparent p-0 text-(--bubble-color-text)',
       } satisfies Record<BubbleVariant, string>,
       interactive: {
         true: [
           'cursor-pointer transition-[color,background-color,border-color,box-shadow] outline-none',
-          'focus-visible:border-(--bubble-color) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color)/30',
+          'focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30',
         ],
         false: '',
       },

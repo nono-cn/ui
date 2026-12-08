@@ -7,7 +7,7 @@ import type {
   SeparatorType,
 } from '@/components/Separator/types'
 
-export const separatorVariants = cva('flex shrink-0 items-center border-(--separator-color)', {
+export const separatorVariants = cva('flex shrink-0 items-center border-(--separator-color-text)', {
   variants: {
     type: {
       solid: 'border-solid',

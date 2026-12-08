@@ -1,5 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import { iconNames, Status, statusDefaults, statusSizes, themeColors } from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { iconNames, Status, statusDefaults, statusSizes } from '@nono/ui'
 
 const booleans = ['false', 'true']
 
@@ -19,24 +20,17 @@ const status: ComponentDocConfig = {
   examples: [
     {
       title: 'Color',
-      description: 'Choose a palette token or use a hexadecimal color.',
+      description: 'Choose a palette token or a custom one.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: statusDefaults.color,
         },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
-        },
       ],
-      props: (state) => ({ color: state.color === 'custom' ? state.custom! : state.color! }),
+      props: (state) => ({ color: state.color! }),
     },
     {
       title: 'Size',
@@ -115,7 +109,7 @@ const status: ComponentDocConfig = {
         type: 'string',
         default: `'${statusDefaults.color}'`,
         description:
-          'Theme token such as success or error, a custom token, or a CSS color such as #6366f1.',
+          'Theme token such as success or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'size',

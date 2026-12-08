@@ -3,15 +3,9 @@ import {
   type ExampleProps,
   type ExampleState,
 } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import avatarImage from '@docs/assets/avatar.svg'
-import {
-  Avatar,
-  avatarDefaults,
-  avatarSizes,
-  avatarVariantNames,
-  iconNames,
-  themeColors,
-} from '@nono/ui'
+import { Avatar, avatarDefaults, avatarSizes, avatarVariantNames, iconNames } from '@nono/ui'
 
 const sources = ['image', 'broken', 'none']
 
@@ -85,21 +79,14 @@ const avatar: ComponentDocConfig = {
     },
     {
       title: 'Color',
-      description: 'Choose a palette token or use a hexadecimal color for the fallback.',
+      description: 'Choose a palette token or a custom one for the fallback.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: avatarDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
         {
           key: 'variant',
@@ -112,7 +99,7 @@ const avatar: ComponentDocConfig = {
       props: (state) => ({
         'aria-label': 'Ada Lovelace',
         text: 'AL',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
         variant: state.variant!,
       }),
     },
@@ -202,7 +189,7 @@ const avatar: ComponentDocConfig = {
         type: 'string',
         default: `'${avatarDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'size',

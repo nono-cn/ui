@@ -27,9 +27,9 @@ export const avatarFallbackVariants = cva(
     variants: {
       variant: {
         solid: 'border-transparent bg-(--avatar-color) text-(--avatar-color-foreground)',
-        outline: 'border-(--avatar-color)/40 bg-transparent text-(--avatar-color)',
-        soft: 'border-transparent bg-(--avatar-color)/10 text-(--avatar-color)',
-        subtle: 'border-(--avatar-color)/20 bg-(--avatar-color)/10 text-(--avatar-color)',
+        outline: 'border-(--avatar-color-text)/40 bg-transparent text-(--avatar-color-text)',
+        soft: 'border-transparent bg-(--avatar-color)/10 text-(--avatar-color-text)',
+        subtle: 'border-(--avatar-color-text)/20 bg-(--avatar-color)/10 text-(--avatar-color-text)',
       } satisfies Record<AvatarVariant, string>,
     },
     defaultVariants: { variant: avatarDefaults.variant },

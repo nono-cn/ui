@@ -1,4 +1,5 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import {
   Progress,
   progressAnimations,
@@ -7,7 +8,6 @@ import {
   progressSizes,
   progressStatuses,
   progressValuePositions,
-  themeColors,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -131,27 +131,20 @@ const progress: ComponentDocConfig = {
     },
     {
       title: 'Color',
-      description: 'Choose a palette token or use a hexadecimal color for the fill.',
+      description: 'Choose a palette token or a custom one for the fill.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: 'success',
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
       ],
       props: (state) => ({
         value: 60,
         'aria-label': 'Progress',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
       }),
     },
     {
@@ -299,7 +292,7 @@ const progress: ComponentDocConfig = {
         type: 'string',
         default: `'${progressDefaults.color}'`,
         description:
-          'Theme token such as primary or success, a custom token, or a CSS color such as #6366f1. Colors the fill.',
+          'Theme token such as primary or success, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Colors the fill.',
       },
       {
         name: 'size',
