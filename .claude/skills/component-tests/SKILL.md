@@ -1,6 +1,6 @@
 ---
 name: component-tests
-description: How to test a component of @nono/ui. Use whenever writing, reviewing or deciding what to test for a component in src/components, including its visual (screenshot) tests and its behavior tests, or when asked which tests a component needs.
+description: How to test a component of @nono/ui. Use whenever writing, reviewing or deciding what to test for a component in src/components, including its snapshot tests and its behavior tests, or when asked which tests a component needs.
 ---
 
 # Test a component
@@ -11,7 +11,7 @@ Test only our own logic.
 
 - **Already tested elsewhere is not tested again.** ui-sdk tests its primitives and helpers (roles it writes, `animateOut`, focus helpers, ARIA checks). `useUi` has its own tests for how `ui` and attrs merge (later layers win, classes merge, styles combine, `on*`, `data-ui` and `data-slot` are dropped, `exclude`). Another component's props are that component's tests: passing `variant` through `closeButton` to `Button` is not an Alert test. What Vue or the browser does is not ours either: `defineModel` emits `update:<model>`, a `<button>` activates with Enter and Space.
 - **What the component decides is tested.** A default it sets, a condition it checks, an order it relies on (`onClick: close` after the spread of `closeButton`), a prop it reads to choose behavior (`finalFocus`), what it emits and exposes.
-- **Visible → visual test. Not visible → behavior test.** If a screenshot shows it (which nodes render, variants, colors, sizes, a class from `ui`, a slot's content, an invalid value falling back to the default look), it goes in the showcase. If it doesn't (roles and ARIA, accessible names, events, `v-model`, expose, focus, keyboard, timing), it's a behavior test.
+- **Rendered markup → snapshot. Interaction or timing → behavior test.** If the HTML for some props and slots shows it (which nodes render, the classes of a variant or size, the color variables, a slot's content, an invalid value falling back to the default), it's a snapshot case. If it needs an action, time or an API to observe (events, `v-model`, expose, focus, keyboard, a pending state, what a prop passes to ui-sdk), it's a behavior test.
 
 Before writing a test, say which of our lines it protects. If none, don't write it.
 
@@ -19,11 +19,11 @@ Before writing a test, say which of our lines it protects. If none, don't write 
 
 `src/components/<Component>/__tests__/<Component>.spec.browser.tsx`, one file with both kinds. They run in Docker Chromium: Docker Desktop must be open, then `npm run browser:up`. Run one file with `npx vitest run <path>`.
 
-Import the component from `@nono/ui`, like an external consumer; `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`, `showcase` and `Part` from `@test/showcase/showcase` and `@test/showcase/Part`, and `uiTests` and `attrsTests` from `@test/shared/ui`.
+Import the component from `@nono/ui`, like an external consumer; `mount` from `@vue/test-utils`, `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`, and `uiTests` and `attrsTests` from `@test/shared/ui`.
 
-## Visual tests
+## Snapshot tests
 
-Write the stories in `src/components/<Component>/__tests__/<Component>.stories.vue`, one `Story` per row and one `Part` per case, as in `src/components/Button/__tests__/Button.stories.vue`, and pass it to `showcase({ stories })`. `npm run dev` shows them live at `/stories/<component>`, the same as the screenshot. Force a pseudo-state with `force` on the `Part` (`force="hover"`, `force="hover focus-visible"`); it goes to the part's first element, or to the one matching `target` (`target="[data-ui=select-trigger]"`). Iterate colors over `exampleColors` from `@docs/config/colors`, the theme colors plus the custom ones defined there. Each `Part` shows its `name` underneath, so name it after what it is: the color in a variants × colors story, the size in a sizes story. One story per axis (variants × colors, content combinations, slots, long text, RTL, mobile). It captures light and dark; `npm run test:update` rewrites the screenshots, so look at the new ones before keeping them.
+As in Nuxt UI: one `it.each` of named cases, `renders %s correctly`, that mounts the component with `mount` and compares `wrapper.html()` with `toMatchSnapshot()`, as in `src/components/Button/__tests__/Button.spec.browser.tsx`. Type a case as `[name, { props, slots }]` and name it `with <what>` (`with size xl`, `with leading slot and icon`). Add one case per value that changes the markup: every variant, size and theme color, a custom color token, a color that is not a token, each content combination, each slot alone and with the prop it replaces, and each invalid value that falls back. Map over the exported constants (`buttonSizes`, `buttonVariantNames`, `themeColors`) so a new value gets its case. Snapshots see the HTML, not the CSS: a token or style change does not fail them. `npm run test:update` rewrites `__snapshots__/<Component>.spec.browser.tsx.snap`, so read its diff before keeping it.
 
 ## Behavior tests
 
@@ -65,4 +65,4 @@ For each test, break the line it protects (remove the condition, move the spread
 
 ## Probes
 
-To learn how something behaves (which attributes ui-sdk keeps, where focus lands), write a throwaway `probe.spec.browser.tsx`. `console.log` from the browser doesn't reach the terminal: collect lines and `throw new Error(lines.join('\n'))` at the end. Delete the probe and its `__screenshots__/probe.spec.browser.tsx/` folder when done.
+To learn how something behaves (which attributes ui-sdk keeps, where focus lands), write a throwaway `probe.spec.browser.tsx`. `console.log` from the browser doesn't reach the terminal: collect lines and `throw new Error(lines.join('\n'))` at the end. Delete the probe and its `__snapshots__/probe.spec.browser.tsx.snap` when done.

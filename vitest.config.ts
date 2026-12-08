@@ -5,7 +5,6 @@ import { playwright } from '@vitest/browser-playwright'
 import type { PluginOption } from 'vite'
 import { defineConfig, type TestProjectInlineConfiguration } from 'vitest/config'
 import { aliases, jsx } from './aliases.ts'
-import { browserCommands } from './tests/setup/browser-commands.ts'
 import { browserWindow, defaultViewport, viewports } from './tests/setup/viewports.ts'
 
 const browserWsEndpoint = process.env.BROWSER_WS_ENDPOINT ?? 'ws://127.0.0.1:6677/'
@@ -39,42 +38,12 @@ function browserProject({
         enabled: true,
         headless: true,
         screenshotFailures: false,
-        commands: browserCommands,
         instances: [{ browser: 'chromium' }],
         viewport: { width: browserViewport.width, height: browserViewport.height },
-        expect: {
-          toMatchScreenshot: {
-            comparatorName: 'pixelmatch',
-            comparatorOptions: { threshold: 0 },
-            resolveScreenshotPath: ({
-              root,
-              testFileDirectory,
-              screenshotDirectory,
-              testFileName,
-              arg,
-              browserName,
-              ext,
-            }) =>
-              `${root}/${testFileDirectory}/${screenshotDirectory}/${testFileName}/${arg}-${browserName}${ext}`,
-            resolveDiffPath: ({
-              root,
-              attachmentsDir,
-              testFileDirectory,
-              testFileName,
-              arg,
-              browserName,
-              ext,
-            }) =>
-              `${root}/${attachmentsDir}/${testFileDirectory}/${testFileName}/${arg}-${browserName}${ext}`,
-          },
-        },
         provider: playwright({
           connectOptions: {
             wsEndpoint: browserWsEndpoint,
             exposeNetwork: '<loopback>',
-          },
-          launchOptions: {
-            args: ['--font-render-hinting=none', '--disable-font-subpixel-positioning'],
           },
           contextOptions: {
             viewport: { width: browserWindow.width, height: browserWindow.height },

@@ -32,10 +32,10 @@ export const router = createRouter({
             },
           },
           {
-            path: '/stories/:name?',
+            path: '/snapshots/:name?',
             component: DocsShell,
             meta: {
-              page: defineAsyncComponent(() => import('@docs/stories/StoriesPage.vue')),
+              page: defineAsyncComponent(() => import('@docs/snapshots/SnapshotsPage.vue')),
             },
           },
         ]
