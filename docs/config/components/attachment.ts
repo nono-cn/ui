@@ -196,7 +196,6 @@ const attachment: ComponentDocConfig = {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
           ['aria-busy="true"', 'Root', 'Set while uploading.'],
-          ['data-status', 'Root', 'The status: idle, uploading or error.'],
           [
             'alt=""',
             'Image',

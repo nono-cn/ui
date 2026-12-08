@@ -82,13 +82,10 @@ const buttonGroup: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'ButtonGroup renders a div with role="group" and data-orientation. Other attributes passed to ButtonGroup reach that element.',
+        'ButtonGroup renders a div with role="group". Other attributes passed to ButtonGroup reach that element.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
-        rows: [
-          ['role="group"', 'Root', 'Groups related controls. Always set.'],
-          ['data-orientation', 'Root', 'horizontal or vertical, from the orientation prop.'],
-        ],
+        rows: [['role="group"', 'Root', 'Groups related controls. Always set.']],
       },
     },
     {

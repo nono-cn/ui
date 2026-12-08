@@ -68,6 +68,21 @@
   --radius-full: calc(var(--radius) * 9999);
 }
 
+/* Inline so the animation reads --marquee-duration on the marquee, not on :root. */
+@theme inline {
+  --animate-marquee: marquee var(--marquee-duration) linear infinite
+    var(--marquee-direction, normal);
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(var(--marquee-translate-x, 0), var(--marquee-translate-y, 0), 0);
+    }
+  }
+}
+
 /* Registered so the value inside the bar can transition its color split along with the fill. */
 @property --progress-fill {
   syntax: '<percentage>';

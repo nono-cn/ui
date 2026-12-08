@@ -25,6 +25,7 @@ import kbd from '@docs/config/components/kbd'
 import label from '@docs/config/components/label'
 import link from '@docs/config/components/link'
 import marker from '@docs/config/components/marker'
+import marquee from '@docs/config/components/marquee'
 import meterGroup from '@docs/config/components/meter-group'
 import password from '@docs/config/components/password'
 import popover from '@docs/config/components/popover'
@@ -70,6 +71,7 @@ export const docsComponents: ComponentDocConfig[] = [
   label,
   link,
   marker,
+  marquee,
   meterGroup,
   password,
   popover,
