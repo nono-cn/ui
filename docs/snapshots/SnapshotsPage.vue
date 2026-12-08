@@ -104,7 +104,10 @@ watchEffect(async () => {
 })
 
 const Rendered: FunctionalComponent<{ html: string }> = (props) =>
-  h('div', { class: 'docs-preview grid min-h-10 min-w-40 items-center', innerHTML: props.html })
+  h('div', {
+    class: 'docs-preview flex items-center has-[>.w-full]:w-40 has-[>.h-full]:h-10',
+    innerHTML: props.html,
+  })
 Rendered.props = ['html']
 </script>
 
