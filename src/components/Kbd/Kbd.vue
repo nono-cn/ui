@@ -41,6 +41,6 @@ const rootProps = computed(() =>
 
 <template>
   <KbdRoot data-ui="kbd-root" v-bind="rootProps">
-    <slot>{{ text }}</slot>
+    <slot :text="text">{{ text }}</slot>
   </KbdRoot>
 </template>

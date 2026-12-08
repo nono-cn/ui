@@ -33,7 +33,7 @@ function parse(source: string): Snapshot[] {
         .slice(1, -1)
         .filter((part) => part !== 'snapshots')
         .join(' › '),
-      name: path.at(-1)!.replace(/^renders (.*) correctly \d+$/, '$1'),
+      name: path.at(-1)!.replace(/ \d+$/, ''),
       html: value.trim().replace(/^"|"$/g, '').trim(),
     }
   })

@@ -34,25 +34,25 @@ describe('<Component>', () => {
 
 ## Snapshot tests
 
-As in Nuxt UI: named cases, `renders %s correctly`, that mount the component with `mount` and compare `wrapper.html()` with `toMatchSnapshot()`, as in `src/components/Icon/__tests__/Icon.spec.browser.tsx`. A `snapshots(cases)` helper at the top runs the `it.each` with the props every case needs (Icon's `name`), and `describe('snapshots')` has one `describe` per prop or slot that changes the markup, in the order of the docs, each calling it with its cases:
+As in Nuxt UI: named cases that mount the component with `mount` and compare `wrapper.html()` with `toMatchSnapshot()`, as in `src/components/Icon/__tests__/Icon.spec.browser.tsx`. A `snapshots(cases)` helper at the top runs the `it.each` with the props every case needs (Icon's `name`), and `describe('snapshots')` has one `describe` per prop or slot that changes the markup, in the order of the docs, each calling it with its cases:
 
 ```ts
 const snapshots = (cases: Case[]) =>
-  it.each(cases)('renders %s correctly', (_, options) => {
+  it.each(cases)('%s', (_, options) => {
     expect(mount(<Component>, options).html()).toMatchSnapshot()
   })
 
 describe('snapshots', () => {
   describe('size', () => {
     snapshots([
-      ...<component>Sizes.map((size): Case => [`with size ${size}`, { props: { size } }]),
-      ['with an unknown size', { props: { size: 'xxl' } }],
+      ...<component>Sizes.map((size): Case => [size, { props: { size } }]),
+      ['unknown', { props: { size: 'xxl' } }],
     ])
   })
 })
 ```
 
-Type a case as `[name, { props, slots }]` and name it `with <what>` (`with size xl`, `with leading slot and icon`). Add one case per value that changes the markup: every variant, size and theme color, a custom color token, a color that is not a token, each content combination, each slot alone and with the prop it replaces, and each invalid value that falls back. Map over the exported constants (`iconSizes`, `themeColors`) so a new value gets its case. A case that a cast makes possible, like an invalid value, types its props as the component's `*Props` in the helper. Snapshots see the HTML, not the CSS: a token or style change does not fail them. `npx vitest run <path> --update` rewrites `__snapshots__/<Component>.spec.browser.tsx.snap`, so read its diff before keeping it. In dev, the docs page `/snapshots/<component>` renders every stored case, one section per `describe`.
+Type a case as `[name, { props, slots }]` and name it only by what sets it apart inside its `describe`, without `with` or articles: `xl` and `unknown` under `size`, `custom token` under `color`, `default and shortcut` under `slots`. Add one case per value that changes the markup: every variant, size and theme color, a custom color token, a color that is not a token, each content combination, each slot alone and with the prop it replaces, and each invalid value that falls back. Map over the exported constants (`iconSizes`, `themeColors`) so a new value gets its case. A case that a cast makes possible, like an invalid value, types its props as the component's `*Props` in the helper. Snapshots see the HTML, not the CSS: a token or style change does not fail them. `npx vitest run <path> --update` rewrites `__snapshots__/<Component>.spec.browser.tsx.snap`, so read its diff before keeping it. In dev, the docs page `/snapshots/<component>` renders every stored case, one section per `describe`.
 
 ## Behavior tests
 

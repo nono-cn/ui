@@ -17,6 +17,10 @@ export interface KbdProps {
   ui?: KbdUi
 }
 
+export interface KbdState {
+  text: string
+}
+
 export interface KbdSlots {
-  default?(): unknown
+  default?(props: KbdState): unknown
 }
