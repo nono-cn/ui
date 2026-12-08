@@ -18,13 +18,14 @@ import {
   avatarImageVariants,
   avatarVariants,
 } from '@/components/Avatar/variants'
+import { useAvatarGroup } from '@/components/AvatarGroup/context'
 import Icon from '@/components/Icon/Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<AvatarProps>(), {
-  variant: avatarDefaults.variant,
-  color: avatarDefaults.color,
+  variant: undefined,
+  color: undefined,
   size: avatarDefaults.size,
   icon: avatarDefaults.icon,
   delay: avatarDefaults.delay,
@@ -33,8 +34,13 @@ const props = withDefaults(defineProps<AvatarProps>(), {
 const emit = defineEmits<AvatarEmits>()
 defineSlots<AvatarSlots>()
 const attrs = useAttrs()
+const avatarGroup = useAvatarGroup()
 
 const initials = computed(() => props.text?.trim())
+const variant = computed(() =>
+  oneOf(props.variant ?? avatarGroup?.variant(), avatarVariantNames, avatarDefaults.variant),
+)
+const color = computed(() => props.color ?? avatarGroup?.color() ?? avatarDefaults.color)
 
 const imageProps = computed(() =>
   useUi({
@@ -48,7 +54,7 @@ const fallbackProps = computed(() => ({
   ...useUi({
     base: {
       class: avatarFallbackVariants({
-        variant: oneOf(props.variant, avatarVariantNames, avatarDefaults.variant),
+        variant: variant.value,
       }),
     },
     ui: props.ui?.fallback?.(),
@@ -75,8 +81,12 @@ const rootProps = computed(() => ({
     base: [
       {
         role: 'img',
-        class: avatarVariants({ size: oneOf(props.size, avatarSizes, avatarDefaults.size) }),
-        style: getColorVariables(props.color, 'avatar', avatarDefaults.color),
+        class: avatarVariants({
+          size: avatarGroup
+            ? avatarGroup.size()
+            : oneOf(props.size, avatarSizes, avatarDefaults.size),
+        }),
+        style: getColorVariables(color.value, 'avatar', avatarDefaults.color),
       },
       attrs,
     ],

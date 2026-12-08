@@ -5,6 +5,7 @@ import alertDialog from '@docs/config/components/alert-dialog'
 import aspectRatio from '@docs/config/components/aspect-ratio'
 import attachment from '@docs/config/components/attachment'
 import avatar from '@docs/config/components/avatar'
+import avatarGroup from '@docs/config/components/avatar-group'
 import badge from '@docs/config/components/badge'
 import bubble from '@docs/config/components/bubble'
 import button from '@docs/config/components/button'
@@ -52,6 +53,7 @@ export const docsComponents: ComponentDocConfig[] = [
   aspectRatio,
   attachment,
   avatar,
+  avatarGroup,
   badge,
   bubble,
   button,

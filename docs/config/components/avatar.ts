@@ -182,14 +182,15 @@ const avatar: ComponentDocConfig = {
         type: 'AvatarVariant',
         typeLink: '#avatar-variant',
         default: `'${avatarDefaults.variant}'`,
-        description: 'Visual weight of the fallback.',
+        description:
+          'Visual weight of the fallback. Inside an AvatarGroup, the group variant is the default.',
       },
       {
         name: 'color',
         type: 'string',
         default: `'${avatarDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Inside an AvatarGroup, the group color is the default.',
       },
       {
         name: 'size',
