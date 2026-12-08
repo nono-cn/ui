@@ -9,7 +9,7 @@ export const checkboxVariants = cva(
     'transition-[background-color,border-color,box-shadow] outline-none',
     'data-checked:border-(--checkbox-color) data-checked:bg-(--checkbox-color)',
     'data-indeterminate:border-(--checkbox-color) data-indeterminate:bg-(--checkbox-color)',
-    'focus-visible:border-(--checkbox-color) focus-visible:ring-[3px] focus-visible:ring-(--checkbox-color)/30',
+    'focus-visible:border-(--checkbox-color-text) focus-visible:ring-[3px] focus-visible:ring-(--checkbox-color-text)/30',
     'aria-invalid:border-error aria-invalid:ring-[3px] aria-invalid:ring-error/30',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default',
   ],

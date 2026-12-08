@@ -59,7 +59,9 @@ function headerTextVariants(base: string) {
   })
 }
 
-export const dialogLabelVariants = headerTextVariants('m-0 text-lg leading-tight font-semibold')
+export const dialogLabelVariants = headerTextVariants(
+  'm-0 text-lg leading-tight font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]',
+)
 
 export const dialogDescriptionVariants = headerTextVariants(
   'm-0 text-sm text-muted-foreground [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground',

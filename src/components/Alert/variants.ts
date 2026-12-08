@@ -8,10 +8,10 @@ export const alertVariants = cva(
     variants: {
       variant: {
         solid: 'border-transparent bg-(--alert-color) text-(--alert-color-foreground)',
-        outline: 'border-(--alert-color)/40 bg-transparent text-(--alert-color)',
-        plain: 'border-transparent bg-transparent text-(--alert-color)',
-        subtle: 'border-(--alert-color)/20 bg-(--alert-color)/10 text-(--alert-color)',
-        soft: 'border-transparent bg-(--alert-color)/10 text-(--alert-color)',
+        outline: 'border-(--alert-color-text)/40 bg-transparent text-(--alert-color-text)',
+        plain: 'border-transparent bg-transparent text-(--alert-color-text)',
+        subtle: 'border-(--alert-color-text)/20 bg-(--alert-color)/10 text-(--alert-color-text)',
+        soft: 'border-transparent bg-(--alert-color)/10 text-(--alert-color-text)',
       } satisfies Record<AlertVariant, string>,
       icon: {
         true: 'grid-cols-[calc(var(--spacing)*4)_1fr_auto] gap-x-3',

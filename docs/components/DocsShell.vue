@@ -9,6 +9,7 @@ import DocsComponentsNav from '@docs/components/DocsComponentsNav.vue'
 import DocsDrawer from '@docs/components/DocsDrawer.vue'
 import DocsIcon from '@docs/components/DocsIcon.vue'
 import DocsToc, { type DocsTocItem } from '@docs/components/DocsToc.vue'
+import DocsTypography from '@docs/components/DocsTypography.vue'
 import { useActiveSection } from '@docs/components/useActiveSection'
 import { dark, neutral, neutralColors, radii, radius } from '@docs/components/useDocsTheme'
 
@@ -160,6 +161,7 @@ watch(pageTitle, (value) => (document.title = value), { immediate: true })
                 </button>
               </div>
             </fieldset>
+            <DocsTypography />
             <label v-for="variable in variables" :key="variable.name"
               ><span>{{ variable.name }}</span
               ><input

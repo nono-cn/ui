@@ -155,7 +155,7 @@ const switchDocs: ComponentDocConfig = {
         type: 'string',
         default: `'${switchDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Colors the track while on and the focus ring.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Colors the track while on and the focus ring.',
       },
       {
         name: 'size',

@@ -356,7 +356,7 @@ const timeline: ComponentDocConfig = {
         type: 'string',
         default: `'${timelineDefaults.color}'`,
         description:
-          'Theme token such as primary or success, or your own token (custom reads --custom and --custom-foreground).',
+          'Theme token such as primary or success, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'size',

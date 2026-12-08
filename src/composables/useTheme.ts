@@ -13,6 +13,7 @@ export function getColorVariables(
   return {
     [`--${prefix}-color`]: `var(--${token}, var(--${defaultColor}))`,
     [`--${prefix}-color-foreground`]: `var(--${token}-foreground, var(--${defaultColor}-foreground))`,
+    [`--${prefix}-color-text`]: `var(--${token}-text, var(--${token}, var(--${defaultColor}-text)))`,
   }
 }
 

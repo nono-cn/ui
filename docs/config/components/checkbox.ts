@@ -155,7 +155,7 @@ const checkbox: ComponentDocConfig = {
         type: 'string',
         default: `'${checkboxDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Colors the box while checked or indeterminate, and the focus ring.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Colors the box while checked or indeterminate, and the focus ring.',
       },
       {
         name: 'size',

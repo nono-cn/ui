@@ -214,7 +214,9 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
       </div>
     </div>
 
-    <div class="grid min-h-36 w-full max-w-full min-w-0 place-items-center p-8 sm:min-h-44">
+    <div
+      class="docs-preview grid min-h-36 w-full max-w-full min-w-0 place-items-center p-8 sm:min-h-44"
+    >
       <ExamplePreview :key="renderKey" />
     </div>
 

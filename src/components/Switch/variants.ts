@@ -7,7 +7,7 @@ export const switchVariants = cva(
     'inline-flex shrink-0 cursor-pointer items-center rounded-full bg-input p-0.5',
     'transition-[background-color,box-shadow] outline-none',
     'data-checked:bg-(--switch-color)',
-    'focus-visible:ring-[3px] focus-visible:ring-(--switch-color)/30',
+    'focus-visible:ring-[3px] focus-visible:ring-(--switch-color-text)/30',
     'aria-invalid:ring-[3px] aria-invalid:ring-error/30',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50',
     'data-readonly:cursor-default aria-busy:cursor-wait',
@@ -29,7 +29,7 @@ export const switchVariants = cva(
 export const switchThumbVariants = cva(
   [
     'pointer-events-none flex items-center justify-center rounded-full bg-background shadow-sm',
-    'text-muted-foreground transition-[translate,color] data-checked:text-(--switch-color)',
+    'text-muted-foreground transition-[translate,color] data-checked:text-(--switch-color-text)',
   ],
   {
     variants: {

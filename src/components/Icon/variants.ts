@@ -13,7 +13,7 @@ export const iconVariants = cva('shrink-0', {
     } satisfies Record<IconSize, string>,
     inherit: {
       true: '',
-      false: 'text-(--icon-color)',
+      false: 'text-(--icon-color-text)',
     },
   },
   defaultVariants: { size: iconDefaults.size, inherit: true },

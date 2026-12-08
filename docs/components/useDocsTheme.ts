@@ -1,4 +1,4 @@
-import { ref, watch } from 'vue'
+import { reactive, ref, watch } from 'vue'
 
 export const neutralColors = ['neutral', 'slate', 'gray', 'zinc', 'stone'] as const
 
@@ -67,4 +67,101 @@ watch(
     write('nono-ui-radius', value)
   },
   { immediate: true },
+)
+
+export const fonts = {
+  Inter: 'Inter, ui-sans-serif, system-ui, sans-serif',
+  System: 'system-ui, sans-serif',
+  Serif: 'ui-serif, Georgia, serif',
+  Mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+} as const
+
+export type DocsFont = keyof typeof fonts
+
+export interface DocsTypography {
+  body: DocsFont
+  heading: DocsFont | 'Inherit'
+  code: DocsFont | 'Inherit'
+  size: number
+  spacing: number
+  height: number
+  uppercase: boolean
+  normal: number
+  medium: number
+  semibold: number
+  bold: number
+}
+
+export const defaultTypography: DocsTypography = {
+  body: 'Inter',
+  heading: 'Inherit',
+  code: 'Inherit',
+  size: 16,
+  spacing: 0,
+  height: 1.5,
+  uppercase: false,
+  normal: 400,
+  medium: 500,
+  semibold: 700,
+  bold: 800,
+}
+
+function readTypography(): Partial<DocsTypography> {
+  try {
+    const saved = JSON.parse(read('nono-ui-typography') ?? '{}')
+    return Object.fromEntries(
+      Object.entries(saved).filter(
+        ([key, value]) =>
+          key in defaultTypography &&
+          typeof value === typeof defaultTypography[key as keyof DocsTypography] &&
+          (!['body', 'heading', 'code'].includes(key) ||
+            (value as string) in fonts ||
+            (key !== 'body' && value === 'Inherit')),
+      ),
+    )
+  } catch {
+    return {}
+  }
+}
+
+export const typography = reactive<DocsTypography>({ ...defaultTypography, ...readTypography() })
+
+export function resetTypography() {
+  Object.assign(typography, defaultTypography)
+}
+
+function setToken(name: string, value: string, defaultValue: string) {
+  if (value === defaultValue) document.documentElement.style.removeProperty(name)
+  else document.documentElement.style.setProperty(name, value)
+}
+
+function tokens(value: DocsTypography): Record<string, string> {
+  const font = (name: DocsFont | 'Inherit') =>
+    name === 'Inherit' ? 'var(--font-body)' : fonts[name]
+
+  return {
+    '--font-body': fonts[value.body],
+    '--font-heading': font(value.heading),
+    '--font-code': font(value.code),
+    '--font-size': String(value.size),
+    '--letter-spacing': `${value.spacing}em`,
+    '--line-height': String(value.height),
+    '--heading-transform': value.uppercase ? 'uppercase' : 'none',
+    '--weight-normal': String(value.normal),
+    '--weight-medium': String(value.medium),
+    '--weight-semibold': String(value.semibold),
+    '--weight-bold': String(value.bold),
+  }
+}
+
+watch(
+  typography,
+  (value) => {
+    const defaults = tokens(defaultTypography)
+    for (const [name, token] of Object.entries(tokens(value))) {
+      setToken(name, token, defaults[name]!)
+    }
+    write('nono-ui-typography', JSON.stringify(value))
+  },
+  { deep: true, immediate: true },
 )

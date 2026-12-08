@@ -13,7 +13,7 @@ const states = [
 </script>
 
 <template>
-  <main class="mx-auto flex max-w-4xl flex-col gap-8 p-8 text-foreground">
+  <main class="docs-preview mx-auto flex max-w-4xl flex-col gap-8 p-8 text-foreground">
     <header class="flex items-center justify-between">
       <h1 class="text-2xl font-semibold">Playground</h1>
       <Button variant="outline" size="sm" :label="dark ? 'Light' : 'Dark'" @click="dark = !dark" />

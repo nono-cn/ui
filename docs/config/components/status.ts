@@ -109,7 +109,7 @@ const status: ComponentDocConfig = {
         type: 'string',
         default: `'${statusDefaults.color}'`,
         description:
-          'Theme token such as success or error, or your own token (custom reads --custom and --custom-foreground).',
+          'Theme token such as success or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
       },
       {
         name: 'size',

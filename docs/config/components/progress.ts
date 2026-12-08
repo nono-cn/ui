@@ -292,7 +292,7 @@ const progress: ComponentDocConfig = {
         type: 'string',
         default: `'${progressDefaults.color}'`,
         description:
-          'Theme token such as primary or success, or your own token (custom reads --custom and --custom-foreground). Colors the fill.',
+          'Theme token such as primary or success, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Colors the fill.',
       },
       {
         name: 'size',

@@ -19,7 +19,7 @@ export const passwordToggleVariants = cva(
   [
     'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground',
     'transition-[color,box-shadow] outline-none interactive:hover:text-foreground',
-    'focus-visible:ring-[3px] focus-visible:ring-(--input-color)/30',
+    'focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30',
     'data-disabled:cursor-not-allowed data-disabled:interactive:hover:text-muted-foreground',
   ],
   {

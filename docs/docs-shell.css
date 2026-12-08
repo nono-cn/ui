@@ -6,7 +6,12 @@
   min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
+}
+.docs-preview {
+  font-family: var(--font-body);
+  letter-spacing: var(--letter-spacing);
+  line-height: var(--line-height);
 }
 .docs-topbar,
 .docs-sectionbar-inner,
@@ -395,6 +400,65 @@
   background: var(--background);
   color: var(--foreground);
   font: inherit;
+}
+.docs-typography {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.docs-theme-popover .docs-field {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 12px;
+}
+.docs-field select {
+  grid-column: 2 / -1;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+}
+.docs-theme-popover .docs-field input[type='range'] {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--primary);
+}
+.docs-theme-popover .docs-field input[type='checkbox'] {
+  justify-self: end;
+  grid-column: 3;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+.docs-field output {
+  font-family: monospace;
+  font-size: 11px;
+  text-align: right;
+}
+.docs-typography-reset {
+  width: 100%;
+  height: 28px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.docs-typography-reset:hover {
+  background: var(--accent);
 }
 
 @media (max-width: 900px) {

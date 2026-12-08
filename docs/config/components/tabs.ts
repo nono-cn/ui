@@ -312,7 +312,7 @@ const tabs: ComponentDocConfig = {
         type: 'string',
         default: `'${tabsDefaults.color}'`,
         description:
-          'A palette token such as primary or error, or your own token (custom reads --custom and --custom-foreground), for the marker and the focus ring.',
+          'A palette token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders), for the marker and the focus ring.',
       },
       {
         name: 'size',

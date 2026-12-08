@@ -170,7 +170,7 @@ const separator: ComponentDocConfig = {
         type: 'string',
         default: `'${separatorDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Neutral uses the border color.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Neutral uses the border color.',
       },
       {
         name: 'position',

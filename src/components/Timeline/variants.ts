@@ -39,7 +39,7 @@ export const timelineVariants = cva('', {
 })
 
 export const timelineItemVariants = cva(
-  'min-w-0 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-(--timeline-color)/30',
+  'min-w-0 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-(--timeline-color-text)/30',
   {
     variants: {
       orientation: {
@@ -122,7 +122,11 @@ export const timelineMarkerVariants = cva(
         class: 'border border-border bg-background text-muted-foreground',
       },
       { kind: 'dot', status: 'none', class: 'bg-(--timeline-color)' },
-      { kind: 'icon', status: 'none', class: 'bg-(--timeline-color)/10 text-(--timeline-color)' },
+      {
+        kind: 'icon',
+        status: 'none',
+        class: 'bg-(--timeline-color)/10 text-(--timeline-color-text)',
+      },
     ],
     defaultVariants: {
       kind: 'dot',

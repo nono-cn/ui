@@ -43,6 +43,20 @@
   --color-error-foreground: var(--error-foreground);
 }
 
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+  --font-weight-normal: var(--weight-normal);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold: var(--weight-bold);
+  --text-xs--line-height: var(--line-height);
+  --text-sm--line-height: var(--line-height);
+  --text-base--line-height: var(--line-height);
+  --text-lg--line-height: var(--line-height);
+  --text-xl--line-height: var(--line-height);
+}
+
 /* Inline so every class follows the nearest --radius, not the one on :root. */
 @theme inline {
   --radius-xs: calc(var(--radius) * 0.25);

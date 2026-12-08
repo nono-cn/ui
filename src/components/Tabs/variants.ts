@@ -73,14 +73,14 @@ export const tabsTabVariants = cva(
     'relative z-1 inline-flex min-w-0 shrink-0 cursor-pointer items-center rounded-md font-medium whitespace-nowrap text-muted-foreground select-none',
     'transition-[color,box-shadow,opacity] outline-none',
     'interactive:not-data-selected:hover:text-foreground',
-    'focus-visible:ring-[3px] focus-visible:ring-(--tabs-color)/30',
+    'focus-visible:ring-[3px] focus-visible:ring-(--tabs-color-text)/30',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50',
   ],
   {
     variants: {
       variant: {
         pill: 'data-selected:text-(--tabs-color-foreground)',
-        link: 'data-selected:text-(--tabs-color)',
+        link: 'data-selected:text-(--tabs-color-text)',
       } satisfies Record<TabsVariant, string>,
       orientation: {
         horizontal: 'justify-center',
@@ -138,7 +138,7 @@ export const tabsTrailingVariants = cva('inline-flex shrink-0 items-center justi
 export const tabsIconVariants = cva('size-full')
 
 export const tabsPanelVariants = cva(
-  'rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-(--tabs-color)/30',
+  'rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-(--tabs-color-text)/30',
   {
     variants: {
       orientation: {

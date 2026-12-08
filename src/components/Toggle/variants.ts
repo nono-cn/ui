@@ -5,10 +5,10 @@ import type { ToggleSize, ToggleVariant } from '@/components/Toggle/types'
 export const toggleVariants = cva(
   [
     'inline-flex shrink-0 cursor-pointer gap-2 items-center justify-center rounded-md border border-transparent bg-transparent font-medium whitespace-nowrap select-none',
-    '[--toggle-color:var(--toggle-inactive-color)] [--toggle-color-foreground:var(--toggle-inactive-color-foreground)]',
-    'data-pressed:[--toggle-color:var(--toggle-active-color)] data-pressed:[--toggle-color-foreground:var(--toggle-active-color-foreground)]',
+    '[--toggle-color:var(--toggle-inactive-color)] [--toggle-color-foreground:var(--toggle-inactive-color-foreground)] [--toggle-color-text:var(--toggle-inactive-color-text)]',
+    'data-pressed:[--toggle-color:var(--toggle-active-color)] data-pressed:[--toggle-color-foreground:var(--toggle-active-color-foreground)] data-pressed:[--toggle-color-text:var(--toggle-active-color-text)]',
     'transition-[color,background-color,border-color,box-shadow,opacity] outline-none',
-    'focus-visible:border-(--toggle-color) focus-visible:ring-[3px] focus-visible:ring-(--toggle-color)/30',
+    'focus-visible:border-(--toggle-color-text) focus-visible:ring-[3px] focus-visible:ring-(--toggle-color-text)/30',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50',
   ],
   {
@@ -26,23 +26,23 @@ export const toggleVariants = cva(
           'not-data-pressed:interactive:hover:bg-(--toggle-color)/90',
         ],
         outline: [
-          'not-data-pressed:border-(--toggle-color)/40 not-data-pressed:text-(--toggle-color)',
+          'not-data-pressed:border-(--toggle-color-text)/40 not-data-pressed:text-(--toggle-color-text)',
           'not-data-pressed:interactive:hover:bg-(--toggle-color)/10',
         ],
         plain: [
-          'not-data-pressed:text-(--toggle-color)',
+          'not-data-pressed:text-(--toggle-color-text)',
           'not-data-pressed:interactive:hover:bg-(--toggle-color)/10',
         ],
         subtle: [
-          'not-data-pressed:border-(--toggle-color)/20 not-data-pressed:bg-(--toggle-color)/10 not-data-pressed:text-(--toggle-color)',
+          'not-data-pressed:border-(--toggle-color-text)/20 not-data-pressed:bg-(--toggle-color)/10 not-data-pressed:text-(--toggle-color-text)',
           'not-data-pressed:interactive:hover:bg-(--toggle-color)/15',
         ],
         soft: [
-          'not-data-pressed:bg-(--toggle-color)/10 not-data-pressed:text-(--toggle-color)',
+          'not-data-pressed:bg-(--toggle-color)/10 not-data-pressed:text-(--toggle-color-text)',
           'not-data-pressed:interactive:hover:bg-(--toggle-color)/20',
         ],
         link: [
-          'not-data-pressed:text-(--toggle-color) not-data-pressed:underline not-data-pressed:underline-offset-4',
+          'not-data-pressed:text-(--toggle-color-text) not-data-pressed:underline not-data-pressed:underline-offset-4',
           'not-data-pressed:interactive:hover:no-underline',
         ],
       } satisfies Record<ToggleVariant, string[]>,
@@ -52,23 +52,23 @@ export const toggleVariants = cva(
           'data-pressed:interactive:hover:bg-(--toggle-color)/90',
         ],
         outline: [
-          'data-pressed:border-(--toggle-color)/40 data-pressed:text-(--toggle-color)',
+          'data-pressed:border-(--toggle-color-text)/40 data-pressed:text-(--toggle-color-text)',
           'data-pressed:interactive:hover:bg-(--toggle-color)/10',
         ],
         plain: [
-          'data-pressed:text-(--toggle-color)',
+          'data-pressed:text-(--toggle-color-text)',
           'data-pressed:interactive:hover:bg-(--toggle-color)/10',
         ],
         subtle: [
-          'data-pressed:border-(--toggle-color)/20 data-pressed:bg-(--toggle-color)/10 data-pressed:text-(--toggle-color)',
+          'data-pressed:border-(--toggle-color-text)/20 data-pressed:bg-(--toggle-color)/10 data-pressed:text-(--toggle-color-text)',
           'data-pressed:interactive:hover:bg-(--toggle-color)/15',
         ],
         soft: [
-          'data-pressed:bg-(--toggle-color)/10 data-pressed:text-(--toggle-color)',
+          'data-pressed:bg-(--toggle-color)/10 data-pressed:text-(--toggle-color-text)',
           'data-pressed:interactive:hover:bg-(--toggle-color)/20',
         ],
         link: [
-          'data-pressed:text-(--toggle-color) data-pressed:underline data-pressed:underline-offset-4',
+          'data-pressed:text-(--toggle-color-text) data-pressed:underline data-pressed:underline-offset-4',
           'data-pressed:interactive:hover:no-underline',
         ],
       } satisfies Record<ToggleVariant, string[]>,

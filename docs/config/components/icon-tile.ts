@@ -132,7 +132,7 @@ const iconTile: ComponentDocConfig = {
         type: 'string',
         default: `'${iconTileDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Elevated fills with it, except neutral, which stays muted. Frame ignores it.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Elevated fills with it, except neutral, which stays muted. Frame ignores it.',
       },
       {
         name: 'size',

@@ -210,7 +210,7 @@ const toggle: ComponentDocConfig = {
         type: 'string',
         default: `'${toggleDefaults.color}'`,
         description:
-          'Color while unpressed: a theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Colors the text, border, fill and focus ring.',
+          'Color while unpressed: a theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Colors the text, border, fill and focus ring.',
       },
       {
         name: 'activeColor',

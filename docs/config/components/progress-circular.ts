@@ -230,7 +230,7 @@ const progressCircular: ComponentDocConfig = {
         type: 'string',
         default: `'${progressCircularDefaults.color}'`,
         description:
-          'Theme token such as primary or success, or your own token (custom reads --custom and --custom-foreground). Colors the ring.',
+          'Theme token such as primary or success, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Colors the ring.',
       },
       {
         name: 'size',

@@ -199,7 +199,7 @@ const rating: ComponentDocConfig = {
         type: 'string',
         default: `'${ratingDefaults.color}'`,
         description:
-          'Theme token such as primary or warning, or your own token (custom reads --custom and --custom-foreground). Colors the filled stars and the focus ring.',
+          'Theme token such as primary or warning, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Colors the filled stars and the focus ring.',
       },
       {
         name: 'size',
