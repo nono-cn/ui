@@ -2,7 +2,7 @@ import { inject, provide, type InjectionKey } from 'vue'
 import type { ButtonGroupSize } from '@/components/ButtonGroup/types'
 
 export interface ButtonGroupContext {
-  size: () => ButtonGroupSize | undefined
+  size: () => ButtonGroupSize
 }
 
 const buttonGroupKey: InjectionKey<ButtonGroupContext> = Symbol('button-group')

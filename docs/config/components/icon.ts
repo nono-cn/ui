@@ -1,7 +1,8 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import { Icon, iconDefaults, iconNames, iconSizes, themeColors } from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Icon, iconDefaults, iconNames, iconSizes } from '@nono/ui'
 
-const colors = [iconDefaults.color, ...themeColors]
+const colors = [iconDefaults.color, ...exampleColors]
 
 const icon: ComponentDocConfig = {
   slug: 'icon',
@@ -40,26 +41,19 @@ const icon: ComponentDocConfig = {
     },
     {
       title: 'Color',
-      description: 'Choose a palette token, inherit currentColor, or use a hexadecimal color.',
+      description: 'Choose a palette token or a custom one, or inherit currentColor.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...colors, 'custom'],
+          options: colors,
           default: 'primary',
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
       ],
       props: (state) => ({
         name: 'check',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
       }),
     },
     {
@@ -121,7 +115,7 @@ const icon: ComponentDocConfig = {
         type: 'string',
         default: `'${iconDefaults.color}'`,
         description:
-          'Theme token such as primary or success, a custom token, or a CSS color such as #6366f1. Unknown tokens fall back to primary. currentColor inherits the surrounding text color.',
+          'Theme token such as primary or success, or your own token (custom reads --custom and --custom-foreground). Unknown tokens fall back to primary. currentColor inherits the surrounding text color.',
       },
       {
         name: 'stroke',

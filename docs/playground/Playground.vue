@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { Avatar, Badge, Button, Status, statusSizes } from '@nono/ui'
 import { dark } from '@docs/components/useDocsTheme'
-
-const colors = ['primary', 'secondary', 'neutral', 'info', 'success', 'warning', 'error', '#db2777']
+import { exampleColors } from '@docs/config/colors'
 
 const states = [
   { color: 'success', label: 'Operational' },
@@ -23,7 +22,7 @@ const states = [
     <section class="flex flex-col gap-3">
       <h2 class="font-medium">Status: colors</h2>
       <div class="flex flex-wrap items-center gap-6">
-        <div v-for="color in colors" :key="color" class="flex items-center gap-2 text-sm">
+        <div v-for="color in exampleColors" :key="color" class="flex items-center gap-2 text-sm">
           <Status :color="color" />
           <span>{{ color }}</span>
         </div>

@@ -1,12 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import {
-  Input,
-  inputDefaults,
-  inputSizes,
-  inputVariantNames,
-  iconNames,
-  themeColors,
-} from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Input, inputDefaults, inputSizes, inputVariantNames, iconNames } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 const placeholder = 'Search'
@@ -51,20 +45,13 @@ const input: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: inputDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
       ],
       props: (state) => ({
         placeholder,
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
       }),
     },
     {
@@ -134,7 +121,7 @@ const input: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: themeColors,
+          options: exampleColors,
           default: inputDefaults.color,
         },
       ],
@@ -201,7 +188,7 @@ const input: ComponentDocConfig = {
         type: 'string',
         default: `'${inputDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. Only the focus border and ring use it.',
+          'Theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Only the focus border and ring use it.',
       },
       {
         name: 'size',

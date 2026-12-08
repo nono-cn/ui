@@ -79,7 +79,7 @@ export type ExampleProps = Record<string, ExampleValue>
 export interface ExampleControl {
   key: string
   label: string
-  type: 'select' | 'color'
+  type: 'select'
   options?: readonly string[]
   default: string
   visible?: (state: ExampleState) => boolean

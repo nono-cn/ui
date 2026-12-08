@@ -45,20 +45,22 @@
   --input: light-dark(var(--neutral-200), color-mix(in oklch, var(--neutral-50) 15%, transparent));
   --ring: light-dark(var(--neutral-400), var(--neutral-500));
 
-  --primary: oklch(0.51 0.105 247.84);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: light-dark(oklch(0.52 0.16 250), oklch(0.7 0.15 250));
-  --secondary-foreground: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
   --neutral: var(--foreground);
   --neutral-foreground: var(--background);
-  --info: light-dark(oklch(0.546 0.215 262.88), oklch(0.707 0.165 254.62));
-  --info-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
-  --success: light-dark(oklch(0.52 0.145 163.23), oklch(0.696 0.17 162.48));
-  --success-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
-  --warning: light-dark(oklch(0.563 0.159 45.85), oklch(0.7 0.17 48));
-  --warning-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
-  --error: light-dark(oklch(0.577 0.245 27.33), oklch(0.704 0.191 22.22));
-  --error-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+
+  /* WCAG AA (4.6:1) on every data-neutral, at rest and on hover: text on the background, the card and the 10–20% tints, and the foreground on the fill and its 90% hover. */
+  --primary: light-dark(oklch(0.506 0.25 295), oklch(0.709 0.17 295));
+  --primary-foreground: light-dark(var(--neutral-50), var(--neutral-950));
+  --secondary: light-dark(oklch(0.479 0.135 250), oklch(0.69 0.15 250));
+  --secondary-foreground: light-dark(var(--neutral-50), var(--neutral-950));
+  --info: light-dark(oklch(0.484 0.179 258), oklch(0.692 0.164 255));
+  --info-foreground: light-dark(var(--neutral-50), var(--neutral-950));
+  --success: light-dark(oklch(0.467 0.115 155), oklch(0.667 0.156 158));
+  --success-foreground: light-dark(var(--neutral-50), var(--neutral-950));
+  --warning: light-dark(oklch(0.492 0.134 48), oklch(0.704 0.174 55));
+  --warning-foreground: light-dark(var(--neutral-50), var(--neutral-950));
+  --error: light-dark(oklch(0.485 0.197 27), oklch(0.711 0.181 24));
+  --error-foreground: light-dark(var(--neutral-50), var(--neutral-950));
 
   /* ui-sdk theme variables */
   --ui-background: var(--background);

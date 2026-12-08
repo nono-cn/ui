@@ -11,7 +11,6 @@ import type {
 } from '@docs/config/component-docs'
 import { runtimeValue, sourceOf } from '@docs/config/component-docs'
 import DocsIcon from '@docs/components/DocsIcon.vue'
-import ExampleColorControl from '@docs/components/controls/ExampleColorControl.vue'
 import ExampleSelectControl from '@docs/components/controls/ExampleSelectControl.vue'
 
 const props = defineProps<{
@@ -207,12 +206,10 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
       <div class="flex flex-wrap gap-4">
         <template v-for="control in visibleControls" :key="control.key">
           <ExampleSelectControl
-            v-if="control.type === 'select'"
             v-model="state[control.key]!"
             :label="control.label"
             :options="control.options ?? []"
           />
-          <ExampleColorControl v-else v-model="state[control.key]!" :label="control.label" />
         </template>
       </div>
     </div>

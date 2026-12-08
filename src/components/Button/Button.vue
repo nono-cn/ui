@@ -34,7 +34,7 @@ const attrs = useAttrs()
 const buttonGroup = useButtonGroup()
 
 const size = computed(() =>
-  oneOf(props.size ?? buttonGroup?.size(), buttonSizes, buttonDefaults.size),
+  buttonGroup ? buttonGroup.size() : oneOf(props.size, buttonSizes, buttonDefaults.size),
 )
 const hasLeading = computed(() => Boolean(props.icon || slots.leading))
 const hasTrailing = computed(() => Boolean(props.trailingIcon || slots.trailing))

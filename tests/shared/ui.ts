@@ -3,12 +3,14 @@ import { render } from 'vitest-browser-vue'
 import type { VNodeChild } from 'vue'
 
 type View = (props: Record<string, unknown>) => VNodeChild
+type Act = (container: HTMLElement) => Promise<void>
 
 interface UiTestsOptions {
   name: string
   nodes: string[]
   render: View
   kept?: Record<string, string[]>
+  act?: Act
 }
 
 interface AttrsTestsOptions {
@@ -41,8 +43,9 @@ const probedAttributes = (kept: string[]) => [...new Set([...Object.keys(overrid
 
 const kebab = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 
-async function probedNodes(view: View, props: Record<string, unknown>) {
+async function probedNodes(view: View, props: Record<string, unknown>, act?: Act) {
   const screen = await render(() => view(props))
+  await act?.(screen.container)
 
   return [...screen.container.querySelectorAll<HTMLElement>('[data-probe]')].map(
     (element) => element.dataset.ui,
@@ -54,6 +57,7 @@ async function expectOverrides(
   props: (attributes: Record<string, string>) => Record<string, unknown>,
   node: string,
   kept: string[] = [],
+  act?: Act,
 ) {
   const attributes = probedAttributes(kept)
   const screen = await render(() =>
@@ -61,6 +65,7 @@ async function expectOverrides(
       props(Object.fromEntries(attributes.map((attribute) => [attribute, probeValue(attribute)]))),
     ),
   )
+  await act?.(screen.container)
   const element = screen.container.querySelector<HTMLElement>(`[data-ui="${node}"]`)!
 
   expect(
@@ -75,11 +80,11 @@ async function expectOverrides(
 const exceptKept = (kept: string[] = []) =>
   kept.length ? ` except the kept ones: [${kept.join(', ')}]` : ''
 
-export function uiTests({ name, nodes, render: view, kept = {} }: UiTestsOptions) {
+export function uiTests({ name, nodes, render: view, kept = {}, act }: UiTestsOptions) {
   it.each(nodes)('ui.%s reaches only its node', async (node) => {
     const ui = { [node]: () => ({ 'data-probe': '' }) }
 
-    expect(await probedNodes(view, { ui })).toEqual([`${name}-${kebab(node)}`])
+    expect(await probedNodes(view, { ui }, act)).toEqual([`${name}-${kebab(node)}`])
   })
 
   for (const node of nodes) {
@@ -89,6 +94,7 @@ export function uiTests({ name, nodes, render: view, kept = {} }: UiTestsOptions
         (attributes) => ({ ui: { [node]: () => attributes } }),
         `${name}-${kebab(node)}`,
         kept[node],
+        act,
       )
     })
   }

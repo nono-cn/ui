@@ -1,4 +1,5 @@
 import { type ComponentDocConfig, type ExampleValue } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import { withSource } from '@docs/config/component-docs'
 import {
   Tabs,
@@ -8,7 +9,6 @@ import {
   tabsOrientations,
   tabsSizes,
   tabsVariantNames,
-  themeColors,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -76,7 +76,7 @@ const tabs: ComponentDocConfig = {
     {
       title: 'Variant and color',
       description:
-        'pill fills the selected tab inside a muted track; link underlines it. The color is a palette token or a hexadecimal color for the marker and the focus ring.',
+        'pill fills the selected tab inside a muted track; link underlines it. The color is a palette token or a custom one for the marker and the focus ring.',
       controls: [
         {
           key: 'variant',
@@ -89,7 +89,7 @@ const tabs: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: themeColors,
+          options: exampleColors,
           default: tabsDefaults.color,
         },
       ],
@@ -312,7 +312,7 @@ const tabs: ComponentDocConfig = {
         type: 'string',
         default: `'${tabsDefaults.color}'`,
         description:
-          'A palette token such as primary or error, or a hexadecimal color, for the marker and the focus ring.',
+          'A palette token such as primary or error, or your own token (custom reads --custom and --custom-foreground), for the marker and the focus ring.',
       },
       {
         name: 'size',

@@ -1,11 +1,11 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import {
   ProgressCircular,
   progressCircularDefaults,
   progressCircularSizes,
   progressCircularThickness,
   progressStatuses,
-  themeColors,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -77,28 +77,21 @@ const progressCircular: ComponentDocConfig = {
     },
     {
       title: 'Color',
-      description: 'Choose a palette token or use a hexadecimal color for the ring.',
+      description: 'Choose a palette token or a custom one for the ring.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: 'success',
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
       ],
       props: (state) => ({
         value: 60,
         showValue: true,
         'aria-label': 'Progress',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
       }),
     },
     {
@@ -237,7 +230,7 @@ const progressCircular: ComponentDocConfig = {
         type: 'string',
         default: `'${progressCircularDefaults.color}'`,
         description:
-          'Theme token such as primary or success, a custom token, or a CSS color such as #6366f1. Colors the ring.',
+          'Theme token such as primary or success, or your own token (custom reads --custom and --custom-foreground). Colors the ring.',
       },
       {
         name: 'size',

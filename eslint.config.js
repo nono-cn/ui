@@ -11,7 +11,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['src/**/*.{ts,tsx,vue}', 'tests/**/*.{ts,tsx}', 'docs/**/*.vue'],
+    files: ['src/**/*.{ts,tsx,vue}', 'tests/**/*.{ts,tsx,vue}', 'docs/**/*.vue'],
     extends: [...pluginVue.configs['flat/recommended']],
     languageOptions: {
       parserOptions: {

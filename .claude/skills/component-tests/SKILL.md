@@ -23,7 +23,7 @@ Import the component from `@nono/ui`, like an external consumer; `render` from `
 
 ## Visual tests
 
-Use `showcase` with `Part`, as in `src/components/Icon/__tests__/Icon.spec.browser.tsx`. One story per axis (variants × colors, content combinations, slots, long text, RTL, mobile). It captures light and dark; `npm run test:update` rewrites the screenshots, so look at the new ones before keeping them.
+Write the stories in `src/components/<Component>/__tests__/<Component>.stories.vue`, one `Story` per row and one `Part` per case, as in `src/components/Button/__tests__/Button.stories.vue`, and pass it to `showcase({ stories })`. `npm run dev` shows them live at `/stories/<component>`, the same as the screenshot. Force a pseudo-state with `force` on the `Part` (`force="hover"`, `force="hover focus-visible"`); it goes to the part's first element, or to the one matching `target` (`target="[data-ui=select-trigger]"`). Iterate colors over `exampleColors` from `@docs/config/colors`, the theme colors plus the custom ones defined there. Each `Part` shows its `name` underneath, so name it after what it is: the color in a variants × colors story, the size in a sizes story. One story per axis (variants × colors, content combinations, slots, long text, RTL, mobile). It captures light and dark; `npm run test:update` rewrites the screenshots, so look at the new ones before keeping them.
 
 ## Behavior tests
 
@@ -33,14 +33,14 @@ Group by the component's API, in the order of its docs:
 describe('<Component>', () => {
   describe('props', () => {
     describe('ui', () => {
-      uiTests({ name: '<component>', nodes: [/* every ui key */], render: view })
+      uiTests({ name: '<component>', nodes: [/* every ui key */], render: view<Component> })
     })
     describe('<prop>', () => {
       /* one describe per prop with logic of its own */
     })
   })
   describe('attrs', () => {
-    attrsTests({ name: '<component>', render: view })
+    attrsTests({ name: '<component>', render: view<Component> })
     /* one describe per attribute the component reads, like aria-label */
   })
   describe('emits', () => {})
@@ -50,7 +50,7 @@ describe('<Component>', () => {
 })
 ```
 
-Leave out a `describe` with nothing of ours to test. Every component has `ui` and `attrs`: `view` renders it with the props it receives and whatever else makes all its nodes render. Both helpers check that each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `class`, `style` and `data-*`. List what cannot be overridden in `kept`, any attribute (`uiTests({ kept: { image: ['src', 'aria-hidden'] } })`, `attrsTests({ kept: ['role'] })`), matching `kept` in the docs, and pass `node` to `attrsTests` when the attrs go to a node other than the root. So a component test checks only the default value it sets (`role` is `img` by default), never that it can be overridden.
+Leave out a `describe` with nothing of ours to test. Every component has `ui` and `attrs`: `view<Component>` (`viewButton`) returns it with the props it receives and whatever else makes all its nodes render. A node that only renders after an interaction, like Button's loading icon, gets its own `uiTests` with a view for that case (`viewPendingButton`) and `act`, an action named after it (`pressButton`) that receives the container, runs after rendering and waits until the node is there. Both helpers check that each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `class`, `style` and `data-*`. List what cannot be overridden in `kept`, any attribute (`uiTests({ kept: { image: ['src', 'aria-hidden'] } })`, `attrsTests({ kept: ['role'] })`), matching `kept` in the docs, and pass `node` to `attrsTests` when the attrs go to a node other than the root. So a component test checks only the default value it sets (`role` is `img` by default), never that it can be overridden.
 
 - Put the selectors at the top: `const ROOT = '[data-ui="alert-root"]'`, `const CLOSE_BUTTON = '[data-ui="alert-close-button"]'`.
 - Name the expose handle `expose`, typed with the component's `*Expose`.

@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { cdp, commands, page } from 'vitest/browser'
+import { commands, page } from 'vitest/browser'
 import { render } from 'vitest-browser-vue'
-import { defineComponent, type VNodeChild } from 'vue'
+import { defineComponent, h, type Component, type VNodeChild } from 'vue'
 import { describeChanges, type ShowcaseBox } from '@test/showcase/changedRows'
+import { forceStates } from '@test/showcase/forceStates'
 import { browserWindow, defaultViewport, viewports } from '@test/setup/viewports'
 import '@test/showcase/showcase.css'
 
+type Stories = Record<string, () => VNodeChild> | Component
+
 interface ShowcaseOptions {
-  stories: Record<string, () => VNodeChild>
+  stories: Stories
   mobile?: boolean
 }
 
@@ -42,49 +45,24 @@ function showcaseBoxes(gallery: HTMLElement) {
   )
 }
 
-async function forcePseudoStates(gallery: HTMLElement) {
-  if (!gallery.querySelector('[data-showcase-force]')) return
+const isComponent = (stories: Stories): stories is Component =>
+  typeof stories === 'function' || 'setup' in stories || 'render' in stories
 
-  const id = crypto.randomUUID()
-  gallery.dataset.showcaseId = id
+async function mountGallery(stories: Stories) {
+  const Gallery = defineComponent(() => () => {
+    if (isComponent(stories)) return <main data-showcase>{h(stories)}</main>
 
-  const session = cdp()
-  await session.send('DOM.enable')
-  await session.send('CSS.enable')
-  await session.send('DOM.getDocument', { depth: -1, pierce: true })
-  const { searchId, resultCount } = await session.send('DOM.performSearch', {
-    query: `[data-showcase-id="${id}"] [data-showcase-force]`,
+    return (
+      <main data-showcase>
+        {Object.entries(stories).map(([title, story]) => (
+          <section data-showcase-row={title}>
+            <h3>{title}</h3>
+            {story()}
+          </section>
+        ))}
+      </main>
+    )
   })
-  const { nodeIds } = await session.send('DOM.getSearchResults', {
-    searchId,
-    fromIndex: 0,
-    toIndex: resultCount,
-  })
-  await session.send('DOM.discardSearchResults', { searchId })
-
-  for (const nodeId of nodeIds as number[]) {
-    const { attributes } = await session.send('DOM.getAttributes', { nodeId })
-    const value = (attributes as string[])[
-      (attributes as string[]).indexOf('data-showcase-force') + 1
-    ]
-    await session.send('CSS.forcePseudoState', {
-      nodeId,
-      forcedPseudoClasses: value!.split(/\s+/).filter(Boolean),
-    })
-  }
-}
-
-async function mountGallery(stories: ShowcaseOptions['stories']) {
-  const Gallery = defineComponent(() => () => (
-    <main data-showcase>
-      {Object.entries(stories).map(([title, story]) => (
-        <section data-showcase-row={title}>
-          <h3>{title}</h3>
-          {story()}
-        </section>
-      ))}
-    </main>
-  ))
   const screen = await render(Gallery)
 
   return screen.container.querySelector<HTMLElement>('[data-showcase]')!
@@ -111,7 +89,7 @@ export function showcase({ stories, mobile = false }: ShowcaseOptions) {
             Math.max(browserWindow.height, height),
           )
           await page.viewport(viewport.width, Math.max(viewport.height, height))
-          await forcePseudoStates(gallery)
+          forceStates()
 
           try {
             await expect

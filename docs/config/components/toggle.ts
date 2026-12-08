@@ -1,12 +1,6 @@
 import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
-import {
-  Toggle,
-  toggleDefaults,
-  toggleSizes,
-  toggleVariantNames,
-  iconNames,
-  themeColors,
-} from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Toggle, toggleDefaults, toggleSizes, toggleVariantNames, iconNames } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 const booleans = ['false', 'true']
@@ -35,7 +29,7 @@ const toggle: ComponentDocConfig = {
     {
       title: 'Variant and color',
       description:
-        'variant and color apply while unpressed, activeVariant and activeColor while pressed. A color is a palette token or a hexadecimal color for the text, the border, the fill and the focus ring. Press it to compare.',
+        'variant and color apply while unpressed, activeVariant and activeColor while pressed. A color is a palette token or a custom one for the text, the border, the fill and the focus ring. Press it to compare.',
       controls: [
         {
           key: 'variant',
@@ -55,37 +49,23 @@ const toggle: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: toggleDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
         {
           key: 'activeColor',
           label: 'Active color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: toggleDefaults.activeColor,
-        },
-        {
-          key: 'activeCustom',
-          label: 'Custom active color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.activeColor === 'custom',
         },
       ],
       props: (state) => ({
         label: 'Bold',
         variant: state.variant!,
         activeVariant: state.activeVariant!,
-        color: state.color === 'custom' ? state.custom! : state.color!,
-        activeColor: state.activeColor === 'custom' ? state.activeCustom! : state.activeColor!,
+        color: state.color!,
+        activeColor: state.activeColor!,
       }),
     },
     {
@@ -230,7 +210,7 @@ const toggle: ComponentDocConfig = {
         type: 'string',
         default: `'${toggleDefaults.color}'`,
         description:
-          'Color while unpressed: a theme token such as primary or error, a custom token, or a CSS color such as #6366f1. Colors the text, border, fill and focus ring.',
+          'Color while unpressed: a theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Colors the text, border, fill and focus ring.',
       },
       {
         name: 'activeColor',

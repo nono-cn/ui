@@ -16,7 +16,7 @@ import { buttonGroupVariants } from '@/components/ButtonGroup/variants'
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<ButtonGroupProps>(), {
-  size: undefined,
+  size: buttonGroupDefaults.size,
   orientation: buttonGroupDefaults.orientation,
 })
 
@@ -28,7 +28,7 @@ const orientation = computed(() =>
 )
 
 provideButtonGroup({
-  size: () => buttonGroupSizes.find((size) => size === props.size),
+  size: () => oneOf(props.size, buttonGroupSizes, buttonGroupDefaults.size),
 })
 
 const rootProps = computed(() => ({

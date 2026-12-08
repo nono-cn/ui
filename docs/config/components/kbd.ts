@@ -1,5 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import { Kbd, kbdDefaults, kbdSizes, kbdVariantNames, themeColors } from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Kbd, kbdDefaults, kbdSizes, kbdVariantNames } from '@nono/ui'
 
 const kbd: ComponentDocConfig = {
   slug: 'kbd',
@@ -52,21 +53,14 @@ const kbd: ComponentDocConfig = {
     },
     {
       title: 'Color',
-      description: 'Choose a palette token or use a hexadecimal color.',
+      description: 'Choose a palette token or a custom one.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: kbdDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
         {
           key: 'variant',
@@ -78,7 +72,7 @@ const kbd: ComponentDocConfig = {
       ],
       props: (state) => ({
         shortcut: 'k',
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
         variant: state.variant!,
       }),
     },
@@ -147,7 +141,7 @@ const kbd: ComponentDocConfig = {
         type: 'string',
         default: `'${kbdDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. The foreground color is picked for contrast.',
+          'Theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground).',
       },
       {
         name: 'size',

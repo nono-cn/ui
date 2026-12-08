@@ -31,6 +31,13 @@ export const router = createRouter({
               page: defineAsyncComponent(() => import('@docs/playground/Playground.vue')),
             },
           },
+          {
+            path: '/stories/:name?',
+            component: DocsShell,
+            meta: {
+              page: defineAsyncComponent(() => import('@docs/stories/StoriesPage.vue')),
+            },
+          },
         ]
       : []),
   ],

@@ -1,4 +1,5 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
+import { exampleColors } from '@docs/config/colors'
 import {
   Separator,
   separatorDefaults,
@@ -6,7 +7,6 @@ import {
   separatorPositions,
   separatorSizes,
   separatorTypes,
-  themeColors,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -26,25 +26,17 @@ const separator: ComponentDocConfig = {
   examples: [
     {
       title: 'Color',
-      description:
-        'Choose a palette token or use a hexadecimal color. Neutral uses the border color.',
+      description: 'Choose a palette token or a custom one. Neutral uses the border color.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: separatorDefaults.color,
         },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
-        },
       ],
-      props: (state) => ({ color: state.color === 'custom' ? state.custom! : state.color! }),
+      props: (state) => ({ color: state.color! }),
     },
     {
       title: 'Type',
@@ -178,7 +170,7 @@ const separator: ComponentDocConfig = {
         type: 'string',
         default: `'${separatorDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. Neutral uses the border color.',
+          'Theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Neutral uses the border color.',
       },
       {
         name: 'position',

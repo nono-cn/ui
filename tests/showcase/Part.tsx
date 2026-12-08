@@ -1,31 +1,34 @@
-import type { FunctionalComponent } from 'vue'
-
-interface PartProps {
-  name: string
-  title?: string | boolean
-  caption?: string | boolean
-}
+import { defineComponent, onMounted, onUpdated, ref } from 'vue'
+import { applyForce } from '@test/showcase/forceStates'
 
 function unbreakableHyphens(text: string) {
   return text.replaceAll('-', '-⁠')
 }
 
-export const Part: FunctionalComponent<PartProps> = (props, { slots }) => {
-  const text = (value?: string | boolean) => (value === true ? props.name : value)
-  const title = text(props.title)
-  const caption = text(props.caption)
+export const Part = defineComponent({
+  props: {
+    name: { type: String, required: true },
+    force: { type: String, default: undefined },
+    target: { type: String, default: undefined },
+  },
+  setup(props, { slots }) {
+    const figure = ref<HTMLElement>()
 
-  return (
-    <figure data-showcase-part={props.name}>
-      {title && <span data-showcase-title>{title}</span>}
-      {slots.default?.()}
-      {caption && <figcaption>{unbreakableHyphens(caption)}</figcaption>}
-    </figure>
-  )
-}
+    function force() {
+      const element = props.target
+        ? figure.value?.querySelector(props.target)
+        : figure.value?.querySelector(':scope > :not(figcaption)')
+      applyForce(element, props.force)
+    }
 
-Part.props = {
-  name: { type: String, required: true },
-  title: { type: [String, Boolean], default: false },
-  caption: { type: [String, Boolean], default: false },
-}
+    onMounted(force)
+    onUpdated(force)
+
+    return () => (
+      <figure ref={figure} data-showcase-part={props.name}>
+        {slots.default?.()}
+        <figcaption>{unbreakableHyphens(props.name)}</figcaption>
+      </figure>
+    )
+  },
+})

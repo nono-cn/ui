@@ -1,11 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import {
-  Textarea,
-  textareaDefaults,
-  textareaSizes,
-  textareaVariantNames,
-  themeColors,
-} from '@nono/ui'
+import { exampleColors } from '@docs/config/colors'
+import { Textarea, textareaDefaults, textareaSizes, textareaVariantNames } from '@nono/ui'
 
 const booleans = ['false', 'true']
 const placeholder = 'Write a message'
@@ -46,15 +41,8 @@ const textarea: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: [...themeColors, 'custom'],
+          options: exampleColors,
           default: textareaDefaults.color,
-        },
-        {
-          key: 'custom',
-          label: 'Custom color',
-          type: 'color',
-          default: '#6366f1',
-          visible: (state) => state.color === 'custom',
         },
         {
           key: 'variant',
@@ -66,7 +54,7 @@ const textarea: ComponentDocConfig = {
       ],
       props: (state) => ({
         placeholder,
-        color: state.color === 'custom' ? state.custom! : state.color!,
+        color: state.color!,
         variant: state.variant!,
       }),
     },
@@ -107,7 +95,7 @@ const textarea: ComponentDocConfig = {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: themeColors,
+          options: exampleColors,
           default: textareaDefaults.color,
         },
       ],
@@ -163,7 +151,7 @@ const textarea: ComponentDocConfig = {
         type: 'string',
         default: `'${textareaDefaults.color}'`,
         description:
-          'Theme token such as primary or error, a custom token, or a CSS color such as #6366f1. Only the focus border and ring use it.',
+          'Theme token such as primary or error, or your own token (custom reads --custom and --custom-foreground). Only the focus border and ring use it.',
       },
       {
         name: 'size',
