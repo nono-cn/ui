@@ -10,7 +10,7 @@ import {
   DialogTrigger,
 } from '@ui-sdk/vue/dialog'
 import { computed, nextTick } from 'vue'
-import AsChild from '@/components/AsChild/AsChild'
+import Children from '@/components/Children/Children'
 import { useShortcutHint } from '@/composables/useShortcut'
 import { useUi } from '@/composables/useUi'
 import { dialogDefaults, dialogPresentations } from '@/components/Dialog/constants'
@@ -243,9 +243,9 @@ defineExpose<DialogExpose>({
   <DialogRoot v-bind="rootProps">
     <DialogTrigger v-if="slots.default" v-bind="triggerPartProps">
       <template #render="{ props: attrs, state }">
-        <AsChild v-bind="triggerProps(attrs)">
+        <Children as-child v-bind="triggerProps(attrs)">
           <slot v-bind="triggerContext(state)" />
-        </AsChild>
+        </Children>
       </template>
     </DialogTrigger>
     <DialogBackdrop v-if="modal === true">
@@ -285,11 +285,11 @@ defineExpose<DialogExpose>({
         </div>
         <DialogClose v-if="hasClose">
           <template #render="{ props: attrs }">
-            <AsChild v-bind="attrs">
+            <Children as-child v-bind="attrs">
               <slot name="close" v-bind="dialogContext(state)">
                 <Button data-ui="dialog-close-button" v-bind="closeButton" />
               </slot>
-            </AsChild>
+            </Children>
           </template>
         </DialogClose>
       </template>
