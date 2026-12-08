@@ -3,6 +3,7 @@ import { computed, useAttrs } from 'vue'
 import { cn } from '@/composables/cn'
 import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
+import Children from '@/components/Children/Children'
 import { MarkerIcon, MarkerLabel, MarkerRoot } from '@/components/Marker/anatomy'
 import { markerDefaults, markerVariantNames } from '@/components/Marker/constants'
 import { markerUiExclude } from '@/components/Marker/exclude'
@@ -84,9 +85,7 @@ const labelProps = computed(() =>
 <template>
   <MarkerRoot v-bind="rootProps">
     <template #render="{ props: partAttrs, children }">
-      <component :is="as" data-ui="marker-root" v-bind="partAttrs">
-        <component :is="children" />
-      </component>
+      <Children :as="as" :children="children" data-ui="marker-root" v-bind="partAttrs" />
     </template>
     <MarkerIcon v-if="hasLeading" data-ui="marker-leading" v-bind="leadingProps">
       <slot v-if="loading" name="loading">

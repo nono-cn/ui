@@ -39,7 +39,7 @@ import {
   AttachmentTitle,
   createAttachmentController,
 } from '@/components/Attachment/anatomy'
-import AsChild from '@/components/AsChild/AsChild'
+import Children from '@/components/Children/Children'
 import Button from '@/components/Button/Button.vue'
 import type { ButtonSize } from '@/components/Button/types'
 import Icon from '@/components/Icon/Icon.vue'
@@ -275,11 +275,11 @@ defineExpose<AttachmentExpose>({
       <slot name="actions" />
       <AttachmentClose v-if="closable" v-bind="closeProps">
         <template #render="{ props: partAttrs }">
-          <AsChild v-bind="partAttrs">
+          <Children as-child v-bind="partAttrs">
             <slot name="close" :close="close">
               <Button data-ui="attachment-close-button" v-bind="closeButtonProps()" />
             </slot>
-          </AsChild>
+          </Children>
         </template>
       </AttachmentClose>
     </AttachmentActions>

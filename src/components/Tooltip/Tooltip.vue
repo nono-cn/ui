@@ -9,7 +9,7 @@ import {
 } from '@ui-sdk/vue/tooltip'
 import { computed } from 'vue'
 import Kbd from '@/components/Kbd/Kbd.vue'
-import AsChild from '@/components/AsChild/AsChild'
+import Children from '@/components/Children/Children'
 import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
@@ -119,9 +119,9 @@ defineExpose<TooltipExpose>({
   <TooltipRoot v-bind="rootProps">
     <TooltipTrigger>
       <template #render="{ props: attrs, state }">
-        <AsChild v-bind="triggerProps(attrs)">
+        <Children as-child v-bind="triggerProps(attrs)">
           <slot v-bind="state" />
-        </AsChild>
+        </Children>
       </template>
     </TooltipTrigger>
     <TooltipContent v-bind="positionProps">
@@ -136,11 +136,11 @@ defineExpose<TooltipExpose>({
         </slot>
         <TooltipShortcut v-if="shortcut">
           <template #render="{ props: attrs, state: shortcutState }">
-            <AsChild data-ui="tooltip-shortcut" v-bind="shortcutProps(attrs, state)">
+            <Children as-child data-ui="tooltip-shortcut" v-bind="shortcutProps(attrs, state)">
               <slot name="shortcut" :text="shortcutState.text">
                 <Kbd size="sm" :shortcut="shortcut" />
               </slot>
-            </AsChild>
+            </Children>
           </template>
         </TooltipShortcut>
         <TooltipArrow v-if="arrow" data-ui="tooltip-arrow" v-bind="arrowProps(state)" />

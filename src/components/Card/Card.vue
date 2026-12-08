@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
 import { useUi } from '@/composables/useUi'
+import Children from '@/components/Children/Children'
 import { cardDefaults } from '@/components/Card/constants'
 import { cardUiExclude } from '@/components/Card/exclude'
 import type { CardProps, CardSlots } from '@/components/Card/types'
@@ -108,9 +109,7 @@ const rootProps = computed(() =>
 <template>
   <CardRoot data-ui="card-root" v-bind="rootProps">
     <template #render="{ props: rootAttrs, children }">
-      <component :is="as" v-bind="rootAttrs">
-        <component :is="children" />
-      </component>
+      <Children :as="as" :children="children" v-bind="rootAttrs" />
     </template>
     <template #default>
       <CardHeader v-if="hasHeader" data-ui="card-header" v-bind="headerProps">

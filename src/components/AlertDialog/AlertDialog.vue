@@ -10,7 +10,7 @@ import {
   AlertDialogTrigger,
 } from '@ui-sdk/vue/alert-dialog'
 import { computed } from 'vue'
-import AsChild from '@/components/AsChild/AsChild'
+import Children from '@/components/Children/Children'
 import { cn } from '@/composables/cn'
 import { useShortcutHint } from '@/composables/useShortcut'
 import { useUi } from '@/composables/useUi'
@@ -236,9 +236,9 @@ defineExpose<AlertDialogExpose>({
   <AlertDialogRoot v-bind="rootProps">
     <AlertDialogTrigger v-if="slots.default" v-bind="triggerPartProps">
       <template #render="{ props: attrs, state }">
-        <AsChild v-bind="triggerProps(attrs)">
+        <Children as-child v-bind="triggerProps(attrs)">
           <slot v-bind="triggerContext(state)" />
-        </AsChild>
+        </Children>
       </template>
     </AlertDialogTrigger>
     <AlertDialogBackdrop>
@@ -280,20 +280,20 @@ defineExpose<AlertDialogExpose>({
             value="cancel"
           >
             <template #render="{ props: attrs, state: buttonState }">
-              <AsChild v-bind="attrs">
+              <Children as-child v-bind="attrs">
                 <slot name="cancel" v-bind="dialogContext(state)">
                   <Button v-bind="buttonProps(cancelButton, buttonState.pending)" />
                 </slot>
-              </AsChild>
+              </Children>
             </template>
           </AlertDialogClose>
           <AlertDialogClose data-ui="alert-dialog-confirm" value="confirm" :action="onAction">
             <template #render="{ props: attrs, state: buttonState }">
-              <AsChild v-bind="attrs">
+              <Children as-child v-bind="attrs">
                 <slot name="confirm" v-bind="dialogContext(state)">
                   <Button v-bind="buttonProps(confirmButton, buttonState.pending)" />
                 </slot>
-              </AsChild>
+              </Children>
             </template>
           </AlertDialogClose>
         </div>

@@ -20,6 +20,7 @@ import hoverCard from '@docs/config/components/hover-card'
 import icon from '@docs/config/components/icon'
 import iconTile from '@docs/config/components/icon-tile'
 import input from '@docs/config/components/input'
+import item from '@docs/config/components/item'
 import kbd from '@docs/config/components/kbd'
 import label from '@docs/config/components/label'
 import link from '@docs/config/components/link'
@@ -64,6 +65,7 @@ export const docsComponents: ComponentDocConfig[] = [
   icon,
   iconTile,
   input,
+  item,
   kbd,
   label,
   link,
