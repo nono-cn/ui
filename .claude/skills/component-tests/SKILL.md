@@ -17,20 +17,49 @@ Before writing a test, say which of our lines it protects. If none, don't write 
 
 ## Files
 
-`src/components/<Component>/__tests__/<Component>.spec.browser.tsx`, one file with both kinds. They run in Docker Chromium: Docker Desktop must be open, then `npm run browser:up`. Run one file with `npx vitest run <path>`.
+`src/components/<Component>/__tests__/<Component>.spec.browser.tsx`, one file with both kinds. They run in Playwright's Chromium, installed once with `npx playwright install chromium`. Run one file with `npx vitest run <path>`.
 
 Import the component from `@nono/ui`, like an external consumer; `mount` from `@vue/test-utils`, `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`, and `uiTests` and `attrsTests` from `@test/shared/ui`.
 
-## Snapshot tests
+## Structure
 
-As in Nuxt UI: one `it.each` of named cases, `renders %s correctly`, that mounts the component with `mount` and compares `wrapper.html()` with `toMatchSnapshot()`, as in `src/components/Button/__tests__/Button.spec.browser.tsx`. Type a case as `[name, { props, slots }]` and name it `with <what>` (`with size xl`, `with leading slot and icon`). Add one case per value that changes the markup: every variant, size and theme color, a custom color token, a color that is not a token, each content combination, each slot alone and with the prop it replaces, and each invalid value that falls back. Map over the exported constants (`buttonSizes`, `buttonVariantNames`, `themeColors`) so a new value gets its case. Snapshots see the HTML, not the CSS: a token or style change does not fail them. `npm run test:update` rewrites `__snapshots__/<Component>.spec.browser.tsx.snap`, so read its diff before keeping it.
-
-## Behavior tests
-
-Group by the component's API, in the order of its docs:
+Two blocks under the component, snapshots first:
 
 ```ts
 describe('<Component>', () => {
+  describe('snapshots', () => {})
+  describe('behavior', () => {})
+})
+```
+
+## Snapshot tests
+
+As in Nuxt UI: named cases, `renders %s correctly`, that mount the component with `mount` and compare `wrapper.html()` with `toMatchSnapshot()`, as in `src/components/Icon/__tests__/Icon.spec.browser.tsx`. A `snapshots(cases)` helper at the top runs the `it.each` with the props every case needs (Icon's `name`), and `describe('snapshots')` has one `describe` per prop or slot that changes the markup, in the order of the docs, each calling it with its cases:
+
+```ts
+const snapshots = (cases: Case[]) =>
+  it.each(cases)('renders %s correctly', (_, options) => {
+    expect(mount(<Component>, options).html()).toMatchSnapshot()
+  })
+
+describe('snapshots', () => {
+  describe('size', () => {
+    snapshots([
+      ...<component>Sizes.map((size): Case => [`with size ${size}`, { props: { size } }]),
+      ['with an unknown size', { props: { size: 'xxl' } }],
+    ])
+  })
+})
+```
+
+Type a case as `[name, { props, slots }]` and name it `with <what>` (`with size xl`, `with leading slot and icon`). Add one case per value that changes the markup: every variant, size and theme color, a custom color token, a color that is not a token, each content combination, each slot alone and with the prop it replaces, and each invalid value that falls back. Map over the exported constants (`iconSizes`, `themeColors`) so a new value gets its case. A case that a cast makes possible, like an invalid value, types its props as the component's `*Props` in the helper. Snapshots see the HTML, not the CSS: a token or style change does not fail them. `npx vitest run <path> --update` rewrites `__snapshots__/<Component>.spec.browser.tsx.snap`, so read its diff before keeping it. In dev, the docs page `/snapshots/<component>` renders every stored case, one section per `describe`.
+
+## Behavior tests
+
+Inside `describe('behavior')`, group by the component's API, in the order of its docs:
+
+```ts
+describe('behavior', () => {
   describe('props', () => {
     describe('ui', () => {
       uiTests({ name: '<component>', nodes: [/* every ui key */], render: view<Component> })

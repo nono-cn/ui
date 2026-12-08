@@ -7,7 +7,6 @@ import { defineConfig, type TestProjectInlineConfiguration } from 'vitest/config
 import { aliases, jsx } from './aliases.ts'
 import { browserWindow, defaultViewport, viewports } from './tests/setup/viewports.ts'
 
-const browserWsEndpoint = process.env.BROWSER_WS_ENDPOINT ?? 'ws://127.0.0.1:6677/'
 const browserViewport = viewports[defaultViewport]
 
 interface BrowserProject {
@@ -32,7 +31,6 @@ function browserProject({
     test: {
       name,
       include,
-      globalSetup: ['./tests/setup/browser-server.ts'],
       setupFiles,
       browser: {
         enabled: true,
@@ -41,10 +39,6 @@ function browserProject({
         instances: [{ browser: 'chromium' }],
         viewport: { width: browserViewport.width, height: browserViewport.height },
         provider: playwright({
-          connectOptions: {
-            wsEndpoint: browserWsEndpoint,
-            exposeNetwork: '<loopback>',
-          },
           contextOptions: {
             viewport: { width: browserWindow.width, height: browserWindow.height },
             deviceScaleFactor: 1,

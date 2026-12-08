@@ -87,7 +87,6 @@
   --neutral: var(--foreground);
   --neutral-foreground: var(--background);
 
-
   /* ui-sdk theme variables */
   --ui-background: var(--background);
   --ui-foreground: var(--foreground);
