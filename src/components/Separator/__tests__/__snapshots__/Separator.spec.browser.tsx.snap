@@ -1,0 +1,195 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Separator > snapshots > color > custom token 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--custom, var(--border)); --separator-color-foreground: var(--custom-foreground, var(--border-foreground)); --separator-color-text: var(--custom-text, var(--custom, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > color > error 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--error, var(--border)); --separator-color-foreground: var(--error-foreground, var(--border-foreground)); --separator-color-text: var(--error-text, var(--error, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > color > info 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--info, var(--border)); --separator-color-foreground: var(--info-foreground, var(--border-foreground)); --separator-color-text: var(--info-text, var(--info, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > color > neutral 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > color > not a token 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > color > primary 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--primary, var(--border)); --separator-color-foreground: var(--primary-foreground, var(--border-foreground)); --separator-color-text: var(--primary-text, var(--primary, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > color > success 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--success, var(--border)); --separator-color-foreground: var(--success-foreground, var(--border-foreground)); --separator-color-text: var(--success-text, var(--success, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > color > warning 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--warning, var(--border)); --separator-color-foreground: var(--warning-foreground, var(--border-foreground)); --separator-color-text: var(--warning-text, var(--warning, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > decorative > false 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="separator" aria-orientation="horizontal" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > decorative > false and vertical 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid h-full flex-col self-stretch justify-center w-[2px] border-l-[2px]" data-slot="separator" role="separator" aria-orientation="vertical" data-orientation="vertical" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > label > empty 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > label > label 1`] = `"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));"><span data-ui="separator-label" class="relative bg-background px-2 text-sm text-muted-foreground whitespace-nowrap">Label</span></div>"`;
+
+exports[`Separator > snapshots > label > none 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > orientation > horizontal 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > orientation > unknown 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > orientation > vertical 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid h-full flex-col self-stretch justify-center w-[2px] border-l-[2px]" data-slot="separator" role="none" data-orientation="vertical" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > position > center 1`] = `"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));"><span data-ui="separator-label" class="relative bg-background px-2 text-sm text-muted-foreground whitespace-nowrap">Label</span></div>"`;
+
+exports[`Separator > snapshots > position > left 1`] = `"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-start h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));"><span data-ui="separator-label" class="relative bg-background px-2 text-sm text-muted-foreground whitespace-nowrap">Label</span></div>"`;
+
+exports[`Separator > snapshots > position > right 1`] = `"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-end h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));"><span data-ui="separator-label" class="relative bg-background px-2 text-sm text-muted-foreground whitespace-nowrap">Label</span></div>"`;
+
+exports[`Separator > snapshots > position > unknown 1`] = `"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));"><span data-ui="separator-label" class="relative bg-background px-2 text-sm text-muted-foreground whitespace-nowrap">Label</span></div>"`;
+
+exports[`Separator > snapshots > size > lg 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[4px] border-t-[4px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > size > md 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[3px] border-t-[3px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > size > sm 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > size > unknown 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > size > xl 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[5px] border-t-[5px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > size > xs 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-px border-t" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > slots > default 1`] = `"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));"><span data-ui="separator-label" class="relative bg-background px-2 text-sm text-muted-foreground whitespace-nowrap">Slot</span></div>"`;
+
+exports[`Separator > snapshots > slots > default and label 1`] = `"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));"><span data-ui="separator-label" class="relative bg-background px-2 text-sm text-muted-foreground whitespace-nowrap">Slot</span></div>"`;
+
+exports[`Separator > snapshots > type > dashed 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-dashed w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > type > dotted 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-dotted w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > type > solid 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > type > unknown 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid w-full flex-row justify-center h-[2px] border-t-[2px]" data-slot="separator" role="none" data-orientation="horizontal" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > vertical size > lg 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid h-full flex-col self-stretch justify-center w-[4px] border-l-[4px]" data-slot="separator" role="none" data-orientation="vertical" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > vertical size > md 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid h-full flex-col self-stretch justify-center w-[3px] border-l-[3px]" data-slot="separator" role="none" data-orientation="vertical" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > vertical size > sm 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid h-full flex-col self-stretch justify-center w-[2px] border-l-[2px]" data-slot="separator" role="none" data-orientation="vertical" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > vertical size > xl 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid h-full flex-col self-stretch justify-center w-[5px] border-l-[5px]" data-slot="separator" role="none" data-orientation="vertical" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Separator > snapshots > vertical size > xs 1`] = `
+"<div data-ui="separator-root" class="flex shrink-0 items-center border-(--separator-color-text) border-solid h-full flex-col self-stretch justify-center w-px border-l" data-slot="separator" role="none" data-orientation="vertical" style="--separator-color: var(--border, var(--border)); --separator-color-foreground: var(--border-foreground, var(--border-foreground)); --separator-color-text: var(--border-text, var(--border, var(--border-text)));">
+  <!--v-if-->
+</div>"
+`;
