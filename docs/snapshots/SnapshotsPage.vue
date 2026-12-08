@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, h, ref, watchEffect, type FunctionalComponent } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import * as ui from '@nono/ui'
 
 interface Snapshot {
   group: string
@@ -13,13 +14,52 @@ const modules = import.meta.glob<string>('@/components/*/__tests__/__snapshots__
   import: 'default',
 })
 
+const specs = import.meta.glob<string>('@/components/*/__tests__/*.spec.browser.tsx', {
+  query: '?raw',
+  import: 'default',
+})
+
 const kebab = (name: string) => name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase()
 
 const files = Object.entries(modules).map(([path, load]) => {
   const name = path.match(/__snapshots__\/([^/.]+)\./)![1]!
+  const loadSpec = specs[path.replace('__snapshots__/', '').replace(/\.snap$/, '')]
 
-  return { name, slug: kebab(name), load }
+  return { name, slug: kebab(name), load, loadSpec }
 })
+
+// The .snap file sorts its keys, so the order comes from the spec: describes and quoted case
+// names as written, and cases mapped from an exported constant in that constant's order.
+function specOrder(source: string): Map<string, number> {
+  const constants = ui as Record<string, unknown>
+  const order = new Map<string, number>()
+  let group = ''
+  for (const [, describe, name, constant] of source.matchAll(
+    /describe\('([^']+)'|\[\s*'([^']+)',|\.\.\.(\w+)\.map\(/g,
+  )) {
+    if (describe) {
+      group = describe
+      if (!order.has(group)) order.set(group, order.size)
+      continue
+    }
+    const values = name ? [name] : constants[constant!]
+    for (const value of Array.isArray(values) ? values : []) {
+      order.set(`${group} › ${value}`, order.size)
+    }
+  }
+
+  return order
+}
+
+function sortBySpec(snapshots: Snapshot[], order: Map<string, number>): Snapshot[] {
+  const position = (key: string) => order.get(key) ?? Number.MAX_SAFE_INTEGER
+
+  return [...snapshots].sort(
+    (a, b) =>
+      position(a.group) - position(b.group) ||
+      position(`${a.group} › ${a.name}`) - position(`${b.group} › ${b.name}`),
+  )
+}
 
 function parse(source: string): Snapshot[] {
   const entries: Record<string, string> = {}
@@ -54,7 +94,13 @@ const groups = computed(() => {
 })
 
 watchEffect(async () => {
-  snapshots.value = current.value ? parse(await current.value.load()) : []
+  const file = current.value
+  if (!file) {
+    snapshots.value = []
+    return
+  }
+  const [source, spec] = await Promise.all([file.load(), file.loadSpec?.()])
+  snapshots.value = sortBySpec(parse(source), specOrder(spec ?? ''))
 })
 
 const Rendered: FunctionalComponent<{ html: string }> = (props) =>
@@ -82,7 +128,7 @@ Rendered.props = ['html']
     <template v-else>
       <section v-for="[group, items] in groups" :key="group" class="flex flex-col gap-3">
         <h2 v-if="group" class="m-0 text-sm font-semibold">{{ group }}</h2>
-        <div class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-6">
+        <div class="flex flex-wrap items-end gap-x-8 gap-y-6">
           <figure
             v-for="snapshot in items"
             :key="snapshot.name"
