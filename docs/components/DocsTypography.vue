@@ -22,7 +22,7 @@ interface Slider {
 const fontNames = Object.keys(fonts)
 
 const fontFields = [
-  { key: 'body', label: 'Body', options: ['Inherit', ...fontNames] },
+  { key: 'body', label: 'Body', options: [...fontNames] },
   { key: 'heading', label: 'Heading', options: ['Inherit', ...fontNames] },
   { key: 'code', label: 'Code', options: ['Inherit', ...fontNames] },
 ] as const
