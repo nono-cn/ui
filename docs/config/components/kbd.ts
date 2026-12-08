@@ -90,21 +90,6 @@ const kbd: ComponentDocConfig = {
       ],
       props: (state) => ({ shortcut: 'mod+k', size: state.size! }),
     },
-    {
-      title: 'Radius',
-      description:
-        'Kbd has no radius prop. Pass a rounded class: it wins over the default rounded-sm.',
-      controls: [
-        {
-          key: 'class',
-          label: 'Class',
-          type: 'select',
-          options: ['rounded-none', 'rounded-sm', 'rounded-md', 'rounded-full'],
-          default: 'rounded-sm',
-        },
-      ],
-      props: (state) => ({ shortcut: 'k', class: state.class! }),
-    },
   ],
   accessibility: [
     {
@@ -161,8 +146,10 @@ const kbd: ComponentDocConfig = {
     slots: [
       {
         name: 'default',
-        type: '-',
-        description: 'Content of the key; overrides the shortcut.',
+        type: 'KbdState',
+        typeLink: '#kbd-state',
+        description:
+          'Content of the key; overrides the shortcut. text is the shortcut the way the platform writes it, so you can wrap or style it.',
       },
     ],
     expose: [],
@@ -179,6 +166,13 @@ const kbd: ComponentDocConfig = {
         name: 'KbdUi',
         type: 'interface',
         ui: [{ name: 'root', type: '() => HTMLAttributes', kept: '—' }],
+      },
+      {
+        name: 'KbdState',
+        type: `{
+  text: string
+}`,
+        typePre: true,
       },
     ],
   },
