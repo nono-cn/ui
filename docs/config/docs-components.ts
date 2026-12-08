@@ -32,6 +32,7 @@ import popover from '@docs/config/components/popover'
 import progress from '@docs/config/components/progress'
 import progressCircular from '@docs/config/components/progress-circular'
 import rating from '@docs/config/components/rating'
+import segmentedControl from '@docs/config/components/segmented-control'
 import separator from '@docs/config/components/separator'
 import slider from '@docs/config/components/slider'
 import status from '@docs/config/components/status'
@@ -78,6 +79,7 @@ export const docsComponents: ComponentDocConfig[] = [
   progress,
   progressCircular,
   rating,
+  segmentedControl,
   separator,
   slider,
   status,
