@@ -45,6 +45,7 @@ import timeline from '@docs/config/components/timeline'
 import toggle from '@docs/config/components/toggle'
 import toggleGroup from '@docs/config/components/toggle-group'
 import tooltip from '@docs/config/components/tooltip'
+import transcription from '@docs/config/components/transcription'
 
 export const docsComponents: ComponentDocConfig[] = [
   accordion,
@@ -93,6 +94,7 @@ export const docsComponents: ComponentDocConfig[] = [
   toggle,
   toggleGroup,
   tooltip,
+  transcription,
 ].sort((a, b) => a.title.localeCompare(b.title))
 
 export const docsComponentsBySlug = Object.fromEntries(
