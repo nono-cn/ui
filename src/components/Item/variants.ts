@@ -4,7 +4,7 @@ import type { ItemSize, ItemVariant } from '@/components/Item/types'
 
 export const itemVariants = cva(
   [
-    'relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow]',
+    'relative flex w-full min-w-0 items-center rounded-md border border-transparent text-foreground outline-none transition-[background-color,box-shadow]',
     'focus-visible:ring-[3px] focus-visible:ring-neutral/30',
     '[&:is(a[href],button)]:cursor-pointer',
   ],
@@ -12,9 +12,9 @@ export const itemVariants = cva(
     variants: {
       variant: {
         plain: '',
-        outline: 'border border-border',
+        outline: 'border-border',
         soft: 'bg-muted/50',
-        subtle: 'border border-border bg-muted/50',
+        subtle: 'border-border bg-muted/50',
       } satisfies Record<ItemVariant, string>,
       size: {
         xs: 'gap-2 px-2.5 py-1.5 text-xs',
@@ -67,7 +67,7 @@ export const itemMediaVariants = cva('flex shrink-0 items-center justify-center'
 
 export const itemContentVariants = cva('flex min-w-0 flex-1 flex-col gap-0.5')
 
-export const itemLabelVariants = cva('line-clamp-1 leading-snug font-medium')
+export const itemLabelVariants = cva('leading-snug font-medium')
 
 export const itemDescriptionVariants = cva('line-clamp-2 text-muted-foreground text-pretty')
 
