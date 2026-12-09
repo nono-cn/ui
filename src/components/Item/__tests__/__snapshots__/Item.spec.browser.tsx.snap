@@ -1,10 +1,10 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Item > snapshots > as > a 1`] = `
-"<a data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" href="#item" data-slot="item">
+"<a data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" href="#item" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -13,10 +13,10 @@ exports[`Item > snapshots > as > a 1`] = `
 `;
 
 exports[`Item > snapshots > as > button 1`] = `
-"<button data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" type="button" data-slot="item">
+"<button data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" type="button" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -25,10 +25,10 @@ exports[`Item > snapshots > as > button 1`] = `
 `;
 
 exports[`Item > snapshots > as > component 1`] = `
-"<a href="#link" data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<a href="#link" data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -37,10 +37,10 @@ exports[`Item > snapshots > as > component 1`] = `
 `;
 
 exports[`Item > snapshots > asChild > component 1`] = `
-"<a href="#link" data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<a href="#link" data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -49,10 +49,10 @@ exports[`Item > snapshots > asChild > component 1`] = `
 `;
 
 exports[`Item > snapshots > asChild > element 1`] = `
-"<a href="#child" data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<a href="#child" data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -61,10 +61,10 @@ exports[`Item > snapshots > asChild > element 1`] = `
 `;
 
 exports[`Item > snapshots > asChild > element with attrs 1`] = `
-"<a id="item" class="child relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted item" href="#child" data-ui="item-root" data-slot="item">
+"<a id="item" class="child relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted item" href="#child" data-ui="item-root" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -73,10 +73,10 @@ exports[`Item > snapshots > asChild > element with attrs 1`] = `
 `;
 
 exports[`Item > snapshots > asChild > element with children 1`] = `
-"<a href="#child" data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<a href="#child" data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -87,7 +87,7 @@ exports[`Item > snapshots > asChild > element with children 1`] = `
 exports[`Item > snapshots > asChild > no child 1`] = `""`;
 
 exports[`Item > snapshots > icon > icon 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
       <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
@@ -96,7 +96,7 @@ exports[`Item > snapshots > icon > icon 1`] = `
       <path d="M16 17H8"></path>
     </svg></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -105,7 +105,7 @@ exports[`Item > snapshots > icon > icon 1`] = `
 `;
 
 exports[`Item > snapshots > icon > icon and description 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
       <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
@@ -114,7 +114,7 @@ exports[`Item > snapshots > icon > icon and description 1`] = `
       <path d="M16 17H8"></path>
     </svg></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
     <!--v-if-->
   </div>
@@ -123,7 +123,7 @@ exports[`Item > snapshots > icon > icon and description 1`] = `
 `;
 
 exports[`Item > snapshots > label > description 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
     <!--v-if-->
@@ -135,10 +135,10 @@ exports[`Item > snapshots > label > description 1`] = `
 `;
 
 exports[`Item > snapshots > label > label 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -147,10 +147,10 @@ exports[`Item > snapshots > label > label 1`] = `
 `;
 
 exports[`Item > snapshots > label > label and description 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
     <!--v-if-->
   </div>
@@ -159,7 +159,7 @@ exports[`Item > snapshots > label > label and description 1`] = `
 `;
 
 exports[`Item > snapshots > label > none 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -167,7 +167,7 @@ exports[`Item > snapshots > label > none 1`] = `
 `;
 
 exports[`Item > snapshots > size > lg 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-4 p-4 text-base [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-4 p-4 text-base [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-10 [&amp;_svg]:size-5" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
       <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
@@ -176,7 +176,7 @@ exports[`Item > snapshots > size > lg 1`] = `
       <path d="M16 17H8"></path>
     </svg></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -185,7 +185,7 @@ exports[`Item > snapshots > size > lg 1`] = `
 `;
 
 exports[`Item > snapshots > size > md 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
       <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
@@ -194,7 +194,7 @@ exports[`Item > snapshots > size > md 1`] = `
       <path d="M16 17H8"></path>
     </svg></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -203,7 +203,7 @@ exports[`Item > snapshots > size > md 1`] = `
 `;
 
 exports[`Item > snapshots > size > sm 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-2.5 px-3 py-2 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-2.5 px-3 py-2 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-7 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
       <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
@@ -212,7 +212,7 @@ exports[`Item > snapshots > size > sm 1`] = `
       <path d="M16 17H8"></path>
     </svg></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -221,7 +221,7 @@ exports[`Item > snapshots > size > sm 1`] = `
 `;
 
 exports[`Item > snapshots > size > unknown 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
       <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
@@ -230,7 +230,7 @@ exports[`Item > snapshots > size > unknown 1`] = `
       <path d="M16 17H8"></path>
     </svg></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -239,7 +239,7 @@ exports[`Item > snapshots > size > unknown 1`] = `
 `;
 
 exports[`Item > snapshots > size > xl 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-4 p-5 text-lg [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-4 p-5 text-lg [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-12 [&amp;_svg]:size-6" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
       <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
@@ -248,7 +248,7 @@ exports[`Item > snapshots > size > xl 1`] = `
       <path d="M16 17H8"></path>
     </svg></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -257,7 +257,7 @@ exports[`Item > snapshots > size > xl 1`] = `
 `;
 
 exports[`Item > snapshots > size > xs 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-2 px-2.5 py-1.5 text-xs [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-2 px-2.5 py-1.5 text-xs [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-6 [&amp;_svg]:size-3.5" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
       <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
@@ -266,7 +266,7 @@ exports[`Item > snapshots > size > xs 1`] = `
       <path d="M16 17H8"></path>
     </svg></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -275,10 +275,10 @@ exports[`Item > snapshots > size > xs 1`] = `
 `;
 
 exports[`Item > snapshots > slots > actions 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -287,7 +287,7 @@ exports[`Item > snapshots > slots > actions 1`] = `
 `;
 
 exports[`Item > snapshots > slots > default 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
     <!--v-if-->
@@ -298,10 +298,10 @@ exports[`Item > snapshots > slots > default 1`] = `
 `;
 
 exports[`Item > snapshots > slots > default and label 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->Slot
   </div>
   <!--v-if-->
@@ -309,10 +309,10 @@ exports[`Item > snapshots > slots > default and label 1`] = `
 `;
 
 exports[`Item > snapshots > slots > description 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Slot</div>
     <!--v-if-->
   </div>
@@ -321,10 +321,10 @@ exports[`Item > snapshots > slots > description 1`] = `
 `;
 
 exports[`Item > snapshots > slots > description and prop 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Slot</div>
     <!--v-if-->
   </div>
@@ -333,10 +333,10 @@ exports[`Item > snapshots > slots > description and prop 1`] = `
 `;
 
 exports[`Item > snapshots > slots > label 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Slot</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Slot</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -345,10 +345,10 @@ exports[`Item > snapshots > slots > label 1`] = `
 `;
 
 exports[`Item > snapshots > slots > label and prop 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Slot</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Slot</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -357,10 +357,10 @@ exports[`Item > snapshots > slots > label and prop 1`] = `
 `;
 
 exports[`Item > snapshots > slots > media 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center" data-slot="item-media"><span data-testid="dot" style="display: inline-block; width: 2em; height: 2em; border-radius: 50%; background: white;"></span></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -369,10 +369,10 @@ exports[`Item > snapshots > slots > media 1`] = `
 `;
 
 exports[`Item > snapshots > slots > media and icon 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center" data-slot="item-media"><span data-testid="dot" style="display: inline-block; width: 2em; height: 2em; border-radius: 50%; background: white;"></span></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -381,10 +381,10 @@ exports[`Item > snapshots > slots > media and icon 1`] = `
 `;
 
 exports[`Item > snapshots > variant > outline 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted/50" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted/50" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -393,10 +393,10 @@ exports[`Item > snapshots > variant > outline 1`] = `
 `;
 
 exports[`Item > snapshots > variant > plain 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted/50" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border border-transparent text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted/50" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -405,10 +405,10 @@ exports[`Item > snapshots > variant > plain 1`] = `
 `;
 
 exports[`Item > snapshots > variant > soft 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border border-transparent text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -417,10 +417,10 @@ exports[`Item > snapshots > variant > soft 1`] = `
 `;
 
 exports[`Item > snapshots > variant > subtle 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -429,10 +429,10 @@ exports[`Item > snapshots > variant > subtle 1`] = `
 `;
 
 exports[`Item > snapshots > variant > unknown 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 [&amp;:is(a[href],button)]:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm [&amp;:is(a[href],button)]:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="line-clamp-1 leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <!--v-if-->
     <!--v-if-->
   </div>
