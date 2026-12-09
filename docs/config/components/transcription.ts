@@ -60,8 +60,8 @@ const transcription: ComponentDocConfig = {
     {
       title: 'Seek',
       description:
-        'Listen to seek and each segment becomes a button: a click, or Enter or Space, calls it with the start of the segment. Move your player there. Without currentTime, the transcript also moves its own highlight.',
-      props: () => ({ segments, defaultCurrentTime: 3, class: 'max-w-md' }),
+        'With seekable, each segment is a button: a click, or Enter or Space, emits seek with the start of the segment. Move your player there. Without currentTime, the transcript also moves its own highlight.',
+      props: () => ({ segments, defaultCurrentTime: 3, seekable: true, class: 'max-w-md' }),
       handlers: [
         {
           event: 'seek',
@@ -96,16 +96,16 @@ const transcription: ComponentDocConfig = {
           [
             'role="button"',
             'Segment',
-            'With seek, each segment is a button named by its text. Without it, role="none" keeps it plain text.',
+            'With seekable, each segment is a button named by its text. Without it, role="none" keeps it plain text.',
           ],
-          ['aria-current="true"', 'Segment', 'The playing segment, with seek.'],
+          ['aria-current="true"', 'Segment', 'The playing segment, with seekable.'],
         ],
       },
     },
     {
       title: 'Keyboard',
       description:
-        'With seek, the transcript is one tab stop, on the playing segment or else the last one started. Without it, no segment takes focus.',
+        'With seekable, the transcript is one tab stop, on the playing segment or else the last one started. Without it, no segment takes focus.',
       table: {
         columns: ['Key', 'Action'],
         rows: [
@@ -147,10 +147,11 @@ const transcription: ComponentDocConfig = {
         description: 'Starting position when currentTime is not given. A seek moves it.',
       },
       {
-        name: 'onSeek',
-        type: '(seconds: number) => void',
+        name: 'seekable',
+        type: 'boolean',
+        default: `${transcriptionDefaults.seekable}`,
         description:
-          'Called with the start of the segment picked by click, Enter or Space. With it, segments are buttons; without it, plain text. Bind it with @seek.',
+          'Makes each segment a button that emits seek. Without it, segments are plain text.',
       },
       {
         name: 'ui',
@@ -159,7 +160,13 @@ const transcription: ComponentDocConfig = {
         description: 'HTML attributes for the root and each segment.',
       },
     ],
-    emits: [],
+    emits: [
+      {
+        name: 'seek',
+        type: '[seconds: number]',
+        description: 'Emitted with the start of the segment picked by click, Enter or Space.',
+      },
+    ],
     slots: [
       {
         name: 'segment',

@@ -4,6 +4,7 @@ export {
   transcriptionSegmentStates,
 } from '@/components/Transcription/constants'
 export type {
+  TranscriptionEmits,
   TranscriptionProps,
   TranscriptionSegment,
   TranscriptionSegmentContext,

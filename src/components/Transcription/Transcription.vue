@@ -5,6 +5,7 @@ import { TranscriptionRoot, TranscriptionSegmentPart } from '@/components/Transc
 import { transcriptionDefaults } from '@/components/Transcription/constants'
 import { transcriptionUiExclude } from '@/components/Transcription/exclude'
 import type {
+  TranscriptionEmits,
   TranscriptionProps,
   TranscriptionSegmentContext,
   TranscriptionSlots,
@@ -19,9 +20,10 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<TranscriptionProps>(), {
   currentTime: undefined,
   defaultCurrentTime: transcriptionDefaults.defaultCurrentTime,
-  onSeek: undefined,
+  seekable: transcriptionDefaults.seekable,
 })
 
+const emit = defineEmits<TranscriptionEmits>()
 defineSlots<TranscriptionSlots>()
 const attrs = useAttrs()
 
@@ -34,14 +36,14 @@ const rootProps = computed(() => ({
   segments: props.segments,
   currentTime: props.currentTime,
   defaultCurrentTime: props.defaultCurrentTime,
-  seekable: Boolean(props.onSeek),
-  onSeek: props.onSeek,
+  seekable: props.seekable,
+  onSeek: (seconds: number) => emit('seek', seconds),
 }))
 
 function segmentProps(context: TranscriptionSegmentContext) {
   return {
     ...useUi({
-      base: { class: transcriptionSegmentVariants({ seekable: Boolean(props.onSeek) }) },
+      base: { class: transcriptionSegmentVariants({ seekable: props.seekable }) },
       ui: props.ui?.segment?.(context),
       exclude: transcriptionUiExclude.segment,
     }),

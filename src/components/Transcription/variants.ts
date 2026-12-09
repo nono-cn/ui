@@ -5,7 +5,7 @@ export const transcriptionVariants = cva('text-sm leading-relaxed text-foregroun
 export const transcriptionSegmentVariants = cva(
   [
     'rounded-sm transition-colors',
-    'data-[state=active]:text-(--primary-text) data-[state=future]:text-muted-foreground/70 data-[state=past]:text-muted-foreground',
+    'data-[state=active]:text-foreground data-[state=future]:text-muted-foreground/70 data-[state=past]:text-muted-foreground',
   ],
   {
     variants: {

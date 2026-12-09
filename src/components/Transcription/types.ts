@@ -24,8 +24,12 @@ export interface TranscriptionProps {
   segments: TranscriptionSegment[]
   currentTime?: number
   defaultCurrentTime?: number
-  onSeek?: (seconds: number) => void
+  seekable?: boolean
   ui?: TranscriptionUi
+}
+
+export interface TranscriptionEmits {
+  seek: [seconds: number]
 }
 
 export interface TranscriptionSlots {
