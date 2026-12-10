@@ -8,7 +8,7 @@ export type { LinkTo }
 export interface LinkUi {
   root?: UiResolver
   leading?: UiResolver
-  leadingIcon?: UiResolver
+  icon?: UiResolver
   label?: UiResolver
   trailing?: UiResolver
   trailingIcon?: UiResolver

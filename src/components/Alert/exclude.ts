@@ -1,12 +1,12 @@
 import { propsOf } from '@/composables/useUi'
 import type { AlertUi } from '@/components/Alert/types'
 import { AlertRoot } from '@/components/Alert/anatomy'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const alertUiExclude = {
   root: propsOf(AlertRoot),
   leading: [],
-  icon: propsOfIcon,
+  icon: propsOf(Icon),
   label: [],
   description: [],
   action: [],

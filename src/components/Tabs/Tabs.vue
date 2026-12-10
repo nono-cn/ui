@@ -160,12 +160,12 @@ function tabProps(context: TabsItemContext) {
   }
 }
 
-function leadingIconProps(context: TabsItemContext) {
+function iconProps(context: TabsItemContext) {
   return {
     ...useUi({
       base: { class: tabsIconVariants() },
-      ui: props.ui?.leadingIcon?.(context),
-      exclude: tabsUiExclude.leadingIcon,
+      ui: props.ui?.icon?.(context),
+      exclude: tabsUiExclude.icon,
     }),
     name: context.item.icon!,
   }
@@ -222,11 +222,7 @@ defineExpose<TabsExpose>({
         >
           <span v-if="hasLeading(context)" data-ui="tabs-leading" v-bind="leadingProps">
             <slot name="leading" v-bind="context">
-              <Icon
-                v-if="context.item.icon"
-                data-ui="tabs-leading-icon"
-                v-bind="leadingIconProps(context)"
-              />
+              <Icon v-if="context.item.icon" data-ui="tabs-icon" v-bind="iconProps(context)" />
             </slot>
           </span>
           <span v-if="hasLabel(context)" data-ui="tabs-label" v-bind="labelProps(context)">

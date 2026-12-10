@@ -56,11 +56,11 @@ const labelProps = computed(() =>
   useUi({ base: {}, ui: props.ui?.label?.(), exclude: toggleUiExclude.label }),
 )
 
-const leadingIconProps = computed(() => ({
+const iconProps = computed(() => ({
   ...useUi({
     base: { class: toggleIconVariants() },
-    ui: props.ui?.leadingIcon?.(),
-    exclude: toggleUiExclude.leadingIcon,
+    ui: props.ui?.icon?.(),
+    exclude: toggleUiExclude.icon,
   }),
   name: props.icon!,
 }))
@@ -122,7 +122,7 @@ defineExpose<ToggleExpose>({
     <template #default="{ state }">
       <span v-if="hasLeading" data-ui="toggle-leading" v-bind="leadingProps">
         <slot name="leading" :pressed="state.pressed">
-          <Icon v-if="icon" data-ui="toggle-leading-icon" v-bind="leadingIconProps" />
+          <Icon v-if="icon" data-ui="toggle-icon" v-bind="iconProps" />
         </slot>
       </span>
       <span v-if="hasLabel" data-ui="toggle-label" v-bind="labelProps">

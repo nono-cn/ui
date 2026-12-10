@@ -5,12 +5,12 @@ import {
 } from '@ui-sdk/vue/password-input'
 import { propsOf } from '@/composables/useUi'
 import type { PasswordUi } from '@/components/Password/types'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const passwordUiExclude = {
   root: propsOf(PasswordInputRoot),
   input: propsOf(PasswordInputControl),
-  leadingIcon: propsOfIcon,
+  icon: propsOf(Icon),
   toggle: propsOf(PasswordInputToggle),
-  toggleIcon: propsOfIcon,
+  toggleIcon: propsOf(Icon),
 } satisfies Record<keyof PasswordUi, readonly string[]>

@@ -85,11 +85,11 @@ const leadingProps = computed(() =>
   }),
 )
 
-const leadingIconProps = computed(() => ({
+const iconProps = computed(() => ({
   ...useUi({
     base: { class: buttonIconVariants() },
-    ui: props.ui?.leadingIcon?.(),
-    exclude: linkUiExclude.leadingIcon,
+    ui: props.ui?.icon?.(),
+    exclude: linkUiExclude.icon,
   }),
   name: props.icon!,
 }))
@@ -122,7 +122,7 @@ const trailingIconProps = computed(() => ({
   <LinkRoot data-ui="link-root" v-bind="rootProps">
     <span v-if="hasLeading" data-ui="link-leading" v-bind="leadingProps">
       <slot name="leading">
-        <Icon v-if="icon" data-ui="link-leading-icon" v-bind="leadingIconProps" />
+        <Icon v-if="icon" data-ui="link-icon" v-bind="iconProps" />
       </slot>
     </span>
     <span v-if="hasLabel" data-ui="link-label" v-bind="labelProps">

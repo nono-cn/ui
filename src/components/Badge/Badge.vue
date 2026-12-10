@@ -55,11 +55,11 @@ const leadingProps = computed(() =>
   }),
 )
 
-const leadingIconProps = computed(() => ({
+const iconProps = computed(() => ({
   ...useUi({
     base: { class: badgeIconVariants() },
-    ui: props.ui?.leadingIcon?.(),
-    exclude: badgeUiExclude.leadingIcon,
+    ui: props.ui?.icon?.(),
+    exclude: badgeUiExclude.icon,
   }),
   name: props.icon!,
 }))
@@ -90,7 +90,7 @@ const trailingIconProps = computed(() => ({
   <BadgeRoot data-ui="badge-root" v-bind="rootProps">
     <span v-if="hasLeading" data-ui="badge-leading" v-bind="leadingProps">
       <slot name="leading">
-        <Icon v-if="icon" data-ui="badge-leading-icon" v-bind="leadingIconProps" />
+        <Icon v-if="icon" data-ui="badge-icon" v-bind="iconProps" />
       </slot>
     </span>
     <span v-if="hasLabel" data-ui="badge-label" v-bind="labelProps">

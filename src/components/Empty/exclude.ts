@@ -8,13 +8,13 @@ import {
   EmptyRoot,
   EmptyTitle,
 } from '@/components/Empty/anatomy'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const emptyUiExclude = {
   root: propsOf(EmptyRoot),
   header: propsOf(EmptyHeader),
   media: propsOf(EmptyMedia),
-  icon: propsOfIcon,
+  icon: propsOf(Icon),
   label: propsOf(EmptyTitle),
   description: propsOf(EmptyDescription),
   content: propsOf(EmptyContent),

@@ -36,7 +36,7 @@ export interface AccordionUi {
   item?: UiResolver<AccordionItemContext>
   header?: UiResolver<AccordionItemContext>
   trigger?: UiResolver<AccordionItemContext>
-  leadingIcon?: UiResolver<AccordionItemContext>
+  icon?: UiResolver<AccordionItemContext>
   label?: UiResolver<AccordionItemContext>
   trailingIcon?: UiResolver<AccordionItemContext>
   indicatorIcon?: UiResolver<AccordionItemContext>

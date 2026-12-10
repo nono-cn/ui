@@ -281,7 +281,7 @@ const input: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'input', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'clear', type: '() => HTMLAttributes', kept: '—' },
           { name: 'clearIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },

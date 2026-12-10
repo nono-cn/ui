@@ -1,7 +1,7 @@
 import { propsOf } from '@/composables/useUi'
 import type { StatusUi } from '@/components/Status/types'
 import { StatusPing, StatusRoot } from '@/components/Status/anatomy'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const statusAttrsExclude: readonly string[] = ['role', 'aria-hidden']
 
@@ -12,5 +12,5 @@ export const propsStatusRootExclude = propsOf(StatusRoot).filter(
 export const statusUiExclude = {
   root: propsStatusRootExclude,
   ping: propsOf(StatusPing),
-  icon: propsOfIcon,
+  icon: propsOf(Icon),
 } satisfies Record<keyof StatusUi, readonly string[]>

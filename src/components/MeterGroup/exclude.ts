@@ -1,7 +1,7 @@
 import { Meter, MeterLabel, MeterTrack } from '@ui-sdk/vue/meter'
 import { propsOf } from '@/composables/useUi'
 import type { MeterGroupUi } from '@/components/MeterGroup/types'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const meterGroupUiExclude = {
   root: [],
@@ -12,7 +12,7 @@ export const meterGroupUiExclude = {
   segment: [],
   legend: [],
   item: [],
-  itemIcon: propsOfIcon,
+  itemIcon: propsOf(Icon),
   itemDot: [],
   itemLabel: [],
   itemValue: [],

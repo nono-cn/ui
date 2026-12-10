@@ -112,11 +112,11 @@ const inputProps = computed(() => {
 
 const leadingProps = computed(() => ({ class: inputLeadingVariants({ size: size.value }) }))
 
-const leadingIconProps = computed(() => ({
+const iconProps = computed(() => ({
   ...useUi({
     base: { class: inputIconVariants() },
-    ui: props.ui?.leadingIcon?.(),
-    exclude: passwordUiExclude.leadingIcon,
+    ui: props.ui?.icon?.(),
+    exclude: passwordUiExclude.icon,
   }),
   name: props.icon!,
 }))
@@ -151,7 +151,7 @@ function toggleIconProps(visible: boolean) {
     <template #default="{ state }">
       <span v-if="hasLeading" data-ui="password-leading" v-bind="leadingProps">
         <slot name="leading">
-          <Icon v-if="icon" data-ui="password-leading-icon" v-bind="leadingIconProps" />
+          <Icon v-if="icon" data-ui="password-icon" v-bind="iconProps" />
         </slot>
       </span>
       <PasswordInputControl data-ui="password-input" v-bind="inputProps" />

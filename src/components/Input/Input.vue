@@ -59,11 +59,11 @@ const clearProps = computed(() =>
   }),
 )
 
-const leadingIconProps = computed(() => ({
+const iconProps = computed(() => ({
   ...useUi({
     base: { class: inputIconVariants() },
-    ui: props.ui?.leadingIcon?.(),
-    exclude: inputUiExclude.leadingIcon,
+    ui: props.ui?.icon?.(),
+    exclude: inputUiExclude.icon,
   }),
   name: props.icon!,
 }))
@@ -142,7 +142,7 @@ function showsClear(state: InputGroupState) {
     <template #default="{ state }">
       <span v-if="hasLeading" data-ui="input-leading" v-bind="leadingProps">
         <slot name="leading">
-          <Icon v-if="icon" data-ui="input-leading-icon" v-bind="leadingIconProps" />
+          <Icon v-if="icon" data-ui="input-icon" v-bind="iconProps" />
         </slot>
       </span>
       <InputRoot data-ui="input-input" v-bind="inputProps" />

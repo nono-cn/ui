@@ -492,7 +492,7 @@ const accordion: ComponentDocConfig = {
             kept: 'id, type, aria-expanded, aria-controls, aria-disabled',
           },
           {
-            name: 'leadingIcon',
+            name: 'icon',
             type: '(state: AccordionItemContext) => HTMLAttributes',
             typeLink: '#accordion-item-context',
             kept: iconAttrsExclude.join(', '),

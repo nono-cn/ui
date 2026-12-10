@@ -7,17 +7,17 @@ import {
 } from '@ui-sdk/vue/accordion'
 import { propsOf } from '@/composables/useUi'
 import type { AccordionUi } from '@/components/Accordion/types'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const accordionUiExclude = {
   root: propsOf(AccordionRoot),
   item: propsOf(AccordionItem),
   header: propsOf(AccordionHeader),
   trigger: propsOf(AccordionTrigger),
-  leadingIcon: propsOfIcon,
+  icon: propsOf(Icon),
   label: [],
-  trailingIcon: propsOfIcon,
-  indicatorIcon: propsOfIcon,
+  trailingIcon: propsOf(Icon),
+  indicatorIcon: propsOf(Icon),
   panel: propsOf(AccordionPanel),
   body: [],
 } satisfies Record<keyof AccordionUi, readonly string[]>
