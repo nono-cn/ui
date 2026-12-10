@@ -37,6 +37,7 @@ import segmentedControl from '@docs/config/components/segmented-control'
 import separator from '@docs/config/components/separator'
 import slider from '@docs/config/components/slider'
 import status from '@docs/config/components/status'
+import stepper from '@docs/config/components/stepper'
 import switchDocs from '@docs/config/components/switch'
 import tabs from '@docs/config/components/tabs'
 import textarea from '@docs/config/components/textarea'
@@ -86,6 +87,7 @@ export const docsComponents: ComponentDocConfig[] = [
   separator,
   slider,
   status,
+  stepper,
   switchDocs,
   tabs,
   textarea,
