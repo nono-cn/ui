@@ -1,6 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Switch, switchDefaults, switchSizes, iconNames } from '@nono/ui'
+import { iconAttrsExclude, Switch, switchDefaults, switchSizes, iconNames } from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 const name = { 'aria-label': 'Email notifications' }
@@ -279,7 +279,7 @@ const switchDocs: ComponentDocConfig = {
             name: 'icon',
             type: '(state: SwitchThumbState) => HTMLAttributes',
             typeLink: '#switch-thumb-state',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
         ],
       },

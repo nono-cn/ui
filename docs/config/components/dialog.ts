@@ -3,7 +3,7 @@ import {
   type ComponentDocConfig,
   type ExampleSlotContent,
 } from '@docs/config/component-docs'
-import { Button, Dialog, dialogDefaults, dialogPresentations } from '@nono/ui'
+import { Button, Dialog, dialogDefaults, dialogPresentations, iconAttrsExclude } from '@nono/ui'
 
 function trigger(label: string): ExampleSlotContent {
   return { name: 'Button', component: Button, props: { label, variant: 'outline' } }
@@ -477,7 +477,7 @@ const dialog: ComponentDocConfig = {
             name: 'icon',
             type: '(state: DialogContext) => HTMLAttributes',
             typeLink: '#dialog-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'label',

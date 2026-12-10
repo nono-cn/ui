@@ -2,6 +2,7 @@ import { type ComponentDocConfig, type ExampleValue } from '@docs/config/compone
 import { exampleColors } from '@docs/config/colors'
 import { withSource } from '@docs/config/component-docs'
 import {
+  iconAttrsExclude,
   Timeline,
   type TimelineItemContext,
   timelineAligns,
@@ -502,7 +503,7 @@ const timeline: ComponentDocConfig = {
             name: 'icon',
             type: '(state: TimelineItemContext) => HTMLAttributes',
             typeLink: '#timeline-item-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'connector',

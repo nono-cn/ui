@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import type { VNodeChild } from 'vue'
-import { Status, statusSizes, themeColors } from '@nono/ui'
+import { iconAttrsExclude, Status, statusAttrsExclude, statusSizes, themeColors } from '@nono/ui'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 type Slots = Record<string, () => VNodeChild>
@@ -60,25 +60,22 @@ describe('Status', () => {
         ['default and icon', { props: { icon }, slots: { default: dot } }],
       ])
     })
-
-    describe('aria', () => {
-      snapshots([
-        ['aria-label', { props: { 'aria-label': 'Online' } }],
-        ['aria-labelledby', { props: { 'aria-labelledby': 'label' } }],
-        ['aria-label in ui.root', { props: { ui: { root: () => ({ 'aria-label': 'Online' }) } } }],
-      ])
-    })
   })
 
   describe('behavior', () => {
     describe('props', () => {
       describe('ui', () => {
-        uiTests({ name: 'status', nodes: ['root', 'ping', 'icon'], render: viewStatus })
+        uiTests({
+          name: 'status',
+          nodes: ['root', 'ping', 'icon'],
+          render: viewStatus,
+          kept: { root: statusAttrsExclude, icon: iconAttrsExclude },
+        })
       })
     })
 
     describe('attrs', () => {
-      attrsTests({ name: 'status', render: viewStatus })
+      attrsTests({ name: 'status', render: viewStatus, kept: statusAttrsExclude })
     })
   })
 })

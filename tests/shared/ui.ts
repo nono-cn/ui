@@ -9,7 +9,7 @@ interface UiTestsOptions {
   name: string
   nodes: string[]
   render: View
-  kept?: Record<string, string[]>
+  kept?: Record<string, readonly string[]>
   act?: Act
 }
 
@@ -17,13 +17,14 @@ interface AttrsTestsOptions {
   name: string
   render: View
   node?: string
-  kept?: string[]
+  kept?: readonly string[]
 }
 
 const overrides: Record<string, string> = {
   id: 'probe-id',
   role: 'probe-role',
   'aria-label': 'probe-label',
+  'aria-labelledby': 'probe-labelledby',
   class: 'probe-class',
   style: 'outline-color: rgb(1, 2, 3)',
   'data-probe': 'probe-data',
@@ -39,7 +40,9 @@ const probeValue = (attribute: string) => overrides[attribute] ?? `probe-${attri
 const isOverridden = (element: HTMLElement, attribute: string) =>
   checks[attribute]?.(element) ?? element.getAttribute(attribute) === probeValue(attribute)
 
-const probedAttributes = (kept: string[]) => [...new Set([...Object.keys(overrides), ...kept])]
+const probedAttributes = (kept: readonly string[]) => [
+  ...new Set([...Object.keys(overrides), ...kept]),
+]
 
 const kebab = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 
@@ -56,7 +59,7 @@ async function expectOverrides(
   view: View,
   props: (attributes: Record<string, string>) => Record<string, unknown>,
   node: string,
-  kept: string[] = [],
+  kept: readonly string[] = [],
   act?: Act,
 ) {
   const attributes = probedAttributes(kept)
@@ -77,7 +80,21 @@ async function expectOverrides(
   )
 }
 
-const exceptKept = (kept: string[] = []) =>
+async function expectKept(
+  view: View,
+  props: (attributes: Record<string, string>) => Record<string, unknown>,
+  node: string,
+  attribute: string,
+  act?: Act,
+) {
+  const screen = await render(() => view(props({ [attribute]: probeValue(attribute) })))
+  await act?.(screen.container)
+  const element = screen.container.querySelector<HTMLElement>(`[data-ui="${node}"]`)!
+
+  expect(isOverridden(element, attribute)).toBe(false)
+}
+
+const exceptKept = (kept: readonly string[] = []) =>
   kept.length ? ` except the kept ones: [${kept.join(', ')}]` : ''
 
 export function uiTests({ name, nodes, render: view, kept = {}, act }: UiTestsOptions) {
@@ -97,6 +114,16 @@ export function uiTests({ name, nodes, render: view, kept = {}, act }: UiTestsOp
         act,
       )
     })
+
+    it.each(kept[node] ?? [])(`ui.${node} keeps %s when passed alone`, async (attribute) => {
+      await expectKept(
+        view,
+        (attributes) => ({ ui: { [node]: () => attributes } }),
+        `${name}-${kebab(node)}`,
+        attribute,
+        act,
+      )
+    })
   }
 }
 
@@ -107,5 +134,9 @@ export function attrsTests({ name, render: view, node = 'root', kept = [] }: Att
 
   it(`override every attribute${exceptKept(kept)}`, async () => {
     await expectOverrides(view, (attributes) => attributes, `${name}-${kebab(node)}`, kept)
+  })
+
+  it.each(kept)('keep %s when passed alone', async (attribute) => {
+    await expectKept(view, (attributes) => attributes, `${name}-${kebab(node)}`, attribute)
   })
 }

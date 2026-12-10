@@ -1,6 +1,13 @@
 import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Button, buttonDefaults, buttonSizes, buttonVariantNames, iconNames } from '@nono/ui'
+import {
+  Button,
+  buttonDefaults,
+  buttonSizes,
+  buttonVariantNames,
+  iconAttrsExclude,
+  iconNames,
+} from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 const booleans = ['false', 'true']
@@ -343,10 +350,10 @@ const button: ComponentDocConfig = {
         type: 'interface',
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'loadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+          { name: 'loadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],
       },
     ],

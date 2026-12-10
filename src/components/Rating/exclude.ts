@@ -1,11 +1,11 @@
 import { Rating as RatingRoot } from '@ui-sdk/vue/rating'
 import { propsOf } from '@/composables/useUi'
 import type { RatingUi } from '@/components/Rating/types'
-import Icon from '@/components/Icon/Icon.vue'
+import { propsOfIcon } from '@/components/Icon/propsOfIcon'
 
 export const ratingUiExclude = {
   root: propsOf(RatingRoot),
   item: [],
-  emptyIcon: propsOf(Icon),
-  icon: propsOf(Icon),
+  emptyIcon: propsOfIcon,
+  icon: propsOfIcon,
 } satisfies Record<keyof RatingUi, readonly string[]>

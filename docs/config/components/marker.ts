@@ -3,7 +3,7 @@ import {
   type ExampleProps,
   type ExampleState,
 } from '@docs/config/component-docs'
-import { iconNames, Marker, markerDefaults, markerVariantNames } from '@nono/ui'
+import { iconAttrsExclude, iconNames, Marker, markerDefaults, markerVariantNames } from '@nono/ui'
 
 const booleans = ['false', 'true']
 const icons = ['none', ...iconNames]
@@ -237,8 +237,8 @@ const marker: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: 'role (while loading)' },
           { name: 'leading', type: '() => HTMLAttributes', kept: 'aria-hidden' },
-          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'loadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+          { name: 'loadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
         ],
       },

@@ -2,6 +2,7 @@ import { type ComponentDocConfig, type ExampleValue } from '@docs/config/compone
 import { exampleColors } from '@docs/config/colors'
 import { withSource } from '@docs/config/component-docs'
 import {
+  iconAttrsExclude,
   SegmentedControl,
   type SegmentedControlItemState,
   segmentedControlDefaults,
@@ -446,7 +447,7 @@ const segmentedControl: ComponentDocConfig = {
           { name: 'indicator', type: '() => HTMLAttributes', kept: 'role, data-orientation' },
           { name: 'item', ...itemStateUi, kept: 'type, role, tabindex, aria-checked' },
           { name: 'itemLeading', ...itemStateUi, kept: '—' },
-          { name: 'itemLeadingIcon', ...itemStateUi, kept: '—' },
+          { name: 'itemLeadingIcon', ...itemStateUi, kept: iconAttrsExclude.join(', ') },
           { name: 'itemLabel', ...itemStateUi, kept: '—' },
           { name: 'itemTrailing', ...itemStateUi, kept: '—' },
         ],

@@ -72,7 +72,7 @@ export default defineConfig({
           name: 'unit',
           environment: 'jsdom',
           setupFiles: ['./tests/setup/jsdom.ts'],
-          include: ['src/**/__tests__/*.spec.ts'],
+          include: ['src/**/__tests__/*.spec.ts', 'src/**/__tests__/*.spec.anatomy.ts'],
         },
       },
       browserProject({

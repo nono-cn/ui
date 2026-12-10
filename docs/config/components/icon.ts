@@ -1,6 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Icon, iconDefaults, iconNames, iconSizes } from '@nono/ui'
+import { Icon, iconAttrsExclude, iconDefaults, iconNames, iconSizes } from '@nono/ui'
 
 const colors = [iconDefaults.color, ...exampleColors]
 
@@ -74,8 +74,7 @@ const icon: ComponentDocConfig = {
   accessibility: [
     {
       title: 'Roles and attributes',
-      description:
-        'Icons are decorative by default. Attributes passed to Icon reach the svg, so you can override the defaults.',
+      description: 'Icons are decorative by default. Attributes passed to Icon reach the svg.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
@@ -83,7 +82,12 @@ const icon: ComponentDocConfig = {
           [
             'aria-hidden="true"',
             'Root',
-            'Hides the icon from assistive technology. It is dropped when you pass aria-label or aria-labelledby, and you can pass another value.',
+            'Hides the icon from assistive technology. It is dropped when you pass aria-label or aria-labelledby.',
+          ],
+          [
+            'role="img"',
+            'Root',
+            'Set instead of aria-hidden when you pass aria-label or aria-labelledby, so the name is announced.',
           ],
         ],
       },
@@ -91,7 +95,7 @@ const icon: ComponentDocConfig = {
     {
       title: 'Informative icons',
       description:
-        'When an icon carries meaning on its own, prefer visible text next to it. Otherwise give it role="img" and an accessible name with aria-label or aria-labelledby. Do not rely on the icon or its color alone to communicate information.',
+        'When an icon carries meaning on its own, prefer visible text next to it. Otherwise name it with aria-label or aria-labelledby. Do not rely on the icon or its color alone to communicate information.',
     },
   ],
   api: {
@@ -119,7 +123,7 @@ const icon: ComponentDocConfig = {
       },
       {
         name: 'stroke',
-        type: 'number',
+        type: 'number | string',
         default: String(iconDefaults.stroke),
         description: 'SVG stroke width. The line scales with the rendered icon size.',
       },
@@ -145,7 +149,7 @@ const icon: ComponentDocConfig = {
       {
         name: 'IconUi',
         type: 'interface',
-        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: '—' }],
+        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') }],
       },
     ],
   },

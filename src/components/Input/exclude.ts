@@ -1,13 +1,13 @@
 import { InputClear, InputGroup, Input as InputRoot } from '@ui-sdk/vue/input'
 import { propsOf } from '@/composables/useUi'
 import type { InputUi } from '@/components/Input/types'
-import Icon from '@/components/Icon/Icon.vue'
+import { propsOfIcon } from '@/components/Icon/propsOfIcon'
 
 export const inputUiExclude = {
   root: propsOf(InputGroup),
   input: propsOf(InputRoot),
-  leadingIcon: propsOf(Icon),
-  trailingIcon: propsOf(Icon),
+  leadingIcon: propsOfIcon,
+  trailingIcon: propsOfIcon,
   clear: propsOf(InputClear),
-  clearIcon: propsOf(Icon),
+  clearIcon: propsOfIcon,
 } satisfies Record<keyof InputUi, readonly string[]>

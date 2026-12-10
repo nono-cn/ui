@@ -1,6 +1,13 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { iconNames, Status, statusDefaults, statusSizes } from '@nono/ui'
+import {
+  iconAttrsExclude,
+  iconNames,
+  Status,
+  statusAttrsExclude,
+  statusDefaults,
+  statusSizes,
+} from '@nono/ui'
 
 const booleans = ['false', 'true']
 
@@ -86,12 +93,12 @@ const status: ComponentDocConfig = {
           [
             'aria-hidden="true"',
             'Root',
-            'Hides the dot from assistive technology. It is dropped when you pass aria-label or aria-labelledby, and you can pass another value.',
+            'Hides the dot from assistive technology. It is dropped when you pass aria-label or aria-labelledby.',
           ],
           [
             'role="img"',
             'Root',
-            'Set instead of aria-hidden when you pass aria-label or aria-labelledby, so the name is announced. You can pass another value.',
+            'Set instead of aria-hidden when you pass aria-label or aria-labelledby, so the name is announced.',
           ],
         ],
       },
@@ -150,9 +157,9 @@ const status: ComponentDocConfig = {
         name: 'StatusUi',
         type: 'interface',
         ui: [
-          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'root', type: '() => HTMLAttributes', kept: statusAttrsExclude.join(', ') },
           { name: 'ping', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],
       },
     ],

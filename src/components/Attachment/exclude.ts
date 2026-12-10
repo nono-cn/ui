@@ -8,16 +8,16 @@ import {
   AttachmentRoot,
   AttachmentTitle,
 } from '@/components/Attachment/anatomy'
-import Icon from '@/components/Icon/Icon.vue'
+import { propsOfIcon } from '@/components/Icon/propsOfIcon'
 
 export const attachmentUiExclude = {
   root: propsOf(AttachmentRoot),
   media: propsOf(AttachmentMedia),
   image: [],
-  icon: propsOf(Icon),
+  icon: propsOfIcon,
   status: [],
-  loadingIcon: propsOf(Icon),
-  errorIcon: propsOf(Icon),
+  loadingIcon: propsOfIcon,
+  errorIcon: propsOfIcon,
   body: propsOf(AttachmentContent),
   label: propsOf(AttachmentTitle),
   description: propsOf(AttachmentDescription),

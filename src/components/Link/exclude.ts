@@ -1,13 +1,13 @@
 import { propsOf } from '@/composables/useUi'
 import type { LinkUi } from '@/components/Link/types'
 import { LinkRoot } from '@/components/Link/anatomy'
-import Icon from '@/components/Icon/Icon.vue'
+import { propsOfIcon } from '@/components/Icon/propsOfIcon'
 
 export const linkUiExclude = {
   root: propsOf(LinkRoot),
   leading: [],
-  leadingIcon: propsOf(Icon),
+  leadingIcon: propsOfIcon,
   label: [],
   trailing: [],
-  trailingIcon: propsOf(Icon),
+  trailingIcon: propsOfIcon,
 } satisfies Record<keyof LinkUi, readonly string[]>

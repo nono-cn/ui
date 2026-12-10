@@ -6,6 +6,7 @@ import {
   emptyDefaults,
   emptySizes,
   emptyVariantNames,
+  iconAttrsExclude,
   Input,
 } from '@nono/ui'
 
@@ -199,7 +200,7 @@ const empty: ComponentDocConfig = {
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'header', type: '() => HTMLAttributes', kept: '—' },
           { name: 'media', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
           { name: 'description', type: '() => HTMLAttributes', kept: '—' },
           { name: 'content', type: '() => HTMLAttributes', kept: '—' },
