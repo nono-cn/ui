@@ -274,7 +274,7 @@ const password: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'input', type: '() => HTMLAttributes', kept: 'type' },
-          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           {
             name: 'toggle',
             type: '() => HTMLAttributes',

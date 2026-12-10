@@ -1,11 +1,11 @@
 import { Toggle as ToggleRoot } from '@ui-sdk/vue/toggle'
 import { propsOf } from '@/composables/useUi'
 import type { ToggleUi } from '@/components/Toggle/types'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const toggleUiExclude = {
   root: propsOf(ToggleRoot),
-  leadingIcon: propsOfIcon,
+  icon: propsOf(Icon),
   label: [],
-  trailingIcon: propsOfIcon,
+  trailingIcon: propsOf(Icon),
 } satisfies Record<keyof ToggleUi, readonly string[]>

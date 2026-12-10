@@ -467,7 +467,7 @@ const tabs: ComponentDocConfig = {
             kept: 'role, tabindex, aria-selected, aria-controls',
           },
           {
-            name: 'leadingIcon',
+            name: 'icon',
             type: '(state: TabsItemContext) => HTMLAttributes',
             typeLink: '#tabs-item-context',
             kept: iconAttrsExclude.join(', '),

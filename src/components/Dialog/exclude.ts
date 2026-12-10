@@ -1,14 +1,14 @@
 import { DialogDescription, DialogTitle } from '@ui-sdk/vue/dialog'
 import { propsOf } from '@/composables/useUi'
 import type { DialogUi } from '@/components/Dialog/types'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const dialogUiExclude = {
   backdrop: [],
   content: [],
   header: [],
   media: [],
-  icon: propsOfIcon,
+  icon: propsOf(Icon),
   label: propsOf(DialogTitle),
   description: propsOf(DialogDescription),
   body: [],

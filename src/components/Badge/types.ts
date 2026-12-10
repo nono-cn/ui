@@ -9,7 +9,7 @@ export type BadgeVariant = (typeof badgeVariantNames)[number]
 export interface BadgeUi {
   root?: UiResolver
   leading?: UiResolver
-  leadingIcon?: UiResolver
+  icon?: UiResolver
   label?: UiResolver
   trailing?: UiResolver
   trailingIcon?: UiResolver

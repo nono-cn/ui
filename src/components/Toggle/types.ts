@@ -16,7 +16,7 @@ export interface ToggleSlotProps {
 
 export interface ToggleUi {
   root?: UiResolver
-  leadingIcon?: UiResolver
+  icon?: UiResolver
   label?: UiResolver
   trailingIcon?: UiResolver
 }

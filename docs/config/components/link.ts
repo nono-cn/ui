@@ -221,7 +221,7 @@ const link: ComponentDocConfig = {
             kept: 'href, data-active, data-disabled, aria-disabled, tabindex',
           },
           { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
           { name: 'trailing', type: '() => HTMLAttributes', kept: '—' },
           { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },

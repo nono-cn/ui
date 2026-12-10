@@ -7,7 +7,7 @@ export type PasswordAutoComplete = 'current-password' | 'new-password' | 'off' |
 export interface PasswordUi {
   root?: UiResolver
   input?: UiResolver
-  leadingIcon?: UiResolver
+  icon?: UiResolver
   toggle?: UiResolver
   toggleIcon?: UiResolver
 }

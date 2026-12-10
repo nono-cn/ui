@@ -1,15 +1,15 @@
 import { Tabs as TabsRoot, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/vue/tabs'
 import { propsOf } from '@/composables/useUi'
 import type { TabsUi } from '@/components/Tabs/types'
-import { propsOfIcon } from '@/components/Icon/propsOfIcon'
+import Icon from '@/components/Icon/Icon.vue'
 
 export const tabsUiExclude = {
   root: propsOf(TabsRoot),
   list: propsOf(TabsList),
   indicator: propsOf(TabsIndicator),
   tab: propsOf(TabsTab),
-  leadingIcon: propsOfIcon,
+  icon: propsOf(Icon),
   label: [],
-  trailingIcon: propsOfIcon,
+  trailingIcon: propsOf(Icon),
   panel: propsOf(TabsPanel),
 } satisfies Record<keyof TabsUi, readonly string[]>

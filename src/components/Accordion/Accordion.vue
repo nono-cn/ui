@@ -160,7 +160,7 @@ const indicatorProps = computed(() => ({
 
 function iconProps(
   context: AccordionItemContext,
-  key: 'leadingIcon' | 'trailingIcon',
+  key: 'icon' | 'trailingIcon',
   name: IconName | undefined,
 ) {
   return {
@@ -261,8 +261,8 @@ defineExpose<AccordionExpose>({
               <slot name="leading" v-bind="context">
                 <Icon
                   v-if="context.item.icon"
-                  data-ui="accordion-leading-icon"
-                  v-bind="iconProps(context, 'leadingIcon', context.item.icon)"
+                  data-ui="accordion-icon"
+                  v-bind="iconProps(context, 'icon', context.item.icon)"
                 />
               </slot>
             </span>
