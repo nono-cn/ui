@@ -1,3 +1,4 @@
+import type { Component } from 'vue'
 import type {
   bubbleAligns,
   bubbleReactionsAligns,
@@ -27,12 +28,8 @@ export interface BubbleProps {
   align?: BubbleAlign
   reactionsSide?: BubbleReactionsSide
   reactionsAlign?: BubbleReactionsAlign
-  interactive?: boolean
+  as?: string | Component
   ui?: BubbleUi
-}
-
-export interface BubbleEmits {
-  click: [event: MouseEvent]
 }
 
 export interface BubbleSlots {

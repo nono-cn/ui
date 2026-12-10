@@ -10,6 +10,7 @@
 }
 
 @custom-variant interactive (&:not([data-disabled], [data-pending]));
+@custom-variant pressable (&:is(a[href], button:enabled):not([data-disabled], [data-pending]));
 
 @theme inline {
   --color-background: var(--background);

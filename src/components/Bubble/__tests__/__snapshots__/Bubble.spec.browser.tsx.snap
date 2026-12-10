@@ -1,0 +1,195 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Bubble > snapshots > align > end 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] ms-auto" data-slot="bubble" data-align="end" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > align > start 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > align > unknown 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > as > button 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));"><button data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" type="button" data-slot="bubble-content">Message</button>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > as > link 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));"><a data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" href="#docs" data-slot="bubble-content">Message</a>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > color > custom token 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--custom, var(--primary)); --bubble-color-foreground: var(--custom-foreground, var(--primary-foreground)); --bubble-color-text: var(--custom-text, var(--custom, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > color > error 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--error, var(--primary)); --bubble-color-foreground: var(--error-foreground, var(--primary-foreground)); --bubble-color-text: var(--error-text, var(--error, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > color > info 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--info, var(--primary)); --bubble-color-foreground: var(--info-foreground, var(--primary-foreground)); --bubble-color-text: var(--info-text, var(--info, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > color > neutral 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--neutral, var(--primary)); --bubble-color-foreground: var(--neutral-foreground, var(--primary-foreground)); --bubble-color-text: var(--neutral-text, var(--neutral, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > color > not a token 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > color > primary 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > color > success 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--success, var(--primary)); --bubble-color-foreground: var(--success-foreground, var(--primary-foreground)); --bubble-color-text: var(--success-text, var(--success, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > color > warning 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--warning, var(--primary)); --bubble-color-foreground: var(--warning-foreground, var(--primary-foreground)); --bubble-color-text: var(--warning-text, var(--warning, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > reactionsAlign > end 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto pb-4" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <div data-ui="bubble-reactions" class="absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card has-[button]:p-0 top-[calc(100%-1.5rem)] end-3" data-slot="bubble-reactions" data-side="bottom" data-align="end">👍</div>
+</div>"
+`;
+
+exports[`Bubble > snapshots > reactionsAlign > start 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto pb-4" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <div data-ui="bubble-reactions" class="absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card has-[button]:p-0 top-[calc(100%-1.5rem)] start-3" data-slot="bubble-reactions" data-side="bottom" data-align="start">👍</div>
+</div>"
+`;
+
+exports[`Bubble > snapshots > reactionsAlign > unknown 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto pb-4" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <div data-ui="bubble-reactions" class="absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card has-[button]:p-0 top-[calc(100%-1.5rem)] end-3" data-slot="bubble-reactions" data-side="bottom" data-align="end">👍</div>
+</div>"
+`;
+
+exports[`Bubble > snapshots > reactionsSide > bottom 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto pb-4" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <div data-ui="bubble-reactions" class="absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card has-[button]:p-0 top-[calc(100%-1.5rem)] end-3" data-slot="bubble-reactions" data-side="bottom" data-align="end">👍</div>
+</div>"
+`;
+
+exports[`Bubble > snapshots > reactionsSide > top 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto pt-4" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <div data-ui="bubble-reactions" class="absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card has-[button]:p-0 bottom-[calc(100%-1.5rem)] end-3" data-slot="bubble-reactions" data-side="top" data-align="end">👍</div>
+</div>"
+`;
+
+exports[`Bubble > snapshots > reactionsSide > unknown 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto pb-4" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <div data-ui="bubble-reactions" class="absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card has-[button]:p-0 top-[calc(100%-1.5rem)] end-3" data-slot="bubble-reactions" data-side="bottom" data-align="end">👍</div>
+</div>"
+`;
+
+exports[`Bubble > snapshots > slots > default 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Slot</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > slots > reactions 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto pb-4" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <div data-ui="bubble-reactions" class="absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card has-[button]:p-0 top-[calc(100%-1.5rem)] end-3" data-slot="bubble-reactions" data-side="bottom" data-align="end">👍</div>
+</div>"
+`;
+
+exports[`Bubble > snapshots > text > text 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > variant > outline 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-(--bubble-color-text)/40 bg-transparent text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/10 pressable:active:bg-(--bubble-color)/20" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > variant > plain 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-full me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="border text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] rounded-none border-transparent bg-transparent p-0 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/10 pressable:active:bg-(--bubble-color)/20" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > variant > soft 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > variant > solid 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color) text-(--bubble-color-foreground) pressable:hover:bg-(--bubble-color)/90 pressable:active:bg-(--bubble-color)/80" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > variant > subtle 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-(--bubble-color-text)/20 bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/15 pressable:active:bg-(--bubble-color)/25" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Bubble > snapshots > variant > unknown 1`] = `
+"<div data-ui="bubble-root" class="relative flex w-fit min-w-0 flex-col max-w-[80%] me-auto" data-slot="bubble" data-align="start" style="--bubble-color: var(--primary, var(--primary)); --bubble-color-foreground: var(--primary-foreground, var(--primary-foreground)); --bubble-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="bubble-content" class="rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30 disabled:cursor-not-allowed disabled:opacity-50 pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow] border-transparent bg-(--bubble-color)/10 text-(--bubble-color-text) pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30" data-slot="bubble-content">Message</div>
+  <!--v-if-->
+</div>"
+`;

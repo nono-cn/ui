@@ -12,4 +12,5 @@ export const bubbleDefaults = {
   align: 'start',
   reactionsSide: 'bottom',
   reactionsAlign: 'end',
+  as: 'div',
 } as const

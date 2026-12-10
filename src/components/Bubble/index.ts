@@ -6,9 +6,9 @@ export {
   bubbleReactionsSides,
   bubbleVariantNames,
 } from '@/components/Bubble/constants'
+export { bubbleReactionsAttrsExclude, bubbleRootAttrsExclude } from '@/components/Bubble/exclude'
 export type {
   BubbleAlign,
-  BubbleEmits,
   BubbleProps,
   BubbleReactionsAlign,
   BubbleReactionsSide,
