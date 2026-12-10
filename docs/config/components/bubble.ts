@@ -5,7 +5,9 @@ import {
   bubbleAligns,
   bubbleDefaults,
   bubbleReactionsAligns,
+  bubbleReactionsAttrsExclude,
   bubbleReactionsSides,
+  bubbleRootAttrsExclude,
   bubbleVariantNames,
   Button,
   Link,
@@ -18,6 +20,7 @@ const bubble: ComponentDocConfig = {
   title: 'Bubble',
   description: 'Shows the body of a chat message, with optional reactions on its edge.',
   component: Bubble,
+  snapshots: { preview: 'w-64' },
   usage: [
     {
       title: 'Basic usage',
@@ -39,14 +42,15 @@ const bubble: ComponentDocConfig = {
       ],
     },
     {
-      title: 'Interactive',
+      title: 'Button or link',
       description:
-        'Set interactive to make the whole bubble a native button, such as a suggested reply. It takes hover, press and focus styles from its variant. Listen with @click.',
+        'Set as to make the whole bubble a button, such as a suggested reply, or a link. It receives the attributes and listeners passed to Bubble, and takes hover, press and focus styles from the variant.',
       props: () => ({
         text: 'Yes, schedule it',
+        as: 'button',
+        type: 'button',
         variant: 'outline',
         align: 'end',
-        interactive: true,
       }),
       handlers: [
         {
@@ -116,6 +120,25 @@ const bubble: ComponentDocConfig = {
       props: (state) => ({ text, align: state.align! }),
     },
     {
+      title: 'As',
+      description:
+        'Render the content of the bubble as another element, such as blockquote for a quoted message. Attributes and listeners passed to Bubble reach it, so a button takes type, disabled and @click, and a link takes href.',
+      controls: [
+        {
+          key: 'as',
+          label: 'As',
+          type: 'select',
+          options: ['div', 'p', 'blockquote', 'button'],
+          default: 'blockquote',
+        },
+      ],
+      props: (state) => ({
+        text,
+        as: state.as!,
+        ...(state.as === 'button' && { type: 'button' }),
+      }),
+    },
+    {
       title: 'Reactions',
       description:
         'Pin reactions to the top or bottom edge of the bubble. The bubble keeps room for them, so they do not cover the next message. Give static emoji role="img" and a label through ui.reactions.',
@@ -171,7 +194,7 @@ const bubble: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'Bubble renders native divs with no role, so the message is read as part of the conversation. With interactive, the content is a native button with type="button", read with its text as the label. Attributes passed to Bubble reach the root; pass attributes for the button, such as aria-label, with ui.content.',
+        'Bubble renders native divs with no role, so the message is read as part of the conversation. With as, the content is the element you give, with its own role. Attributes passed to Bubble reach the content; use ui.root for the root, such as a margin or a max width.',
     },
     {
       title: 'Reactions',
@@ -181,7 +204,7 @@ const bubble: ComponentDocConfig = {
     {
       title: 'Keyboard',
       description:
-        'The bubble does not take focus. A control in the default slot or in its reactions does, with its own keys. With interactive, the content takes focus, shows a focus ring and runs @click with Enter or Space. Do not put links or buttons inside an interactive bubble: use the reactions slot for them.',
+        'The bubble does not take focus. A control in the default slot or in its reactions does, with its own keys. A button or a link given with as takes focus and shows a focus ring around the bubble. Do not put other controls inside it: use the reactions slot for them.',
     },
     {
       title: 'Meaning',
@@ -232,11 +255,11 @@ const bubble: ComponentDocConfig = {
         description: 'End of that edge the reactions sit at.',
       },
       {
-        name: 'interactive',
-        type: 'boolean',
-        default: 'false',
+        name: 'as',
+        type: 'string | Component',
+        default: `'${bubbleDefaults.as}'`,
         description:
-          'Renders the content as a native button with hover, press and focus styles. Listen with @click.',
+          'Element or component of the content, such as blockquote, a or button. It receives the attributes and listeners passed to Bubble.',
       },
       {
         name: 'ui',
@@ -245,19 +268,12 @@ const bubble: ComponentDocConfig = {
         description: 'HTML attributes for the root and each inner node.',
       },
     ],
-    emits: [
-      {
-        name: 'click',
-        type: '(event: MouseEvent) => void',
-        description: 'Runs on press when interactive.',
-      },
-    ],
+    emits: [],
     slots: [
       {
         name: 'default',
         type: '-',
-        description:
-          'Content of the message inside the bubble; overrides the text. With interactive, only phrasing content such as text, strong or code.',
+        description: 'Content of the message inside the bubble; overrides the text.',
       },
       {
         name: 'reactions',
@@ -287,9 +303,13 @@ const bubble: ComponentDocConfig = {
         name: 'BubbleUi',
         type: 'interface',
         ui: [
-          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'root', type: '() => HTMLAttributes', kept: bubbleRootAttrsExclude.join(', ') },
           { name: 'content', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'reactions', type: '() => HTMLAttributes', kept: '—' },
+          {
+            name: 'reactions',
+            type: '() => HTMLAttributes',
+            kept: bubbleReactionsAttrsExclude.join(', '),
+          },
         ],
       },
     ],

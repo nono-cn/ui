@@ -2,6 +2,7 @@
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
+import Children from '@/components/Children/Children'
 import {
   bubbleAligns,
   bubbleDefaults,
@@ -11,7 +12,7 @@ import {
 } from '@/components/Bubble/constants'
 import { BubbleContent, BubbleReactions, BubbleRoot } from '@/components/Bubble/anatomy'
 import { bubbleUiExclude } from '@/components/Bubble/exclude'
-import type { BubbleEmits, BubbleProps, BubbleSlots } from '@/components/Bubble/types'
+import type { BubbleProps, BubbleSlots } from '@/components/Bubble/types'
 import {
   bubbleContentVariants,
   bubbleReactionsVariants,
@@ -26,9 +27,9 @@ const props = withDefaults(defineProps<BubbleProps>(), {
   align: bubbleDefaults.align,
   reactionsSide: bubbleDefaults.reactionsSide,
   reactionsAlign: bubbleDefaults.reactionsAlign,
+  as: bubbleDefaults.as,
 })
 
-const emit = defineEmits<BubbleEmits>()
 const slots = defineSlots<BubbleSlots>()
 const attrs = useAttrs()
 
@@ -37,70 +38,56 @@ const align = computed(() => oneOf(props.align, bubbleAligns, bubbleDefaults.ali
 const reactionsSide = computed(() =>
   oneOf(props.reactionsSide, bubbleReactionsSides, bubbleDefaults.reactionsSide),
 )
+const reactionsAlign = computed(() =>
+  oneOf(props.reactionsAlign, bubbleReactionsAligns, bubbleDefaults.reactionsAlign),
+)
 const hasReactions = computed(() => Boolean(slots.reactions))
 
-function contentProps(partAttrs: Record<string, unknown>) {
-  return useUi({
-    base: [
-      {
-        class: bubbleContentVariants({ variant: variant.value, interactive: props.interactive }),
-        ...(props.interactive && {
-          type: 'button',
-          onClick: (event: MouseEvent) => emit('click', event),
-        }),
-      },
-      partAttrs,
-    ],
+const rootProps = computed(() => ({
+  ...useUi({
+    base: {
+      class: bubbleVariants({
+        variant: variant.value,
+        align: align.value,
+        reactions: hasReactions.value ? reactionsSide.value : 'none',
+      }),
+      style: getColorVariables(props.color, 'bubble', bubbleDefaults.color),
+    },
+    ui: props.ui?.root?.(),
+    exclude: bubbleUiExclude.root,
+  }),
+  align: align.value,
+}))
+
+const contentProps = computed(() =>
+  useUi({
+    base: [{ class: bubbleContentVariants({ variant: variant.value }) }, attrs],
     ui: props.ui?.content?.(),
     exclude: bubbleUiExclude.content,
-  })
-}
+  }),
+)
 
-const reactionsProps = computed(() =>
-  useUi({
+const reactionsProps = computed(() => ({
+  ...useUi({
     base: {
-      class: bubbleReactionsVariants({
-        side: reactionsSide.value,
-        align: oneOf(props.reactionsAlign, bubbleReactionsAligns, bubbleDefaults.reactionsAlign),
-      }),
+      class: bubbleReactionsVariants({ side: reactionsSide.value, align: reactionsAlign.value }),
     },
     ui: props.ui?.reactions?.(),
     exclude: bubbleUiExclude.reactions,
   }),
-)
-
-const rootProps = computed(() =>
-  useUi({
-    base: [
-      {
-        class: bubbleVariants({
-          variant: variant.value,
-          align: align.value,
-          reactions: hasReactions.value ? reactionsSide.value : 'none',
-        }),
-        style: getColorVariables(props.color, 'bubble', bubbleDefaults.color),
-      },
-      attrs,
-    ],
-    ui: props.ui?.root?.(),
-    exclude: bubbleUiExclude.root,
-  }),
-)
+  side: reactionsSide.value,
+  align: reactionsAlign.value,
+}))
 </script>
 
 <template>
   <BubbleRoot data-ui="bubble-root" v-bind="rootProps">
-    <BubbleContent>
-      <template #render="{ props: partAttrs, children }">
-        <component
-          :is="interactive ? 'button' : 'div'"
-          data-ui="bubble-content"
-          v-bind="contentProps(partAttrs)"
-        >
-          <component :is="children" />
-        </component>
+    <BubbleContent data-ui="bubble-content" v-bind="contentProps">
+      <template #render="{ props: contentAttrs }">
+        <Children :as="as" v-bind="contentAttrs">
+          <slot>{{ text }}</slot>
+        </Children>
       </template>
-      <slot>{{ text }}</slot>
     </BubbleContent>
     <BubbleReactions v-if="hasReactions" data-ui="bubble-reactions" v-bind="reactionsProps">
       <slot name="reactions" />
