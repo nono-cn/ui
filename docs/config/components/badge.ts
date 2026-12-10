@@ -1,6 +1,13 @@
 import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Badge, badgeDefaults, badgeSizes, badgeVariantNames, iconNames } from '@nono/ui'
+import {
+  Badge,
+  badgeDefaults,
+  badgeSizes,
+  badgeVariantNames,
+  iconAttrsExclude,
+  iconNames,
+} from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 
@@ -194,10 +201,10 @@ const badge: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
           { name: 'trailing', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],
       },
     ],

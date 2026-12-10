@@ -1,14 +1,14 @@
 import { AlertDialogDescription, AlertDialogTitle } from '@ui-sdk/vue/alert-dialog'
 import { propsOf } from '@/composables/useUi'
 import type { AlertDialogUi } from '@/components/AlertDialog/types'
-import Icon from '@/components/Icon/Icon.vue'
+import { propsOfIcon } from '@/components/Icon/propsOfIcon'
 
 export const alertDialogUiExclude = {
   backdrop: [],
   content: [],
   header: [],
   media: [],
-  icon: propsOf(Icon),
+  icon: propsOfIcon,
   label: propsOf(AlertDialogTitle),
   description: propsOf(AlertDialogDescription),
   body: [],

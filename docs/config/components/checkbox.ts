@@ -1,6 +1,6 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Checkbox, checkboxDefaults, checkboxSizes, iconNames } from '@nono/ui'
+import { Checkbox, checkboxDefaults, checkboxSizes, iconAttrsExclude, iconNames } from '@nono/ui'
 
 const name = { 'aria-label': 'Accept terms and conditions' }
 
@@ -282,7 +282,7 @@ const checkbox: ComponentDocConfig = {
             name: 'icon',
             type: '(state: CheckboxIndicatorState) => HTMLAttributes',
             typeLink: '#checkbox-indicator-state',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
         ],
       },

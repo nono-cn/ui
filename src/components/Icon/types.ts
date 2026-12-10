@@ -12,6 +12,6 @@ export interface IconProps {
   name: IconName
   size?: IconSize
   color?: string
-  stroke?: number
+  stroke?: number | string
   ui?: IconUi
 }

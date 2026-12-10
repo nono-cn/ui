@@ -1,6 +1,13 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Input, inputDefaults, inputSizes, inputVariantNames, iconNames } from '@nono/ui'
+import {
+  iconAttrsExclude,
+  Input,
+  inputDefaults,
+  inputSizes,
+  inputVariantNames,
+  iconNames,
+} from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 const placeholder = 'Search'
@@ -274,10 +281,10 @@ const input: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'input', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'clear', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'clearIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'clearIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],
       },
     ],

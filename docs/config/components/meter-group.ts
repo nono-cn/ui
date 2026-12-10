@@ -2,6 +2,7 @@ import { type ComponentDocConfig, type ExampleValue } from '@docs/config/compone
 import { exampleColors } from '@docs/config/colors'
 import { withSource } from '@docs/config/component-docs'
 import {
+  iconAttrsExclude,
   MeterGroup,
   meterGroupDefaults,
   meterGroupLegends,
@@ -513,7 +514,7 @@ const meterGroup: ComponentDocConfig = {
             name: 'itemIcon',
             type: '(state: MeterGroupItemContext) => HTMLAttributes',
             typeLink: '#meter-group-item-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'itemDot',

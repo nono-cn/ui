@@ -25,18 +25,6 @@ const rootAttrs = computed(() => {
   const color = props.color?.trim() || iconDefaults.color
   const inherit = color === 'currentColor'
   const stroke = Number(props.stroke)
-  const ui = useUi({
-    base: [
-      {
-        class: iconVariants({ size: oneOf(props.size, iconSizes, iconDefaults.size), inherit }),
-        style: inherit ? {} : getColorVariables(color, 'icon', 'primary'),
-      },
-      attrs,
-    ],
-    ui: props.ui?.root?.(),
-    exclude: iconUiExclude.root,
-  })
-  const labelled = ui['aria-label'] != null || ui['aria-labelledby'] != null
 
   return {
     viewBox: '0 0 24 24',
@@ -45,8 +33,17 @@ const rootAttrs = computed(() => {
     'stroke-width': Number.isFinite(stroke) && stroke > 0 ? stroke : iconDefaults.stroke,
     'stroke-linecap': 'round' as const,
     'stroke-linejoin': 'round' as const,
-    ...(labelled ? {} : { 'aria-hidden': 'true' as const }),
-    ...ui,
+    ...useUi({
+      base: [
+        {
+          class: iconVariants({ size: oneOf(props.size, iconSizes, iconDefaults.size), inherit }),
+          style: inherit ? {} : getColorVariables(color, 'icon', 'primary'),
+        },
+        attrs,
+      ],
+      ui: props.ui?.root?.(),
+      exclude: iconUiExclude.root,
+    }),
   }
 })
 </script>

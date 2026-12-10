@@ -1,6 +1,15 @@
 import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
 import avatarImage from '@docs/assets/avatar.svg'
-import { Avatar, Button, Icon, Item, itemDefaults, itemSizes, itemVariantNames } from '@nono/ui'
+import {
+  Avatar,
+  Button,
+  Icon,
+  iconAttrsExclude,
+  Item,
+  itemDefaults,
+  itemSizes,
+  itemVariantNames,
+} from '@nono/ui'
 
 const text = {
   label: 'Quarterly report',
@@ -238,7 +247,7 @@ const item: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'media', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'content', type: '() => HTMLAttributes', kept: '—' },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
           { name: 'description', type: '() => HTMLAttributes', kept: '—' },

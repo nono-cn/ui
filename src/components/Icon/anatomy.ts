@@ -6,7 +6,27 @@ export const icon = definePrimitive({
   state: () => ({}),
   api: () => ({}),
   slots: (slot) => ({
-    root: slot({}),
+    root: slot<{
+      ariaLabel?: string
+      ariaLabelledby?: string
+      role?: unknown
+      ariaHidden?: unknown
+    }>({
+      // role and ariaHidden are never read: declaring them keeps the ones passed out of the attrs.
+      props: {
+        ariaLabel: 'string',
+        ariaLabelledby: 'string',
+        role: 'value',
+        ariaHidden: 'value',
+      },
+      attrs: (_, { props }) => ({
+        ...(props.ariaLabel == null && props.ariaLabelledby == null
+          ? { 'aria-hidden': 'true' }
+          : { role: 'img' }),
+        'aria-label': props.ariaLabel,
+        'aria-labelledby': props.ariaLabelledby,
+      }),
+    }),
   }),
 })
 

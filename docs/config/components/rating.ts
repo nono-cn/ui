@@ -1,6 +1,13 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { iconNames, Rating, ratingDefaults, ratingOrientations, ratingSizes } from '@nono/ui'
+import {
+  iconAttrsExclude,
+  iconNames,
+  Rating,
+  ratingDefaults,
+  ratingOrientations,
+  ratingSizes,
+} from '@nono/ui'
 
 const name = { 'aria-label': 'Rate your stay' }
 
@@ -348,13 +355,13 @@ const rating: ComponentDocConfig = {
             name: 'emptyIcon',
             type: '(state: RatingItemState) => HTMLAttributes',
             typeLink: '#rating-item-state',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'icon',
             type: '(state: RatingItemState) => HTMLAttributes',
             typeLink: '#rating-item-state',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
         ],
       },

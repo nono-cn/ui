@@ -1,6 +1,7 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
 import {
+  iconAttrsExclude,
   IconTile,
   iconNames,
   iconTileDefaults,
@@ -171,7 +172,7 @@ const iconTile: ComponentDocConfig = {
         type: 'interface',
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],
       },
     ],

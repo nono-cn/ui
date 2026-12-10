@@ -5,7 +5,14 @@ import {
 } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
 import avatarImage from '@docs/assets/avatar.svg'
-import { Avatar, avatarDefaults, avatarSizes, avatarVariantNames, iconNames } from '@nono/ui'
+import {
+  Avatar,
+  avatarDefaults,
+  avatarSizes,
+  avatarVariantNames,
+  iconAttrsExclude,
+  iconNames,
+} from '@nono/ui'
 
 const sources = ['image', 'broken', 'none']
 
@@ -245,7 +252,7 @@ const avatar: ComponentDocConfig = {
           { name: 'image', type: '() => HTMLAttributes', kept: 'src, aria-hidden' },
           { name: 'fallback', type: '() => HTMLAttributes', kept: '—' },
           { name: 'text', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],
       },
     ],

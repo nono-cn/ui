@@ -2,6 +2,7 @@ import { type ComponentDocConfig, type ExampleValue } from '@docs/config/compone
 import { exampleColors } from '@docs/config/colors'
 import { withSource } from '@docs/config/component-docs'
 import {
+  iconAttrsExclude,
   Tabs,
   type TabsItemContext,
   tabsActivations,
@@ -469,7 +470,7 @@ const tabs: ComponentDocConfig = {
             name: 'leadingIcon',
             type: '(state: TabsItemContext) => HTMLAttributes',
             typeLink: '#tabs-item-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'label',
@@ -481,7 +482,7 @@ const tabs: ComponentDocConfig = {
             name: 'trailingIcon',
             type: '(state: TabsItemContext) => HTMLAttributes',
             typeLink: '#tabs-item-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'panel',

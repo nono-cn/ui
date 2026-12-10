@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { Icon, iconSizes, themeColors, type IconProps } from '@nono/ui'
+import { Icon, iconAttrsExclude, iconSizes, themeColors, type IconProps } from '@nono/ui'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 type Case = [name: string, options: { props: Record<string, unknown> }]
@@ -48,25 +48,22 @@ describe('Icon', () => {
         ['not a number', { props: { stroke: 'thick' } }],
       ])
     })
-
-    describe('aria-hidden', () => {
-      snapshots([
-        ['aria-label', { props: { 'aria-label': 'Done' } }],
-        ['aria-labelledby', { props: { 'aria-labelledby': 'label' } }],
-        ['aria-label in ui.root', { props: { ui: { root: () => ({ 'aria-label': 'Done' }) } } }],
-      ])
-    })
   })
 
   describe('behavior', () => {
     describe('props', () => {
       describe('ui', () => {
-        uiTests({ name: 'icon', nodes: ['root'], render: viewIcon })
+        uiTests({
+          name: 'icon',
+          nodes: ['root'],
+          render: viewIcon,
+          kept: { root: iconAttrsExclude },
+        })
       })
     })
 
     describe('attrs', () => {
-      attrsTests({ name: 'icon', render: viewIcon })
+      attrsTests({ name: 'icon', render: viewIcon, kept: iconAttrsExclude })
     })
   })
 })

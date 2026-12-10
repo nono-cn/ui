@@ -1,147 +1,129 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Icon > snapshots > aria-hidden > aria-label 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" aria-label="Done" data-slot="icon">
-  <path d="M20 6 9 17l-5-5"></path>
-</svg>"
-`;
-
-exports[`Icon > snapshots > aria-hidden > aria-label in ui.root 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" aria-label="Done" data-slot="icon">
-  <path d="M20 6 9 17l-5-5"></path>
-</svg>"
-`;
-
-exports[`Icon > snapshots > aria-hidden > aria-labelledby 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" aria-labelledby="label" data-slot="icon">
-  <path d="M20 6 9 17l-5-5"></path>
-</svg>"
-`;
-
 exports[`Icon > snapshots > color > blank 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > color > custom token 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" style="--icon-color: var(--custom, var(--primary)); --icon-color-foreground: var(--custom-foreground, var(--primary-foreground)); --icon-color-text: var(--custom-text, var(--custom, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--custom, var(--primary)); --icon-color-foreground: var(--custom-foreground, var(--primary-foreground)); --icon-color-text: var(--custom-text, var(--custom, var(--primary-text)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > color > error 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" style="--icon-color: var(--error, var(--primary)); --icon-color-foreground: var(--error-foreground, var(--primary-foreground)); --icon-color-text: var(--error-text, var(--error, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--error, var(--primary)); --icon-color-foreground: var(--error-foreground, var(--primary-foreground)); --icon-color-text: var(--error-text, var(--error, var(--primary-text)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > color > info 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" style="--icon-color: var(--info, var(--primary)); --icon-color-foreground: var(--info-foreground, var(--primary-foreground)); --icon-color-text: var(--info-text, var(--info, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--info, var(--primary)); --icon-color-foreground: var(--info-foreground, var(--primary-foreground)); --icon-color-text: var(--info-text, var(--info, var(--primary-text)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > color > neutral 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" style="--icon-color: var(--neutral, var(--primary)); --icon-color-foreground: var(--neutral-foreground, var(--primary-foreground)); --icon-color-text: var(--neutral-text, var(--neutral, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--neutral, var(--primary)); --icon-color-foreground: var(--neutral-foreground, var(--primary-foreground)); --icon-color-text: var(--neutral-text, var(--neutral, var(--primary-text)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > color > not a token 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" style="--icon-color: var(--primary, var(--primary)); --icon-color-foreground: var(--primary-foreground, var(--primary-foreground)); --icon-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--primary, var(--primary)); --icon-color-foreground: var(--primary-foreground, var(--primary-foreground)); --icon-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > color > primary 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" style="--icon-color: var(--primary, var(--primary)); --icon-color-foreground: var(--primary-foreground, var(--primary-foreground)); --icon-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--primary, var(--primary)); --icon-color-foreground: var(--primary-foreground, var(--primary-foreground)); --icon-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > color > success 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" style="--icon-color: var(--success, var(--primary)); --icon-color-foreground: var(--success-foreground, var(--primary-foreground)); --icon-color-text: var(--success-text, var(--success, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--success, var(--primary)); --icon-color-foreground: var(--success-foreground, var(--primary-foreground)); --icon-color-text: var(--success-text, var(--success, var(--primary-text)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > color > warning 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" style="--icon-color: var(--warning, var(--primary)); --icon-color-foreground: var(--warning-foreground, var(--primary-foreground)); --icon-color-text: var(--warning-text, var(--warning, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--warning, var(--primary)); --icon-color-foreground: var(--warning-foreground, var(--primary-foreground)); --icon-color-text: var(--warning-text, var(--warning, var(--primary-text)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > name > check 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
-exports[`Icon > snapshots > name > unknown 1`] = `"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon"></svg>"`;
+exports[`Icon > snapshots > name > unknown 1`] = `"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true"></svg>"`;
 
 exports[`Icon > snapshots > size > lg 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-6" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-6" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > size > md 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > size > sm 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-4" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-4" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > size > unknown 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > size > xl 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-7" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-7" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > size > xs 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-3" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-3" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > stroke > 0 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > stroke > 1.5 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > stroke > negative 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > stroke > not a number 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > snapshots > stroke > numeric string 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 size-5" data-slot="icon">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;

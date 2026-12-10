@@ -4,6 +4,7 @@ import {
   accordionDefaults,
   accordionIndicatorPositions,
   accordionVariantNames,
+  iconAttrsExclude,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -494,7 +495,7 @@ const accordion: ComponentDocConfig = {
             name: 'leadingIcon',
             type: '(state: AccordionItemContext) => HTMLAttributes',
             typeLink: '#accordion-item-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'label',
@@ -506,13 +507,13 @@ const accordion: ComponentDocConfig = {
             name: 'trailingIcon',
             type: '(state: AccordionItemContext) => HTMLAttributes',
             typeLink: '#accordion-item-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'indicatorIcon',
             type: '(state: AccordionItemContext) => HTMLAttributes',
             typeLink: '#accordion-item-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'panel',

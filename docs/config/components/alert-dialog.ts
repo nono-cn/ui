@@ -3,7 +3,7 @@ import {
   type ComponentDocConfig,
   type ExampleSlotContent,
 } from '@docs/config/component-docs'
-import { AlertDialog, alertDialogDefaults, Button } from '@nono/ui'
+import { AlertDialog, alertDialogDefaults, Button, iconAttrsExclude } from '@nono/ui'
 
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -425,7 +425,7 @@ const alertDialog: ComponentDocConfig = {
             name: 'icon',
             type: '(state: AlertDialogContext) => HTMLAttributes',
             typeLink: '#alert-dialog-context',
-            kept: '—',
+            kept: iconAttrsExclude.join(', '),
           },
           {
             name: 'label',

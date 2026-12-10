@@ -4,7 +4,7 @@ import {
   type ExampleState,
 } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { alertDefaults, alertVariantNames, Alert, iconNames } from '@nono/ui'
+import { alertDefaults, alertVariantNames, Alert, iconAttrsExclude, iconNames } from '@nono/ui'
 
 const booleans = ['false', 'true']
 const icons = ['none', ...iconNames]
@@ -242,7 +242,7 @@ const alert: ComponentDocConfig = {
             kept: 'data-open, data-closed, data-ending-style',
           },
           { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'icon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
           { name: 'description', type: '() => HTMLAttributes', kept: '—' },
           { name: 'action', type: '() => HTMLAttributes', kept: '—' },

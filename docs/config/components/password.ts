@@ -1,6 +1,12 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Password, inputSizes, inputVariantNames, passwordDefaults } from '@nono/ui'
+import {
+  iconAttrsExclude,
+  Password,
+  inputSizes,
+  inputVariantNames,
+  passwordDefaults,
+} from '@nono/ui'
 
 const placeholder = 'Password'
 
@@ -268,13 +274,13 @@ const password: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'input', type: '() => HTMLAttributes', kept: 'type' },
-          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           {
             name: 'toggle',
             type: '() => HTMLAttributes',
             kept: 'type, aria-pressed, aria-controls',
           },
-          { name: 'toggleIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'toggleIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],
       },
     ],

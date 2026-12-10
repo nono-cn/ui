@@ -24,8 +24,8 @@ const props = withDefaults(defineProps<StatusProps>(), {
 defineSlots<StatusSlots>()
 const attrs = useAttrs()
 
-const rootProps = computed(() => {
-  const ui = useUi({
+const rootProps = computed(() =>
+  useUi({
     base: [
       {
         class: statusVariants({ size: oneOf(props.size, statusSizes, statusDefaults.size) }),
@@ -35,14 +35,8 @@ const rootProps = computed(() => {
     ],
     ui: props.ui?.root?.(),
     exclude: statusUiExclude.root,
-  })
-  const labelled = ui['aria-label'] != null || ui['aria-labelledby'] != null
-
-  return {
-    ...(labelled ? { role: 'img' } : { 'aria-hidden': 'true' as const }),
-    ...ui,
-  }
-})
+  }),
+)
 
 const pingProps = computed(() =>
   useUi({

@@ -1,6 +1,13 @@
 import { type ComponentDocConfig, type ExampleState } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Toggle, toggleDefaults, toggleSizes, toggleVariantNames, iconNames } from '@nono/ui'
+import {
+  iconAttrsExclude,
+  Toggle,
+  toggleDefaults,
+  toggleSizes,
+  toggleVariantNames,
+  iconNames,
+} from '@nono/ui'
 
 const icons = ['none', ...iconNames]
 const booleans = ['false', 'true']
@@ -322,9 +329,9 @@ const toggle: ComponentDocConfig = {
         type: 'interface',
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: 'aria-pressed' },
-          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],
       },
     ],
