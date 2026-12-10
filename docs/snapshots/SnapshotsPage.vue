@@ -2,6 +2,8 @@
 import { computed, h, ref, watchEffect, type FunctionalComponent } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import * as ui from '@nono/ui'
+import type { ComponentSnapshotsConfig } from '@docs/config/component-docs'
+import { docsComponentsBySlug } from '@docs/config/docs-components'
 
 interface Snapshot {
   group: string
@@ -83,6 +85,14 @@ const route = useRoute()
 const current = computed(() =>
   files.find((file) => [file.slug, file.name].includes(String(route.params.name))),
 )
+const defaultLayout: Required<ComponentSnapshotsConfig> = {
+  cases: 'flex flex-wrap items-end gap-x-8 gap-y-6',
+  preview: 'flex items-center has-[>.w-full]:w-40 has-[>.h-full]:h-10',
+}
+const layout = computed(() => ({
+  ...defaultLayout,
+  ...(current.value && docsComponentsBySlug[current.value.slug]?.snapshots),
+}))
 const snapshots = ref<Snapshot[]>([])
 const groups = computed(() => {
   const byGroup = new Map<string, Snapshot[]>()
@@ -104,10 +114,7 @@ watchEffect(async () => {
 })
 
 const Rendered: FunctionalComponent<{ html: string }> = (props) =>
-  h('div', {
-    class: 'docs-preview flex items-center has-[>.w-full]:w-40 has-[>.h-full]:h-10',
-    innerHTML: props.html,
-  })
+  h('div', { class: 'docs-preview', innerHTML: props.html })
 Rendered.props = ['html']
 </script>
 
@@ -131,14 +138,14 @@ Rendered.props = ['html']
     <template v-else>
       <section v-for="[group, items] in groups" :key="group" class="flex flex-col gap-3">
         <h2 v-if="group" class="m-0 text-sm font-semibold">{{ group }}</h2>
-        <div class="flex flex-wrap items-end gap-x-8 gap-y-6">
+        <div :class="layout.cases">
           <figure
             v-for="snapshot in items"
             :key="snapshot.name"
             class="m-0 flex flex-col items-start gap-2"
           >
             <figcaption class="text-xs text-muted-foreground">{{ snapshot.name }}</figcaption>
-            <Rendered :html="snapshot.html" />
+            <Rendered :html="snapshot.html" :class="layout.preview" />
           </figure>
         </div>
       </section>

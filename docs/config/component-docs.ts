@@ -132,6 +132,11 @@ export interface ComponentAccessibilityConfig {
   table?: { columns: string[]; rows: string[][] }
 }
 
+export interface ComponentSnapshotsConfig {
+  cases?: string
+  preview?: string
+}
+
 export interface ComponentDocConfig {
   slug: string
   title: string
@@ -142,4 +147,5 @@ export interface ComponentDocConfig {
   examples: ComponentExampleConfig[]
   accessibility: ComponentAccessibilityConfig[]
   api: ComponentApiConfig
+  snapshots?: ComponentSnapshotsConfig
 }
