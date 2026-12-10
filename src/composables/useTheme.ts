@@ -2,13 +2,17 @@ export type CssVariables = Record<`--${string}`, string>
 
 const paletteToken = /^[a-z][\w-]*$/i
 
+export function getColorToken(color: string | undefined, defaultColor: string): string {
+  const value = color?.trim() ?? ''
+  return paletteToken.test(value) ? value : defaultColor
+}
+
 export function getColorVariables(
   color: string | undefined,
   prefix: string,
   defaultColor: string,
 ): CssVariables {
-  const value = color?.trim() ?? ''
-  const token = paletteToken.test(value) ? value : defaultColor
+  const token = getColorToken(color, defaultColor)
 
   return {
     [`--${prefix}-color`]: `var(--${token}, var(--${defaultColor}))`,
