@@ -6,43 +6,70 @@ export const chipVariants = cva('relative inline-flex shrink-0 items-center just
 
 export const chipContentVariants = cva('inline-flex items-center justify-center')
 
-export const chipIndicatorVariants = cva('rounded-full bg-(--chip-color) ring-2 ring-background', {
-  variants: {
-    size: {
-      '3xs': 'h-1 min-w-1',
-      '2xs': 'h-1.25 min-w-1.25',
-      xs: 'h-1.5 min-w-1.5',
-      sm: 'h-1.75 min-w-1.75',
-      md: 'h-2 min-w-2',
-      lg: 'h-2.25 min-w-2.25',
-      xl: 'h-2.5 min-w-2.5',
-      '2xl': 'h-2.75 min-w-2.75',
-      '3xl': 'h-3 min-w-3',
-    } satisfies Record<ChipSize, string>,
-    position: {
-      'top-right': 'top-0 right-0',
-      'bottom-right': 'right-0 bottom-0',
-      'top-left': 'top-0 left-0',
-      'bottom-left': 'bottom-0 left-0',
-    } satisfies Record<ChipPosition, string>,
-    inset: {
-      true: '',
-      false: '',
+/* It overlaps the content by half a dot, with or without text, so a long text grows outwards. */
+export const chipIndicatorVariants = cva(
+  'absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)]',
+  {
+    variants: {
+      size: {
+        '3xs': '[--chip-dot-size:--spacing(1)]',
+        '2xs': '[--chip-dot-size:--spacing(1.25)]',
+        xs: '[--chip-dot-size:--spacing(1.5)]',
+        sm: '[--chip-dot-size:--spacing(1.75)]',
+        md: '[--chip-dot-size:--spacing(2)]',
+        lg: '[--chip-dot-size:--spacing(2.25)]',
+        xl: '[--chip-dot-size:--spacing(2.5)]',
+        '2xl': '[--chip-dot-size:--spacing(2.75)]',
+        '3xl': '[--chip-dot-size:--spacing(3)]',
+      } satisfies Record<ChipSize, string>,
+      position: {
+        'top-right': '',
+        'bottom-right': '',
+        'top-left': '',
+        'bottom-left': '',
+      } satisfies Record<ChipPosition, string>,
+      inset: {
+        true: '',
+        false: '',
+      },
     },
-    standalone: {
-      true: '',
-      false: 'absolute',
+    compoundVariants: [
+      { position: 'top-right', inset: true, class: 'top-0 right-0' },
+      { position: 'bottom-right', inset: true, class: 'right-0 bottom-0' },
+      { position: 'top-left', inset: true, class: 'top-0 left-0' },
+      { position: 'bottom-left', inset: true, class: 'bottom-0 left-0' },
+      { position: 'top-right', inset: false, class: 'bottom-(--chip-offset) left-(--chip-offset)' },
+      { position: 'bottom-right', inset: false, class: 'top-(--chip-offset) left-(--chip-offset)' },
+      { position: 'top-left', inset: false, class: 'right-(--chip-offset) bottom-(--chip-offset)' },
+      { position: 'bottom-left', inset: false, class: 'top-(--chip-offset) right-(--chip-offset)' },
+    ],
+    defaultVariants: {
+      size: chipDefaults.size,
+      position: chipDefaults.position,
+      inset: chipDefaults.inset,
     },
   },
-  compoundVariants: [
-    { position: 'top-right', inset: false, class: 'translate-x-1/2 -translate-y-1/2' },
-    { position: 'bottom-right', inset: false, class: 'translate-x-1/2 translate-y-1/2' },
-    { position: 'top-left', inset: false, class: '-translate-x-1/2 -translate-y-1/2' },
-    { position: 'bottom-left', inset: false, class: '-translate-x-1/2 translate-y-1/2' },
-  ],
-  defaultVariants: {
-    size: chipDefaults.size,
-    inset: chipDefaults.inset,
-    standalone: chipDefaults.standalone,
+)
+
+export const chipDotVariants = cva('size-(--chip-dot-size)')
+
+/* 0.5rem taller than the dot, so a number stays readable. */
+export const chipFilledVariants = cva(
+  'inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums',
+  {
+    variants: {
+      size: {
+        '3xs': 'px-0.5 text-[0.5rem]',
+        '2xs': 'px-0.5 text-[0.5rem]',
+        xs: 'px-0.75 text-[0.5625rem]',
+        sm: 'px-0.75 text-[0.5625rem]',
+        md: 'px-1 text-[0.625rem]',
+        lg: 'px-1 text-[0.625rem]',
+        xl: 'px-1 text-[0.6875rem]',
+        '2xl': 'px-1 text-[0.6875rem]',
+        '3xl': 'px-1 text-xs',
+      } satisfies Record<ChipSize, string>,
+    },
+    defaultVariants: { size: chipDefaults.size },
   },
-})
+)

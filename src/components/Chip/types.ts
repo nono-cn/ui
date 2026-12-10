@@ -12,15 +12,16 @@ export interface ChipUi {
 }
 
 export interface ChipProps {
+  text?: string | number
   color?: string
   size?: ChipSize
   position?: ChipPosition
   show?: boolean
   inset?: boolean
-  standalone?: boolean
   ui?: ChipUi
 }
 
 export interface ChipSlots {
   default?(): unknown
+  indicator?(): unknown
 }

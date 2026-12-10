@@ -4,9 +4,8 @@ export const chipPositions = ['top-right', 'bottom-right', 'top-left', 'bottom-l
 
 export const chipDefaults = {
   color: 'primary',
-  size: '3xl',
+  size: 'md',
   position: 'top-right',
   show: true,
   inset: false,
-  standalone: false,
 } as const

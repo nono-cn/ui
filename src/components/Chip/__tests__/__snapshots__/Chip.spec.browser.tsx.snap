@@ -1,0 +1,260 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Chip > snapshots > color > custom token 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--custom, var(--primary)); --chip-color-foreground: var(--custom-foreground, var(--primary-foreground)); --chip-color-text: var(--custom-text, var(--custom, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > color > error 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--error, var(--primary)); --chip-color-foreground: var(--error-foreground, var(--primary-foreground)); --chip-color-text: var(--error-text, var(--error, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > color > info 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--info, var(--primary)); --chip-color-foreground: var(--info-foreground, var(--primary-foreground)); --chip-color-text: var(--info-text, var(--info, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > color > neutral 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--neutral, var(--primary)); --chip-color-foreground: var(--neutral-foreground, var(--primary-foreground)); --chip-color-text: var(--neutral-text, var(--neutral, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > color > not a token 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > color > primary 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > color > success 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--success, var(--primary)); --chip-color-foreground: var(--success-foreground, var(--primary-foreground)); --chip-color-text: var(--success-text, var(--success, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > color > warning 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--warning, var(--primary)); --chip-color-foreground: var(--warning-foreground, var(--primary-foreground)); --chip-color-text: var(--warning-text, var(--warning, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > inset > bottom-left 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-0 left-0 size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > inset > bottom-right 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] right-0 bottom-0 size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > inset > top-left 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] top-0 left-0 size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > inset > top-right 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] top-0 right-0 size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > position > bottom-left 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] top-(--chip-offset) right-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > position > bottom-right 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] top-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > position > top-left 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] right-(--chip-offset) bottom-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > position > top-right 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > position > unknown 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > show > false 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div>
+  <!---->
+</div>"
+`;
+
+exports[`Chip > snapshots > size > 2xl 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2.75)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > 2xs 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(1.25)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > 3xl 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(3)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > 3xs 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(1)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > lg 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2.25)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > md 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > sm 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(1.75)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > unknown 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > xl 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2.5)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size > xs 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(1.5)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > 2xl 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2.75)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-[0.6875rem]" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > 2xs 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(1.25)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-0.5 text-[0.5rem]" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > 3xl 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(3)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-xs" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > 3xs 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(1)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-0.5 text-[0.5rem]" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > lg 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2.25)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-[0.625rem]" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > md 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-[0.625rem]" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > sm 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(1.75)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-0.75 text-[0.5625rem]" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > xl 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2.5)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-[0.6875rem]" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > size with text > xs 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(1.5)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-0.75 text-[0.5625rem]" data-slot="chip-indicator">3</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > slots > indicator 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-[0.625rem]" data-slot="chip-indicator">!</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > slots > no default 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <!--v-if--><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > text > empty 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > text > none 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > snapshots > text > string 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-[0.625rem]" data-slot="chip-indicator">99+</span>
+</div>"
+`;
+
+exports[`Chip > snapshots > text > zero 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, var(--primary-foreground)); --chip-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-[0.625rem]" data-slot="chip-indicator">0</span>
+</div>"
+`;

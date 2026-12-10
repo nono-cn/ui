@@ -8,6 +8,8 @@ import { chipUiExclude } from '@/components/Chip/exclude'
 import type { ChipProps, ChipSlots } from '@/components/Chip/types'
 import {
   chipContentVariants,
+  chipDotVariants,
+  chipFilledVariants,
   chipIndicatorVariants,
   chipVariants,
 } from '@/components/Chip/variants'
@@ -20,11 +22,13 @@ const props = withDefaults(defineProps<ChipProps>(), {
   position: chipDefaults.position,
   show: chipDefaults.show,
   inset: chipDefaults.inset,
-  standalone: chipDefaults.standalone,
 })
 
 const slots = defineSlots<ChipSlots>()
 const attrs = useAttrs()
+
+const size = computed(() => oneOf(props.size, chipSizes, chipDefaults.size))
+const filled = computed(() => Boolean(props.text || props.text === 0 || slots.indicator))
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -52,14 +56,14 @@ const contentProps = computed(() =>
 const indicatorProps = computed(() =>
   useUi({
     base: {
-      class: chipIndicatorVariants({
-        size: oneOf(props.size, chipSizes, chipDefaults.size),
-        position: props.standalone
-          ? undefined
-          : oneOf(props.position, chipPositions, chipDefaults.position),
-        inset: props.inset,
-        standalone: props.standalone,
-      }),
+      class: [
+        chipIndicatorVariants({
+          size: size.value,
+          position: oneOf(props.position, chipPositions, chipDefaults.position),
+          inset: props.inset,
+        }),
+        filled.value ? chipFilledVariants({ size: size.value }) : chipDotVariants(),
+      ],
     },
     ui: props.ui?.indicator?.(),
     exclude: chipUiExclude.indicator,
@@ -72,6 +76,8 @@ const indicatorProps = computed(() =>
     <ChipContent v-if="slots.default" data-ui="chip-content" v-bind="contentProps">
       <slot />
     </ChipContent>
-    <ChipIndicator data-ui="chip-indicator" v-bind="indicatorProps" />
+    <ChipIndicator data-ui="chip-indicator" v-bind="indicatorProps">
+      <slot name="indicator">{{ text }}</slot>
+    </ChipIndicator>
   </ChipRoot>
 </template>
