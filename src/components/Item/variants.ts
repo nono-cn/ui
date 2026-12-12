@@ -6,7 +6,7 @@ export const itemVariants = cva(
   [
     'relative flex w-full min-w-0 items-center rounded-md border border-transparent text-foreground outline-none transition-[background-color,box-shadow]',
     'focus-visible:ring-[3px] focus-visible:ring-neutral/30',
-    '[&:is(a[href],button)]:cursor-pointer',
+    'pressable:cursor-pointer',
   ],
   {
     variants: {
@@ -25,8 +25,8 @@ export const itemVariants = cva(
       } satisfies Record<ItemSize, string>,
     },
     compoundVariants: [
-      { variant: ['plain', 'outline'], class: '[&:is(a[href],button)]:hover:bg-muted/50' },
-      { variant: ['soft', 'subtle'], class: '[&:is(a[href],button)]:hover:bg-muted' },
+      { variant: ['plain', 'outline'], class: 'pressable:hover:bg-muted/50' },
+      { variant: ['soft', 'subtle'], class: 'pressable:hover:bg-muted' },
     ],
     defaultVariants: {
       variant: itemDefaults.variant,
