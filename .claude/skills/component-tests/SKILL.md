@@ -17,7 +17,7 @@ Before writing a test, say which of our lines it protects. If none, don't write 
 
 ## Files
 
-`src/components/<Component>/__tests__/<Component>.spec.browser.tsx`, one file with both kinds. They run in Playwright's Chromium, installed once with `npx playwright install chromium`. Run one file with `npx vitest run <path>`.
+`tests/packages/components/<Component>/<Component>.spec.browser.tsx`, one file with both kinds. They run in Playwright's Chromium, installed once with `npx playwright install chromium`. Run one file with `npx vitest run <path>`.
 
 Import the component from `@nono/ui`, like an external consumer; `mount` from `@vue/test-utils`, `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`, and `uiTests` and `attrsTests` from `@test/shared/ui`.
 
@@ -34,7 +34,7 @@ describe('<Component>', () => {
 
 ## Snapshot tests
 
-As in Nuxt UI: named cases that mount the component with `mount` and compare `wrapper.html()` with `toMatchSnapshot()`, as in `src/components/Icon/__tests__/Icon.spec.browser.tsx`. A `snapshots(cases)` helper at the top runs the `it.each` with the props every case needs (Icon's `name`), and `describe('snapshots')` has one `describe` per prop or slot that changes the markup, in the order of the docs, each calling it with its cases:
+As in Nuxt UI: named cases that mount the component with `mount` and compare `wrapper.html()` with `toMatchSnapshot()`, as in `tests/packages/components/Icon/Icon.spec.browser.tsx`. A `snapshots(cases)` helper at the top runs the `it.each` with the props every case needs (Icon's `name`), and `describe('snapshots')` has one `describe` per prop or slot that changes the markup, in the order of the docs, each calling it with its cases:
 
 ```ts
 const snapshots = (cases: Case[]) =>
