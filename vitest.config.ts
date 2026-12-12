@@ -62,7 +62,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html'],
       include: ['src/**/*.{ts,tsx,vue}'],
-      exclude: ['src/**/index.ts', 'src/**/__tests__/**'],
+      exclude: ['src/**/index.ts'],
     },
     projects: [
       {
@@ -72,12 +72,12 @@ export default defineConfig({
           name: 'unit',
           environment: 'jsdom',
           setupFiles: ['./tests/setup/jsdom.ts'],
-          include: ['src/**/__tests__/*.spec.ts', 'src/**/__tests__/*.spec.anatomy.ts'],
+          include: ['tests/packages/**/*.spec.ts', 'tests/packages/**/*.spec.anatomy.ts'],
         },
       },
       browserProject({
         name: 'browser',
-        include: ['src/**/__tests__/*.spec.browser.{ts,tsx}'],
+        include: ['tests/packages/**/*.spec.browser.{ts,tsx}'],
         setupFiles: ['./tests/setup/vue.ts'],
         plugins: [vue(), vueJsx({ include: jsx })],
         optimizeDeps: ['@ui-sdk/vue', 'vitest-browser-vue', 'vue'],

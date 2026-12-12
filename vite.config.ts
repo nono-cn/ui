@@ -15,7 +15,7 @@ export default defineConfig({
     vueJsx({ include: jsx }),
     dts({
       tsconfigPath: './tsconfig.build.json',
-      exclude: ['node_modules/**', 'src/**/__tests__/**'],
+      exclude: ['node_modules/**'],
       entryRoot: 'src',
     }),
   ],

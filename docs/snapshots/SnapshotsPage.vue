@@ -11,12 +11,12 @@ interface Snapshot {
   html: string
 }
 
-const modules = import.meta.glob<string>('@/components/*/__tests__/__snapshots__/*.snap', {
+const modules = import.meta.glob<string>('@test/packages/components/*/__snapshots__/*.snap', {
   query: '?raw',
   import: 'default',
 })
 
-const specs = import.meta.glob<string>('@/components/*/__tests__/*.spec.browser.tsx', {
+const specs = import.meta.glob<string>('@test/packages/components/*/*.spec.browser.tsx', {
   query: '?raw',
   import: 'default',
 })
