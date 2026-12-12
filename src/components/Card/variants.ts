@@ -1,29 +1,38 @@
 import { cva } from 'class-variance-authority'
 
 export const cardVariants = cva(
-  'flex w-full min-w-0 flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs',
+  [
+    '[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow]',
+    'focus-visible:ring-[3px] focus-visible:ring-neutral/30',
+    'pressable:cursor-pointer pressable:hover:bg-muted/50',
+  ],
+  {
+    variants: {
+      media: {
+        true: 'pt-0',
+        false: '',
+      },
+      footer: {
+        true: 'pb-0',
+        false: '',
+      },
+    },
+    defaultVariants: { media: false, footer: false },
+  },
 )
 
-export const cardHeaderVariants = cva('grid auto-rows-min items-start gap-y-1.5 p-6', {
-  variants: {
-    actions: {
-      true: 'grid-cols-[1fr_auto] gap-x-4',
-      false: 'grid-cols-1',
-    },
-  },
-  defaultVariants: { actions: false },
-})
+export const cardMediaVariants = cva('min-w-0 [&>img]:block [&>img]:w-full [&>img]:object-cover')
+
+export const cardHeaderVariants = cva('flex flex-col gap-1.5 px-(--card-spacing)')
 
 export const cardLabelVariants = cva(
-  'col-start-1 text-base leading-none font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]',
+  'text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]',
 )
 
-export const cardDescriptionVariants = cva('col-start-1 text-sm text-muted-foreground')
+export const cardDescriptionVariants = cva('text-sm text-muted-foreground')
 
-export const cardActionsVariants = cva(
-  'col-start-2 row-span-2 row-start-1 flex items-center gap-2 self-start justify-self-end',
+export const cardContentVariants = cva('min-w-0 px-(--card-spacing)')
+
+export const cardFooterVariants = cva(
+  'flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)',
 )
-
-export const cardBodyVariants = cva('min-w-0 p-6')
-
-export const cardFooterVariants = cva('flex items-center gap-2 bg-muted/50 px-6 py-4')

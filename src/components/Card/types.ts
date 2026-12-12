@@ -3,11 +3,11 @@ import type { UiResolver } from '@/composables/useUi'
 
 export interface CardUi {
   root?: UiResolver
+  media?: UiResolver
   header?: UiResolver
   label?: UiResolver
   description?: UiResolver
-  actions?: UiResolver
-  body?: UiResolver
+  content?: UiResolver
   footer?: UiResolver
 }
 
@@ -20,9 +20,9 @@ export interface CardProps {
 
 export interface CardSlots {
   default?(): unknown
+  media?(): unknown
   header?(): unknown
   label?(): unknown
   description?(): unknown
-  actions?(): unknown
   footer?(): unknown
 }

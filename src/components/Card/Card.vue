@@ -6,20 +6,20 @@ import { cardDefaults } from '@/components/Card/constants'
 import { cardUiExclude } from '@/components/Card/exclude'
 import type { CardProps, CardSlots } from '@/components/Card/types'
 import {
-  cardActionsVariants,
-  cardBodyVariants,
+  cardContentVariants,
   cardDescriptionVariants,
   cardFooterVariants,
   cardHeaderVariants,
   cardLabelVariants,
+  cardMediaVariants,
   cardVariants,
 } from '@/components/Card/variants'
 import {
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
+  CardMedia,
   CardRoot,
   CardTitle,
 } from '@/components/Card/anatomy'
@@ -35,18 +35,32 @@ const attrs = useAttrs()
 
 const hasLabel = computed(() => Boolean(props.label || slots.label))
 const hasDescription = computed(() => Boolean(props.description || slots.description))
-const hasActions = computed(() => Boolean(slots.actions))
-const hasHeader = computed(() =>
-  Boolean(slots.header || hasLabel.value || hasDescription.value || hasActions.value),
+const hasHeader = computed(() => Boolean(slots.header || hasLabel.value || hasDescription.value))
+
+const rootProps = computed(() =>
+  useUi({
+    base: [
+      {
+        class: cardVariants({ media: Boolean(slots.media), footer: Boolean(slots.footer) }),
+      },
+      attrs,
+    ],
+    ui: props.ui?.root?.(),
+    exclude: cardUiExclude.root,
+  }),
+)
+
+const mediaProps = computed(() =>
+  useUi({
+    base: { class: cardMediaVariants() },
+    ui: props.ui?.media?.(),
+    exclude: cardUiExclude.media,
+  }),
 )
 
 const headerProps = computed(() =>
   useUi({
-    base: {
-      class: cardHeaderVariants({
-        actions: hasActions.value && !slots.header,
-      }),
-    },
+    base: { class: cardHeaderVariants() },
     ui: props.ui?.header?.(),
     exclude: cardUiExclude.header,
   }),
@@ -68,19 +82,11 @@ const descriptionProps = computed(() =>
   }),
 )
 
-const actionsProps = computed(() =>
+const contentProps = computed(() =>
   useUi({
-    base: { class: cardActionsVariants() },
-    ui: props.ui?.actions?.(),
-    exclude: cardUiExclude.actions,
-  }),
-)
-
-const bodyProps = computed(() =>
-  useUi({
-    base: { class: cardBodyVariants() },
-    ui: props.ui?.body?.(),
-    exclude: cardUiExclude.body,
+    base: { class: cardContentVariants() },
+    ui: props.ui?.content?.(),
+    exclude: cardUiExclude.content,
   }),
 )
 
@@ -91,19 +97,6 @@ const footerProps = computed(() =>
     exclude: cardUiExclude.footer,
   }),
 )
-
-const rootProps = computed(() =>
-  useUi({
-    base: [
-      {
-        class: cardVariants(),
-      },
-      attrs,
-    ],
-    ui: props.ui?.root?.(),
-    exclude: cardUiExclude.root,
-  }),
-)
 </script>
 
 <template>
@@ -112,6 +105,9 @@ const rootProps = computed(() =>
       <Children :as="as" :children="children" v-bind="rootAttrs" />
     </template>
     <template #default>
+      <CardMedia v-if="slots.media" data-ui="card-media" v-bind="mediaProps">
+        <slot name="media" />
+      </CardMedia>
       <CardHeader v-if="hasHeader" data-ui="card-header" v-bind="headerProps">
         <slot name="header">
           <CardTitle v-if="hasLabel" data-ui="card-label" v-bind="labelProps">
@@ -124,12 +120,9 @@ const rootProps = computed(() =>
           >
             <slot name="description">{{ description }}</slot>
           </CardDescription>
-          <CardAction v-if="hasActions" data-ui="card-actions" v-bind="actionsProps">
-            <slot name="actions" />
-          </CardAction>
         </slot>
       </CardHeader>
-      <CardContent v-if="slots.default" data-ui="card-body" v-bind="bodyProps">
+      <CardContent v-if="slots.default" data-ui="card-content" v-bind="contentProps">
         <slot />
       </CardContent>
       <CardFooter v-if="slots.footer" data-ui="card-footer" v-bind="footerProps">
