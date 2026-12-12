@@ -1,0 +1,307 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Empty > snapshots > content > description 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <!--v-if-->
+    <!--v-if-->
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > content > empty strings 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > content > icon 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > content > icon and description 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <!--v-if-->
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > content > icon and label 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > content > icon, label and description 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > content > label 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <!--v-if-->
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > content > label and description 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <!--v-if-->
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > content > none 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > size > lg 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-6 p-10" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-11 [&amp;_svg]:size-5.5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > size > md 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > size > sm 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-4 p-6" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-9 [&amp;_svg]:size-4.5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-sm" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-xs" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > size > unknown 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > size > xl 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-6 p-12" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-12 [&amp;_svg]:size-6" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-lg" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-base" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > size > xs 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-3 p-4" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-8 [&amp;_svg]:size-4" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-sm" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-xs" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > slots > default 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <!--v-if-->
+  <div data-ui="empty-content" class="flex w-full max-w-sm min-w-0 flex-wrap items-center justify-center gap-2" data-slot="empty-content"><button type="button">Create project</button></div>
+</div>"
+`;
+
+exports[`Empty > snapshots > slots > default with text 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <div data-ui="empty-content" class="flex w-full max-w-sm min-w-0 flex-wrap items-center justify-center gap-2" data-slot="empty-content"><button type="button">Create project</button></div>
+</div>"
+`;
+
+exports[`Empty > snapshots > slots > description 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <!--v-if-->
+    <!--v-if-->
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Slot description</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > slots > label 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <!--v-if-->
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">Slot label</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > slots > media 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center" data-slot="empty-media"><span style="display: block; width: 3rem; height: 3rem; border-radius: 50%; background: gray;"></span></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > slots > media and icon 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center" data-slot="empty-media"><span style="display: block; width: 3rem; height: 3rem; border-radius: 50%; background: gray;"></span></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > variant > outline 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > variant > plain 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border border-transparent text-center gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > variant > soft 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border border-transparent text-center bg-muted/50 gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-background size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > variant > subtle 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-border bg-muted/50 gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-background size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Empty > snapshots > variant > unknown 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
+  <!--v-if-->
+</div>"
+`;

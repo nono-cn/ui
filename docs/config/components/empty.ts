@@ -31,6 +31,7 @@ const empty: ComponentDocConfig = {
   description: 'Fills a view that has no content yet, and tells what to do next.',
   component: Empty,
   slot: actions,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -43,7 +44,7 @@ const empty: ComponentDocConfig = {
     {
       title: 'Variant',
       description:
-        'Solid inverts the colors, outline draws a border, soft gives it a muted background and subtle both. Plain has no frame, for views that already have one.',
+        'Outline draws a dashed border, soft gives it a muted background and subtle a solid border and the background. Plain has no frame, for views that already have one.',
       controls: [
         {
           key: 'variant',
@@ -57,7 +58,8 @@ const empty: ComponentDocConfig = {
     },
     {
       title: 'Size',
-      description: 'Adjust the icon circle and the text size of the label and the description.',
+      description:
+        'Adjust the padding, the gaps, the icon tile and the text of the label and the description.',
       controls: [
         {
           key: 'size',
@@ -72,7 +74,7 @@ const empty: ComponentDocConfig = {
     {
       title: 'Media',
       description:
-        'Replace the icon with the media slot, such as an Avatar for states about a person. The circle keeps its size and its content fills it.',
+        'Replace the icon with the media slot, such as an Avatar for states about a person. The slot has no tile: its content keeps its own shape and size.',
       controls: [],
       props: () => ({
         label: 'Ada is offline',
@@ -144,7 +146,11 @@ const empty: ComponentDocConfig = {
   ],
   api: {
     props: [
-      { name: 'icon', type: 'IconName', description: 'Icon shown in a circle above the label.' },
+      {
+        name: 'icon',
+        type: 'IconName',
+        description: 'Icon in a tile above the label; the media slot replaces it.',
+      },
       { name: 'label', type: 'string', description: 'Short line that says what is missing.' },
       { name: 'description', type: 'string', description: 'Text under the label.' },
       {
@@ -159,7 +165,7 @@ const empty: ComponentDocConfig = {
         type: 'EmptySize',
         typeLink: '#empty-size',
         default: `'${emptyDefaults.size}'`,
-        description: 'Icon circle size and text size of the label and the description.',
+        description: 'Padding, gaps, icon tile and text size of the label and the description.',
       },
       {
         name: 'ui',
@@ -174,7 +180,8 @@ const empty: ComponentDocConfig = {
       {
         name: 'media',
         type: '-',
-        description: 'Content of the circle above the label; overrides the icon.',
+        description:
+          'Content above the label, without the tile, such as an Avatar or an image; replaces the icon.',
       },
       { name: 'label', type: '-', description: 'Label content; overrides the label prop.' },
       {

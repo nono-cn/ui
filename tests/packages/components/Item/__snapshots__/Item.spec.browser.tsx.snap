@@ -352,7 +352,7 @@ exports[`Item > snapshots > slots > label 1`] = `
 
 exports[`Item > snapshots > slots > media 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <div data-ui="item-media" class="flex shrink-0 items-center justify-center self-start" data-slot="item-media"><img src="avatar.svg" alt=""></div>
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center self-start" data-slot="item-media"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
     <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
@@ -364,7 +364,7 @@ exports[`Item > snapshots > slots > media 1`] = `
 
 exports[`Item > snapshots > slots > media and icon 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <div data-ui="item-media" class="flex shrink-0 items-center justify-center self-start" data-slot="item-media"><img src="avatar.svg" alt=""></div>
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center self-start" data-slot="item-media"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div>
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
     <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
     <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
