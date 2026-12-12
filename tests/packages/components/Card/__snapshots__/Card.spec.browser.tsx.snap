@@ -1,0 +1,160 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Card > snapshots > as > a 1`] = `
+"<a data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50" href="#team-plan" data-slot="card">
+  <!--v-if-->
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</a>"
+`;
+
+exports[`Card > snapshots > as > article 1`] = `
+"<article data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50" data-slot="card">
+  <!--v-if-->
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</article>"
+`;
+
+exports[`Card > snapshots > as > li 1`] = `
+"<li data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50" data-slot="card">
+  <!--v-if-->
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</li>"
+`;
+
+exports[`Card > snapshots > content > description 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50" data-slot="card">
+  <!--v-if-->
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <!--v-if-->
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Card > snapshots > content > empty strings 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50" data-slot="card">
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Card > snapshots > content > label 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50" data-slot="card">
+  <!--v-if-->
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Card > snapshots > content > label and description 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50" data-slot="card">
+  <!--v-if-->
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Card > snapshots > content > none 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50" data-slot="card">
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Card > snapshots > slots > default 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50 pt-0 pb-0" data-slot="card">
+  <div data-ui="card-media" class="min-w-0 [&amp;&gt;img]:block [&amp;&gt;img]:w-full [&amp;&gt;img]:object-cover" data-slot="card-media"><span style="display: block; width: 100%; height: 6rem; background: gray;"></span></div>
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <div data-ui="card-content" class="min-w-0 px-(--card-spacing)" data-slot="card-content"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px;">default slot</span></div>
+  <div data-ui="card-footer" class="flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)" data-slot="card-footer"><button type="button">Upgrade</button></div>
+</div>"
+`;
+
+exports[`Card > snapshots > slots > description 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50 pt-0 pb-0" data-slot="card">
+  <div data-ui="card-media" class="min-w-0 [&amp;&gt;img]:block [&amp;&gt;img]:w-full [&amp;&gt;img]:object-cover" data-slot="card-media"><span style="display: block; width: 100%; height: 6rem; background: gray;"></span></div>
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px;">description slot</span></div>
+  </div>
+  <div data-ui="card-content" class="min-w-0 px-(--card-spacing)" data-slot="card-content">Up to 10 members, shared projects and priority support.</div>
+  <div data-ui="card-footer" class="flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)" data-slot="card-footer"><button type="button">Upgrade</button></div>
+</div>"
+`;
+
+exports[`Card > snapshots > slots > footer 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50 pt-0 pb-0" data-slot="card">
+  <div data-ui="card-media" class="min-w-0 [&amp;&gt;img]:block [&amp;&gt;img]:w-full [&amp;&gt;img]:object-cover" data-slot="card-media"><span style="display: block; width: 100%; height: 6rem; background: gray;"></span></div>
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <div data-ui="card-content" class="min-w-0 px-(--card-spacing)" data-slot="card-content">Up to 10 members, shared projects and priority support.</div>
+  <div data-ui="card-footer" class="flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)" data-slot="card-footer"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px;">footer slot</span></div>
+</div>"
+`;
+
+exports[`Card > snapshots > slots > header 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50 pt-0 pb-0" data-slot="card">
+  <div data-ui="card-media" class="min-w-0 [&amp;&gt;img]:block [&amp;&gt;img]:w-full [&amp;&gt;img]:object-cover" data-slot="card-media"><span style="display: block; width: 100%; height: 6rem; background: gray;"></span></div>
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px;">header slot</span></div>
+  <div data-ui="card-content" class="min-w-0 px-(--card-spacing)" data-slot="card-content">Up to 10 members, shared projects and priority support.</div>
+  <div data-ui="card-footer" class="flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)" data-slot="card-footer"><button type="button">Upgrade</button></div>
+</div>"
+`;
+
+exports[`Card > snapshots > slots > label 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50 pt-0 pb-0" data-slot="card">
+  <div data-ui="card-media" class="min-w-0 [&amp;&gt;img]:block [&amp;&gt;img]:w-full [&amp;&gt;img]:object-cover" data-slot="card-media"><span style="display: block; width: 100%; height: 6rem; background: gray;"></span></div>
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px;">label slot</span></h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <div data-ui="card-content" class="min-w-0 px-(--card-spacing)" data-slot="card-content">Up to 10 members, shared projects and priority support.</div>
+  <div data-ui="card-footer" class="flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)" data-slot="card-footer"><button type="button">Upgrade</button></div>
+</div>"
+`;
+
+exports[`Card > snapshots > slots > media 1`] = `
+"<div data-ui="card-root" class="[--card-spacing:--spacing(6)] flex w-full min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-xs outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer pressable:hover:bg-muted/50 pt-0 pb-0" data-slot="card">
+  <div data-ui="card-media" class="min-w-0 [&amp;&gt;img]:block [&amp;&gt;img]:w-full [&amp;&gt;img]:object-cover" data-slot="card-media"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px;">media slot</span></div>
+  <div data-ui="card-header" class="flex flex-col gap-1.5 px-(--card-spacing)" data-slot="card-header">
+    <h3 data-ui="card-label" class="text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]" data-slot="card-title">Team plan</h3>
+    <div data-ui="card-description" class="text-sm text-muted-foreground" data-slot="card-description">Billed monthly, cancel at any time.</div>
+  </div>
+  <div data-ui="card-content" class="min-w-0 px-(--card-spacing)" data-slot="card-content">Up to 10 members, shared projects and priority support.</div>
+  <div data-ui="card-footer" class="flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)" data-slot="card-footer"><button type="button">Upgrade</button></div>
+</div>"
+`;

@@ -8,10 +8,10 @@ export const card = definePrimitive({
   api: () => ({}),
   slots: (slot) => ({
     root: slot({}),
+    media: slot({}),
     header: slot({}),
     title: slot({}),
     description: slot({}),
-    action: slot({}),
     content: slot({}),
     footer: slot({}),
   }),
@@ -19,20 +19,20 @@ export const card = definePrimitive({
 
 const parts = createParts(card, {
   root: 'div',
+  media: 'div',
   header: 'div',
-  title: 'div',
+  title: 'h3',
   description: 'div',
-  action: 'div',
   content: 'div',
   footer: 'div',
 })
 
 const CardRoot = parts.Root
+const CardMedia = parts.Media
 const CardHeader = parts.Header
 const CardTitle = parts.Title
 const CardDescription = parts.Description
-const CardAction = parts.Action
 const CardContent = parts.Content
 const CardFooter = parts.Footer
 
-export { CardRoot, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter }
+export { CardRoot, CardMedia, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }

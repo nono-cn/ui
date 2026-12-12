@@ -43,6 +43,7 @@ Before writing a behavior test, say which of our lines it protects. If none, don
   - `render` from `vitest-browser-vue`.
   - `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`.
+  - `slot` from `@test/shared/slots`, the placeholder for slot snapshots.
 
 ## 3. Structure
 
@@ -91,10 +92,10 @@ describe('snapshots', () => {
 Add a case for:
 
 - **Every combination of the content props**, in a `content` describe: every subset, from none to all of them (Empty: none, icon, label, description, icon and label, icon and description, label and description, all three), plus empty strings. Even when no line couples them: the snapshots are the visual proof of each state, browsed in `/snapshots/<component>`.
-- **Every value of each variant prop**: every variant, size and theme color. Map over the exported constants (`iconSizes`, `themeColors`) so a new value gets its case.
+- **Every value of each variant prop**: every variant, size and theme color. Map over the exported constants (`iconSizes`, `themeColors`) so a new value gets its case. Render only the nodes the prop changes, not the complete component: Empty's `size` cases have the icon, label and description, whose sizes it sets, and leave out the content, which it doesn't touch.
 - **Colors:** a custom color token and a color that is not a token.
 - **Each invalid value that falls back** (`unknown`). A case that a cast makes possible types its props as the component's `*Props` in the helper.
-- **Each slot alone.**
+- **Each slot on the complete component**, in a `slots` describe, in the order of the docs: one case per slot that fills that slot with `slot('<name>')` from `@test/shared/slots` (a dashed box reading `<name> slot`, the same in every spec) on the complete component, with every other prop and slot filled. No case for the complete component alone: every slot case already shows it. So the snapshot shows what the slot replaces and where it lands: Card's `header` case shows the label and description gone, its `label` case the placeholder inside the h3. A `complete(slots)` helper in the spec builds the case: what makes the component complete differs per component, so it stays there, as data. Keep the case names literal (`['label', complete({ label: slot('label') })]`), not generated: the snapshots page orders cases by reading them from the spec. Not every combination of slots: unlike the content props, slots that don't affect each other add nothing together.
 - **A slot with the prop it replaces**, only when the component chooses between them with a condition of its own (a `v-if` on the slot and a `v-else` with the prop, or `hasIcon = !slots.media && …`). Not when the prop is just the slot's fallback content (`<slot name="label">{{ item.label }}</slot>`): Vue already replaces it.
 
 ### Names
