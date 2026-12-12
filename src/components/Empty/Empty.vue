@@ -35,7 +35,8 @@ const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, emptySizes, emptyDefaults.size))
 const variant = computed(() => oneOf(props.variant, emptyVariantNames, emptyDefaults.variant))
-const hasMedia = computed(() => Boolean(props.icon || slots.media))
+const hasIcon = computed(() => !slots.media && Boolean(props.icon))
+const hasMedia = computed(() => Boolean(slots.media) || hasIcon.value)
 const hasLabel = computed(() => Boolean(props.label || slots.label))
 const hasDescription = computed(() => Boolean(props.description || slots.description))
 const hasHeader = computed(() => hasMedia.value || hasLabel.value || hasDescription.value)
@@ -50,7 +51,9 @@ const headerProps = computed(() =>
 
 const mediaProps = computed(() =>
   useUi({
-    base: { class: emptyMediaVariants({ variant: variant.value, size: size.value }) },
+    base: {
+      class: emptyMediaVariants({ icon: hasIcon.value, variant: variant.value, size: size.value }),
+    },
     ui: props.ui?.media?.(),
     exclude: emptyUiExclude.media,
   }),
@@ -63,7 +66,7 @@ const iconProps = computed(() => ({
 
 const labelProps = computed(() =>
   useUi({
-    base: { class: emptyLabelVariants({ variant: variant.value, size: size.value }) },
+    base: { class: emptyLabelVariants({ size: size.value }) },
     ui: props.ui?.label?.(),
     exclude: emptyUiExclude.label,
   }),
@@ -71,7 +74,7 @@ const labelProps = computed(() =>
 
 const descriptionProps = computed(() =>
   useUi({
-    base: { class: emptyDescriptionVariants({ variant: variant.value, size: size.value }) },
+    base: { class: emptyDescriptionVariants({ size: size.value }) },
     ui: props.ui?.description?.(),
     exclude: emptyUiExclude.description,
   }),
@@ -89,7 +92,7 @@ const rootProps = computed(() =>
   useUi({
     base: [
       {
-        class: emptyVariants({ variant: variant.value }),
+        class: emptyVariants({ variant: variant.value, size: size.value }),
       },
       attrs,
     ],
@@ -104,7 +107,7 @@ const rootProps = computed(() =>
     <EmptyHeader v-if="hasHeader" data-ui="empty-header" v-bind="headerProps">
       <EmptyMedia v-if="hasMedia" data-ui="empty-media" v-bind="mediaProps">
         <slot name="media">
-          <Icon v-if="icon" data-ui="empty-icon" v-bind="iconProps" />
+          <Icon v-if="hasIcon" data-ui="empty-icon" v-bind="iconProps" />
         </slot>
       </EmptyMedia>
       <EmptyTitle v-if="hasLabel" data-ui="empty-label" v-bind="labelProps">

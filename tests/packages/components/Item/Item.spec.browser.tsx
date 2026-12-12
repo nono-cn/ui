@@ -14,7 +14,17 @@ type Case = [
 const text = { label: 'Quarterly report', description: 'Updated two hours ago.' }
 const icon = 'fileText'
 
-const media = () => h('img', { src: 'avatar.svg', alt: '' })
+const media = () => (
+  <span
+    style={{
+      display: 'block',
+      width: '2.5rem',
+      height: '2.5rem',
+      borderRadius: '50%',
+      background: 'gray',
+    }}
+  />
+)
 const actions = () => h('button', { type: 'button' }, 'Share')
 const link = () => h('a', { href: '#security', class: 'own-class' }, 'Ignored text')
 
@@ -120,12 +130,12 @@ describe('Item', () => {
         [
           'media',
           { props: text, slots: { media } },
-          'media holds the img without the tile classes; self-start because of the description',
+          'media holds the slot content without the tile classes; self-start because of the description',
         ],
         [
           'media and icon',
           { props: { icon, ...text }, slots: { media } },
-          'the media slot replaces the icon: img and no tile classes',
+          'the media slot replaces the icon: slot content and no tile classes',
         ],
         [
           'label',
