@@ -50,6 +50,7 @@ const item: ComponentDocConfig = {
     'A row with media, a label and description, and actions, for lists of files, people, settings or links.',
   component: Item,
   slot: actions,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
