@@ -31,7 +31,7 @@ const card: ComponentDocConfig = {
   description: 'Groups related content and actions in a frame with a header, content and footer.',
   component: Card,
   slot: content,
-  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
