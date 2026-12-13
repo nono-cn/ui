@@ -1,5 +1,6 @@
-export const slot = (name: string) => () => (
+export const slot = (name: string, className?: string, text?: string) => () => (
   <span
+    class={className}
     style={{
       display: 'inline-block',
       padding: '0.25rem 0.5rem',
@@ -7,7 +8,7 @@ export const slot = (name: string) => () => (
       outlineOffset: '-1px',
     }}
   >
-    {name} slot
+    {text ? text : name + ' slot'}
   </span>
 )
 
