@@ -2,6 +2,7 @@ import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/c
 import {
   Button,
   ButtonGroup,
+  buttonGroupAttrsExclude,
   buttonGroupDefaults,
   buttonGroupOrientations,
   buttonGroupSizes,
@@ -143,7 +144,9 @@ const buttonGroup: ComponentDocConfig = {
       {
         name: 'ButtonGroupUi',
         type: 'interface',
-        ui: [{ name: 'root', type: '() => HTMLAttributes', kept: 'role, data-orientation' }],
+        ui: [
+          { name: 'root', type: '() => HTMLAttributes', kept: buttonGroupAttrsExclude.join(', ') },
+        ],
       },
     ],
   },
