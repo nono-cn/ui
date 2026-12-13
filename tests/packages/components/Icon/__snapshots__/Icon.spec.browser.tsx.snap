@@ -13,25 +13,25 @@ exports[`Icon > showcases > with color blank 1`] = `
 `;
 
 exports[`Icon > showcases > with color custom token 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--custom, var(--primary)); --icon-color-foreground: var(--custom-foreground, var(--primary-foreground)); --icon-color-text: var(--custom-text, var(--custom, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--custom, var(--primary)); --icon-color-foreground: var(--custom-foreground, oklch(from var(--icon-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --icon-color-text: var(--custom-text, light-dark(oklch(from var(--icon-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--icon-color) max(l, 0.74) min(c, 0.2) h)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > showcases > with color error 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--error, var(--primary)); --icon-color-foreground: var(--error-foreground, var(--primary-foreground)); --icon-color-text: var(--error-text, var(--error, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--error, var(--primary)); --icon-color-foreground: var(--error-foreground, oklch(from var(--icon-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --icon-color-text: var(--error-text, light-dark(oklch(from var(--icon-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--icon-color) max(l, 0.74) min(c, 0.2) h)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > showcases > with color info 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--info, var(--primary)); --icon-color-foreground: var(--info-foreground, var(--primary-foreground)); --icon-color-text: var(--info-text, var(--info, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--info, var(--primary)); --icon-color-foreground: var(--info-foreground, oklch(from var(--icon-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --icon-color-text: var(--info-text, light-dark(oklch(from var(--icon-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--icon-color) max(l, 0.74) min(c, 0.2) h)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > showcases > with color neutral 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--neutral, var(--primary)); --icon-color-foreground: var(--neutral-foreground, var(--primary-foreground)); --icon-color-text: var(--neutral-text, var(--neutral, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--neutral, var(--primary)); --icon-color-foreground: var(--neutral-foreground, oklch(from var(--icon-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --icon-color-text: var(--neutral-text, light-dark(oklch(from var(--icon-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--icon-color) max(l, 0.74) min(c, 0.2) h)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
@@ -43,19 +43,19 @@ exports[`Icon > showcases > with color not a token 1`] = `
 `;
 
 exports[`Icon > showcases > with color primary 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--primary, var(--primary)); --icon-color-foreground: var(--primary-foreground, var(--primary-foreground)); --icon-color-text: var(--primary-text, var(--primary, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--primary, var(--primary)); --icon-color-foreground: var(--primary-foreground, oklch(from var(--icon-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --icon-color-text: var(--primary-text, light-dark(oklch(from var(--icon-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--icon-color) max(l, 0.74) min(c, 0.2) h)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > showcases > with color success 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--success, var(--primary)); --icon-color-foreground: var(--success-foreground, var(--primary-foreground)); --icon-color-text: var(--success-text, var(--success, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--success, var(--primary)); --icon-color-foreground: var(--success-foreground, oklch(from var(--icon-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --icon-color-text: var(--success-text, light-dark(oklch(from var(--icon-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--icon-color) max(l, 0.74) min(c, 0.2) h)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;
 
 exports[`Icon > showcases > with color warning 1`] = `
-"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--warning, var(--primary)); --icon-color-foreground: var(--warning-foreground, var(--primary-foreground)); --icon-color-text: var(--warning-text, var(--warning, var(--primary-text)));">
+"<svg data-ui="icon-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5 text-(--icon-color-text)" data-slot="icon" aria-hidden="true" style="--icon-color: var(--warning, var(--primary)); --icon-color-foreground: var(--warning-foreground, oklch(from var(--icon-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --icon-color-text: var(--warning-text, light-dark(oklch(from var(--icon-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--icon-color) max(l, 0.74) min(c, 0.2) h)));">
   <path d="M20 6 9 17l-5-5"></path>
 </svg>"
 `;

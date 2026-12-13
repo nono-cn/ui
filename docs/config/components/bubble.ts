@@ -231,7 +231,7 @@ const bubble: ComponentDocConfig = {
         type: 'string',
         default: `'${bubbleDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders).',
+          'Theme token such as primary or error, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom).',
       },
       {
         name: 'align',

@@ -38,23 +38,39 @@
   --weight-semibold: 700;
   --weight-bold: 800;
 
-  /* Each color is a fill, the foreground on it, and a -text shade for text, borders and rings on the surface.
-    WCAG AA (4.6:1) on every data-neutral, at rest and on hover: the foreground on the fill and its 90% hover, and -text on the background, the card and the fill's 10–20% tints. */
+  /* Each color is a fill, the foreground on it, and a -text shade for text, borders and rings on the surface; set only the fill and the other two derive from it.
+    WCAG AA on every data-neutral for any sRGB fill: -text on the background, the card and the fill's 10–20% tints. The foreground turns light below lightness 0.6.
+    getColorVariables in composables/useTheme.ts derives custom colors the same way: keep both in sync. */
   --primary: oklch(0.541 0.281 293);
-  --primary-foreground: var(--neutral-50);
-  --primary-text: light-dark(oklch(0.513 0.281 293), oklch(0.661 0.199 293));
+  --primary-foreground: oklch(from var(--primary) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0);
+  --primary-text: light-dark(
+    oklch(from var(--primary) min(l, 0.44) min(c, 0.2) h),
+    oklch(from var(--primary) max(l, 0.74) min(c, 0.2) h)
+  );
   --info: oklch(0.775 0.138 218);
-  --info-foreground: var(--neutral-950);
-  --info-text: light-dark(oklch(0.51 0.091 218), oklch(0.7 0.125 218));
+  --info-foreground: oklch(from var(--info) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0);
+  --info-text: light-dark(
+    oklch(from var(--info) min(l, 0.44) min(c, 0.2) h),
+    oklch(from var(--info) max(l, 0.74) min(c, 0.2) h)
+  );
   --success: oklch(0.627 0.177 149);
-  --success-foreground: var(--neutral-950);
-  --success-text: light-dark(oklch(0.484 0.136 149), oklch(0.657 0.185 149));
+  --success-foreground: oklch(from var(--success) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0);
+  --success-text: light-dark(
+    oklch(from var(--success) min(l, 0.44) min(c, 0.2) h),
+    oklch(from var(--success) max(l, 0.74) min(c, 0.2) h)
+  );
   --warning: oklch(0.88 0.24 88);
-  --warning-foreground: var(--neutral-950);
-  --warning-text: light-dark(oklch(0.532 0.108 88), oklch(0.738 0.15 88));
+  --warning-foreground: oklch(from var(--warning) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0);
+  --warning-text: light-dark(
+    oklch(from var(--warning) min(l, 0.44) min(c, 0.2) h),
+    oklch(from var(--warning) max(l, 0.74) min(c, 0.2) h)
+  );
   --error: oklch(0.565 0.23 27);
-  --error-foreground: var(--neutral-50);
-  --error-text: light-dark(oklch(0.491 0.2 27), oklch(0.665 0.221 27));
+  --error-foreground: oklch(from var(--error) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0);
+  --error-text: light-dark(
+    oklch(from var(--error) min(l, 0.44) min(c, 0.2) h),
+    oklch(from var(--error) max(l, 0.74) min(c, 0.2) h)
+  );
 }
 
 @layer base {

@@ -303,7 +303,7 @@ const segmentedControl: ComponentDocConfig = {
         type: 'string',
         default: `'${segmentedControlDefaults.color}'`,
         description:
-          'A palette token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders), for the indicator, the checked text and the focus ring.',
+          'A palette token such as primary or error, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom), for the indicator, the checked text and the focus ring.',
       },
       {
         name: 'size',
