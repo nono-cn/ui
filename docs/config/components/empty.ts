@@ -31,7 +31,7 @@ const empty: ComponentDocConfig = {
   description: 'Fills a view that has no content yet, and tells what to do next.',
   component: Empty,
   slot: actions,
-  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
