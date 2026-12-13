@@ -9,7 +9,9 @@ export type InputVariant = (typeof inputVariantNames)[number]
 export interface InputUi {
   root?: UiResolver
   input?: UiResolver
+  leading?: UiResolver
   icon?: UiResolver
+  trailing?: UiResolver
   trailingIcon?: UiResolver
   clear?: UiResolver
   clearIcon?: UiResolver
@@ -38,5 +40,5 @@ export interface InputEmits {
 export interface InputSlots {
   leading?(): unknown
   trailing?(): unknown
-  iconClear?(): unknown
+  clearIcon?(): unknown
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
@@ -14,10 +14,26 @@ const { version } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'ut
   version: string
 }
 
+function reloadSnapshots(): Plugin {
+  const components = path.resolve(root, 'tests/packages/components')
+
+  return {
+    name: 'reload-snapshots',
+    configureServer(server) {
+      server.watcher.add(components)
+      const reload = (file: string) => {
+        if (/\.snap$|\.spec\.browser\.tsx$|\.showcases\.tsx$/.test(file))
+          server.ws.send({ type: 'full-reload' })
+      }
+      for (const event of ['add', 'change', 'unlink']) server.watcher.on(event, reload)
+    },
+  }
+}
+
 export default defineConfig({
   root: docs,
   base: process.env.DOCS_BASE ?? '/',
-  plugins: [tailwindcss(), vue(), vueJsx({ include: jsx })],
+  plugins: [tailwindcss(), vue(), vueJsx({ include: jsx }), reloadSnapshots()],
   resolve: { alias: aliases },
   define: { 'import.meta.env.NONO_UI_VERSION': JSON.stringify(version) },
   build: {

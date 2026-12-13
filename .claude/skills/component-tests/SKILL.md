@@ -35,153 +35,157 @@ Before writing a behavior test, say which of our lines it protects. If none, don
 
 ## 2. Files and imports
 
-- **Path:** `tests/packages/components/<Component>/<Component>.spec.browser.tsx`, one file with both kinds.
-- **Snapshots:** `tests/packages/components/<Component>/__snapshots__/<Component>.spec.browser.tsx.snap`.
+Three files per component, in `tests/packages/components/<Component>/`. Input is the reference.
+
+- **`<Component>.showcases.tsx`:** the showcase cases, `export default defineShowcases(<Component>, [...])`. No vitest in it: the snapshots page imports it to render each case live.
+- **`<Component>.spec.browser.tsx`:** the spec. It runs the showcases as snapshots and holds the behavior tests.
+- **`__snapshots__/<Component>.spec.browser.tsx.snap`:** written by the showcases.
 - **Imports:**
   - The component and its constants from `@nono/ui`, like an external consumer.
-  - `mount` from `@vue/test-utils`.
-  - `render` from `vitest-browser-vue`.
-  - `userEvent` and `page` from `vitest/browser`.
+  - `defineShowcases` and `Showcase` from `@test/shared/showcases`, in the showcases file.
+  - `snapshotShowcases` from `@test/shared/snapshots`, in the spec.
+  - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`.
-  - `slot` from `@test/shared/slots`, the placeholder for slot snapshots.
+  - `slot` or `slotDot` from `@test/shared/slots`, the placeholders for slots.
+
+Components not migrated yet keep the old layout (`describe('snapshots')` with one `describe` per prop, cases in the spec, `expects` as one string). Don't touch them unless asked; move one to this layout when the user asks to test it.
 
 ## 3. Structure
 
-Two blocks under the component, snapshots first:
+Two blocks under the component, showcases first. No `describe` inside either.
 
 ```ts
+import <component>Showcases from '@test/packages/components/<Component>/<Component>.showcases'
+import { snapshotShowcases } from '@test/shared/snapshots'
+
 describe('<Component>', () => {
-  describe('snapshots', () => {})
-  describe('behavior', () => {})
+  describe('showcases', () => {
+    snapshotShowcases(<component>Showcases)
+  })
+
+  describe('behaviors', () => {
+    uiTests({ ... })
+    attrsTests({ ... })
+    it('emits update:modelValue as the text changes', async () => { ... })
+  })
 })
 ```
 
-## 4. Snapshot tests
+## 4. Showcases
 
-### The helper
+### The case
 
-Named cases that mount the component with `mount` and compare `wrapper.html()` with `toMatchSnapshot()`, as in `tests/packages/components/Item/Item.spec.browser.tsx`.
-
-- A `snapshots(cases)` helper at the top runs the `it.each`, with the props every case needs (Icon's `name`).
-- `describe('snapshots')` has one `describe` per prop or slot that changes the markup, in the order of the docs.
+One flat list of `[title, config, expected]`:
 
 ```ts
-type Case = [
-  name: string,
-  options: { props?: Record<string, unknown>; slots?: Slots },
-  expects?: string,
-]
-
-const snapshots = (cases: Case[]) =>
-  it.each(cases)('%s', (_, { props, slots }) => {
-    expect(mount(<Component>, { props, slots }).html()).toMatchSnapshot()
-  })
-
-describe('snapshots', () => {
-  describe('size', () => {
-    snapshots([
-      ...<component>Sizes.map((size): Case => [size, { props: { size } }]),
-      ['unknown', { props: { size: 'xxl' } }, 'falls back to md'],
-    ])
-  })
-})
+export default defineShowcases(Input, [
+  // Variant
+  ...inputVariantNames.map((variant): Showcase => [
+    `with variant ${variant}`,
+    { props: { defaultValue: 'Design systems', variant } },
+    variantExpected[variant],
+  ]),
+  [
+    'with variant unknown',
+    { props: { defaultValue: 'Design systems', variant: 'ghost' } },
+    ['falls back to outline'],
+  ],
+  // FormField
+  ['in formField size', { field: { ...field, size: 'xl' } }, ['follows the field: xl size (h-11)']],
+])
 ```
+
+- **`config`:** `props`, `slots`, and `field` to mount the component inside a `FormField` with those props.
+- **`snapshotShowcases`** mounts each case attached to `document.body` and waits with `flushPromises`, because ui-sdk sets some state after mounting (Input's clear button only shows once the group knows it has text). Then it compares `html()` with the snapshot.
+- **Sections:** a `// Section` comment above each group, in the order of the docs: `// Default`, `// Value`, `// Variant`, `// Color`, `// Size`, one per prop, `// Slots`, `// FormField`.
+- **Shared data** at the top of the file: the `field` props, and an `expected` per value of a constant as a `Record<Type, string[]>` (`variantExpected`, `sizeExpected`), so a new value must get its expected.
 
 ### Cases
 
 Add a case for:
 
-- **Every combination of the content props**, in a `content` describe: every subset, from none to all of them (Empty: none, icon, label, description, icon and label, icon and description, label and description, all three), plus empty strings. Even when no line couples them: the snapshots are the visual proof of each state, browsed in `/snapshots/<component>`.
-- **Every value of each variant prop**: every variant, size and theme color. Map over the exported constants (`iconSizes`, `themeColors`) so a new value gets its case. Render only the nodes the prop changes, not the complete component: Empty's `size` cases have the icon, label and description, whose sizes it sets, and leave out the content, which it doesn't touch.
+- **The default:** the component with no props.
+- **Every value of each variant prop:** map over the exported constants (`inputSizes`, `themeColors`) so a new value gets its case. Give it only the props it needs to show its effect: Input's `size` cases have the icons and clear button, whose size it sets.
 - **Colors:** a custom color token and a color that is not a token.
-- **Each invalid value that falls back** (`unknown`). A case that a cast makes possible types its props as the component's `*Props` in the helper.
-- **Each slot on the complete component**, in a `slots` describe, in the order of the docs: one case per slot that fills that slot with `slot('<name>')` from `@test/shared/slots` (a dashed box reading `<name> slot`, the same in every spec) on the complete component, with every other prop and slot filled. No case for the complete component alone: every slot case already shows it. So the snapshot shows what the slot replaces and where it lands: Card's `header` case shows the label and description gone, its `label` case the placeholder inside the h3. A `complete(slots)` helper in the spec builds the case: what makes the component complete differs per component, so it stays there, as data. Keep the case names literal (`['label', complete({ label: slot('label') })]`), not generated: the snapshots page orders cases by reading them from the spec. Not every combination of slots: unlike the content props, slots that don't affect each other add nothing together.
-- **A slot with the prop it replaces**, only when the component chooses between them with a condition of its own (a `v-if` on the slot and a `v-else` with the prop, or `hasIcon = !slots.media && …`). Not when the prop is just the slot's fallback content (`<slot name="label">{{ item.label }}</slot>`): Vue already replaces it.
+- **Each invalid value that falls back** (`with size unknown`).
+- **Each prop that only goes through to ui-sdk** (`disabled`, `readOnly`, `required`): one case, with what it shows.
+- **Each condition of ours:** a branch the component chooses (Input's clear button with text, empty, disabled and read-only).
+- **Each slot, with and without the prop it replaces**, when the component decides with a condition of its own whether the slot's area renders (`hasLeading = icon || slots.leading`). Both cases look the same, so both get the same `expected`; the title says the prop is ignored: `with leading slot (icon prop is ignored)`. Use `slotDot('<name>')`, a 12px dashed square, where a wide placeholder would hide the layout; `slot('<name>')` otherwise.
+- **Inside a FormField**, for components that read it: what the component takes from the field, each with its own value winning (`in formField size` and `in formField size with own size`), plus the field states that change how it looks (invalid, disabled).
+- Not what belongs to another component or ui-sdk only (FormField's orientation, how ui-sdk combines `disabled`).
 
-### Names
+### Titles
 
-- Name a case only by what sets it apart inside its `describe`.
-- No `with` and no articles: `xl` and `unknown` under `size`, `custom token` under `color`, `default and shortcut` under `slots`.
+- `with <prop>` or `with <prop> <value>`: `with clearable`, `with variant soft`, `with color custom token`.
+- `in formField …` for the cases inside a field.
+- Several props: `with clearable and trailingIcon`.
 
-### `expects`
+### `expected`
 
-The optional third element: one line saying what that case's snapshot must show, so the whole casuistry reads in the spec without opening the `.snap`.
+A list of short facts the case shows, one per item, so the spec reads as a table without opening the `.snap`.
 
-- **Write it** when the case shows something its name doesn't: the nodes that render or not, and the `role`, `aria-*`, `data-*` and fallbacks that set it apart (`shipping has aria-disabled="true"; payment has none because linear skips the disabled step`, `falls back to horizontal`).
-- **Leave it out** when the name says it all, like the cases mapped from an exported constant (`horizontal`, `vertical`).
-- **Only from the stored snapshot**, never from memory. A new case gets its `expects` after the user generates its snapshot. Update it when the snapshot changes.
-- It is internal: the helper ignores it and the snapshots page does not show it.
+- **Plain words first**, what one sees: `'visible border'`, `'md size'`, `'no clear button while disabled'`.
+- **The key class in parentheses** only when it gives the value of what is there: `'light shadow (shadow-xs)'`, `'36px tall (h-9)'`. No class for an absence (`'no shadow'`), never the full class list.
+- **Attributes with meaning in parentheses**: `'marked as filled (data-filled)'`, `'shows as invalid (aria-invalid="true")'`.
+- **Same axes for the values of a prop**, so they compare in a column: each variant says its border, background and shadow.
+- **`'passed to ui-sdk'`** first for a prop that only goes through, then what it shows.
+- **A fact shared by every case goes in `default` once**: Input's focus border and ring.
+- **Only from the stored snapshot**: generate it, read it, then write or fix the `expected`.
+- The snapshots page does not show it.
 
 ### Updating
 
-- `npx vitest run <path> --update` rewrites the `.snap`: read its diff before keeping it.
+- `npx vitest run <path> --update` rewrites the `.snap`: read its diff before keeping it. Claude runs it after changing a case or the component, then checks the `expected`.
+- When cases are renamed or removed, delete the `.snap` before `--update` so no stale entry stays.
 - Snapshots see the HTML, not the CSS: a token or style change does not fail them.
 
 ### The snapshots page
 
-- In dev (`npm run dev`), `/snapshots/<component>` renders every stored case, one section per `describe`.
+- In dev (`npm run dev`), `/snapshots/<component>` mounts every case of the showcases file live, in its order: focus, hover and typing work. Components without a showcases file still render their stored `.snap`.
+- Saving a `.snap`, a spec or a showcases file reloads the page.
 - When the default layout doesn't fit (it squeezes a `w-full` root to `w-40`), set `snapshots` in `docs/config/components/<component>.ts`:
-  - `cases`: class of the container that holds a group's cases.
+  - `cases`: class of the container that holds the cases.
   - `preview`: class of each case's wrapper.
 - Examples:
   - Stepper: `{ cases: 'flex flex-col gap-8', preview: 'w-xl' }`.
-  - Full-width rows like Item and Empty, up to three per row: `{ cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' }`.
+  - Full-width rows like Input, Item and Empty, up to three per row: `{ cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' }`.
+- To try something by hand, like a slot wider than an icon, use the playground (`docs/playground/Playground.vue`, `/playground`), not a showcase.
 
-## 5. Behavior tests
+## 5. Behaviors
 
 ### Structure
 
-Inside `describe('behavior')`, group by the component's API, in the order of its docs. Leave out a `describe` with nothing of ours to test.
-
-```ts
-describe('behavior', () => {
-  describe('props', () => {
-    describe('ui', () => {
-      uiTests({ name: '<component>', nodes: [/* every ui key */], render: view<Component> })
-    })
-    describe('<prop>', () => {
-      /* one describe per prop with logic of its own */
-    })
-  })
-  describe('attrs', () => {
-    attrsTests({ name: '<component>', render: view<Component> })
-    /* one describe per attribute the component reads, like aria-label */
-  })
-  describe('emits', () => {})
-  describe('slots', () => {})
-  describe('expose', () => {})
-  describe('keyboard', () => {})
-})
-```
+Flat `it`s inside `describe('behaviors')`, in this order: `uiTests`, `attrsTests`, then one `it` per contract of ours (props with logic, emits, expose, keyboard). Leave out what has nothing of ours to test.
 
 ### `ui` and attrs
 
-Every component has both.
+Every component has both. They are contracts checked with probes, not states to look at, so they belong here and not in the showcases.
 
-- **`view<Component>`** (`viewButton`) returns the component with the props it receives and whatever else makes all its nodes render.
+- **`view<Component>`** (`viewInput`) returns the component with the props it receives and whatever else makes all its nodes render.
 - **What the helpers check:** each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `aria-labelledby`, `class`, `style` and `data-*`.
 - **`kept`:** list what cannot be overridden, any attribute, matching `kept` in the docs:
   - `uiTests({ kept: { image: ['src', 'aria-hidden'] } })`
   - `attrsTests({ kept: ['role'] })`
   - An inner `Icon` keeps `iconAttrsExclude`: `kept: { icon: iconAttrsExclude }`.
-- **`node`:** pass it to `attrsTests` when the attrs go to a node other than the root.
-- **Nodes that need an interaction**, like Button's loading icon: their own `uiTests` with a view for that case (`viewPendingButton`) and `act`, an action named after it (`pressButton`) that receives the container, runs after rendering and waits until the node is there.
+- **`node`:** pass it to `attrsTests` when the attrs go to a node other than the root. Attrs go to one node, `class` and `style` included; the others are styled through `ui` (Input's attrs reach the `<input>`, its group takes `ui.root`).
+- **Nodes that show later**, like Input's clear button or Button's loading icon: pass `act`, an action that receives the container, runs after rendering and waits until the node is there (`showClear`, `pressButton`).
 - So a component test checks only the default value it sets (`role` is `img` by default), never that it can be overridden.
 
 ### Conventions
 
-- Selectors at the top: `const ROOT = '[data-ui="alert-root"]'`, `const CLOSE_BUTTON = '[data-ui="alert-close-button"]'`.
+- Selectors at the top: `const INPUT = '[data-ui="input-input"]'`, `const CLEAR = '[data-ui="input-clear"]'`.
 - Name the expose handle `expose`, typed with the component's `*Expose`.
-- Name a test after the contract it protects (`does not move focus without finalFocus`), not after what the browser does.
+- Name a test after the contract it protects (`emits update:modelValue as the text changes`), not after what the browser does.
 - Wait with `await expect.poll(fn).toBe…` for what settles later, like a node leaving the DOM.
-- Test a translated text by its key, not its translation: provide a made-up message with `provideLocale('en', { messages: { close: 'close-message' } })` and expect that. Translations are tested in `src/i18n`.
-- Transitions and animations run at 0s (`tests/setup/browser.css`). When behavior depends on one, like focus while an exit fade makes the root inert, turn it back on for that `describe` with a `<style>` that targets the node by `data-ui`, added in `beforeAll` and removed in `afterAll`.
+- Test a translated text by its key, not its translation: provide a made-up message with `provideLocale('en', { messages: { clear: 'clear-message' } })` and expect that. Translations are tested in `src/i18n`.
+- Transitions and animations run at 0s (`tests/setup/browser.css`). When behavior depends on one, like focus while an exit fade makes the root inert, turn it back on for that test with a `<style>` that targets the node by `data-ui`, added in `beforeAll` and removed in `afterAll`.
 
 ## 6. Running tests
 
 ### Who runs them
 
-- **Claude doesn't run tests**: not the specs, not `--update`, not the break-it-on-purpose loop, not `npm run check`. Write the code and the tests, then stop and say what to run. Running them made each reply far too slow.
+- **Claude doesn't run tests**: not the specs, not the break-it-on-purpose loop, not `npm run check`. Write the code and the tests, then stop and say what to run. Running them made each reply far too slow.
+- **Except `--update`**: Claude regenerates a spec's snapshots itself, reads the `.snap` and writes the `expected`.
 - Lint or typecheck only when the user asks.
 - **Hand-over:** the branch checked out in `C:\APPS\ui` (the folder open in VS Code), with the changes uncommitted so the diffs show in Source Control. Not only in a worktree, and no commit until the user asks.
 
