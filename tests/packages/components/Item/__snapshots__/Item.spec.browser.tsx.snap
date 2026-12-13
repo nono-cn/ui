@@ -1,6 +1,32 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Item > snapshots > as > a 1`] = `
+exports[`Item > showcases > default 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with actions slot 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+      <path d="M10 9H8"></path>
+      <path d="M16 13H8"></path>
+      <path d="M16 17H8"></path>
+    </svg></div>
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
+    <!--v-if-->
+  </div>
+  <div data-ui="item-actions" class="flex shrink-0 items-center gap-2" data-slot="item-actions"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">actions slot</span></div>
+</div>"
+`;
+
+exports[`Item > showcases > with as a 1`] = `
 "<a data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" href="#security" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -12,7 +38,7 @@ exports[`Item > snapshots > as > a 1`] = `
 </a>"
 `;
 
-exports[`Item > snapshots > as > li 1`] = `
+exports[`Item > showcases > with as li 1`] = `
 "<li data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -24,7 +50,7 @@ exports[`Item > snapshots > as > li 1`] = `
 </li>"
 `;
 
-exports[`Item > snapshots > asChild > link 1`] = `
+exports[`Item > showcases > with asChild 1`] = `
 "<a href="#security" class="own-class relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-ui="item-root" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -38,13 +64,11 @@ exports[`Item > snapshots > asChild > link 1`] = `
     <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
     <!--v-if-->
   </div>
-  <div data-ui="item-actions" class="flex shrink-0 items-center gap-2" data-slot="item-actions"><button type="button">Share</button></div>
+  <div data-ui="item-actions" class="flex shrink-0 items-center gap-2" data-slot="item-actions"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">actions slot</span></div>
 </a>"
 `;
 
-exports[`Item > snapshots > asChild > no default 1`] = `""`;
-
-exports[`Item > snapshots > asChild > wins over as 1`] = `
+exports[`Item > showcases > with asChild and as 1`] = `
 "<a href="#security" class="own-class relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-ui="item-root" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -56,7 +80,37 @@ exports[`Item > snapshots > asChild > wins over as 1`] = `
 </a>"
 `;
 
-exports[`Item > snapshots > content > description 1`] = `
+exports[`Item > showcases > with asChild without default slot 1`] = `""`;
+
+exports[`Item > showcases > with default slot 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+      <path d="M10 9H8"></path>
+      <path d="M16 13H8"></path>
+      <path d="M16 17H8"></path>
+    </svg></div>
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">default slot</span>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with default slot alone 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <!--v-if-->
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <!--v-if-->
+    <!--v-if--><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">default slot</span>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with description 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -68,7 +122,7 @@ exports[`Item > snapshots > content > description 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > content > empty strings 1`] = `
+exports[`Item > showcases > with description empty 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <!--v-if-->
@@ -76,7 +130,43 @@ exports[`Item > snapshots > content > empty strings 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > content > icon 1`] = `
+exports[`Item > showcases > with description slot (description prop is ignored) 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+      <path d="M10 9H8"></path>
+      <path d="M16 13H8"></path>
+      <path d="M16 17H8"></path>
+    </svg></div>
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">description slot</span></div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with description slot 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+      <path d="M10 9H8"></path>
+      <path d="M16 13H8"></path>
+      <path d="M16 17H8"></path>
+    </svg></div>
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">description slot</span></div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with icon 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -90,7 +180,7 @@ exports[`Item > snapshots > content > icon 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > content > icon and description 1`] = `
+exports[`Item > showcases > with icon and description 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -108,7 +198,7 @@ exports[`Item > snapshots > content > icon and description 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > content > icon and label 1`] = `
+exports[`Item > showcases > with icon and label 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -126,7 +216,7 @@ exports[`Item > snapshots > content > icon and label 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > content > label 1`] = `
+exports[`Item > showcases > with label 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -138,7 +228,7 @@ exports[`Item > snapshots > content > label 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > content > label and description 1`] = `
+exports[`Item > showcases > with label and description 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -150,7 +240,7 @@ exports[`Item > snapshots > content > label and description 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > content > none 1`] = `
+exports[`Item > showcases > with label empty 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <!--v-if-->
@@ -158,7 +248,67 @@ exports[`Item > snapshots > content > none 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > size > lg 1`] = `
+exports[`Item > showcases > with label slot (label prop is ignored) 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+      <path d="M10 9H8"></path>
+      <path d="M16 13H8"></path>
+      <path d="M16 17H8"></path>
+    </svg></div>
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">label slot</span></div>
+    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with label slot 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+      <path d="M10 9H8"></path>
+      <path d="M16 13H8"></path>
+      <path d="M16 17H8"></path>
+    </svg></div>
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">label slot</span></div>
+    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with media slot (icon prop is ignored) 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center self-start" data-slot="item-media"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">media slot</span></div>
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with media slot 1`] = `
+"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
+  <div data-ui="item-media" class="flex shrink-0 items-center justify-center self-start" data-slot="item-media"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">media slot</span></div>
+  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
+    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
+    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Item > showcases > with size lg 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-4 p-4 text-base pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-10 [&amp;_svg]:size-5" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -176,7 +326,7 @@ exports[`Item > snapshots > size > lg 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > size > md 1`] = `
+exports[`Item > showcases > with size md 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -194,7 +344,7 @@ exports[`Item > snapshots > size > md 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > size > sm 1`] = `
+exports[`Item > showcases > with size sm 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-2.5 px-3 py-2 text-sm pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-7 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -212,7 +362,7 @@ exports[`Item > snapshots > size > sm 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > size > unknown 1`] = `
+exports[`Item > showcases > with size unknown 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -230,7 +380,7 @@ exports[`Item > snapshots > size > unknown 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > size > xl 1`] = `
+exports[`Item > showcases > with size xl 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-4 p-5 text-lg pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-12 [&amp;_svg]:size-6" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -248,7 +398,7 @@ exports[`Item > snapshots > size > xl 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > size > xs 1`] = `
+exports[`Item > showcases > with size xs 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-2 px-2.5 py-1.5 text-xs pressable:hover:bg-muted" data-slot="item">
   <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-6 [&amp;_svg]:size-3.5" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
@@ -266,115 +416,7 @@ exports[`Item > snapshots > size > xs 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > slots > actions 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <!--v-if-->
-  <!--v-if-->
-  <div data-ui="item-actions" class="flex shrink-0 items-center gap-2" data-slot="item-actions"><button type="button">Share</button></div>
-</div>"
-`;
-
-exports[`Item > snapshots > slots > actions with text 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <!--v-if-->
-  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
-    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
-    <!--v-if-->
-  </div>
-  <div data-ui="item-actions" class="flex shrink-0 items-center gap-2" data-slot="item-actions"><button type="button">Share</button></div>
-</div>"
-`;
-
-exports[`Item > snapshots > slots > default 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <!--v-if-->
-  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <!--v-if-->
-    <!--v-if-->Extra
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Item > snapshots > slots > default with text 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <!--v-if-->
-  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
-    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>Extra
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Item > snapshots > slots > description 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <!--v-if-->
-  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <!--v-if-->
-    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Slot description</div>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Item > snapshots > slots > icon and description 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <div data-ui="item-media" class="flex shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground self-start size-8 [&amp;_svg]:size-4" data-slot="item-media"><svg data-ui="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
-      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
-      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
-      <path d="M10 9H8"></path>
-      <path d="M16 13H8"></path>
-      <path d="M16 17H8"></path>
-    </svg></div>
-  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <!--v-if-->
-    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Slot text</div>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Item > snapshots > slots > label 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <!--v-if-->
-  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Slot label</div>
-    <!--v-if-->
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Item > snapshots > slots > media 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <div data-ui="item-media" class="flex shrink-0 items-center justify-center self-start" data-slot="item-media"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div>
-  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
-    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Item > snapshots > slots > media and icon 1`] = `
-"<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
-  <div data-ui="item-media" class="flex shrink-0 items-center justify-center self-start" data-slot="item-media"><span style="display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: gray;"></span></div>
-  <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
-    <div data-ui="item-label" class="leading-snug font-medium" data-slot="item-title">Quarterly report</div>
-    <div data-ui="item-description" class="line-clamp-2 text-muted-foreground text-pretty" data-slot="item-description">Updated two hours ago.</div>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Item > snapshots > variant > outline 1`] = `
+exports[`Item > showcases > with variant outline 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border gap-3 px-4 py-3 text-sm pressable:hover:bg-muted/50" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -386,7 +428,7 @@ exports[`Item > snapshots > variant > outline 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > variant > plain 1`] = `
+exports[`Item > showcases > with variant plain 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border border-transparent text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer gap-3 px-4 py-3 text-sm pressable:hover:bg-muted/50" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -398,7 +440,7 @@ exports[`Item > snapshots > variant > plain 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > variant > soft 1`] = `
+exports[`Item > showcases > with variant soft 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border border-transparent text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -410,7 +452,7 @@ exports[`Item > snapshots > variant > soft 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > variant > subtle 1`] = `
+exports[`Item > showcases > with variant subtle 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
@@ -422,7 +464,7 @@ exports[`Item > snapshots > variant > subtle 1`] = `
 </div>"
 `;
 
-exports[`Item > snapshots > variant > unknown 1`] = `
+exports[`Item > showcases > with variant unknown 1`] = `
 "<div data-ui="item-root" class="relative flex w-full min-w-0 items-center rounded-md border text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-neutral/30 pressable:cursor-pointer border-border bg-muted/50 gap-3 px-4 py-3 text-sm pressable:hover:bg-muted" data-slot="item">
   <!--v-if-->
   <div data-ui="item-content" class="flex min-w-0 flex-1 flex-col gap-0.5" data-slot="item-content">
