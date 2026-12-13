@@ -48,7 +48,7 @@ Three files per component, in `tests/packages/components/<Component>/`. Input is
   - `uiTests` and `attrsTests` from `@test/shared/ui`.
   - `slot` or `slotDot` from `@test/shared/slots`, the placeholders for slots.
 
-Components not migrated yet keep the old layout (`describe('snapshots')` with one `describe` per prop, cases in the spec, `expects` as one string). Don't touch them unless asked; move one to this layout when the user asks to test it.
+Every component with tests uses this layout. A new component gets it from the start.
 
 ## 3. Structure
 
@@ -104,15 +104,21 @@ export default defineShowcases(Input, [
 
 Add a case for:
 
-- **The default:** the component with no props.
-- **Every value of each variant prop:** map over the exported constants (`inputSizes`, `themeColors`) so a new value gets its case. Give it only the props it needs to show its effect: Input's `size` cases have the icons and clear button, whose size it sets.
+- **The default:** the component with no props, or only the ones it can't render without (Icon's `name`, Kbd's `shortcut`).
+- **Each prop that renders a node**, alone, plus its empty value when that hides the node (`with label`, `with label empty`). No combinations of props whose nodes don't depend on each other: Empty's icon, label and description each get one case, not icon+label, icon+description…
+- **Every value of each variant prop:** map over the exported constants (`inputSizes`, `themeColors`) so a new value gets its case. Give it the props that show its effect: Input's `size` cases have the icons and clear button, whose size it sets; Item's and Empty's have icon, label and description.
 - **Colors:** a custom color token and a color that is not a token.
 - **Each invalid value that falls back** (`with size unknown`).
 - **Each prop that only goes through to ui-sdk** (`disabled`, `readOnly`, `required`): one case, with what it shows.
 - **Each condition of ours:** a branch the component chooses (Input's clear button with text, empty, disabled and read-only).
-- **Each slot, with and without the prop it replaces**, when the component decides with a condition of its own whether the slot's area renders (`hasLeading = icon || slots.leading`). Both cases look the same, so both get the same `expected`; the title says the prop is ignored: `with leading slot (icon prop is ignored)`. Use `slotDot('<name>')`, a 12px dashed square, where a wide placeholder would hide the layout; `slot('<name>')` otherwise.
+- **Each slot, with and without the prop it replaces**, when the component decides with a condition of its own whether the slot's area renders (`hasLeading = icon || slots.leading`). Both cases look the same, so both get the same `expected`; the title says the prop is ignored: `with leading slot (icon prop is ignored)`.
+- **Slot cases show a complete component**: a `complete` const at the top with the props that make sense together (Item's `{ icon, label, description }`), so the slot is seen in place. Only the slot under test: no actions slot in the label slot case. The case without the prop is `complete` minus that prop.
+- **A slot alone** only when it protects a condition: Item's `with default slot alone` is the only case where the content node renders because of the default slot (`hasContent = … || hasDefault`).
+- **Placeholders:** `slot('<name>')`, a dashed box with "<name> slot"; `slot(name, className, text)` shapes it like what it stands for (Chip's content: `slot('', 'rounded-full', 's')`). `slotDot('<name>')`, a 12px dashed square, where a wide placeholder would hide the layout. `slot` draws its outline inside, so an `overflow-hidden` parent (`line-clamp`) doesn't clip it.
 - **Inside a FormField**, for components that read it: what the component takes from the field, each with its own value winning (`in formField size` and `in formField size with own size`), plus the field states that change how it looks (invalid, disabled).
-- Not what belongs to another component or ui-sdk only (FormField's orientation, how ui-sdk combines `disabled`).
+- Not what belongs to another component or ui-sdk only (FormField's orientation, how ui-sdk combines `disabled`, what `Children` renders for an `as` component).
+- **No redundant cases:** before adding one, name the line of the component it protects. If another case already protects it, drop it: `as li` and `as article` go through the same line, so keep one; the alignment of Item's media depends only on the description, so a media-slot case without description adds nothing to `with icon and label`.
+- **A showcase that shows odd behavior** (an invalid value handled unlike a similar one) is a question for the user, not a change to `src/`: Icon's non-token color turned primary while a blank one inherited the text color, and the user chose to make both inherit.
 
 ### Titles
 
@@ -130,6 +136,9 @@ A list of short facts the case shows, one per item, so the spec reads as a table
 - **Same axes for the values of a prop**, so they compare in a column: each variant says its border, background and shadow.
 - **`'passed to ui-sdk'`** first for a prop that only goes through, then what it shows.
 - **A fact shared by every case goes in `default` once**: Input's focus border and ring.
+- **Never twice:** a fact another case already states is not repeated. The label slot case says `'slot content in the label'`, not the label's weight, which `with label` already states.
+- **Slot cases: one fact**, where the slot content goes: `'slot content in place of the icon, without the tile'`, `'slot content after the description'`.
+- **Only where it applies:** a state that needs the element to be pressable or focusable goes in the case that makes it so. Bubble is a `div` by default, so its focus ring and `pressable:` hover are in `with as button`, not in `default`. `pressable:` is an enabled link or button; `interactive:` is anything not disabled or pending.
 - **Only from the stored snapshot**: generate it, read it, then write or fix the `expected`.
 - The snapshots page does not show it.
 
@@ -148,7 +157,8 @@ A list of short facts the case shows, one per item, so the spec reads as a table
   - `preview`: class of each case's wrapper.
 - Examples:
   - Stepper: `{ cases: 'flex flex-col gap-8', preview: 'w-xl' }`.
-  - Full-width rows like Input, Item and Empty, up to three per row: `{ cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' }`.
+  - Wide components like Item, Card and Empty, two per row: `{ cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2', preview: 'w-full' }`.
+  - Narrower full-width rows like Input, up to three per row: `{ cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' }`.
 - To try something by hand, like a slot wider than an icon, use the playground (`docs/playground/Playground.vue`, `/playground`), not a showcase.
 
 ## 5. Behaviors

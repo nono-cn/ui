@@ -1,6 +1,7 @@
 :root {
   --docs-sidebar-width: 240px;
   --docs-toc-width: 210px;
+  --docs-header-height: 112px;
 }
 .docs-shell {
   min-height: 100vh;
@@ -12,6 +13,12 @@
   font-family: var(--font-body);
   letter-spacing: var(--letter-spacing);
   line-height: var(--line-height);
+}
+.docs-header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  background: var(--background);
 }
 .docs-topbar,
 .docs-sectionbar-inner,
@@ -110,15 +117,18 @@
 .docs-workspace {
   display: grid;
   grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr) var(--docs-toc-width);
-  min-height: calc(100vh - 112px);
+  min-height: calc(100vh - var(--docs-header-height));
 }
 .docs-sidebar,
 .docs-toc {
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: var(--docs-header-height);
+  height: calc(100dvh - var(--docs-header-height));
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.docs-page [id] {
+  scroll-margin-top: calc(var(--docs-header-height) + 16px);
 }
 .docs-sidebar {
   border-right: 1px solid var(--border);
@@ -472,11 +482,8 @@
   .docs-mobile-only {
     display: inline-flex;
   }
-  .docs-sectionbar {
-    position: sticky;
-    z-index: 5;
-    top: 0;
-    background: var(--background);
+  .docs-header {
+    top: -64px;
   }
   .docs-sectionbar-inner {
     padding: 0 20px;
