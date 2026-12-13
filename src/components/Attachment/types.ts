@@ -17,7 +17,6 @@ export type AttachmentOrientation = (typeof attachmentOrientations)[number]
 
 export type AttachmentStatus = (typeof attachmentStatuses)[number]
 
-export type AttachmentCloseButtonProps = Omit<ButtonProps, 'onClick'>
 
 export interface AttachmentUi {
   root?: UiResolver
@@ -43,7 +42,7 @@ export interface AttachmentProps {
   size?: AttachmentSize
   orientation?: AttachmentOrientation
   closable?: boolean
-  closeButton?: AttachmentCloseButtonProps
+  closeButton?: ButtonProps
   loadingIcon?: IconName
   errorIcon?: IconName
   ui?: AttachmentUi

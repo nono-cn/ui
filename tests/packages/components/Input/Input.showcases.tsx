@@ -1,4 +1,6 @@
+import type { VNodeChild } from 'vue'
 import {
+  FormField,
   Input,
   inputSizes,
   inputVariantNames,
@@ -9,11 +11,13 @@ import {
 import { defineShowcases, type Showcase } from '@test/shared/showcases'
 import { slotDot } from '@test/shared/slots'
 
-const field = {
-  label: 'Website',
-  hint: 'Optional',
-  description: 'Shown on your public profile.',
-}
+const formField =
+  (props: Record<string, unknown> = {}) =>
+  (input: VNodeChild) => (
+    <FormField label="Website" hint="Optional" description="Shown on your public profile." {...props}>
+      {input}
+    </FormField>
+  )
 
 const variantExpected: Record<InputVariant, string[]> = {
   outline: [
@@ -275,7 +279,7 @@ export default defineShowcases(Input, [
   // FormField
   [
     'in formField',
-    { field, props: { defaultValue: 'nono.dev' } },
+    { wrap: formField(), props: { defaultValue: 'nono.dev' } },
     [
       'label, hint and description around the input',
       'input named by the label and described by the description (aria-labelledby, aria-describedby)',
@@ -283,7 +287,7 @@ export default defineShowcases(Input, [
   ],
   [
     'in formField invalid',
-    { field: { ...field, error: 'Enter a valid URL.' }, props: { defaultValue: 'nono' } },
+    { wrap: formField({ error: 'Enter a valid URL.' }), props: { defaultValue: 'nono' } },
     [
       'error in place of the description',
       'shows as invalid (aria-invalid="true")',
@@ -293,23 +297,23 @@ export default defineShowcases(Input, [
   ],
   [
     'in formField required',
-    { field: { ...field, required: true } },
+    { wrap: formField({ required: true }) },
     ['input is required because the field is (required)'],
   ],
   [
     'in formField required with own required',
-    { field: { ...field, required: true }, props: { required: false } },
+    { wrap: formField({ required: true }), props: { required: false } },
     ['own required wins: not required'],
   ],
-  ['in formField size', { field: { ...field, size: 'xl' } }, ['follows the field: xl size (h-11)']],
+  ['in formField size', { wrap: formField({ size: 'xl' }) }, ['follows the field: xl size (h-11)']],
   [
     'in formField size with own size',
-    { field: { ...field, size: 'lg' }, props: { size: 'sm' } },
+    { wrap: formField({ size: 'lg' }), props: { size: 'sm' } },
     ['own size wins: sm size (h-8)'],
   ],
   [
     'in formField disabled',
-    { field: { ...field, disabled: true }, props: { defaultValue: 'nono.dev' } },
+    { wrap: formField({ disabled: true }), props: { defaultValue: 'nono.dev' } },
     ['follows the field: not editable and faded (disabled, data-disabled)'],
   ],
 ])

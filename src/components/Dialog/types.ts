@@ -22,7 +22,6 @@ export type DialogPayloadChangeDetails = ChangeDetails<DialogPayloadChangeReason
 
 export type { DialogDismissAttemptDetails }
 
-export type DialogCloseButtonProps = Omit<ButtonProps, 'onClick'>
 
 export type DialogPersistentElements = (string | Element)[] | (() => Element[])
 
@@ -62,7 +61,7 @@ export interface DialogProps {
   label?: string
   description?: string
   icon?: IconName
-  closeButton?: DialogCloseButtonProps
+  closeButton?: ButtonProps
   presentation?: DialogPresentation
   fullscreen?: boolean
   open?: boolean

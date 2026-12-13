@@ -295,10 +295,10 @@ const attachment: ComponentDocConfig = {
       },
       {
         name: 'closeButton',
-        type: 'AttachmentCloseButtonProps',
-        typeLink: '#attachment-close-button-props',
+        type: 'ButtonProps',
+        typeLink: '/components/button#props',
         description:
-          'Props of the close Button, over the defaults (xs, or sm on lg and xl in card, full radius, plain, neutral, x icon, type="button"). onClick is left out: the button always emits close.',
+          'Props of the close Button, over the defaults (xs, or sm on lg and xl in card, full radius, plain, neutral, x icon, type="button").',
       },
       {
         name: 'loadingIcon',
@@ -412,11 +412,6 @@ const attachment: ComponentDocConfig = {
           { name: 'description', type: '() => HTMLAttributes', kept: '—' },
           { name: 'actions', type: '() => HTMLAttributes', kept: '—' },
         ],
-      },
-      {
-        name: 'AttachmentCloseButtonProps',
-        type: "Omit<ButtonProps, 'onClick'>",
-        typeLink: '/components/button#props',
       },
     ],
   },

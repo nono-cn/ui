@@ -91,14 +91,14 @@ export default defineShowcases(Input, [
     ['falls back to outline'],
   ],
   // FormField
-  ['in formField size', { field: { ...field, size: 'xl' } }, ['follows the field: xl size (h-11)']],
+  ['in formField size', { wrap: formField({ size: 'xl' }) }, ['follows the field: xl size (h-11)']],
 ])
 ```
 
-- **`config`:** `props`, `slots`, and `field` to mount the component inside a `FormField` with those props.
+- **`config`:** `props`, `slots`, and `wrap`, a function that receives the rendered component and places it in TSX inside a parent it reads, like a `FormField` (`(input) => <FormField label="Website">{input}</FormField>`).
 - **`snapshotShowcases`** mounts each case attached to `document.body` and waits with `flushPromises`, because ui-sdk sets some state after mounting (Input's clear button only shows once the group knows it has text). Then it compares `html()` with the snapshot.
 - **Sections:** a `// Section` comment above each group, in the order of the docs: `// Default`, `// Value`, `// Variant`, `// Color`, `// Size`, one per prop, `// Slots`, `// FormField`.
-- **Shared data** at the top of the file: the `field` props, and an `expected` per value of a constant as a `Record<Type, string[]>` (`variantExpected`, `sizeExpected`), so a new value must get its expected.
+- **Shared data** at the top of the file: the `wrap` helpers (Input's `formField(props)`), and an `expected` per value of a constant as a `Record<Type, string[]>` (`variantExpected`, `sizeExpected`), so a new value must get its expected.
 
 ### Cases
 
@@ -115,7 +115,7 @@ Add a case for:
 - **Slot cases show a complete component**: a `complete` const at the top with the props that make sense together (Item's `{ icon, label, description }`), so the slot is seen in place. Only the slot under test: no actions slot in the label slot case. The case without the prop is `complete` minus that prop.
 - **A slot alone** only when it protects a condition: Item's `with default slot alone` is the only case where the content node renders because of the default slot (`hasContent = … || hasDefault`).
 - **Placeholders:** `slot('<name>')`, a dashed box with "<name> slot"; `slot(name, className, text)` shapes it like what it stands for (Chip's content: `slot('', 'rounded-full', 's')`). `slotDot('<name>')`, a 12px dashed square, where a wide placeholder would hide the layout. `slot` draws its outline inside, so an `overflow-hidden` parent (`line-clamp`) doesn't clip it.
-- **Inside a FormField**, for components that read it: what the component takes from the field, each with its own value winning (`in formField size` and `in formField size with own size`), plus the field states that change how it looks (invalid, disabled).
+- **Inside a FormField**, for components that read it: what the component takes from the field, each with its own value winning (`in formField size` and `in formField size with own size`), plus the field states that change how it looks (invalid, disabled). The same for any other parent the component reads.
 - Not what belongs to another component or ui-sdk only (FormField's orientation, how ui-sdk combines `disabled`, what `Children` renders for an `as` component).
 - **No redundant cases:** before adding one, name the line of the component it protects. If another case already protects it, drop it: `as li` and `as article` go through the same line, so keep one; the alignment of Item's media depends only on the description, so a media-slot case without description adds nothing to `with icon and label`.
 - **A showcase that shows odd behavior** (an invalid value handled unlike a similar one) is a question for the user, not a change to `src/`: Icon's non-token color turned primary while a blank one inherited the text color, and the user chose to make both inherit.
@@ -123,7 +123,7 @@ Add a case for:
 ### Titles
 
 - `with <prop>` or `with <prop> <value>`: `with clearable`, `with variant soft`, `with color custom token`.
-- `in formField …` for the cases inside a field.
+- `in <parent> …` for the cases in a `wrap`: `in formField size`.
 - Several props: `with clearable and trailingIcon`.
 
 ### `expected`

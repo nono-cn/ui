@@ -7,7 +7,6 @@ export {
   attachmentVariantNames,
 } from '@/components/Attachment/constants'
 export type {
-  AttachmentCloseButtonProps,
   AttachmentEmits,
   AttachmentExpose,
   AttachmentOrientation,

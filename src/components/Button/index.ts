@@ -1,6 +1,5 @@
 export { default as Button } from '@/components/Button/Button.vue'
 export { buttonDefaults, buttonSizes, buttonVariantNames } from '@/components/Button/constants'
-export { buttonUiExclude } from '@/components/Button/exclude'
 export type {
   ButtonProps,
   ButtonUi,
@@ -8,9 +7,3 @@ export type {
   ButtonSlots,
   ButtonVariant,
 } from '@/components/Button/types'
-export {
-  buttonIconVariants,
-  buttonLeadingVariants,
-  buttonTrailingVariants,
-  buttonVariants,
-} from '@/components/Button/variants'

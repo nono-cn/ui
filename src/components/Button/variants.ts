@@ -7,7 +7,7 @@ export const buttonVariants = cva(
     'inline-flex shrink-0 cursor-pointer gap-2 items-center justify-center rounded-md border border-transparent font-medium whitespace-nowrap select-none',
     'transition-[color,background-color,border-color,box-shadow,opacity] outline-none',
     'focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30',
-    'data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50',
+    'data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50',
   ],
   {
     variants: {
@@ -58,7 +58,7 @@ export const buttonVariants = cva(
         [
           ['xs', 'px-2.5 has-[>[data-ui$=-leading],>[data-ui$=-trailing]]:px-2', 'w-7'],
           ['sm', 'px-3 has-[>[data-ui$=-leading],>[data-ui$=-trailing]]:px-2.5', 'w-8'],
-          ['md', 'px-4 py-2 has-[>[data-ui$=-leading],>[data-ui$=-trailing]]:px-3', 'w-9'],
+          ['md', 'px-4 has-[>[data-ui$=-leading],>[data-ui$=-trailing]]:px-3', 'w-9'],
           ['lg', 'px-6 has-[>[data-ui$=-leading],>[data-ui$=-trailing]]:px-4', 'w-10'],
           ['xl', 'px-7 has-[>[data-ui$=-leading],>[data-ui$=-trailing]]:px-5', 'w-11'],
         ] satisfies [ButtonSize, string, string][]
