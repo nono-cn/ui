@@ -14,7 +14,12 @@ import { slotDot } from '@test/shared/slots'
 const formField =
   (props: Record<string, unknown> = {}) =>
   (input: VNodeChild) => (
-    <FormField label="Website" hint="Optional" description="Shown on your public profile." {...props}>
+    <FormField
+      label="Website"
+      hint="Optional"
+      description="Shown on your public profile."
+      {...props}
+    >
       {input}
     </FormField>
   )

@@ -8,7 +8,6 @@ export type { AlertFinalFocus }
 
 export type AlertVariant = (typeof alertVariantNames)[number]
 
-
 export interface AlertUi {
   root?: UiResolver
   leading?: UiResolver

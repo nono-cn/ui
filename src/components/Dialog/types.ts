@@ -22,7 +22,6 @@ export type DialogPayloadChangeDetails = ChangeDetails<DialogPayloadChangeReason
 
 export type { DialogDismissAttemptDetails }
 
-
 export type DialogPersistentElements = (string | Element)[] | (() => Element[])
 
 export interface DialogTriggerContext {

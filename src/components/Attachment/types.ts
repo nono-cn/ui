@@ -17,7 +17,6 @@ export type AttachmentOrientation = (typeof attachmentOrientations)[number]
 
 export type AttachmentStatus = (typeof attachmentStatuses)[number]
 
-
 export interface AttachmentUi {
   root?: UiResolver
   media?: UiResolver
