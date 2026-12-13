@@ -173,7 +173,7 @@ const meterGroup: ComponentDocConfig = {
     {
       title: 'Custom colors',
       description:
-        'Your own token colors the segment, the dot and the icon of its item: custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders.',
+        'Your own token colors the segment, the dot and the icon of its item: custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom.',
       controls: [],
       props: () => ({
         items: tokens,
@@ -339,7 +339,7 @@ const meterGroup: ComponentDocConfig = {
         type: 'string',
         default: `'${meterGroupDefaults.color}'`,
         description:
-          'Theme token such as primary or success, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders), for the items without a color.',
+          'Theme token such as primary or success, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom), for the items without a color.',
       },
       {
         name: 'size',

@@ -119,7 +119,7 @@ const icon: ComponentDocConfig = {
         type: 'string',
         default: `'${iconDefaults.color}'`,
         description:
-          'Theme token such as primary or success, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Unknown tokens fall back to primary. currentColor, or a value that is not a token, inherits the surrounding text color.',
+          'Theme token such as primary or success, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). Unknown tokens fall back to primary. currentColor, or a value that is not a token, inherits the surrounding text color.',
       },
       {
         name: 'stroke',

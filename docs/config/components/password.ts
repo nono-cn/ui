@@ -177,7 +177,7 @@ const password: ComponentDocConfig = {
         type: 'string',
         default: `'${passwordDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Only the focus border and ring use it.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). Only the focus border and ring use it.',
       },
       {
         name: 'size',

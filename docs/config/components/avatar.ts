@@ -197,7 +197,7 @@ const avatar: ComponentDocConfig = {
         type: 'string',
         default: `'${avatarDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom, --custom-foreground and, optionally, --custom-text for text and borders). Inside an AvatarGroup, the group color is the default.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). Inside an AvatarGroup, the group color is the default.',
       },
       {
         name: 'size',
