@@ -6,7 +6,7 @@ export {
   separatorSizes,
   separatorTypes,
 } from '@/components/Separator/constants'
-export { separatorUiExclude } from '@/components/Separator/exclude'
+export { separatorAttrsExclude } from '@/components/Separator/exclude'
 export type {
   SeparatorOrientation,
   SeparatorPosition,
@@ -16,4 +16,3 @@ export type {
   SeparatorType,
   SeparatorUi,
 } from '@/components/Separator/types'
-export { separatorLabelVariants, separatorVariants } from '@/components/Separator/variants'

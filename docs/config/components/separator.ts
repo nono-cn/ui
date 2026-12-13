@@ -2,6 +2,7 @@ import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
 import {
   Separator,
+  separatorAttrsExclude,
   separatorDefaults,
   separatorOrientations,
   separatorPositions,
@@ -26,17 +27,18 @@ const separator: ComponentDocConfig = {
   examples: [
     {
       title: 'Color',
-      description: 'Choose a palette token or a custom one. Neutral uses the border color.',
+      description:
+        'Without a color the line uses the border color. Choose a palette token or a custom one to color it.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
-          options: exampleColors,
-          default: separatorDefaults.color,
+          options: ['none', ...exampleColors],
+          default: 'none',
         },
       ],
-      props: (state) => ({ color: state.color! }),
+      props: (state) => ({ ...(state.color === 'none' ? {} : { color: state.color! }) }),
     },
     {
       title: 'Type',
@@ -168,9 +170,8 @@ const separator: ComponentDocConfig = {
       {
         name: 'color',
         type: 'string',
-        default: `'${separatorDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). Neutral uses the border color.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). The line takes its -text shade. Without it, or with a value that is not a token, the line uses the border color.',
       },
       {
         name: 'position',
@@ -216,7 +217,7 @@ const separator: ComponentDocConfig = {
         name: 'SeparatorUi',
         type: 'interface',
         ui: [
-          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
+          { name: 'root', type: '() => HTMLAttributes', kept: separatorAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
         ],
       },

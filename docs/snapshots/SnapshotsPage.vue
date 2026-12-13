@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, h, ref, watchEffect, type FunctionalComponent } from 'vue'
+import { computed, h, shallowRef, watchEffect, type Component, type FunctionalComponent } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import * as ui from '@nono/ui'
 import type { ComponentSnapshotsConfig } from '@docs/config/component-docs'
@@ -10,6 +10,7 @@ interface Snapshot {
   group: string
   name: string
   html?: string
+  component?: Component
   config?: ShowcaseConfig
 }
 
@@ -27,15 +28,46 @@ const showcaseModules = import.meta.glob<Showcases>('@test/packages/components/*
   import: 'default',
 })
 
+const showcaseSources = import.meta.glob<string>('@test/packages/components/*/*.showcases.tsx', {
+  query: '?raw',
+  import: 'default',
+})
+
 const kebab = (name: string) => name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase()
 
 const files = Object.entries(modules).map(([path, load]) => {
   const name = path.match(/__snapshots__\/([^/.]+)\./)![1]!
   const specPath = path.replace('__snapshots__/', '').replace(/\.snap$/, '')
-  const loadShowcases = showcaseModules[specPath.replace(/\.spec\.browser\.tsx$/, '.showcases.tsx')]
+  const showcasesPath = specPath.replace(/\.spec\.browser\.tsx$/, '.showcases.tsx')
 
-  return { name, slug: kebab(name), load, loadSpec: specs[specPath], loadShowcases }
+  return {
+    name,
+    slug: kebab(name),
+    load,
+    loadSpec: specs[specPath],
+    loadShowcases: showcaseModules[showcasesPath],
+    loadShowcasesSource: showcaseSources[showcasesPath],
+  }
 })
+
+// The section of each case, from the `// Section` comments above the top-level entries of the
+// showcases list; a mapped entry spans as many cases as the exported constant it maps.
+function showcaseSections(source: string, count: number): string[] {
+  const constants = ui as Record<string, unknown>
+  const list = source.slice(source.indexOf('defineShowcases('))
+  const sections: string[] = []
+  let section = ''
+  for (const [, comment, constant] of list.matchAll(/^ {2}(?:\/\/ (.+)|\.\.\.(\w+)\.map\(|\[)/gm)) {
+    if (comment) {
+      section = comment
+      continue
+    }
+    const values = constant ? constants[constant] : [undefined]
+    sections.push(...(Array.isArray(values) ? values : []).map(() => section))
+  }
+
+  return sections.length === count ? sections : Array<string>(count).fill('')
+}
 
 // The .snap file sorts its keys, so the order comes from the spec: describes and quoted case
 // names as written, and cases mapped from an exported constant in that constant's order.
@@ -100,8 +132,7 @@ const layout = computed(() => ({
   ...defaultLayout,
   ...(current.value && docsComponentsBySlug[current.value.slug]?.snapshots),
 }))
-const showcases = ref<Showcases>()
-const snapshots = ref<Snapshot[]>([])
+const snapshots = shallowRef<Snapshot[]>([])
 const groups = computed(() => {
   const byGroup = new Map<string, Snapshot[]>()
   for (const snapshot of snapshots.value) {
@@ -113,17 +144,25 @@ const groups = computed(() => {
 
 watchEffect(async () => {
   const file = current.value
-  showcases.value = undefined
-  if (!file) {
-    snapshots.value = []
-    return
-  }
+  snapshots.value = []
+  if (!file) return
   if (file.loadShowcases) {
-    showcases.value = await file.loadShowcases()
-    snapshots.value = showcases.value.cases.map(([name, config]) => ({ group: '', name, config }))
+    const [{ component, cases }, source] = await Promise.all([
+      file.loadShowcases(),
+      file.loadShowcasesSource?.() ?? '',
+    ])
+    if (current.value !== file) return
+    const sections = showcaseSections(source, cases.length)
+    snapshots.value = cases.map(([name, config], index) => ({
+      group: sections[index]!,
+      name,
+      component,
+      config,
+    }))
     return
   }
   const [source, spec] = await Promise.all([file.load(), file.loadSpec?.()])
+  if (current.value !== file) return
   snapshots.value = sortBySpec(parse(source), specOrder(spec ?? ''))
 })
 
@@ -131,9 +170,9 @@ const Rendered: FunctionalComponent<{ html: string }> = (props) =>
   h('div', { class: 'docs-preview', innerHTML: props.html })
 Rendered.props = ['html']
 
-const Live: FunctionalComponent<{ config: ShowcaseConfig }> = (props) =>
-  h('div', { class: 'docs-preview' }, [renderShowcase(showcases.value!.component, props.config)])
-Live.props = ['config']
+const Live: FunctionalComponent<{ component: Component; config: ShowcaseConfig }> = (props) =>
+  h('div', { class: 'docs-preview' }, [renderShowcase(props.component, props.config)])
+Live.props = ['component', 'config']
 </script>
 
 <template>
@@ -163,7 +202,12 @@ Live.props = ['config']
             class="m-0 flex flex-col items-start gap-2"
           >
             <figcaption class="text-xs text-muted-foreground">{{ snapshot.name }}</figcaption>
-            <Live v-if="snapshot.config" :config="snapshot.config" :class="layout.preview" />
+            <Live
+              v-if="snapshot.component"
+              :component="snapshot.component"
+              :config="snapshot.config!"
+              :class="layout.preview"
+            />
             <Rendered v-else :html="snapshot.html!" :class="layout.preview" />
           </figure>
         </div>

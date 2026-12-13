@@ -11,6 +11,5 @@ export const separatorDefaults = {
   decorative: true,
   type: 'solid',
   size: 'sm',
-  color: 'neutral',
   position: 'center',
 } as const

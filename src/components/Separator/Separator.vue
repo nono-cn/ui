@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Separator as SeparatorRoot } from '@ui-sdk/vue/separator'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, oneOf } from '@/composables/useTheme'
+import { getColorToken, getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
   separatorDefaults,
@@ -21,7 +21,6 @@ const props = withDefaults(defineProps<SeparatorProps>(), {
   decorative: separatorDefaults.decorative,
   type: separatorDefaults.type,
   size: separatorDefaults.size,
-  color: separatorDefaults.color,
   position: separatorDefaults.position,
 })
 
@@ -32,6 +31,8 @@ const orientation = computed(() =>
   oneOf(props.orientation, separatorOrientations, separatorDefaults.orientation),
 )
 const hasLabel = computed(() => Boolean(props.label || slots.default))
+
+const color = computed(() => getColorToken(props.color, ''))
 
 const labelProps = computed(() =>
   useUi({
@@ -46,16 +47,13 @@ const rootProps = computed(() => ({
     base: [
       {
         class: separatorVariants({
+          colored: Boolean(color.value),
           orientation: orientation.value,
           type: oneOf(props.type, separatorTypes, separatorDefaults.type),
           size: oneOf(props.size, separatorSizes, separatorDefaults.size),
           position: oneOf(props.position, separatorPositions, separatorDefaults.position),
         }),
-        style: getColorVariables(
-          props.color === 'neutral' ? 'border' : props.color,
-          'separator',
-          'border',
-        ),
+        style: color.value ? getColorVariables(color.value, 'separator', 'neutral') : {},
       },
       attrs,
     ],
