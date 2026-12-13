@@ -8,8 +8,6 @@ export type { AlertFinalFocus }
 
 export type AlertVariant = (typeof alertVariantNames)[number]
 
-export type AlertCloseButtonProps = Omit<ButtonProps, 'onClick'>
-
 export interface AlertUi {
   root?: UiResolver
   leading?: UiResolver
@@ -26,7 +24,7 @@ export interface AlertProps {
   variant?: AlertVariant
   color?: string
   closable?: boolean
-  closeButton?: AlertCloseButtonProps
+  closeButton?: ButtonProps
   finalFocus?: AlertFinalFocus
   ui?: AlertUi
 }

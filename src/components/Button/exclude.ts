@@ -5,8 +5,10 @@ import Icon from '@/components/Icon/Icon.vue'
 
 export const buttonUiExclude = {
   root: propsOf(ButtonRoot),
+  leading: [],
   icon: propsOf(Icon),
   label: [],
+  trailing: [],
   trailingIcon: propsOf(Icon),
   loadingIcon: propsOf(Icon),
 } satisfies Record<keyof ButtonUi, readonly string[]>

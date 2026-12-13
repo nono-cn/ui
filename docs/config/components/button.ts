@@ -12,8 +12,6 @@ import {
 const icons = ['none', ...iconNames]
 const booleans = ['false', 'true']
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
-
 function icon(state: ExampleState, key: string) {
   return state[key] && state[key] !== 'none' ? { [key]: state[key] } : {}
 }
@@ -151,8 +149,9 @@ const button: ComponentDocConfig = {
     {
       title: 'Pending',
       description:
-        'Return a Promise from @click. The button shows a loading icon, ignores presses and keeps focus until it settles.',
+        'Set pending while the work runs. The button shows a loading icon, ignores presses and keeps focus until you set it back.',
       controls: [
+        { key: 'pending', label: 'Pending', type: 'select', options: booleans, default: 'true' },
         {
           key: 'icon',
           label: 'Icon',
@@ -173,15 +172,8 @@ const button: ComponentDocConfig = {
         pendingAnnouncement: 'Saving',
         variant: state.variant!,
         ...icon(state, 'icon'),
+        ...flag(state, 'pending'),
       }),
-      handlers: [
-        {
-          event: 'click',
-          name: 'save',
-          source: 'const save = () => new Promise((resolve) => setTimeout(resolve, 2000))',
-          handler: () => wait(2000),
-        },
-      ],
     },
     {
       title: 'Disabled',
@@ -233,7 +225,7 @@ const button: ComponentDocConfig = {
     {
       title: 'Pending buttons',
       description:
-        'After one second pending, the button announces pendingAnnouncement ("Loading" by default) through a polite live region. Keep the label while it waits: the loading icon shows progress and the announcement tells assistive technology.',
+        'After one second pending, the button announces pendingAnnouncement, when set, through a polite live region. Keep the label while it waits: the loading icon shows progress and the announcement tells assistive technology.',
     },
   ],
   api: {
@@ -293,16 +285,17 @@ const button: ComponentDocConfig = {
         description: 'What the button does in a form.',
       },
       {
-        name: 'pendingAnnouncement',
-        type: 'string',
-        default: "'Loading'",
+        name: 'pending',
+        type: 'boolean',
+        default: 'false',
         description:
-          'What screen readers hear once the button has been pending for a second. An empty string says nothing.',
+          'Shows the loading icon, ignores presses and keeps focus, with aria-busy and aria-disabled.',
       },
       {
-        name: 'onClick',
-        type: '(event: MouseEvent, details: ButtonActionDetails) => unknown',
-        description: 'Runs on press. Return a Promise to keep the button pending until it settles.',
+        name: 'pendingAnnouncement',
+        type: 'string',
+        description:
+          'What screen readers hear once the button has been pending for a second. Without it, nothing is announced.',
       },
       {
         name: 'ui',
@@ -350,8 +343,10 @@ const button: ComponentDocConfig = {
         type: 'interface',
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
           { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'trailing', type: '() => HTMLAttributes', kept: '—' },
           { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'loadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
         ],

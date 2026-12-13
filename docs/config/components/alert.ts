@@ -164,10 +164,10 @@ const alert: ComponentDocConfig = {
       },
       {
         name: 'closeButton',
-        type: 'AlertCloseButtonProps',
-        typeLink: '#alert-close-button-props',
+        type: 'ButtonProps',
+        typeLink: '/components/button#props',
         description:
-          'Props of the close Button, over the defaults (xs, full radius, the alert variant and color, x icon). Its accessible name is always "Close" in the locale from provideLocale, unless closeButton.ui.root returns an aria-label; the rest of closeButton.ui is kept. onClick is left out: the button always closes the alert.',
+          'Props of the close Button, over the defaults (xs, full radius, the alert variant and color, x icon). Its accessible name is always "Close" in the locale from provideLocale, unless closeButton.ui.root returns an aria-label; the rest of closeButton.ui is kept.',
       },
       {
         name: 'finalFocus',
@@ -247,11 +247,6 @@ const alert: ComponentDocConfig = {
           { name: 'description', type: '() => HTMLAttributes', kept: '—' },
           { name: 'action', type: '() => HTMLAttributes', kept: '—' },
         ],
-      },
-      {
-        name: 'AlertCloseButtonProps',
-        type: "Omit<ButtonProps, 'onClick'>",
-        typeLink: '/components/button#props',
       },
       {
         name: 'AlertFinalFocus',

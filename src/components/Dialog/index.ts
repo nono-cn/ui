@@ -3,7 +3,6 @@ export { dialogDefaults, dialogPresentations } from '@/components/Dialog/constan
 export { dialogUiExclude } from '@/components/Dialog/exclude'
 export type {
   DialogBackdropContext,
-  DialogCloseButtonProps,
   DialogContext,
   DialogDismissAttemptDetails,
   DialogEmits,

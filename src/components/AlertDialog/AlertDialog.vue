@@ -11,7 +11,6 @@ import {
 } from '@ui-sdk/vue/alert-dialog'
 import { computed } from 'vue'
 import Children from '@/components/Children/Children'
-import { cn } from '@/composables/cn'
 import { useShortcutHint } from '@/composables/useShortcut'
 import { useUi } from '@/composables/useUi'
 import { alertDialogDefaults } from '@/components/AlertDialog/constants'
@@ -202,20 +201,7 @@ function footerProps(state: Omit<AlertDialogContext, 'close'>) {
 }
 
 function buttonProps(button: ButtonProps, pending: boolean): ButtonProps {
-  if (!pending) return { ...button, onClick: undefined }
-  const ui = button.ui
-  return {
-    ...button,
-    icon: 'spinner',
-    onClick: undefined,
-    ui: {
-      ...ui,
-      icon: () => {
-        const loading = ui?.loadingIcon?.()
-        return { ...loading, class: cn('animate-spin', loading?.class) }
-      },
-    },
-  }
+  return { ...button, pending }
 }
 
 function close(value?: string) {

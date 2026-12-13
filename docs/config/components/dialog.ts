@@ -191,7 +191,8 @@ const dialog: ComponentDocConfig = {
       },
       {
         name: 'closeButton',
-        type: 'DialogCloseButtonProps',
+        type: 'ButtonProps',
+        typeLink: '/components/button#props',
         description:
           'Button props of the close button in the corner, an icon button labelled Close by default. Shown while dismissible.',
       },
