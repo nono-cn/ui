@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, oneOf } from '@/composables/useTheme'
+import { getColorToken, getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { IconRoot } from '@/components/Icon/anatomy'
 import { iconDefaults, iconSizes } from '@/components/Icon/constants'
@@ -22,7 +22,7 @@ const attrs = useAttrs()
 const node = computed(() => icons[props.name] ?? [])
 
 const rootAttrs = computed(() => {
-  const color = props.color?.trim() || iconDefaults.color
+  const color = getColorToken(props.color, iconDefaults.color)
   const inherit = color === 'currentColor'
   const stroke = Number(props.stroke)
 
