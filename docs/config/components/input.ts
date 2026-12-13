@@ -21,6 +21,7 @@ const input: ComponentDocConfig = {
   title: 'Input',
   description: 'Takes a single line of text, with optional icons on either side.',
   component: Input,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -145,7 +146,7 @@ const input: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'Input renders the ui-sdk input group around a native input. class and style reach the group; every other attribute, such as id, name or autocomplete, reaches the input.',
+        'Input renders the ui-sdk input group around a native input. Every attribute, such as id, name, autocomplete, class or style, reaches the input; style the group through ui.root.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
@@ -259,7 +260,7 @@ const input: ComponentDocConfig = {
         description: 'Content displayed after the text; overrides the trailingIcon fallback.',
       },
       {
-        name: 'iconClear',
+        name: 'clearIcon',
         type: '-',
         description:
           'Content of the clear button, such as another icon; overrides the x icon. The button keeps its name, visibility and behavior.',
@@ -281,7 +282,9 @@ const input: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'input', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
           { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+          { name: 'trailing', type: '() => HTMLAttributes', kept: '—' },
           { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'clear', type: '() => HTMLAttributes', kept: '—' },
           { name: 'clearIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },

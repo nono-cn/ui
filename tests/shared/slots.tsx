@@ -3,3 +3,15 @@ export const slot = (name: string) => () => (
     {name} slot
   </span>
 )
+
+export const slotDot = (name: string) => () => (
+  <span
+    title={`${name} slot`}
+    style={{
+      display: 'inline-block',
+      width: '0.75rem',
+      height: '0.75rem',
+      outline: '1px dashed gray',
+    }}
+  />
+)

@@ -9,19 +9,17 @@ import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { useFormField } from '@/components/FormField/context'
 import { inputSizes, inputVariantNames } from '@/components/Input/constants'
-import {
-  inputIconVariants,
-  inputLeadingVariants,
-  inputRootVariants,
-  inputTrailingVariants,
-  inputVariants,
-} from '@/components/Input/variants'
 import { passwordDefaults } from '@/components/Password/constants'
 import { passwordUiExclude } from '@/components/Password/exclude'
 import type { PasswordEmits, PasswordProps, PasswordSlots } from '@/components/Password/types'
 import {
+  passwordIconVariants,
+  passwordInputVariants,
+  passwordLeadingVariants,
+  passwordRootVariants,
   passwordToggleVariants,
   passwordTrailingPaddingVariants,
+  passwordTrailingVariants,
 } from '@/components/Password/variants'
 import Icon from '@/components/Icon/Icon.vue'
 import { useLocale } from '@/i18n/useLocale'
@@ -60,7 +58,7 @@ const rootProps = computed(() => ({
   ...useUi({
     base: [
       {
-        class: inputRootVariants(),
+        class: passwordRootVariants(),
         style: getColorVariables(props.color, 'input', passwordDefaults.color),
       },
       { class: attrs.class, style: attrs.style },
@@ -92,7 +90,7 @@ const inputProps = computed(() => {
       base: [
         {
           class: [
-            inputVariants({
+            passwordInputVariants({
               size: size.value,
               variant: oneOf(props.variant, inputVariantNames, passwordDefaults.variant),
               highlight: props.highlight,
@@ -110,18 +108,18 @@ const inputProps = computed(() => {
   }
 })
 
-const leadingProps = computed(() => ({ class: inputLeadingVariants({ size: size.value }) }))
+const leadingProps = computed(() => ({ class: passwordLeadingVariants({ size: size.value }) }))
 
 const iconProps = computed(() => ({
   ...useUi({
-    base: { class: inputIconVariants() },
+    base: { class: passwordIconVariants() },
     ui: props.ui?.icon?.(),
     exclude: passwordUiExclude.icon,
   }),
   name: props.icon!,
 }))
 
-const trailingProps = computed(() => ({ class: inputTrailingVariants({ size: size.value }) }))
+const trailingProps = computed(() => ({ class: passwordTrailingVariants({ size: size.value }) }))
 
 const toggleProps = computed(() =>
   useUi({

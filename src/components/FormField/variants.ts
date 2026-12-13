@@ -42,7 +42,7 @@ export const formFieldHeaderVariants = cva('flex items-center justify-between ga
 })
 
 export const formFieldLabelVariants = cva(
-  'flex items-center gap-2 leading-none font-medium text-foreground select-none',
+  'flex items-center gap-2 leading-none font-semibold text-foreground select-none',
   {
     variants: {
       size: textSizes,

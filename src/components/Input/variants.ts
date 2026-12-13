@@ -3,16 +3,12 @@ import { inputDefaults } from '@/components/Input/constants'
 import type { InputSize, InputVariant } from '@/components/Input/types'
 
 export const inputRootVariants = cva(
-  'relative inline-flex w-full min-w-0 items-center data-disabled:opacity-50',
-)
-
-export const inputVariants = cva(
   [
-    'w-full min-w-0 rounded-md border bg-transparent text-foreground',
-    'placeholder:text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none',
-    'focus-visible:border-(--input-color-text) focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30',
-    'aria-invalid:border-error aria-invalid:focus-visible:ring-error/30',
-    'data-disabled:cursor-not-allowed',
+    'inline-flex w-full min-w-0 items-center rounded-md border text-foreground',
+    'transition-[color,background-color,border-color,box-shadow]',
+    'has-[input:focus-visible]:border-(--input-color-text) has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30',
+    'has-[input[aria-invalid=true]]:border-error has-[input[aria-invalid=true]:focus-visible]:ring-error/30',
+    'data-disabled:opacity-50',
   ],
   {
     variants: {
@@ -24,8 +20,8 @@ export const inputVariants = cva(
         xl: 'h-11 px-4 text-xl',
       } satisfies Record<InputSize, string>,
       variant: {
-        outline: 'border-input shadow-xs',
-        soft: 'border-transparent bg-muted/50 interactive:hover:bg-muted focus-visible:bg-muted',
+        outline: 'border-input shadow-xs dark:bg-input/30',
+        soft: 'border-transparent bg-muted/50 interactive:hover:bg-muted has-[input:focus-visible]:bg-muted',
         subtle: 'border-input bg-muted',
         plain: 'border-transparent',
       } satisfies Record<InputVariant, string>,
@@ -33,119 +29,42 @@ export const inputVariants = cva(
         true: 'border-(--input-color-text)',
         false: '',
       },
-      leading: { true: '', false: '' },
-      trailing: { true: '', false: '' },
-      clearable: { true: '', false: '' },
     },
-    compoundVariants: [
-      { size: 'xs', leading: true, class: 'ps-7' },
-      { size: 'sm', leading: true, class: 'ps-8' },
-      { size: 'md', leading: true, class: 'ps-10' },
-      { size: 'lg', leading: true, class: 'ps-12' },
-      { size: 'xl', leading: true, class: 'ps-13' },
-      { size: 'xs', trailing: true, class: 'pe-7' },
-      { size: 'sm', trailing: true, class: 'pe-8' },
-      { size: 'md', trailing: true, class: 'pe-10' },
-      { size: 'lg', trailing: true, class: 'pe-12' },
-      { size: 'xl', trailing: true, class: 'pe-13' },
-      {
-        size: 'xs',
-        trailing: false,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-7',
-      },
-      {
-        size: 'sm',
-        trailing: false,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-8',
-      },
-      {
-        size: 'md',
-        trailing: false,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-10',
-      },
-      {
-        size: 'lg',
-        trailing: false,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-12',
-      },
-      {
-        size: 'xl',
-        trailing: false,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-13',
-      },
-      {
-        size: 'xs',
-        trailing: true,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-11',
-      },
-      {
-        size: 'sm',
-        trailing: true,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-14',
-      },
-      {
-        size: 'md',
-        trailing: true,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-17',
-      },
-      {
-        size: 'lg',
-        trailing: true,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-19',
-      },
-      {
-        size: 'xl',
-        trailing: true,
-        clearable: true,
-        class: 'data-filled:not-data-disabled:not-data-readonly:pe-22',
-      },
-    ],
     defaultVariants: {
       size: inputDefaults.size,
       variant: inputDefaults.variant,
       highlight: false,
-      leading: false,
-      trailing: false,
-      clearable: false,
     },
   },
 )
 
-export const inputLeadingVariants = cva(
-  'absolute inset-y-0 start-0 flex items-center text-muted-foreground',
-  {
-    variants: {
-      size: {
-        xs: 'ps-2 [&>svg]:size-3',
-        sm: 'ps-2.5 [&>svg]:size-4',
-        md: 'ps-3 [&>svg]:size-5',
-        lg: 'ps-3.5 [&>svg]:size-6',
-        xl: 'ps-4 [&>svg]:size-7',
-      } satisfies Record<InputSize, string>,
-    },
-    defaultVariants: { size: inputDefaults.size },
-  },
+export const inputVariants = cva(
+  'h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground data-disabled:cursor-not-allowed',
 )
+
+export const inputLeadingVariants = cva('flex shrink-0 items-center pe-2 text-muted-foreground', {
+  variants: {
+    size: {
+      xs: '[&>svg]:size-3',
+      sm: '[&>svg]:size-3.5',
+      md: '[&>svg]:size-4',
+      lg: '[&>svg]:size-4.5',
+      xl: '[&>svg]:size-5',
+    } satisfies Record<InputSize, string>,
+  },
+  defaultVariants: { size: inputDefaults.size },
+})
 
 export const inputTrailingVariants = cva(
-  'absolute inset-y-0 end-0 flex items-center gap-1.5 text-muted-foreground',
+  'flex shrink-0 items-center gap-1.5 self-stretch py-1 ps-2 text-muted-foreground',
   {
     variants: {
       size: {
-        xs: 'pe-2 [&>svg]:size-3',
-        sm: 'pe-2.5 [&>svg]:size-4',
-        md: 'pe-3 [&>svg]:size-5',
-        lg: 'pe-3.5 [&>svg]:size-6',
-        xl: 'pe-4 [&>svg]:size-7',
+        xs: '[&>svg]:size-3',
+        sm: '[&>svg]:size-3.5',
+        md: '[&>svg]:size-4',
+        lg: '[&>svg]:size-4.5',
+        xl: '[&>svg]:size-5',
       } satisfies Record<InputSize, string>,
     },
     defaultVariants: { size: inputDefaults.size },
@@ -156,18 +75,18 @@ export const inputIconVariants = cva('pointer-events-none shrink-0')
 
 export const inputClearVariants = cva(
   [
-    'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground',
+    'inline-flex aspect-square h-full shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground',
     'transition-[color,box-shadow] outline-none interactive:hover:text-foreground',
     'focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30',
   ],
   {
     variants: {
       size: {
-        xs: 'size-3',
-        sm: 'size-4',
-        md: 'size-5',
-        lg: 'size-6',
-        xl: 'size-7',
+        xs: 'last:-me-1 [&>svg]:size-3',
+        sm: 'last:-me-1.5 [&>svg]:size-3.5',
+        md: 'last:-me-2 [&>svg]:size-4',
+        lg: 'last:-me-2.5 [&>svg]:size-4.5',
+        xl: 'last:-me-3 [&>svg]:size-5',
       } satisfies Record<InputSize, string>,
     },
     defaultVariants: { size: inputDefaults.size },

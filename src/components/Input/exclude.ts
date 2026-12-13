@@ -6,7 +6,9 @@ import Icon from '@/components/Icon/Icon.vue'
 export const inputUiExclude = {
   root: propsOf(InputGroup),
   input: propsOf(InputRoot),
+  leading: [],
   icon: propsOf(Icon),
+  trailing: [],
   trailingIcon: propsOf(Icon),
   clear: propsOf(InputClear),
   clearIcon: propsOf(Icon),

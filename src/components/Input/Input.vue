@@ -44,9 +44,21 @@ const size = computed(() => oneOf(props.size ?? formField?.size(), inputSizes, i
 const hasLeading = computed(() => Boolean(props.icon || slots.leading))
 const hasTrailing = computed(() => Boolean(props.trailingIcon || slots.trailing))
 
-const leadingProps = computed(() => ({ class: inputLeadingVariants({ size: size.value }) }))
+const leadingProps = computed(() =>
+  useUi({
+    base: { class: inputLeadingVariants({ size: size.value }) },
+    ui: props.ui?.leading?.(),
+    exclude: inputUiExclude.leading,
+  }),
+)
 
-const trailingProps = computed(() => ({ class: inputTrailingVariants({ size: size.value }) }))
+const trailingProps = computed(() =>
+  useUi({
+    base: { class: inputTrailingVariants({ size: size.value }) },
+    ui: props.ui?.trailing?.(),
+    exclude: inputUiExclude.trailing,
+  }),
+)
 
 const clearProps = computed(() =>
   useUi({
@@ -79,7 +91,7 @@ const trailingIconProps = computed(() => ({
 
 const clearIconProps = computed(() => ({
   ...useUi({
-    base: { class: 'size-full' },
+    base: { class: inputIconVariants() },
     ui: props.ui?.clearIcon?.(),
     exclude: inputUiExclude.clearIcon,
   }),
@@ -88,49 +100,32 @@ const clearIconProps = computed(() => ({
 
 const rootProps = computed(() =>
   useUi({
-    base: [
-      {
-        class: inputRootVariants(),
-        style: getColorVariables(props.color, 'input', inputDefaults.color),
-      },
-      { class: attrs.class, style: attrs.style },
-    ],
+    base: {
+      class: inputRootVariants({
+        size: size.value,
+        variant: oneOf(props.variant, inputVariantNames, inputDefaults.variant),
+        highlight: props.highlight,
+      }),
+      style: getColorVariables(props.color, 'input', inputDefaults.color),
+    },
     ui: props.ui?.root?.(),
     exclude: inputUiExclude.root,
   }),
 )
 
-const inputProps = computed(() => {
-  const rest = Object.fromEntries(
-    Object.entries(attrs).filter(([key]) => key !== 'class' && key !== 'style'),
-  )
-
-  return {
-    ...useUi({
-      base: [
-        {
-          class: inputVariants({
-            size: size.value,
-            variant: oneOf(props.variant, inputVariantNames, inputDefaults.variant),
-            highlight: props.highlight,
-            leading: hasLeading.value,
-            trailing: hasTrailing.value,
-            clearable: props.clearable,
-          }),
-        },
-        rest,
-      ],
-      ui: props.ui?.input?.(),
-      exclude: inputUiExclude.input,
-    }),
-    modelValue: props.modelValue,
-    defaultValue: props.defaultValue,
-    'onUpdate:modelValue': (value: string) => emit('update:modelValue', value),
-    disabled: props.disabled,
-    readOnly: props.readOnly,
-    required: props.required ?? formField?.required(),
-  }
-})
+const inputProps = computed(() => ({
+  ...useUi({
+    base: [{ class: inputVariants() }, attrs],
+    ui: props.ui?.input?.(),
+    exclude: inputUiExclude.input,
+  }),
+  modelValue: props.modelValue,
+  defaultValue: props.defaultValue,
+  'onUpdate:modelValue': (value: string) => emit('update:modelValue', value),
+  disabled: props.disabled,
+  readOnly: props.readOnly,
+  required: props.required ?? formField?.required(),
+}))
 
 function showsClear(state: InputGroupState) {
   return props.clearable && state.filled && !state.disabled && !state.readOnly
@@ -148,7 +143,7 @@ function showsClear(state: InputGroupState) {
       <InputRoot data-ui="input-input" v-bind="inputProps" />
       <span v-if="hasTrailing || showsClear(state)" data-ui="input-trailing" v-bind="trailingProps">
         <InputClear v-if="clearable" data-ui="input-clear" v-bind="clearProps">
-          <slot name="iconClear">
+          <slot name="clearIcon">
             <Icon data-ui="input-clear-icon" v-bind="clearIconProps" />
           </slot>
         </InputClear>
