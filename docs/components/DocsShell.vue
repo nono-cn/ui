@@ -92,117 +92,119 @@ watch(pageTitle, (value) => (document.title = value), { immediate: true })
 
 <template>
   <div class="docs-shell">
-    <header class="docs-topbar">
-      <RouterLink to="/" class="docs-brand"
-        ><span class="docs-brand-mark">N</span><span>nono/ui</span
-        ><span class="docs-version">v{{ version }}</span></RouterLink
-      >
-      <div class="docs-actions">
-        <div class="docs-theme-wrap">
+    <div class="docs-header">
+      <header class="docs-topbar">
+        <RouterLink to="/" class="docs-brand"
+          ><span class="docs-brand-mark">N</span><span>nono/ui</span
+          ><span class="docs-version">v{{ version }}</span></RouterLink
+        >
+        <div class="docs-actions">
+          <div class="docs-theme-wrap">
+            <button
+              type="button"
+              class="docs-icon-button"
+              aria-label="Customize theme"
+              :aria-expanded="themeOpen"
+              @click="themeOpen = !themeOpen"
+            >
+              <DocsIcon :icon="Palette" />
+            </button>
+            <div v-if="themeOpen" class="docs-theme-popover">
+              <div class="docs-popover-heading">
+                <div><strong>Customize theme</strong><small>Design CSS variables</small></div>
+                <button
+                  type="button"
+                  class="docs-close"
+                  aria-label="Close"
+                  @click="themeOpen = false"
+                >
+                  ×
+                </button>
+              </div>
+              <fieldset class="docs-neutral-picker">
+                <legend>Neutral scale</legend>
+                <div class="docs-neutral-options">
+                  <button
+                    v-for="option in neutralOptions"
+                    :key="option.value"
+                    type="button"
+                    class="docs-neutral-option"
+                    :aria-label="option.label"
+                    :aria-pressed="neutral === option.value"
+                    @click="neutral = option.value"
+                  >
+                    <span
+                      class="docs-neutral-swatch"
+                      :style="{
+                        background: `linear-gradient(135deg, var(--color-${option.value}-100) 50%, var(--color-${option.value}-800) 50%)`,
+                      }"
+                    />
+                    <span>{{ option.label }}</span>
+                  </button>
+                </div>
+              </fieldset>
+              <fieldset class="docs-neutral-picker">
+                <legend>Radius</legend>
+                <div class="docs-neutral-options docs-radius-options">
+                  <button
+                    v-for="value in radii"
+                    :key="value"
+                    type="button"
+                    class="docs-neutral-option"
+                    :aria-pressed="radius === value"
+                    @click="radius = value"
+                  >
+                    <span
+                      class="docs-radius-swatch"
+                      :style="{ borderTopLeftRadius: `${value}rem` }"
+                    />
+                    <span>{{ value }}</span>
+                  </button>
+                </div>
+              </fieldset>
+              <DocsTypography />
+              <label v-for="variable in variables" :key="variable.name"
+                ><span>{{ variable.name }}</span
+                ><input
+                  v-model="variable.value"
+                  placeholder="Default"
+                  @input="setVariable(variable.name, variable.value)"
+              /></label>
+            </div>
+          </div>
           <button
             type="button"
             class="docs-icon-button"
-            aria-label="Customize theme"
-            :aria-expanded="themeOpen"
-            @click="themeOpen = !themeOpen"
+            :aria-label="dark ? 'Switch to light theme' : 'Switch to dark theme'"
+            @click="dark = !dark"
           >
-            <DocsIcon :icon="Palette" />
+            <DocsIcon :icon="dark ? Sun : Moon" />
           </button>
-          <div v-if="themeOpen" class="docs-theme-popover">
-            <div class="docs-popover-heading">
-              <div><strong>Customize theme</strong><small>Design CSS variables</small></div>
-              <button
-                type="button"
-                class="docs-close"
-                aria-label="Close"
-                @click="themeOpen = false"
-              >
-                ×
-              </button>
-            </div>
-            <fieldset class="docs-neutral-picker">
-              <legend>Neutral scale</legend>
-              <div class="docs-neutral-options">
-                <button
-                  v-for="option in neutralOptions"
-                  :key="option.value"
-                  type="button"
-                  class="docs-neutral-option"
-                  :aria-label="option.label"
-                  :aria-pressed="neutral === option.value"
-                  @click="neutral = option.value"
-                >
-                  <span
-                    class="docs-neutral-swatch"
-                    :style="{
-                      background: `linear-gradient(135deg, var(--color-${option.value}-100) 50%, var(--color-${option.value}-800) 50%)`,
-                    }"
-                  />
-                  <span>{{ option.label }}</span>
-                </button>
-              </div>
-            </fieldset>
-            <fieldset class="docs-neutral-picker">
-              <legend>Radius</legend>
-              <div class="docs-neutral-options docs-radius-options">
-                <button
-                  v-for="value in radii"
-                  :key="value"
-                  type="button"
-                  class="docs-neutral-option"
-                  :aria-pressed="radius === value"
-                  @click="radius = value"
-                >
-                  <span
-                    class="docs-radius-swatch"
-                    :style="{ borderTopLeftRadius: `${value}rem` }"
-                  />
-                  <span>{{ value }}</span>
-                </button>
-              </div>
-            </fieldset>
-            <DocsTypography />
-            <label v-for="variable in variables" :key="variable.name"
-              ><span>{{ variable.name }}</span
-              ><input
-                v-model="variable.value"
-                placeholder="Default"
-                @input="setVariable(variable.name, variable.value)"
-            /></label>
-          </div>
         </div>
-        <button
-          type="button"
-          class="docs-icon-button"
-          :aria-label="dark ? 'Switch to light theme' : 'Switch to dark theme'"
-          @click="dark = !dark"
-        >
-          <DocsIcon :icon="dark ? Sun : Moon" />
-        </button>
-      </div>
-    </header>
+      </header>
 
-    <div class="docs-sectionbar">
-      <div class="docs-sectionbar-inner">
-        <button
-          type="button"
-          class="docs-icon-button docs-mobile-only"
-          aria-label="Open components"
-          @click="componentsOpen = true"
-        >
-          <DocsIcon :icon="Menu" />
-        </button>
-        <RouterLink :to="section.to" class="docs-section-title">{{ section.title }}</RouterLink>
-        <span v-if="current" class="docs-section-current">/ {{ current }}</span>
-        <button
-          v-if="tocTree.length"
-          type="button"
-          class="docs-icon-button docs-mobile-only docs-toc-button"
-          @click="tocOpen = true"
-        >
-          <DocsIcon :icon="TableOfContents" />
-          <span>On this page</span>
-        </button>
+      <div class="docs-sectionbar">
+        <div class="docs-sectionbar-inner">
+          <button
+            type="button"
+            class="docs-icon-button docs-mobile-only"
+            aria-label="Open components"
+            @click="componentsOpen = true"
+          >
+            <DocsIcon :icon="Menu" />
+          </button>
+          <RouterLink :to="section.to" class="docs-section-title">{{ section.title }}</RouterLink>
+          <span v-if="current" class="docs-section-current">/ {{ current }}</span>
+          <button
+            v-if="tocTree.length"
+            type="button"
+            class="docs-icon-button docs-mobile-only docs-toc-button"
+            @click="tocOpen = true"
+          >
+            <DocsIcon :icon="TableOfContents" />
+            <span>On this page</span>
+          </button>
+        </div>
       </div>
     </div>
 
