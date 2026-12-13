@@ -7,8 +7,12 @@ import type {
   SeparatorType,
 } from '@/components/Separator/types'
 
-export const separatorVariants = cva('flex shrink-0 items-center border-(--separator-color-text)', {
+export const separatorVariants = cva('flex shrink-0 items-center', {
   variants: {
+    colored: {
+      true: 'border-(--separator-color-text)',
+      false: 'border-border',
+    },
     type: {
       solid: 'border-solid',
       dashed: 'border-dashed',
@@ -44,6 +48,7 @@ export const separatorVariants = cva('flex shrink-0 items-center border-(--separ
     { orientation: 'vertical', size: 'xl', class: 'w-[5px] border-l-[5px]' },
   ],
   defaultVariants: {
+    colored: false,
     type: separatorDefaults.type,
     orientation: separatorDefaults.orientation,
     position: separatorDefaults.position,
