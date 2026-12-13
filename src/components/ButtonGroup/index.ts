@@ -4,6 +4,7 @@ export {
   buttonGroupOrientations,
   buttonGroupSizes,
 } from '@/components/ButtonGroup/constants'
+export { buttonGroupAttrsExclude } from '@/components/ButtonGroup/exclude'
 export type {
   ButtonGroupOrientation,
   ButtonGroupProps,
