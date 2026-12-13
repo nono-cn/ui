@@ -1,5 +1,12 @@
 export const slot = (name: string) => () => (
-  <span style={{ display: 'inline-block', padding: '0.25rem 0.5rem', outline: '1px dashed gray' }}>
+  <span
+    style={{
+      display: 'inline-block',
+      padding: '0.25rem 0.5rem',
+      outline: '1px dashed gray',
+      outlineOffset: '-1px',
+    }}
+  >
     {name} slot
   </span>
 )
