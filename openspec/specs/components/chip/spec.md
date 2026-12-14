@@ -263,6 +263,15 @@ The chip MUST render the `default` slot as its content, with no content node wit
 - **WHEN** the indicator slot is given without `text`
 - **THEN** the badge shows the slot content
 
+### Requirement: Reactivity
+
+The chip MUST remove its indicator when `show` turns false and add it back when `show` turns true.
+
+#### Scenario: show changes after mounting
+
+- **WHEN** `show` turns false and then true again
+- **THEN** the indicator is removed and then shows again
+
 ### Requirement: Anatomy
 
 The chip anatomy MUST have three parts: the root and the content, rendered as a `div`, and the indicator, rendered as a `span`. It MUST hold `show` in its state, true by default, and render the indicator only while `show` is true.

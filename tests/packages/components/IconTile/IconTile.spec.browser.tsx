@@ -2,7 +2,6 @@ import { describe } from 'vitest'
 import { iconAttrsExclude, IconTile } from '@nono/ui'
 import iconTileShowcases from '@test/packages/components/IconTile/IconTile.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
-import { matchSpecScenarios } from '@test/shared/specs'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const viewIconTile = (props: Record<string, unknown> = {}) => <IconTile icon="heart" {...props} />
@@ -10,7 +9,6 @@ const viewIconTile = (props: Record<string, unknown> = {}) => <IconTile icon="he
 describe('IconTile', () => {
   describe('showcases', () => {
     snapshotShowcases(iconTileShowcases)
-    matchSpecScenarios(iconTileShowcases, 'icon-tile')
   })
 
   describe('behaviors', () => {

@@ -153,6 +153,24 @@ The key MUST render the `default` slot in place of the shortcut text. The slot M
 - **WHEN** the default slot is given along with `shortcut`
 - **THEN** the slot content shows in place of the shortcut text
 
+### Requirement: Slot props
+
+The key MUST pass the `default` slot the shortcut as it would show it.
+
+#### Scenario: default slot receives the text
+
+- **WHEN** the default slot is given and `shortcut` is `mod+k`
+- **THEN** the slot receives `text`, Ctrl+K in the test browser
+
+### Requirement: Reactivity
+
+The key MUST update its text when `shortcut` changes.
+
+#### Scenario: shortcut changes after mounting
+
+- **WHEN** `shortcut` changes from `k` to `j`
+- **THEN** it shows J
+
 ### Requirement: Anatomy
 
 The kbd anatomy MUST have one part, the root, rendered as a `kbd`.

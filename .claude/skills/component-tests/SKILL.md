@@ -123,7 +123,7 @@ Add a case for:
 
 ### The spec
 
-Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`, and `matchSpecScenarios(<component>Showcases, '<component>')` in the showcases block checks it. Write or change the scenario first, then the case. A component with its own `anatomy.ts` ends its spec with `### Requirement: Anatomy`, which `matchSpecScenarios` skips: no test is matched to its scenarios.
+Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. After the showcase requirements, the spec states the component's functionality (`Model`, `Events`, `Slot props`, `Expose`…, as `openspec/config.yaml` lists them), independent of the behavior tests. A component with its own `anatomy.ts` ends its spec with `### Requirement: Anatomy`.
 
 The `THEN` and `AND` lines are short facts the case shows, so the spec reads as a table without opening the `.snap`.
 

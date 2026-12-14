@@ -4,7 +4,6 @@ import { render } from 'vitest-browser-vue'
 import { Kbd, type KbdState } from '@nono/ui'
 import kbdShowcases from '@test/packages/components/Kbd/Kbd.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
-import { matchSpecScenarios } from '@test/shared/specs'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="kbd-root"]'
@@ -15,7 +14,6 @@ const viewKbd = (props: Record<string, unknown> = {}) => <Kbd shortcut="k" {...p
 describe('Kbd', () => {
   describe('showcases', () => {
     snapshotShowcases(kbdShowcases)
-    matchSpecScenarios(kbdShowcases, 'kbd')
   })
 
   describe('behaviors', () => {

@@ -297,3 +297,41 @@ The button MUST render the `default`, `leading`, `trailing` and `loading` slots 
 
 - **WHEN** the loading slot is given while `pending` is true and `icon` is set
 - **THEN** the slot content shows in place of the loading icon and the icon
+
+### Requirement: Events
+
+The button MUST call its click listeners with the click event when pressed. It MUST NOT call them while disabled or pending. A promise a listener returns MUST NOT make the button pending: only `pending` does.
+
+#### Scenario: pressing calls the click listeners
+
+- **WHEN** the user presses the button
+- **THEN** each click listener is called with the click event
+
+#### Scenario: pressing while disabled or pending does nothing
+
+- **WHEN** the user presses the button while `disabled` or `pending` is true
+- **THEN** no click listener is called
+
+#### Scenario: a returned promise does not make it pending
+
+- **WHEN** a click listener returns a promise that has not settled
+- **THEN** the button is not marked as busy
+
+### Requirement: Announcements
+
+The button MUST announce `pendingAnnouncement` through a polite live region once it has been pending for one second. It MUST announce nothing without `pendingAnnouncement`, or when `pending` turns false before the second has passed.
+
+#### Scenario: announces after one second pending
+
+- **WHEN** `pending` is true and `pendingAnnouncement` is Saving
+- **THEN** screen readers hear Saving after one second
+
+#### Scenario: no announcement without pendingAnnouncement
+
+- **WHEN** `pending` is true without `pendingAnnouncement`
+- **THEN** nothing is announced
+
+#### Scenario: no announcement when pending ends early
+
+- **WHEN** `pending` turns false before one second has passed
+- **THEN** nothing is announced
