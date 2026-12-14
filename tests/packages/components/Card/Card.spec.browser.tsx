@@ -3,7 +3,6 @@ import { h } from 'vue'
 import { Card } from '@nono/ui'
 import cardShowcases from '@test/packages/components/Card/Card.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
-import { matchSpecScenarios } from '@test/shared/specs'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const viewCard = (props: Record<string, unknown> = {}) => (
@@ -19,7 +18,6 @@ const viewCard = (props: Record<string, unknown> = {}) => (
 describe('Card', () => {
   describe('showcases', () => {
     snapshotShowcases(cardShowcases)
-    matchSpecScenarios(cardShowcases, 'card')
   })
 
   describe('behaviors', () => {

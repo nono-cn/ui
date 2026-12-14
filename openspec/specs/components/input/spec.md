@@ -330,3 +330,41 @@ The input MUST take its name, description, invalid state, required, size and dis
 
 - **WHEN** the FormField is disabled
 - **THEN** the input follows the field: it is not editable and faded (`disabled`, `data-disabled`)
+
+### Requirement: Model
+
+The input MUST emit `update:modelValue` with its text on every change, whether the user types or clears it.
+
+#### Scenario: typing updates the model
+
+- **WHEN** the user types `ab`
+- **THEN** it emits `update:modelValue` with `a`, then with `ab`
+
+#### Scenario: clearing updates the model
+
+- **WHEN** the user presses the clear button
+- **THEN** the text is emptied
+- **AND** it emits `update:modelValue` with an empty text
+
+### Requirement: Focus
+
+The input MUST keep focus in its field: pressing the clear button MUST return focus to the field, and pressing the icons or the space around the field MUST focus it.
+
+#### Scenario: clearing returns focus to the field
+
+- **WHEN** the user presses the clear button
+- **THEN** focus is in the field
+
+#### Scenario: pressing an icon focuses the field
+
+- **WHEN** the user presses the leading icon
+- **THEN** focus is in the field
+
+### Requirement: Localization
+
+The input MUST name its clear button with the `clear` message of the current locale.
+
+#### Scenario: clear button is named from the locale
+
+- **WHEN** the clear button shows under a locale whose `clear` message is Borrar
+- **THEN** it is named Borrar (`aria-label="Borrar"`)
