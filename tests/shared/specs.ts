@@ -8,7 +8,9 @@ const specs = import.meta.glob<string>('@openspec/specs/components/*/spec.md', {
 })
 
 const scenarios = (spec: string) =>
-  [...spec.matchAll(/^#### Scenario: (.+)$/gm)].map(([, name]) => name!.trim())
+  [...spec.split(/^### Requirement: Anatomy$/m)[0]!.matchAll(/^#### Scenario: (.+)$/gm)].map(
+    ([, name]) => name!.trim(),
+  )
 
 export const matchSpecScenarios = ({ cases }: Showcases, name: string) =>
   it(`match the scenarios of openspec/specs/components/${name}`, () => {

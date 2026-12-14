@@ -2,6 +2,7 @@ import { describe } from 'vitest'
 import { Button, ButtonGroup, buttonGroupAttrsExclude } from '@nono/ui'
 import buttonGroupShowcases from '@test/packages/components/ButtonGroup/ButtonGroup.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
+import { matchSpecScenarios } from '@test/shared/specs'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const viewButtonGroup = (props: Record<string, unknown> = {}) => (
@@ -14,6 +15,7 @@ const viewButtonGroup = (props: Record<string, unknown> = {}) => (
 describe('ButtonGroup', () => {
   describe('showcases', () => {
     snapshotShowcases(buttonGroupShowcases)
+    matchSpecScenarios(buttonGroupShowcases, 'button-group')
   })
 
   describe('behaviors', () => {

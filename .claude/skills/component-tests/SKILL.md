@@ -75,7 +75,7 @@ describe('<Component>', () => {
 
 ### The case
 
-One flat list of `[title, config, expected]`:
+One flat list of `[title, config]`:
 
 ```ts
 export default defineShowcases(Input, [
@@ -83,22 +83,17 @@ export default defineShowcases(Input, [
   ...inputVariantNames.map((variant): Showcase => [
     `with variant ${variant}`,
     { props: { defaultValue: 'Design systems', variant } },
-    variantExpected[variant],
   ]),
-  [
-    'with variant unknown',
-    { props: { defaultValue: 'Design systems', variant: 'ghost' } },
-    ['falls back to outline'],
-  ],
+  ['with variant unknown', { props: { defaultValue: 'Design systems', variant: 'ghost' } }],
   // FormField
-  ['in formField size', { wrap: formField({ size: 'xl' }) }, ['follows the field: xl size (h-11)']],
+  ['in formField size', { wrap: formField({ size: 'xl' }) }],
 ])
 ```
 
 - **`config`:** `props`, `slots`, and `wrap`, a function that receives the rendered component and places it in TSX inside a parent it reads, like a `FormField` (`(input) => <FormField label="Website">{input}</FormField>`).
 - **`snapshotShowcases`** mounts each case attached to `document.body` and waits with `flushPromises`, because ui-sdk sets some state after mounting (Input's clear button only shows once the group knows it has text). Then it compares `html()` with the snapshot.
 - **Sections:** a `// Section` comment above each group, in the order of the docs: `// Default`, `// Value`, `// Variant`, `// Color`, `// Size`, one per prop, `// Slots`, `// FormField`.
-- **Shared data** at the top of the file: the `wrap` helpers (Input's `formField(props)`), and an `expected` per value of a constant as a `Record<Type, string[]>` (`variantExpected`, `sizeExpected`), so a new value must get its expected.
+- **Shared data** at the top of the file: the `wrap` helpers (Input's `formField(props)`) and the props several cases share (`complete`).
 
 ### Cases
 
@@ -111,7 +106,7 @@ Add a case for:
 - **Each invalid value that falls back** (`with size unknown`).
 - **Each prop that only goes through to ui-sdk** (`disabled`, `readOnly`, `required`): one case, with what it shows.
 - **Each condition of ours:** a branch the component chooses (Input's clear button with text, empty, disabled and read-only).
-- **Each slot, with and without the prop it replaces**, when the component decides with a condition of its own whether the slot's area renders (`hasLeading = icon || slots.leading`). Both cases look the same, so both get the same `expected`; the title says the prop is ignored: `with leading slot (icon prop is ignored)`.
+- **Each slot, with and without the prop it replaces**, when the component decides with a condition of its own whether the slot's area renders (`hasLeading = icon || slots.leading`). Both cases look the same, so both scenarios say the same; the title says the prop is ignored: `with leading slot (icon prop is ignored)`.
 - **Slot cases show a complete component**: a `complete` const at the top with the props that make sense together (Item's `{ icon, label, description }`), so the slot is seen in place. Only the slot under test: no actions slot in the label slot case. The case without the prop is `complete` minus that prop.
 - **A slot alone** only when it protects a condition: Item's `with default slot alone` is the only case where the content node renders because of the default slot (`hasContent = … || hasDefault`).
 - **Placeholders:** `slot('<name>')`, a dashed box with "<name> slot"; `slot(name, className, text)` shapes it like what it stands for (Chip's content: `slot('', 'rounded-full', 's')`). `slotDot('<name>')`, a 12px dashed square, where a wide placeholder would hide the layout. `slot` draws its outline inside, so an `overflow-hidden` parent (`line-clamp`) doesn't clip it.
@@ -126,27 +121,26 @@ Add a case for:
 - `in <parent> …` for the cases in a `wrap`: `in formField size`.
 - Several props: `with clearable and trailingIcon`.
 
-### `expected`
+### The spec
 
-**A component with a spec** (`openspec/specs/components/<component>/spec.md`, Button so far) has no `expected`: its facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, and `matchSpecScenarios(<component>Showcases, '<component>')` in the showcases block checks it. Write or change the scenario first, then the case. The rules below apply to those lines too, except that a spec says the value (`36px tall`), not the class (`h-9`).
+Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`, and `matchSpecScenarios(<component>Showcases, '<component>')` in the showcases block checks it. Write or change the scenario first, then the case. A component with its own `anatomy.ts` ends its spec with `### Requirement: Anatomy`, which `matchSpecScenarios` skips: no test is matched to its scenarios.
 
-A list of short facts the case shows, one per item, so the spec reads as a table without opening the `.snap`.
+The `THEN` and `AND` lines are short facts the case shows, so the spec reads as a table without opening the `.snap`.
 
-- **Plain words first**, what one sees: `'visible border'`, `'md size'`, `'no clear button while disabled'`.
-- **The key class in parentheses** only when it gives the value of what is there: `'light shadow (shadow-xs)'`, `'36px tall (h-9)'`. No class for an absence (`'no shadow'`), never the full class list.
-- **Attributes with meaning in parentheses**: `'marked as filled (data-filled)'`, `'shows as invalid (aria-invalid="true")'`.
+- **Plain words**, what one sees, with the value and never the class: `it has a light shadow`, `it is 36px tall`, `there is no clear button`.
+- **Attributes with meaning in parentheses**: ``it is marked as filled (`data-filled`)``, ``it shows as invalid (`aria-invalid="true"`)``. Theme tokens too (`--input-color-text`).
 - **Same axes for the values of a prop**, so they compare in a column: each variant says its border, background and shadow.
-- **`'passed to ui-sdk'`** first for a prop that only goes through, then what it shows.
+- **A prop that only goes through** says what it shows, never which library takes it.
 - **A fact shared by every case goes in `default` once**: Input's focus border and ring.
-- **Never twice:** a fact another case already states is not repeated. The label slot case says `'slot content in the label'`, not the label's weight, which `with label` already states.
-- **Slot cases: one fact**, where the slot content goes: `'slot content in place of the icon, without the tile'`, `'slot content after the description'`.
-- **Only where it applies:** a state that needs the element to be pressable or focusable goes in the case that makes it so. Bubble is a `div` by default, so its focus ring and `pressable:` hover are in `with as button`, not in `default`. `pressable:` is an enabled link or button; `interactive:` is anything not disabled or pending.
-- **Only from the stored snapshot**: generate it, read it, then write or fix the `expected`.
+- **Never twice:** a fact another case already states is not repeated. The label slot case says the slot content shows in the label, not the label's weight, which `with label` already states.
+- **Slot cases: one fact**, where the slot content goes: `the slot content shows in place of the icon, without the tile`.
+- **Only where it applies:** a state that needs the element to be pressable or focusable goes in the case that makes it so. Bubble is a `div` by default, so its focus ring and pressable hover are in `with as button`, not in `default`. Pressable is an enabled link or button; interactive is anything not disabled or pending.
+- **Only from the stored snapshot**: generate it, read it, then write or fix the scenario.
 - The snapshots page does not show it.
 
 ### Updating
 
-- `npx vitest run <path> --update` rewrites the `.snap`: read its diff before keeping it. Claude runs it after changing a case or the component, then checks the `expected`.
+- `npx vitest run <path> --update` rewrites the `.snap`: read its diff before keeping it. Claude runs it after changing a case or the component, then checks the spec's scenarios.
 - When cases are renamed or removed, delete the `.snap` before `--update` so no stale entry stays.
 - Snapshots see the HTML, not the CSS: a token or style change does not fail them.
 
@@ -197,7 +191,7 @@ Every component has both. They are contracts checked with probes, not states to 
 ### Who runs them
 
 - **Claude doesn't run tests**: not the specs, not the break-it-on-purpose loop, not `npm run check`. Write the code and the tests, then stop and say what to run. Running them made each reply far too slow.
-- **Except `--update`**: Claude regenerates a spec's snapshots itself, reads the `.snap` and writes the `expected`.
+- **Except `--update`**: Claude regenerates a spec's snapshots itself, reads the `.snap` and writes the spec's scenarios.
 - Lint or typecheck only when the user asks.
 - **Hand-over:** the branch checked out in `C:\APPS\ui` (the folder open in VS Code), with the changes uncommitted so the diffs show in Source Control. Not only in a worktree, and no commit until the user asks.
 

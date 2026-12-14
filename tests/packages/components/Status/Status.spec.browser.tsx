@@ -2,6 +2,7 @@ import { describe } from 'vitest'
 import { iconAttrsExclude, Status, statusAttrsExclude } from '@nono/ui'
 import statusShowcases from '@test/packages/components/Status/Status.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
+import { matchSpecScenarios } from '@test/shared/specs'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const viewStatus = (props: Record<string, unknown> = {}) => <Status pulse icon="check" {...props} />
@@ -9,6 +10,7 @@ const viewStatus = (props: Record<string, unknown> = {}) => <Status pulse icon="
 describe('Status', () => {
   describe('showcases', () => {
     snapshotShowcases(statusShowcases)
+    matchSpecScenarios(statusShowcases, 'status')
   })
 
   describe('behaviors', () => {

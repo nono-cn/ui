@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import { Chip } from '@nono/ui'
 import chipShowcases from '@test/packages/components/Chip/Chip.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
+import { matchSpecScenarios } from '@test/shared/specs'
 import { slot } from '@test/shared/slots'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
@@ -16,6 +17,7 @@ const viewChip = (props: Record<string, unknown> = {}) => (
 describe('Chip', () => {
   describe('showcases', () => {
     snapshotShowcases(chipShowcases)
+    matchSpecScenarios(chipShowcases, 'chip')
   })
 
   describe('behaviors', () => {
