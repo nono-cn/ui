@@ -4,7 +4,14 @@ import {
   type ExampleState,
 } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { alertDefaults, alertVariantNames, Alert, iconAttrsExclude, iconNames } from '@nono/ui'
+import {
+  Alert,
+  alertDefaults,
+  alertRootAttrsExclude,
+  alertVariantNames,
+  iconAttrsExclude,
+  iconNames,
+} from '@nono/ui'
 
 const booleans = ['false', 'true']
 const icons = ['none', ...iconNames]
@@ -239,7 +246,7 @@ const alert: ComponentDocConfig = {
           {
             name: 'root',
             type: '() => HTMLAttributes',
-            kept: 'data-open, data-closed, data-ending-style',
+            kept: alertRootAttrsExclude.join(', '),
           },
           { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
           { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
@@ -247,6 +254,16 @@ const alert: ComponentDocConfig = {
           { name: 'description', type: '() => HTMLAttributes', kept: '—' },
           { name: 'action', type: '() => HTMLAttributes', kept: '—' },
         ],
+      },
+      {
+        name: 'AlertExpose',
+        type: `{
+  open: (options?) => boolean
+  close: (options?) => boolean
+  setOpen: (open: boolean, options?) => boolean
+  isOpen: () => boolean
+}`,
+        typePre: true,
       },
       {
         name: 'AlertFinalFocus',

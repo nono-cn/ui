@@ -5,11 +5,13 @@ rules:
   specs:
     - Use MUST / MUST NOT for normative statements, never SHALL, SHOULD or MAY.
     - A component's spec lives at components/<component>/spec.md, the component in kebab case (button-group).
-    - One requirement per section of the component's showcases (the `// Section` comments in tests/packages/components/<Component>/<Component>.showcases.tsx), in the same order.
+    - "A component spec starts with `### Requirement: Common` and one scenario, `every <component>` (WHEN it renders, whatever its props): only the facts every case shares, like its role, box, padding, type size, layout and the data-* it always has. It takes the place of the showcases' `// Default` section and `default` case. No default values and nothing a prop adds or removes: a prop's default goes in that prop's requirement (soft by default), and each node's look (the label's weight, the icon's size) in the requirement of the prop that renders it."
+    - After Common, one requirement per section of the component's showcases (the `// Section` comments in tests/packages/components/<Component>/<Component>.showcases.tsx), in the same order.
     - In those requirements, each scenario's name is the title of one showcase, in the same order.
     - 'After them, what the component does beyond how it looks, one requirement per contract, with only the ones that apply, in this order: `Model` (v-model and its update:* emits), `Events` (other emits and listeners it calls), `Slot props`, `Expose`, `Keyboard`, `Focus`, `Reactivity` (what follows a prop that changes after mounting), `Announcements` (what screen readers hear), `Localization` (texts it takes from the locale). Scenarios name the contract freely (typing updates the model), not a test. Leave out how `ui` and attrs reach their nodes: every component shares it.'
     - Specs and tests are independent - no test checks a spec, and a scenario does not need a test to exist.
     - Describe what one sees with values (36px tall, 50% opacity), never Tailwind classes. Keep what a consumer relies on - theme tokens (--<color>-text), aria-* and data-* attributes.
+    - Sizes are px at the default theme (`--font-size` 16, `--spacing` 0.25rem); they scale with those tokens and with the reader's browser font size. Name a token only when the theme sets it apart, like `--radius` or the colors, with its default value (corners rounded to `--radius`, 8px by default).
     - Do not name the libraries a component is built on (ui-sdk).
     - 'A component with an anatomy of its own (src/components/<Component>/anatomy.ts) ends its spec with `### Requirement: Anatomy`: its parts, the element each renders, and the attributes and state they set, with a scenario for each.'
 

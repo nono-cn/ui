@@ -24,6 +24,7 @@
   --neutral-900: var(--color-neutral-900, oklch(0.205 0 0));
   --neutral-950: var(--color-neutral-950, oklch(0.145 0 0));
   --radius: 0.5rem;
+  --spacing: 0.25rem;
 
   --font-body: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-heading: var(--font-body);
