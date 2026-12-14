@@ -41,7 +41,8 @@ export default tseslint.config(
           patterns: [
             {
               regex: '^\\.',
-              message: 'Use an alias (@/, @docs/, @test/ or @nono/ui) instead of a relative path.',
+              message:
+                'Use an alias (@/, @docs/, @test/, @openspec/ or @nono/ui) instead of a relative path.',
             },
           ],
         },
@@ -58,7 +59,8 @@ export default tseslint.config(
           patterns: [
             {
               regex: '^\\.',
-              message: 'Use an alias (@/, @docs/, @test/ or @nono/ui) instead of a relative path.',
+              message:
+                'Use an alias (@/, @docs/, @test/, @openspec/ or @nono/ui) instead of a relative path.',
             },
             {
               regex: '^@/(composables|components(/(?!constants$)[^/]+)?)$',

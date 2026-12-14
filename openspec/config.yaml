@@ -1,0 +1,42 @@
+schema: spec-driven
+skillsScope: project
+
+rules:
+  specs:
+    - Use MUST / MUST NOT for normative statements, never SHALL, SHOULD or MAY.
+    - A component's spec lives at components/<component>/spec.md, the component in kebab case (button-group).
+    - One requirement per section of the component's showcases (the `// Section` comments in tests/packages/components/<Component>/<Component>.showcases.tsx), in the same order.
+    - Each scenario's name is the title of one showcase, in the same order. matchSpecScenarios fails on a scenario without a showcase or a showcase without a scenario.
+    - Describe what one sees with values (36px tall, 50% opacity), never Tailwind classes. Keep what a consumer relies on - theme tokens (--<color>-text), aria-* and data-* attributes.
+    - Do not name the libraries a component is built on (ui-sdk).
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

@@ -16,7 +16,8 @@
       "@nono/ui": ["./src/index.ts"],
       "@/*": ["./src/*"],
       "@docs/*": ["./docs/*"],
-      "@test/*": ["./tests/*"]
+      "@test/*": ["./tests/*"],
+      "@openspec/*": ["./openspec/*"]
     }
   }
 }

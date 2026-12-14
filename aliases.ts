@@ -8,6 +8,7 @@ export const aliases = {
   '@nono/ui': path.resolve(root, 'src/index.ts'),
   '@test': path.resolve(root, 'tests'),
   '@docs': path.resolve(root, 'docs'),
+  '@openspec': path.resolve(root, 'openspec'),
   '@': path.resolve(root, 'src'),
 }
 

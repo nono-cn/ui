@@ -128,6 +128,8 @@ Add a case for:
 
 ### `expected`
 
+**A component with a spec** (`openspec/specs/components/<component>/spec.md`, Button so far) has no `expected`: its facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, and `matchSpecScenarios(<component>Showcases, '<component>')` in the showcases block checks it. Write or change the scenario first, then the case. The rules below apply to those lines too, except that a spec says the value (`36px tall`), not the class (`h-9`).
+
 A list of short facts the case shows, one per item, so the spec reads as a table without opening the `.snap`.
 
 - **Plain words first**, what one sees: `'visible border'`, `'md size'`, `'no clear button while disabled'`.
