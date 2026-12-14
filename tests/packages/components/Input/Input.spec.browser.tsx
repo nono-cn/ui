@@ -5,6 +5,7 @@ import { defineComponent, h } from 'vue'
 import { iconAttrsExclude, Input, provideLocale } from '@nono/ui'
 import inputShowcases from '@test/packages/components/Input/Input.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
+import { matchSpecScenarios } from '@test/shared/specs'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const INPUT = '[data-ui="input-input"]'
@@ -26,6 +27,7 @@ const showClear = async (container: HTMLElement) => {
 describe('Input', () => {
   describe('showcases', () => {
     snapshotShowcases(inputShowcases)
+    matchSpecScenarios(inputShowcases, 'input')
   })
 
   describe('behaviors', () => {

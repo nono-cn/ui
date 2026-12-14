@@ -2,6 +2,7 @@ import { describe } from 'vitest'
 import { Badge, iconAttrsExclude } from '@nono/ui'
 import badgeShowcases from '@test/packages/components/Badge/Badge.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
+import { matchSpecScenarios } from '@test/shared/specs'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const viewBadge = (props: Record<string, unknown> = {}) => (
@@ -11,6 +12,7 @@ const viewBadge = (props: Record<string, unknown> = {}) => (
 describe('Badge', () => {
   describe('showcases', () => {
     snapshotShowcases(badgeShowcases)
+    matchSpecScenarios(badgeShowcases, 'badge')
   })
 
   describe('behaviors', () => {

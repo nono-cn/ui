@@ -9,6 +9,7 @@ rules:
     - Each scenario's name is the title of one showcase, in the same order. matchSpecScenarios fails on a scenario without a showcase or a showcase without a scenario.
     - Describe what one sees with values (36px tall, 50% opacity), never Tailwind classes. Keep what a consumer relies on - theme tokens (--<color>-text), aria-* and data-* attributes.
     - Do not name the libraries a component is built on (ui-sdk).
+    - 'A component with an anatomy of its own (src/components/<Component>/anatomy.ts) ends its spec with `### Requirement: Anatomy`: its parts, the element each renders, and the attributes and state they set, with a scenario for each. matchSpecScenarios skips this requirement, and no test is matched to its scenarios.'
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
