@@ -8,6 +8,7 @@ import avatarImage from '@docs/assets/avatar.svg'
 import {
   Avatar,
   avatarDefaults,
+  avatarImageAttrsExclude,
   avatarSizes,
   avatarVariantNames,
   iconAttrsExclude,
@@ -245,11 +246,39 @@ const avatar: ComponentDocConfig = {
         type: avatarSizes.map((value) => `'${value}'`).join(' | '),
       },
       {
+        name: 'AvatarLoadingStatus',
+        type: "'idle' | 'loading' | 'loaded' | 'error'",
+      },
+      {
+        name: 'AvatarLoadingStatusChangeReason',
+        type: "'image-load' | 'image-error' | 'src-change'",
+      },
+      {
+        name: 'AvatarLoadingStatusChangeDetails',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: 'AvatarLoadingStatusChangeReason',
+            typeLink: '#avatar-loading-status-change-reason',
+            description: 'Why the status changed: the image loaded, failed, or its source changed.',
+          },
+          { name: 'event', type: 'Event', description: 'The load or error event behind it.' },
+          {
+            name: 'source',
+            type: 'ChangeSource',
+            description: 'How the change was caused, such as programmatic.',
+          },
+          { name: 'cancel', type: '() => void', description: 'Stops the change.' },
+          { name: 'canceled', type: 'boolean', description: 'Whether cancel() was called.' },
+        ],
+      },
+      {
         name: 'AvatarUi',
         type: 'interface',
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'image', type: '() => HTMLAttributes', kept: 'src, aria-hidden' },
+          { name: 'image', type: '() => HTMLAttributes', kept: avatarImageAttrsExclude.join(', ') },
           { name: 'fallback', type: '() => HTMLAttributes', kept: '—' },
           { name: 'text', type: '() => HTMLAttributes', kept: '—' },
           { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },

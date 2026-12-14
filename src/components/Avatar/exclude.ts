@@ -3,9 +3,11 @@ import { propsOf } from '@/composables/useUi'
 import type { AvatarUi } from '@/components/Avatar/types'
 import Icon from '@/components/Icon/Icon.vue'
 
+export const avatarImageAttrsExclude: readonly string[] = ['src', 'aria-hidden']
+
 export const avatarUiExclude = {
   root: propsOf(AvatarRoot),
-  image: [...propsOf(AvatarImage), 'src', 'ariaHidden'],
+  image: [...propsOf(AvatarImage), ...avatarImageAttrsExclude],
   fallback: propsOf(AvatarFallback),
   text: [],
   icon: propsOf(Icon),

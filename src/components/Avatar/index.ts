@@ -1,20 +1,14 @@
 export { default as Avatar } from '@/components/Avatar/Avatar.vue'
 export { avatarDefaults, avatarSizes, avatarVariantNames } from '@/components/Avatar/constants'
-export { avatarUiExclude } from '@/components/Avatar/exclude'
+export { avatarImageAttrsExclude } from '@/components/Avatar/exclude'
 export type {
   AvatarEmits,
   AvatarLoadingStatus,
   AvatarLoadingStatusChangeDetails,
   AvatarLoadingStatusChangeReason,
   AvatarProps,
-  AvatarUi,
   AvatarSize,
   AvatarSlots,
+  AvatarUi,
   AvatarVariant,
 } from '@/components/Avatar/types'
-export {
-  avatarFallbackVariants,
-  avatarIconVariants,
-  avatarImageVariants,
-  avatarVariants,
-} from '@/components/Avatar/variants'
