@@ -6,72 +6,43 @@ A one-line text field with optional icons on either side and a button to clear i
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The input MUST render just the field, primary, outline and md, when no other props are given. Its keyboard focus MUST show in its color whatever the variant.
+Every input MUST render as a full-width group with rounded corners and a border around a native `<input>` that fills it, and pass its attrs to the `<input>`, not to the group. Its keyboard focus MUST show in its color whatever the variant.
 
-#### Scenario: default
+#### Scenario: every input
 
-- **WHEN** the input renders with no props
-- **THEN** it shows just the field, with no icons or clear button
-- **AND** it is primary, outline and md
-- **AND** keyboard focus shows a border in the text tone and a 3px ring in the text tone at 30% (`--input-color-text`)
-
-### Requirement: Value
-
-The input MUST show its value, controlled through `modelValue` or uncontrolled from `defaultValue`, and mark itself as filled while it has text.
-
-#### Scenario: with modelValue
-
-- **WHEN** `modelValue` is `Design systems`
-- **THEN** it shows Design systems
-- **AND** it is marked as filled (`data-filled`)
-
-#### Scenario: with defaultValue
-
-- **WHEN** `defaultValue` is `Design systems`
-- **THEN** it shows Design systems
-- **AND** it is marked as filled (`data-filled`)
-
-### Requirement: Attrs
-
-The input MUST pass its attrs to the `<input>`, not to the group around it.
-
-#### Scenario: with placeholder
-
-- **WHEN** `placeholder` is set
-- **THEN** the placeholder shows muted inside the field
-- **AND** it reaches the `<input>`, not the group
+- **WHEN** the input renders, whatever its props
+- **THEN** it is a full-width row with rounded corners and a border, in the text color (`inline-flex w-full min-w-0 items-center rounded-md border text-foreground`)
+- **AND** its colors change smoothly (`transition-[color,background-color,border-color,box-shadow]`)
+- **AND** the `<input>` fills the space left by its icons, with no background or outline of its own (`h-full w-full min-w-0 flex-1 bg-transparent outline-none`)
+- **AND** attrs reach the `<input>`, not the group, and a placeholder shows muted (`placeholder="Search..."`, `placeholder:text-muted-foreground`)
+- **AND** keyboard focus in the `<input>` shows a border and a ring in the text tone on the group (`has-[input:focus-visible]:border-(--input-color-text) has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30`)
 
 ### Requirement: Variant
 
-The input MUST style its border, background and shadow after `variant`: `outline`, `soft`, `subtle` or `plain`. An unknown variant MUST fall back to outline.
+The input MUST style its border, background and shadow after `variant`: `outline`, `soft`, `subtle` or `plain`, outline by default. An unknown variant MUST fall back to outline.
 
 #### Scenario: with variant outline
 
-- **WHEN** `variant` is `outline`
-- **THEN** it has a visible border in the input border color
-- **AND** it has no background, tinted in dark mode
-- **AND** it has a light shadow
+- **WHEN** `variant` is `outline` or not given
+- **THEN** it has a border in the input border color and a light shadow, with a tinted background in dark mode (`border-input shadow-xs dark:bg-input/30`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
-- **THEN** it has no visible border
-- **AND** its background is muted at 50%, fully muted on hover and focus
-- **AND** it has no shadow
+- **THEN** it has no visible border (`border-transparent`)
+- **AND** its background is muted at 50%, fully muted on hover and while focused (`bg-muted/50 interactive:hover:bg-muted has-[input:focus-visible]:bg-muted`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
-- **THEN** it has a visible border in the input border color
-- **AND** its background is muted
-- **AND** it has no shadow
+- **THEN** it has a border in the input border color and a muted background (`border-input bg-muted`)
 
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
-- **THEN** it has no visible border, no background and no shadow
+- **THEN** it has no visible border and no background (`border-transparent`)
 
 #### Scenario: with variant unknown
 
@@ -80,43 +51,43 @@ The input MUST style its border, background and shadow after `variant`: `outline
 
 ### Requirement: Color
 
-The input MUST take its color, used for focus and highlight, from the theme token named by `color`: the color `--<color>`, its foreground `--<color>-foreground` and its text tone `--<color>-text`. A value that is not a token name MUST fall back to primary, and so MUST a token the theme does not define.
+The input MUST take its color, used for focus and highlight, from the token named by `color`, primary by default, and set it on its root as `--input-color` (the fill `--<color>`), `--input-color-foreground` (`--<color>-foreground`) and `--input-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
 
 #### Scenario: with color primary
 
-- **WHEN** `color` is `primary`
-- **THEN** it uses the `--primary` token
+- **WHEN** `color` is `primary` or not given
+- **THEN** `--input-color`, `--input-color-foreground` and `--input-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
 
 #### Scenario: with color neutral
 
 - **WHEN** `color` is `neutral`
-- **THEN** it uses the `--neutral` token
+- **THEN** it uses the `--neutral` tokens
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** it uses the `--info` token
+- **THEN** it uses the `--info` tokens
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** it uses the `--success` token
+- **THEN** it uses the `--success` tokens
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** it uses the `--warning` token
+- **THEN** it uses the `--warning` tokens
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** it uses the `--error` token
+- **THEN** it uses the `--error` tokens
 
 #### Scenario: with color custom token
 
 - **WHEN** `color` names a token of the user's own, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** it is primary where `--custom` is not defined
+- **AND** where the theme does not define `--custom`, it is primary
 
 #### Scenario: with color not a token
 
@@ -125,101 +96,127 @@ The input MUST take its color, used for focus and highlight, from the theme toke
 
 ### Requirement: Size
 
-The input MUST set its height, text size and the size of its icons and clear x after `size`: `xs`, `sm`, `md`, `lg` or `xl`. An unknown size MUST fall back to md.
+The input MUST set its height, side padding and text size, the size of its icons and clear x, and how far the clear button reaches into the end padding, after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
-- **THEN** it is 28px tall with 12px text
-- **AND** its icons and the clear x are 12px, like the text
+- **THEN** it is the shortest, with extra small text (`h-7 px-2 text-xs`)
+- **AND** its icons and the clear x are the smallest (`[&>svg]:size-3`), and the clear button reaches into the end padding (`last:-me-1`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** it is 32px tall with 14px text
-- **AND** its icons and the clear x are 14px, like the text
+- **THEN** it is short, with small text (`h-8 px-2.5 text-sm`)
+- **AND** its icons and the clear x are small (`[&>svg]:size-3.5`), and the clear button reaches into the end padding (`last:-me-1.5`)
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md`
-- **THEN** it is 36px tall with 16px text
-- **AND** its icons and the clear x are 16px, like the text
+- **WHEN** `size` is `md` or not given
+- **THEN** it has a medium height and base text (`h-9 px-3 text-base`)
+- **AND** its icons and the clear x are medium (`[&>svg]:size-4`), and the clear button reaches into the end padding (`last:-me-2`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** it is 40px tall with 18px text
-- **AND** its icons and the clear x are 18px, like the text
+- **THEN** it is tall, with large text (`h-10 px-3.5 text-lg`)
+- **AND** its icons and the clear x are large (`[&>svg]:size-4.5`), and the clear button reaches into the end padding (`last:-me-2.5`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
-- **THEN** it is 44px tall with 20px text
-- **AND** its icons and the clear x are 20px, like the text
+- **THEN** it is the tallest, with extra large text (`h-11 px-4 text-xl`)
+- **AND** its icons and the clear x are the largest (`[&>svg]:size-5`), and the clear button reaches into the end padding (`last:-me-3`)
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
-- **THEN** it is md
+- **THEN** it looks like md
+
+### Requirement: Icon
+
+The input MUST render `icon` at its start, muted, before the text. Without `icon`, there MUST be no leading box.
+
+#### Scenario: with icon
+
+- **WHEN** `icon` is `search`
+- **THEN** the search icon shows at the start, muted, with a gap before the text (`flex shrink-0 items-center pe-2 text-muted-foreground`)
+- **AND** pressing it reaches the field (`pointer-events-none shrink-0`)
+
+#### Scenario: with icon empty
+
+- **WHEN** `icon` is empty or not given
+- **THEN** there is no leading box
+
+### Requirement: TrailingIcon
+
+The input MUST render `trailingIcon` at its end, muted, after the text. Without `trailingIcon` or a clear button, there MUST be no trailing box.
+
+#### Scenario: with trailingIcon
+
+- **WHEN** `trailingIcon` is `chevronDown`
+- **THEN** the chevron icon shows at the end, muted, with a gap after the text (`flex shrink-0 items-center gap-1.5 self-stretch py-1 ps-2 text-muted-foreground`)
+- **AND** pressing it reaches the field (`pointer-events-none shrink-0`)
+
+#### Scenario: with trailingIcon empty
+
+- **WHEN** `trailingIcon` is empty or not given, without a clear button
+- **THEN** there is no trailing box
 
 ### Requirement: Clearable
 
-The input MUST show a clear button at its end when `clearable` is true and it has text, before the trailing icon. It MUST NOT show it while empty, disabled or read-only. The text MUST stop before the button and the trailing icon.
+When `clearable` is true, false by default, and it has text, the input MUST show a clear button at its end, before the trailing icon. It MUST NOT show it while empty, disabled or read-only.
 
 #### Scenario: with clearable
 
 - **WHEN** `clearable` is true and it has text
-- **THEN** a clear button with an x icon shows at the end
-- **AND** the button is named Clear (`aria-label="Clear"`)
-- **AND** the button is square, as tall as the input minus a 4px inset
-- **AND** keyboard focus on the button shows a 3px ring in the text tone at 30%, inside the input border
-- **AND** the x darkens on hover
-- **AND** the text stops before the button
+- **THEN** a clear button with the x icon shows at the end, named Clear (`aria-label="Clear"`)
+- **AND** it is a square as tall as the trailing box, muted, darker on hover (`inline-flex aspect-square h-full shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground interactive:hover:text-foreground`)
+- **AND** keyboard focus on it shows a ring in the text tone (`focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
 
 #### Scenario: with clearable and trailingIcon
 
 - **WHEN** `clearable` is true, it has text and `trailingIcon` is set
 - **THEN** the clear button shows before the trailing icon
-- **AND** the text stops before both
 
 #### Scenario: with clearable empty
 
 - **WHEN** `clearable` is true and it has no text
-- **THEN** there is no clear button
+- **THEN** there is no clear button and no trailing box
 
 #### Scenario: with clearable empty and trailingIcon
 
 - **WHEN** `clearable` is true, it has no text and `trailingIcon` is set
-- **THEN** only the trailing icon shows, with no clear button
+- **THEN** only the trailing icon shows
 
-#### Scenario: with clearable disabled
+#### Scenario: with clearable and disabled
 
 - **WHEN** `clearable` is true, it has text and `disabled` is true
 - **THEN** there is no clear button
 
-#### Scenario: with clearable readOnly
+#### Scenario: with clearable and readOnly
 
 - **WHEN** `clearable` is true, it has text and `readOnly` is true
 - **THEN** there is no clear button
 
 ### Requirement: Highlight
 
-The input MUST show its border in its color, even without focus, when `highlight` is true, whatever the variant.
+When `highlight` is true, false by default, the input MUST show its border in its text tone, even without focus, whatever the variant.
 
 #### Scenario: with highlight
 
 - **WHEN** `highlight` is true
-- **THEN** its border is in the text tone, even without focus
+- **THEN** its border is in the text tone (`border-(--input-color-text)`)
 
 #### Scenario: with highlight and color error
 
 - **WHEN** `highlight` is true and `color` is `error`
-- **THEN** its border is in error, even without focus
+- **THEN** its border is in the error text tone
 
 #### Scenario: with highlight and variant plain
 
 - **WHEN** `highlight` is true and `variant` is `plain`
-- **THEN** its border is in the text tone, even though plain has no visible border
+- **THEN** its border is in the text tone, though plain has none
 
 ### Requirement: Disabled
 
@@ -228,9 +225,8 @@ The input MUST not be editable when `disabled` is true, and look faded.
 #### Scenario: with disabled
 
 - **WHEN** `disabled` is true
-- **THEN** it is not editable (`disabled`)
-- **AND** its root and its `<input>` are marked as disabled (`data-disabled`)
-- **AND** it is faded to 50% with a not-allowed cursor
+- **THEN** it is not editable (`disabled`), and its group and `<input>` are marked as disabled (`data-disabled`)
+- **AND** it is faded, with a not-allowed cursor on the field (`data-disabled:opacity-50`, `data-disabled:cursor-not-allowed`)
 
 ### Requirement: ReadOnly
 
@@ -239,9 +235,8 @@ The input MUST keep its text selectable but not editable when `readOnly` is true
 #### Scenario: with readOnly
 
 - **WHEN** `readOnly` is true
-- **THEN** its text is selectable but not editable (`readonly`)
-- **AND** its root and its `<input>` are marked as read-only (`data-readonly`)
-- **AND** it looks like an editable input: not faded
+- **THEN** its text is selectable but not editable (`readonly`), and its group and `<input>` are marked as read-only (`data-readonly`)
+- **AND** it is not faded
 
 ### Requirement: Required
 
@@ -250,90 +245,76 @@ The input MUST need text before its form submits when `required` is true, and lo
 #### Scenario: with required
 
 - **WHEN** `required` is true
-- **THEN** it needs text before its form submits (`required`)
-- **AND** it is marked as required (`data-required`)
-- **AND** it looks the same as an optional input
+- **THEN** it needs text before its form submits (`required`), and is marked as required (`data-required`)
+- **AND** it looks like an optional input
 
 ### Requirement: Slots
 
-The input MUST render the `leading` and `trailing` slots at its start and end, in place of the icon and the trailing icon, and the `clearIcon` slot in the clear button, in place of the x. A slot MUST win over the prop it replaces. The text MUST start after the leading content and end before the trailing content, however wide they are.
-
-#### Scenario: with leading slot (icon prop is ignored)
-
-- **WHEN** the leading slot is given along with `icon`
-- **THEN** the slot content shows at the start
-- **AND** the text starts after it, however wide it is
+The `leading` and `trailing` slots MUST render at the start and end, in place of the icon and the trailing icon, and their box MUST render when either the slot or the prop is given. The `clearIcon` slot MUST render in the clear button, in place of the x. The text MUST start after the leading content and end before the trailing content, however wide they are.
 
 #### Scenario: with leading slot
 
-- **WHEN** the leading slot is given without `icon`
-- **THEN** the slot content shows at the start
-- **AND** the text starts after it, however wide it is
-
-#### Scenario: with trailing slot (trailingIcon prop is ignored)
-
-- **WHEN** the trailing slot is given along with `trailingIcon`
-- **THEN** the slot content shows at the end
-- **AND** the text ends before it, however wide it is
+- **WHEN** the leading slot is given, with or without `icon`
+- **THEN** the slot content shows in the leading box, in place of the icon, and the text starts after it
 
 #### Scenario: with trailing slot
 
-- **WHEN** the trailing slot is given without `trailingIcon`
-- **THEN** the slot content shows at the end
-- **AND** the text ends before it, however wide it is
+- **WHEN** the trailing slot is given, with or without `trailingIcon`
+- **THEN** the slot content shows in the trailing box, in place of the trailing icon, and the text ends before it
 
 #### Scenario: with clearIcon slot
 
 - **WHEN** the clearIcon slot is given while the clear button shows
-- **THEN** the slot content shows in the clear button, in place of the x
-- **AND** the button keeps its name (`aria-label="Clear"`)
+- **THEN** the slot content shows in the clear button, in place of the x, and the button keeps its name (`aria-label="Clear"`)
 
 ### Requirement: FormField
 
-The input MUST take its name, description, invalid state, required, size and disabled from the FormField it is in. Its own `required` and `size` MUST win over the field's. While invalid, its border and focus ring MUST be in error instead of its color.
+Inside a FormField, the input MUST take its name, description, invalid state, required, size and disabled from the field. Its own `required` and `size` MUST win over the field's. While invalid, its border and focus ring MUST be in error instead of its color.
 
 #### Scenario: in formField
 
 - **WHEN** the input is in a FormField with a label, a hint and a description
-- **THEN** the label, hint and description show around the input
-- **AND** the input is named by the label and described by the description (`aria-labelledby`, `aria-describedby`)
+- **THEN** the input is named by the label and described by the description (`aria-labelledby`, `aria-describedby`)
 
 #### Scenario: in formField invalid
 
 - **WHEN** the FormField has an error
-- **THEN** the error shows in place of the description
-- **AND** the input shows as invalid (`aria-invalid="true"`)
-- **AND** its border is in error instead of its color
-- **AND** keyboard focus shows a ring in error at 30% instead of its color
+- **THEN** the input shows as invalid (`aria-invalid="true"`)
+- **AND** its border, and its focus ring, are in error (`has-[input[aria-invalid=true]]:border-error has-[input[aria-invalid=true]:focus-visible]:ring-error/30`)
 
 #### Scenario: in formField required
 
 - **WHEN** the FormField is required
-- **THEN** the input is required because the field is (`required`)
+- **THEN** the input is required (`required`)
 
 #### Scenario: in formField required with own required
 
 - **WHEN** the FormField is required and the input's `required` is false
-- **THEN** its own required wins: it is not required
+- **THEN** the input is not required
 
 #### Scenario: in formField size
 
 - **WHEN** the FormField's size is `xl`
-- **THEN** the input follows the field: it is xl, 44px tall
+- **THEN** the input is xl
 
 #### Scenario: in formField size with own size
 
 - **WHEN** the FormField's size is `lg` and the input's `size` is `sm`
-- **THEN** its own size wins: it is sm, 32px tall
+- **THEN** the input is sm
 
 #### Scenario: in formField disabled
 
 - **WHEN** the FormField is disabled
-- **THEN** the input follows the field: it is not editable and faded (`disabled`, `data-disabled`)
+- **THEN** the input is not editable and faded (`disabled`, `data-disabled`)
 
 ### Requirement: Model
 
-The input MUST emit `update:modelValue` with its text on every change, whether the user types or clears it.
+The input MUST take `modelValue` as its v-model, or start from `defaultValue` without one, and mark itself as filled while it has text (`data-filled`). It MUST emit `update:modelValue` with its text on every change, whether the user types or clears it.
+
+#### Scenario: shows the model
+
+- **WHEN** `modelValue` or `defaultValue` is `Design systems`
+- **THEN** it shows Design systems, and is marked as filled (`data-filled`)
 
 #### Scenario: typing updates the model
 
@@ -343,8 +324,7 @@ The input MUST emit `update:modelValue` with its text on every change, whether t
 #### Scenario: clearing updates the model
 
 - **WHEN** the user presses the clear button
-- **THEN** the text is emptied
-- **AND** it emits `update:modelValue` with an empty text
+- **THEN** the text is emptied, and it emits `update:modelValue` with an empty text
 
 ### Requirement: Focus
 

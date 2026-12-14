@@ -1,8 +1,14 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Empty > showcases > default 1`] = `
+exports[`Empty > showcases > every empty 1`] = `
 "<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
-  <!--v-if-->
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+      </svg></div>
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
+  </div>
   <!--v-if-->
 </div>"
 `;
@@ -38,19 +44,6 @@ exports[`Empty > showcases > with description empty 1`] = `
 </div>"
 `;
 
-exports[`Empty > showcases > with description slot (description prop is ignored) 1`] = `
-"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
-  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
-    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
-        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
-      </svg></div>
-    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
-    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">description slot</span></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
 exports[`Empty > showcases > with description slot 1`] = `
 "<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
   <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
@@ -77,6 +70,17 @@ exports[`Empty > showcases > with icon 1`] = `
 </div>"
 `;
 
+exports[`Empty > showcases > with icon empty 1`] = `
+"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
+  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
+    <!--v-if-->
+    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
 exports[`Empty > showcases > with label 1`] = `
 "<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
   <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
@@ -95,19 +99,6 @@ exports[`Empty > showcases > with label empty 1`] = `
 </div>"
 `;
 
-exports[`Empty > showcases > with label slot (label prop is ignored) 1`] = `
-"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
-  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
-    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center rounded-lg text-foreground bg-muted size-10 [&amp;_svg]:size-5" data-slot="empty-media"><svg data-ui="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5" data-slot="icon" aria-hidden="true">
-        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
-      </svg></div>
-    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">label slot</span></div>
-    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
 exports[`Empty > showcases > with label slot 1`] = `
 "<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
   <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
@@ -115,17 +106,6 @@ exports[`Empty > showcases > with label slot 1`] = `
         <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
       </svg></div>
     <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">label slot</span></div>
-    <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Empty > showcases > with media slot (icon prop is ignored) 1`] = `
-"<div data-ui="empty-root" class="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center rounded-xl border text-center border-dashed border-border gap-5 p-8" data-slot="empty">
-  <div data-ui="empty-header" class="flex max-w-sm flex-col items-center gap-2 text-center" data-slot="empty-header">
-    <div data-ui="empty-media" class="mb-2 flex shrink-0 items-center justify-center" data-slot="empty-media"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">media slot</span></div>
-    <div data-ui="empty-label" class="font-medium text-pretty text-foreground text-base" data-slot="empty-title">No projects yet</div>
     <div data-ui="empty-description" class="text-center text-balance text-muted-foreground [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_a:hover]:text-foreground text-sm" data-slot="empty-description">Create your first project to start organizing your work.</div>
   </div>
   <!--v-if-->

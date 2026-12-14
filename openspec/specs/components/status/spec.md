@@ -6,57 +6,55 @@ A round dot that tells a state at a glance, with an optional ping ring and an ic
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The status MUST render a round dot, neutral and md, with no ping and no icon, when no props are given. Without a label it MUST be hidden from screen readers.
+Every status MUST render as a round dot filled with its color that centers what it holds and does not shrink.
 
-#### Scenario: default
+#### Scenario: every status
 
-- **WHEN** the status renders with no props
-- **THEN** it is a round dot
-- **AND** it is neutral and md
-- **AND** it is decorative, hidden from screen readers (`aria-hidden="true"`)
-- **AND** it has no ping and no icon
+- **WHEN** the status renders, whatever its props
+- **THEN** it is a round dot that centers its content and does not shrink (`relative inline-flex shrink-0 items-center justify-center rounded-full`)
+- **AND** it is filled with the color, with its content in the color's foreground (`bg-(--status-color) text-(--status-color-foreground)`)
 
 ### Requirement: Color
 
-The status MUST take its color from the theme token named by `color`: the color `--<color>`, its foreground `--<color>-foreground` for icons over the color, and its text tone `--<color>-text`. A value that is not a token name MUST fall back to neutral, and so MUST a token the theme does not define.
+The status MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--status-color` (the fill `--<color>`), `--status-color-foreground` (`--<color>-foreground`) and `--status-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to neutral.
 
 #### Scenario: with color primary
 
 - **WHEN** `color` is `primary`
-- **THEN** the dot uses the `--primary` token
+- **THEN** it uses the `--primary` tokens
 
 #### Scenario: with color neutral
 
-- **WHEN** `color` is `neutral`
-- **THEN** the dot uses the `--neutral` token
+- **WHEN** `color` is `neutral` or not given
+- **THEN** `--status-color`, `--status-color-foreground` and `--status-color-text` are `--neutral`, `--neutral-foreground` and `--neutral-text`
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** the dot uses the `--info` token
+- **THEN** it uses the `--info` tokens
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** the dot uses the `--success` token
+- **THEN** it uses the `--success` tokens
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** the dot uses the `--warning` token
+- **THEN** it uses the `--warning` tokens
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** the dot uses the `--error` token
+- **THEN** it uses the `--error` tokens
 
 #### Scenario: with color custom token
 
 - **WHEN** `color` names a token of the user's own, like `custom`
-- **THEN** the dot uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** it is neutral where `--custom` is not defined
+- **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
+- **AND** where the theme does not define `--custom`, it is neutral
 
 #### Scenario: with color not a token
 
@@ -65,70 +63,88 @@ The status MUST take its color from the theme token named by `color`: the color 
 
 ### Requirement: Size
 
-The status MUST set the size of its dot after `size`: `xs`, `sm`, `md`, `lg` or `xl`. An unknown size MUST fall back to md.
+The status MUST set the size of its dot after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
-- **THEN** the dot is 6px
+- **THEN** the dot is the smallest (`size-1.5`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** the dot is 8px
+- **THEN** the dot is small (`size-2`)
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md`
-- **THEN** the dot is 10px
+- **WHEN** `size` is `md` or not given
+- **THEN** the dot is medium (`size-2.5`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** the dot is 12px
+- **THEN** the dot is large (`size-3`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
-- **THEN** the dot is 14px
+- **THEN** the dot is the largest (`size-3.5`)
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
-- **THEN** it is md
+- **THEN** it looks like md
 
 ### Requirement: Pulse
 
-The status MUST show a ping ring behind its dot, in its color, when `pulse` is true.
+The status MUST show a ping ring over its dot, in its color, when `pulse` is true, false by default.
 
 #### Scenario: with pulse
 
 - **WHEN** `pulse` is true
-- **THEN** a ping ring grows and fades behind the dot, in its color at 75%
+- **THEN** a round ring in the color at 75% covers the dot and grows and fades (`absolute inset-0 animate-ping rounded-full bg-(--status-color) opacity-75`)
+
+#### Scenario: without pulse
+
+- **WHEN** `pulse` is false or not given
+- **THEN** there is no ping ring
 
 ### Requirement: Icon
 
-The status MUST show `icon` inside its dot, at 80% of its size, in the color's foreground.
+The status MUST show `icon` inside its dot, above the ping ring, at 80% of its size. Without `icon`, the dot MUST be empty.
 
 #### Scenario: with icon
 
-- **WHEN** `icon` is set and `size` is `xl`
-- **THEN** the icon shows inside the dot, at 80% of its size
-- **AND** the icon is in the color's foreground (`--status-color-foreground`)
+- **WHEN** `icon` is `check` and `size` is `xl`
+- **THEN** the check icon shows inside the dot, above the ping ring, at 80% of its size (`relative size-4/5`)
+
+#### Scenario: with icon empty
+
+- **WHEN** `icon` is empty or not given
+- **THEN** there is no icon
 
 ### Requirement: Slots
 
-The status MUST render the `default` slot inside its dot, in place of the icon. The slot MUST win over `icon`.
+The `default` slot MUST render inside the dot, in place of the icon.
 
 #### Scenario: with default slot
 
-- **WHEN** the default slot is given without `icon`
-- **THEN** the slot content shows inside the dot
+- **WHEN** the default slot is given, with or without `icon`
+- **THEN** the slot content shows inside the dot, in place of the icon
 
-#### Scenario: with default slot (icon prop is ignored)
+### Requirement: Announcements
 
-- **WHEN** the default slot is given along with `icon`
-- **THEN** the slot content shows inside the dot
+Without `aria-label` or `aria-labelledby`, the status MUST be hidden from screen readers. With either, it MUST be announced as an image named by it. A `role` or `aria-hidden` passed to it MUST be ignored.
+
+#### Scenario: a status without a label is hidden
+
+- **WHEN** the status renders without `aria-label` or `aria-labelledby`
+- **THEN** it is hidden from screen readers (`aria-hidden="true"`)
+
+#### Scenario: a labelled status is an image
+
+- **WHEN** the status renders with `aria-label` Online
+- **THEN** it is announced as an image named Online (`role="img"`, `aria-label="Online"`)
 
 ### Requirement: Anatomy
 
@@ -137,17 +153,14 @@ The status anatomy MUST have two parts, the root and the ping, each rendered as 
 #### Scenario: root is hidden without a label
 
 - **WHEN** the root part renders without `aria-label` or `aria-labelledby`
-- **THEN** it is hidden (`aria-hidden="true"`)
-- **AND** it has no role
+- **THEN** it is hidden (`aria-hidden="true"`), with no role
 
 #### Scenario: root is an image named by aria-label
 
 - **WHEN** the root part renders with `aria-label`
-- **THEN** it is an image (`role="img"`), not hidden
-- **AND** it keeps the `aria-label`
+- **THEN** it is an image (`role="img"`), not hidden, and keeps the `aria-label`
 
 #### Scenario: root is an image named by aria-labelledby
 
 - **WHEN** the root part renders with `aria-labelledby`
-- **THEN** it is an image (`role="img"`), not hidden
-- **AND** it keeps the `aria-labelledby`
+- **THEN** it is an image (`role="img"`), not hidden, and keeps the `aria-labelledby`

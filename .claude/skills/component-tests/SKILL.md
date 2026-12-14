@@ -35,15 +35,14 @@ Before writing a behavior test, say which of our lines it protects. If none, don
 
 ## 2. Files and imports
 
-Three files per component, in `tests/packages/components/<Component>/`. Input is the reference.
+One spec per component, in `tests/packages/components/<Component>/`. Input is the reference.
 
-- **`<Component>.showcases.tsx`:** the showcase cases, `export default defineShowcases(<Component>, [...])`. No vitest in it: the snapshots page imports it to render each case live.
-- **`<Component>.spec.browser.tsx`:** the spec. It runs the showcases as snapshots and holds the behavior tests.
+- **`<Component>.spec.browser.tsx`:** everything: the showcase cases, the behavior tests and the anatomy tests. No separate showcases or anatomy files.
 - **`__snapshots__/<Component>.spec.browser.tsx.snap`:** written by the showcases.
 - **Imports:**
-  - The component and its constants from `@nono/ui`, like an external consumer.
-  - `defineShowcases` and `Showcase` from `@test/shared/showcases`, in the showcases file.
-  - `snapshotShowcases` from `@test/shared/snapshots`, in the spec.
+  - The component and its constants from `@nono/ui`, like an external consumer; the anatomy from `@/components/<Component>/anatomy`.
+  - `snapshotShowcases` from `@test/shared/snapshots`, and the `Showcase` type from `@test/shared/showcases`.
+  - `partAttrs`, `partState` and `mount` from `@ui-sdk/core/testing`, for the anatomy.
   - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`.
   - `slot` or `slotDot` from `@test/shared/slots`, the placeholders for slots.
@@ -52,15 +51,18 @@ Every component with tests uses this layout. A new component gets it from the st
 
 ## 3. Structure
 
-Two blocks under the component, showcases first. No `describe` inside either.
+Up to three blocks under the component, in this order: `showcases`, `behaviors` and, for a component with its own `anatomy.ts` and tests for it, `anatomy`. No `describe` inside any of them.
 
 ```ts
-import <component>Showcases from '@test/packages/components/<Component>/<Component>.showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 
 describe('<Component>', () => {
   describe('showcases', () => {
-    snapshotShowcases(<component>Showcases)
+    snapshotShowcases(<Component>, [
+      // Default
+      ['every <component>', { props: { ... } }],
+      ...
+    ])
   })
 
   describe('behaviors', () => {
@@ -68,17 +70,24 @@ describe('<Component>', () => {
     attrsTests({ ... })
     it('emits update:modelValue as the text changes', async () => { ... })
   })
+
+  describe('anatomy', () => {
+    it('root is a group', () => { ... })
+  })
 })
 ```
+
+- **Anatomy tests** are named after the spec's `Anatomy` scenarios, starting with the part (`root is horizontal by default`).
+- **The snapshots page** imports the spec itself: in the docs, `vitest` and `vitest/browser` resolve to a stub (`docs/snapshots/vitest.ts`) whose `describe` runs and whose tests don't, and `snapshotShowcases` only registers the cases. So keep module-level code free of test calls: everything that runs a test goes inside an `it`.
 
 ## 4. Showcases
 
 ### The case
 
-One flat list of `[title, config]`:
+One flat list of `[title, config]`, passed to `snapshotShowcases` inside `describe('showcases')`:
 
 ```ts
-export default defineShowcases(Input, [
+snapshotShowcases(Input, [
   // Variant
   ...inputVariantNames.map((variant): Showcase => [
     `with variant ${variant}`,
@@ -100,15 +109,15 @@ export default defineShowcases(Input, [
 
 Add a case for:
 
-- **The default:** the component with no props, or only the ones it can't render without (Icon's `name`, Kbd's `shortcut`).
+- **The default:** `every <component>`, the case of the spec's `Common` requirement: the component with no props, or only the ones it can't render without (Icon's `name`, Kbd's `shortcut`).
 - **Each prop that renders a node**, alone, plus its empty value when that hides the node (`with label`, `with label empty`). No combinations of props whose nodes don't depend on each other: Empty's icon, label and description each get one case, not icon+label, icon+description…
 - **Every value of each variant prop:** map over the exported constants (`inputSizes`, `themeColors`) so a new value gets its case. Give it the props that show its effect: Input's `size` cases have the icons and clear button, whose size it sets; Item's and Empty's have icon, label and description.
 - **Colors:** a custom color token and a color that is not a token.
 - **Each invalid value that falls back** (`with size unknown`).
 - **Each prop that only goes through to ui-sdk** (`disabled`, `readOnly`, `required`): one case, with what it shows.
 - **Each condition of ours:** a branch the component chooses (Input's clear button with text, empty, disabled and read-only).
-- **Each slot, with and without the prop it replaces**, when the component decides with a condition of its own whether the slot's area renders (`hasLeading = icon || slots.leading`). Both cases look the same, so both scenarios say the same; the title says the prop is ignored: `with leading slot (icon prop is ignored)`.
-- **Slot cases show a complete component**: a `complete` const at the top with the props that make sense together (Item's `{ icon, label, description }`), so the slot is seen in place. Only the slot under test: no actions slot in the label slot case. The case without the prop is `complete` minus that prop.
+- **Each slot, once**: its scenario says `with or without <prop>`. When the component decides with a condition of its own whether the slot's area renders (`hasLeading = icon || slots.leading`), give the slot without the prop, so the case protects that condition.
+- **Slot cases show a complete component**: a `complete` const at the top with the props that make sense together (Item's `{ icon, label, description }`), so the slot is seen in place. Only the slot under test: no actions slot in the label slot case.
 - **A slot alone** only when it protects a condition: Item's `with default slot alone` is the only case where the content node renders because of the default slot (`hasContent = … || hasDefault`).
 - **Placeholders:** `slot('<name>')`, a dashed box with "<name> slot"; `slot(name, className, text)` shapes it like what it stands for (Chip's content: `slot('', 'rounded-full', 's')`). `slotDot('<name>')`, a 12px dashed square, where a wide placeholder would hide the layout. `slot` draws its outline inside, so an `overflow-hidden` parent (`line-clamp`) doesn't clip it.
 - **Inside a FormField**, for components that read it: what the component takes from the field, each with its own value winning (`in formField size` and `in formField size with own size`), plus the field states that change how it looks (invalid, disabled). The same for any other parent the component reads.
@@ -128,7 +137,7 @@ Every component with showcases has a spec, `openspec/specs/components/<component
 
 The `THEN` and `AND` lines are short facts the case shows, so the spec reads as a table without opening the `.snap`.
 
-- **Plain words**, what one sees, with the value and never the class: `it has a light shadow`, `it is 36px tall`, `there is no clear button`.
+- **Plain words followed by the Tailwind utilities that give it**, never px, as `openspec/config.yaml` says: ``it has a light shadow (`shadow-xs`)``, `there is no clear button`.
 - **Attributes with meaning in parentheses**: ``it is marked as filled (`data-filled`)``, ``it shows as invalid (`aria-invalid="true"`)``. Theme tokens too (`--input-color-text`).
 - **Same axes for the values of a prop**, so they compare in a column: each variant says its border, background and shadow.
 - **A prop that only goes through** says what it shows, never which library takes it.

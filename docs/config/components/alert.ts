@@ -279,7 +279,8 @@ const alert: ComponentDocConfig = {
           {
             name: 'event',
             type: 'Event',
-            description: 'The DOM event behind it, like the click on the close button. Undefined from the expose unless it passes one.',
+            description:
+              'The DOM event behind it, like the click on the close button. Undefined from the expose unless it passes one.',
           },
         ],
       },

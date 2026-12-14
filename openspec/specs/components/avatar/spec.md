@@ -6,63 +6,69 @@ An image that represents a person, with a fallback of text or an icon while the 
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The avatar MUST render a round, soft, neutral, md box announced as one image, showing the `user` icon as its fallback, when no props are given. Its fallback text MUST be uppercase.
+Every avatar MUST render as a round box announced as one image, that clips its content and does not shrink, with a round fallback that fills it while there is no loaded image. It MUST mark the status of its image.
 
-#### Scenario: default
+#### Scenario: every avatar
 
-- **WHEN** the avatar renders with no props
+- **WHEN** the avatar renders, whatever its props
 - **THEN** it is announced as one image (`role="img"`)
-- **AND** it is round, soft, neutral and md
-- **AND** its fallback shows the user icon, at half the avatar's size
-- **AND** it has no image, and its status is idle (`data-loading-status="idle"`)
+- **AND** it is a round box that centers its content, clips it and does not shrink, aligned with the text around it (`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full align-middle select-none`)
+- **AND** it is marked with the status of its image (`data-loading-status`)
+- **AND** while there is no loaded image, its fallback fills it, round, with a border, centering medium weight uppercase text (`flex size-full items-center justify-center rounded-full border font-medium uppercase`)
 
 ### Requirement: Image
 
-The avatar MUST render `image` as the source of an image with an empty alt, since the root carries the name. The image MUST cover the box once loaded, and the fallback MUST show while it is missing, loading or broken. An empty `image` MUST render no image.
+The avatar MUST render `image` as the source of an image with an empty alt, since the root carries the name, covering the box once it loads. The fallback MUST show while the image is missing, loading or broken. An empty or missing `image` MUST render no image.
 
 #### Scenario: with image
 
 - **WHEN** `image` is a URL that loads
-- **THEN** the image covers the box, with an empty alt (`alt=""`)
+- **THEN** the image covers the box (`size-full object-cover`), with an empty alt (`alt=""`)
 - **AND** there is no fallback
 - **AND** it is marked as loaded (`data-loading-status="loaded"`)
 
 #### Scenario: with image broken
 
 - **WHEN** `image` is a URL that fails to load
-- **THEN** the image is out of sight and hidden from screen readers (`aria-hidden="true"`)
-- **AND** the fallback shows the text
+- **THEN** the image is hidden from screen readers (`aria-hidden="true"`)
+- **AND** the fallback shows
 - **AND** it is marked as failed (`data-loading-status="error"`)
 
 #### Scenario: with image empty
 
-- **WHEN** `image` is empty
-- **THEN** there is no image, and the fallback shows the text
+- **WHEN** `image` is empty or not given
+- **THEN** there is no image, and the fallback shows
+- **AND** it is marked as idle (`data-loading-status="idle"`)
 
 ### Requirement: Text
 
-The avatar MUST show `text`, trimmed, as its fallback, hidden from screen readers. Text that is empty once trimmed MUST fall back to the icon.
+The avatar MUST show `text`, trimmed, as its fallback, hidden from screen readers. Text that is empty once trimmed MUST leave the fallback to the icon.
 
 #### Scenario: with text
 
 - **WHEN** `text` is `AL`
-- **THEN** the fallback shows AL, uppercase and in medium weight, hidden from screen readers (`aria-hidden="true"`)
+- **THEN** the fallback shows AL, hidden from screen readers (`aria-hidden="true"`)
 - **AND** there is no icon
 
-#### Scenario: with text blank
+#### Scenario: with text empty
 
-- **WHEN** `text` is only spaces
-- **THEN** the fallback shows the user icon
+- **WHEN** `text` is empty, only spaces or not given
+- **THEN** the fallback shows the icon
 
 ### Requirement: Icon
 
-The avatar MUST show `icon` as its fallback when there is no text. Text MUST win over the icon.
+Without text, the avatar MUST show `icon` as its fallback, at half its size, `user` by default.
+
+#### Scenario: with icon user
+
+- **WHEN** `icon` is `user` or not given, without text
+- **THEN** the fallback shows the user icon, at half the avatar's size (`size-1/2`)
 
 #### Scenario: with icon
 
-- **WHEN** `icon` is `heart`
+- **WHEN** `icon` is `heart`, without text
 - **THEN** the fallback shows the heart icon
 
 #### Scenario: with icon and text
@@ -72,31 +78,31 @@ The avatar MUST show `icon` as its fallback when there is no text. Text MUST win
 
 ### Requirement: Variant
 
-The avatar MUST style the border, background and text of its fallback after `variant`: `solid`, `outline`, `soft` or `subtle`. An unknown variant MUST fall back to soft.
+The avatar MUST style the border, background and text of its fallback after `variant`: `solid`, `outline`, `soft` or `subtle`, soft by default. An unknown variant MUST fall back to soft.
 
 #### Scenario: with variant solid
 
 - **WHEN** `variant` is `solid`
-- **THEN** it has no visible border
-- **AND** it is filled with the color, with its text in the color's foreground
+- **THEN** its fallback has no visible border (`border-transparent`)
+- **AND** it is filled with the color, with its text in the color's foreground (`bg-(--avatar-color) text-(--avatar-color-foreground)`)
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline`
-- **THEN** it has a border in the text tone at 40%
-- **AND** it has no background, with its text in the text tone
+- **THEN** its fallback has a border in the text tone at 40% (`border-(--avatar-color-text)/40`)
+- **AND** it has no background, with its text in the text tone (`bg-transparent text-(--avatar-color-text)`)
 
 #### Scenario: with variant soft
 
-- **WHEN** `variant` is `soft`
-- **THEN** it has no visible border
-- **AND** its background is the color at 10%, with its text in the text tone
+- **WHEN** `variant` is `soft` or not given
+- **THEN** its fallback has no visible border (`border-transparent`)
+- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--avatar-color)/10 text-(--avatar-color-text)`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
-- **THEN** it has a border in the text tone at 20%
-- **AND** its background is the color at 10%, with its text in the text tone
+- **THEN** its fallback has a border in the text tone at 20% (`border-(--avatar-color-text)/20`)
+- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--avatar-color)/10 text-(--avatar-color-text)`)
 
 #### Scenario: with variant unknown
 
@@ -105,43 +111,43 @@ The avatar MUST style the border, background and text of its fallback after `var
 
 ### Requirement: Color
 
-The avatar MUST take its color from the theme token named by `color`: the color `--<color>`, its foreground `--<color>-foreground` for text over the color, and its text tone `--<color>-text` for text on the page. A value that is not a token name MUST fall back to neutral, and so MUST a token the theme does not define.
+The avatar MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--avatar-color` (the fill `--<color>`), `--avatar-color-foreground` (`--<color>-foreground`) and `--avatar-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to neutral.
 
 #### Scenario: with color primary
 
 - **WHEN** `color` is `primary`
-- **THEN** it uses the `--primary` token
+- **THEN** it uses the `--primary` tokens
 
 #### Scenario: with color neutral
 
-- **WHEN** `color` is `neutral`
-- **THEN** it uses the `--neutral` token
+- **WHEN** `color` is `neutral` or not given
+- **THEN** `--avatar-color`, `--avatar-color-foreground` and `--avatar-color-text` are `--neutral`, `--neutral-foreground` and `--neutral-text`
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** it uses the `--info` token
+- **THEN** it uses the `--info` tokens
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** it uses the `--success` token
+- **THEN** it uses the `--success` tokens
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** it uses the `--warning` token
+- **THEN** it uses the `--warning` tokens
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** it uses the `--error` token
+- **THEN** it uses the `--error` tokens
 
 #### Scenario: with color custom token
 
 - **WHEN** `color` names a token of the user's own, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** it is neutral where `--custom` is not defined
+- **AND** where the theme does not define `--custom`, it is neutral
 
 #### Scenario: with color not a token
 
@@ -150,46 +156,46 @@ The avatar MUST take its color from the theme token named by `color`: the color 
 
 ### Requirement: Size
 
-The avatar MUST set its box and text size after `size`: `xs`, `sm`, `md`, `lg`, `xl` or `2xl`. An unknown size MUST fall back to md.
+The avatar MUST set its box and text size after `size`: `xs`, `sm`, `md`, `lg`, `xl` or `2xl`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
-- **THEN** it is 24px with 10px text
+- **THEN** it is extra small, with tiny text (`size-6 text-[10px]`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** it is 32px with 12px text
+- **THEN** it is small, with extra small text (`size-8 text-xs`)
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md`
-- **THEN** it is 40px with 14px text
+- **WHEN** `size` is `md` or not given
+- **THEN** it is medium, with small text (`size-10 text-sm`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** it is 48px with 16px text
+- **THEN** it is large, with base text (`size-12 text-base`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
-- **THEN** it is 56px with 18px text
+- **THEN** it is extra large, with large text (`size-14 text-lg`)
 
 #### Scenario: with size 2xl
 
 - **WHEN** `size` is `2xl`
-- **THEN** it is 64px with 20px text
+- **THEN** it is the largest, with extra large text (`size-16 text-xl`)
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
-- **THEN** it is md
+- **THEN** it looks like md
 
 ### Requirement: Delay
 
-The avatar MUST wait `delay` milliseconds before showing its fallback, so a fast image does not flash it first.
+The avatar MUST wait `delay` milliseconds, 0 by default, before showing its fallback, so a fast image does not flash it first.
 
 #### Scenario: with delay
 
@@ -198,21 +204,35 @@ The avatar MUST wait `delay` milliseconds before showing its fallback, so a fast
 
 ### Requirement: Slots
 
-The avatar MUST render the `default` slot as its fallback, in place of the text and the icon.
+The `default` slot MUST render as the fallback's content, in place of the text and the icon.
 
-#### Scenario: with default slot (text prop is ignored)
+#### Scenario: with default slot
 
-- **WHEN** the default slot is given along with `text`
-- **THEN** the slot content shows in the fallback, in place of the text
+- **WHEN** the default slot is given, with or without `text` or `icon`
+- **THEN** the slot content shows in the fallback, in place of the text and the icon
 
-#### Scenario: with default slot (icon prop is ignored)
+### Requirement: AvatarGroup
 
-- **WHEN** the default slot is given along with `icon`
-- **THEN** the slot content shows in the fallback, in place of the icon
+Inside an avatar group, the avatar MUST take the group's variant and color unless it sets its own, and MUST always take the group's size.
+
+#### Scenario: in avatarGroup
+
+- **WHEN** the avatar is in a group with `variant` `solid`, `color` `success` and `size` `lg`
+- **THEN** it is solid, success and lg
+
+#### Scenario: in avatarGroup with own variant and color
+
+- **WHEN** the avatar sets `variant` `outline` and `color` `error` in that group
+- **THEN** it is outline and error
+
+#### Scenario: in avatarGroup with own size
+
+- **WHEN** the avatar sets `size` `xs` in that group
+- **THEN** it is lg, the group's size
 
 ### Requirement: Events
 
-The avatar MUST emit `loadingStatusChange` with the image status (`idle`, `loading`, `loaded` or `error`) and the details of the change every time the status changes.
+The avatar MUST emit `loadingStatusChange` with the image status, `idle`, `loading`, `loaded` or `error`, and the details of the change, every time the status changes.
 
 #### Scenario: a broken image reports its error
 

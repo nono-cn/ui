@@ -6,60 +6,64 @@ A small label that marks or counts something: a text with optional icons on eith
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The badge MUST render its label alone, solid, primary and md when no other props are given.
+Every badge MUST render as a span as wide as its content, with a border and rounded corners, laying out its icons and label in a row on one line.
 
-#### Scenario: default
+#### Scenario: every badge
 
-- **WHEN** the badge renders with only a label
-- **THEN** it shows the label alone, with no icons
-- **AND** the label is medium weight and stays on one line
-- **AND** it has rounded corners
-- **AND** it is solid, primary and md
+- **WHEN** the badge renders, whatever its props
+- **THEN** it is a span as wide as its content that does not shrink, with a border and rounded corners (`inline-flex w-fit shrink-0 overflow-hidden rounded-md border`)
+- **AND** its icons and label sit in a centered row (`items-center justify-center`)
+- **AND** its text is medium weight and on one line (`font-medium whitespace-nowrap`)
 
 ### Requirement: Label
 
-The badge MUST render no label node when `label` is not given.
+The badge MUST render `label` after its leading icon. An empty or missing `label` MUST render no label.
 
-#### Scenario: with label none
+#### Scenario: with label
 
-- **WHEN** the badge renders without `label`
-- **THEN** it is an empty badge, with no label node
+- **WHEN** `label` is `Badge`
+- **THEN** the label shows Badge
+
+#### Scenario: with label empty
+
+- **WHEN** `label` is empty or not given
+- **THEN** there is no label, and the badge is empty
 
 ### Requirement: Variant
 
-The badge MUST style its border, background and text after `variant`: `solid`, `outline`, `plain`, `subtle` or `soft`. An unknown variant MUST fall back to solid.
+The badge MUST style its border, background and text after `variant`: `solid`, `outline`, `plain`, `subtle` or `soft`, solid by default. An unknown variant MUST fall back to solid.
 
 #### Scenario: with variant solid
 
-- **WHEN** `variant` is `solid`
-- **THEN** it has no visible border
-- **AND** it is filled with the color, with its text in the color's foreground
+- **WHEN** `variant` is `solid` or not given
+- **THEN** it has no visible border (`border-transparent`)
+- **AND** it is filled with the color, with its text in the color's foreground (`bg-(--badge-color) text-(--badge-color-foreground)`)
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline`
-- **THEN** it has a border in the text tone at 40%
-- **AND** it has no background, with its text in the text tone
+- **THEN** it has a border in the text tone at 40% (`border-(--badge-color-text)/40`)
+- **AND** it has no background, with its text in the text tone (`bg-transparent text-(--badge-color-text)`)
 
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
-- **THEN** it has no visible border and no background
-- **AND** its text is in the text tone
+- **THEN** it has no visible border (`border-transparent`)
+- **AND** it has no background, with its text in the text tone (`bg-transparent text-(--badge-color-text)`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
-- **THEN** it has a border in the text tone at 20%
-- **AND** its background is the color at 10%, with its text in the text tone
+- **THEN** it has a border in the text tone at 20% (`border-(--badge-color-text)/20`)
+- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--badge-color)/10 text-(--badge-color-text)`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
-- **THEN** it has no visible border
-- **AND** its background is the color at 10%, with its text in the text tone
+- **THEN** it has no visible border (`border-transparent`)
+- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--badge-color)/10 text-(--badge-color-text)`)
 
 #### Scenario: with variant unknown
 
@@ -68,43 +72,43 @@ The badge MUST style its border, background and text after `variant`: `solid`, `
 
 ### Requirement: Color
 
-The badge MUST take its color from the theme token named by `color`: the color `--<color>`, its foreground `--<color>-foreground` for text over the color, and its text tone `--<color>-text` for text on the page. A value that is not a token name MUST fall back to primary, and so MUST a token the theme does not define.
+The badge MUST take its color from the token named by `color`, primary by default, and set it on its root as `--badge-color` (the fill `--<color>`), `--badge-color-foreground` (`--<color>-foreground`) and `--badge-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
 
 #### Scenario: with color primary
 
-- **WHEN** `color` is `primary`
-- **THEN** it uses the `--primary` token
+- **WHEN** `color` is `primary` or not given
+- **THEN** `--badge-color`, `--badge-color-foreground` and `--badge-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
 
 #### Scenario: with color neutral
 
 - **WHEN** `color` is `neutral`
-- **THEN** it uses the `--neutral` token
+- **THEN** it uses the `--neutral` tokens
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** it uses the `--info` token
+- **THEN** it uses the `--info` tokens
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** it uses the `--success` token
+- **THEN** it uses the `--success` tokens
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** it uses the `--warning` token
+- **THEN** it uses the `--warning` tokens
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** it uses the `--error` token
+- **THEN** it uses the `--error` tokens
 
 #### Scenario: with color custom token
 
 - **WHEN** `color` names a token of the user's own, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** it is primary where `--custom` is not defined
+- **AND** where the theme does not define `--custom`, it is primary
 
 #### Scenario: with color not a token
 
@@ -113,94 +117,89 @@ The badge MUST take its color from the theme token named by `color`: the color `
 
 ### Requirement: Size
 
-The badge MUST set its text size, side padding, gap and icon areas after `size`: `xs`, `sm`, `md`, `lg` or `xl`. An unknown size MUST fall back to md.
+The badge MUST set its text size, side padding and gap, and the box of its icons, after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
-- **THEN** it has 12px text and 2px side padding
-- **AND** its gap is 2px and its icon areas 12px
+- **THEN** it has extra small text, the tightest padding and gap (`gap-0.5 px-0.5 text-xs`)
+- **AND** its icon boxes are the smallest (`size-3`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** it has 14px text and 2px side padding
-- **AND** its gap is 2px and its icon areas 16px
+- **THEN** it has small text, the tightest padding and gap (`gap-0.5 px-0.5 text-sm`)
+- **AND** its icon boxes are small (`size-4`)
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md`
-- **THEN** it has 16px text and 4px side padding
-- **AND** its gap is 4px and its icon areas 20px
+- **WHEN** `size` is `md` or not given
+- **THEN** it has base text, a small padding and gap (`gap-1 px-1 text-base`)
+- **AND** its icon boxes are medium (`size-5`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** it has 18px text and 8px side padding
-- **AND** its gap is 6px and its icon areas 24px
+- **THEN** it has large text, more padding and gap (`gap-1.5 px-2 text-lg`)
+- **AND** its icon boxes are large (`size-6`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
-- **THEN** it has 20px text and 10px side padding
-- **AND** its gap is 8px and its icon areas 28px
+- **THEN** it has extra large text, the widest padding and gap (`gap-2 px-2.5 text-xl`)
+- **AND** its icon boxes are the largest (`size-7`)
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
-- **THEN** it is md
+- **THEN** it looks like md
 
 ### Requirement: Icon
 
-The badge MUST show `icon` before the label, filling its icon area.
+The badge MUST render `icon` before the label, in a box of its size that it fills. Without `icon`, there MUST be no leading box.
 
 #### Scenario: with icon
 
-- **WHEN** `icon` is set with a label
-- **THEN** the icon shows before the label, filling its area
+- **WHEN** `icon` is `heart`
+- **THEN** the heart icon shows before the label, in a centered box that does not shrink (`inline-flex shrink-0 items-center justify-center`), filling it (`size-full`)
+
+#### Scenario: with icon empty
+
+- **WHEN** `icon` is empty or not given
+- **THEN** there is no leading box
 
 ### Requirement: TrailingIcon
 
-The badge MUST show `trailingIcon` after the label, filling its icon area.
+The badge MUST render `trailingIcon` after the label, in a box of its size that it fills. Without `trailingIcon`, there MUST be no trailing box.
 
 #### Scenario: with trailingIcon
 
-- **WHEN** `trailingIcon` is set with a label
-- **THEN** the icon shows after the label, filling its area
+- **WHEN** `trailingIcon` is `chevronDown`
+- **THEN** the chevron icon shows after the label, in a centered box that does not shrink (`inline-flex shrink-0 items-center justify-center`), filling it (`size-full`)
+
+#### Scenario: with trailingIcon empty
+
+- **WHEN** `trailingIcon` is empty or not given
+- **THEN** there is no trailing box
 
 ### Requirement: Slots
 
-The badge MUST render the `default`, `leading` and `trailing` slots in place of the label, the icon and the trailing icon. A slot MUST win over the prop it replaces.
-
-#### Scenario: with default slot (label prop is ignored)
-
-- **WHEN** the default slot is given along with `label`
-- **THEN** the slot content shows in place of the label text
+The `default`, `leading` and `trailing` slots MUST render in place of the label, the icon and the trailing icon, and their node MUST render when either the slot or the prop is given.
 
 #### Scenario: with default slot
 
-- **WHEN** the default slot is given without `label`
-- **THEN** the slot content shows in place of the label text
-
-#### Scenario: with leading slot (icon prop is ignored)
-
-- **WHEN** the leading slot is given along with `icon`
-- **THEN** the slot content shows in place of the icon
+- **WHEN** the default slot is given, with or without `label`
+- **THEN** the slot content shows in the label, in place of its text
 
 #### Scenario: with leading slot
 
-- **WHEN** the leading slot is given without `icon`
-- **THEN** the slot content shows in place of the icon
-
-#### Scenario: with trailing slot (trailingIcon prop is ignored)
-
-- **WHEN** the trailing slot is given along with `trailingIcon`
-- **THEN** the slot content shows in place of the trailing icon
+- **WHEN** the leading slot is given, with or without `icon`
+- **THEN** the slot content shows in the leading box, in place of the icon
 
 #### Scenario: with trailing slot
 
-- **WHEN** the trailing slot is given without `trailingIcon`
-- **THEN** the slot content shows in place of the trailing icon
+- **WHEN** the trailing slot is given, with or without `trailingIcon`
+- **THEN** the slot content shows in the trailing box, in place of the trailing icon
 
 ### Requirement: Anatomy
 

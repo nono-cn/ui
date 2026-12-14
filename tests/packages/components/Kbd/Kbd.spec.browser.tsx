@@ -1,24 +1,50 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { Kbd, type KbdState } from '@nono/ui'
-import kbdShowcases from '@test/packages/components/Kbd/Kbd.showcases'
+import { Kbd, kbdSizes, kbdVariantNames, themeColors, type KbdState } from '@nono/ui'
+import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="kbd-root"]'
 const TEXT = '[data-testid="text"]'
 
+const shortcut = 'k'
+
 const viewKbd = (props: Record<string, unknown> = {}) => <Kbd shortcut="k" {...props} />
 
 describe('Kbd', () => {
   describe('showcases', () => {
-    snapshotShowcases(kbdShowcases)
+    snapshotShowcases(Kbd, [
+      // Default
+      ['every kbd', { props: { shortcut } }],
+      // Shortcut
+      ['with shortcut', { props: { shortcut } }],
+      ['with shortcut mod+k', { props: { shortcut: 'mod+k' } }],
+      ['with shortcut empty', { props: { shortcut: '' } }],
+      // Variant
+      ...kbdVariantNames.map((variant): Showcase => [
+        `with variant ${variant}`,
+        { props: { shortcut, variant } },
+      ]),
+      ['with variant unknown', { props: { shortcut, variant: 'ghost' } }],
+      // Color
+      ...themeColors.map((color): Showcase => [
+        `with color ${color}`,
+        { props: { shortcut, color } },
+      ]),
+      ['with color custom token', { props: { shortcut, color: 'custom' } }],
+      ['with color not a token', { props: { shortcut, color: '#db2777' } }],
+      // Size
+      ...kbdSizes.map((size): Showcase => [`with size ${size}`, { props: { shortcut, size } }]),
+      ['with size unknown', { props: { shortcut, size: 'xxl' } }],
+      // Slots
+      ['with default slot', { slots: { default: () => 'Fn' } }],
+    ])
   })
 
   describe('behaviors', () => {
     uiTests({ name: 'kbd', nodes: ['root'], render: viewKbd })
-
     attrsTests({ name: 'kbd', render: viewKbd })
 
     it('updates the text when the shortcut changes', async () => {

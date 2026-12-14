@@ -6,21 +6,26 @@ A box that keeps a ratio of width to height, taking its width from the layout an
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The box MUST be a square as wide as its container, holding its content, when no props are given. It MUST keep its ratio when its content is taller, letting the content overflow.
+Every aspect ratio MUST render as a box that takes its height from its ratio, holds its content and is a positioning context for it. It MUST keep its ratio when its content is taller, letting the content overflow.
 
-#### Scenario: default
+#### Scenario: every aspect ratio
 
-- **WHEN** the box renders with no props
-- **THEN** it is as wide as its container and as tall as it is wide (`--aspect-ratio: 1`)
+- **WHEN** the aspect ratio renders, whatever its props
+- **THEN** its height follows its ratio, set as `--aspect-ratio` (`aspect-(--aspect-ratio)`)
+- **AND** it keeps its ratio when its content is taller, letting it overflow (`min-h-0`)
+- **AND** it is a positioning context for its content (`relative`)
 - **AND** the slot content shows inside
-- **AND** it keeps its ratio when its content is taller, letting it overflow
-- **AND** it is a positioning context for its content
 
 ### Requirement: Ratio
 
-The box MUST take its height from `ratio`, its width divided by its height. A ratio that is not a positive number MUST fall back to 1.
+The aspect ratio MUST take its height from `ratio`, its width divided by its height, 1 by default, and set it as `--aspect-ratio`. A ratio that is not a positive number MUST fall back to 1.
+
+#### Scenario: with ratio 1
+
+- **WHEN** `ratio` is `1` or not given
+- **THEN** it is as tall as it is wide (`--aspect-ratio: 1`)
 
 #### Scenario: with ratio 16 / 9
 
@@ -30,12 +35,12 @@ The box MUST take its height from `ratio`, its width divided by its height. A ra
 #### Scenario: with ratio 0
 
 - **WHEN** `ratio` is `0`
-- **THEN** it is a square (`--aspect-ratio: 1`)
+- **THEN** it looks like 1
 
 #### Scenario: with ratio not a number
 
 - **WHEN** `ratio` is not a number, like the string `'16 / 9'`
-- **THEN** it is a square (`--aspect-ratio: 1`)
+- **THEN** it looks like 1
 
 ### Requirement: Anatomy
 

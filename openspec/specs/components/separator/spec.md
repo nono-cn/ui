@@ -6,221 +6,229 @@ A line that divides content, horizontal or vertical, with an optional label over
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The separator MUST render a horizontal, full-width, solid, sm line in the border color, decorative and with no label, when no props are given.
+Every separator MUST render as a line drawn by its border, that does not shrink and centers its label across it.
 
-#### Scenario: default
+#### Scenario: every separator
 
-- **WHEN** the separator renders with no props
-- **THEN** it is horizontal and as wide as its container
-- **AND** its line is in the border color, with no color variables
-- **AND** it is solid and sm
-- **AND** it is decorative, skipped by screen readers (`role="none"`)
-- **AND** it has no label
+- **WHEN** the separator renders, whatever its props
+- **THEN** it is a flex line that does not shrink, centering its label across it (`flex shrink-0 items-center`)
+- **AND** it is marked with its orientation (`data-orientation`)
 
-### Requirement: Color
+### Requirement: Label
 
-The separator MUST draw its line in the text tone `--<color>-text` of the theme token named by `color`. A token the theme does not define MUST fall back to neutral. A value that is not a token name MUST fall back to the border color.
+The separator MUST show `label` over its line, on the page background. An empty or missing `label` MUST render no label.
 
-#### Scenario: with color primary
+#### Scenario: with label
 
-- **WHEN** `color` is `primary`
-- **THEN** its line is in the `--primary-text` tone
+- **WHEN** `label` is `or`
+- **THEN** the label shows or over the line, on the page background, with some side padding (`relative bg-background px-2`)
+- **AND** it is small muted text on one line (`text-sm text-muted-foreground whitespace-nowrap`)
 
-#### Scenario: with color neutral
+#### Scenario: with label empty
 
-- **WHEN** `color` is `neutral`
-- **THEN** its line is in the `--neutral-text` tone
-
-#### Scenario: with color info
-
-- **WHEN** `color` is `info`
-- **THEN** its line is in the `--info-text` tone
-
-#### Scenario: with color success
-
-- **WHEN** `color` is `success`
-- **THEN** its line is in the `--success-text` tone
-
-#### Scenario: with color warning
-
-- **WHEN** `color` is `warning`
-- **THEN** its line is in the `--warning-text` tone
-
-#### Scenario: with color error
-
-- **WHEN** `color` is `error`
-- **THEN** its line is in the `--error-text` tone
-
-#### Scenario: with color custom token
-
-- **WHEN** `color` names a token of the user's own, like `custom`
-- **THEN** its line is in `--custom-text`, derived from `--custom` when not set
-- **AND** it is neutral where `--custom` is not defined
-
-#### Scenario: with color not a token
-
-- **WHEN** `color` is a CSS color, like `#db2777`
-- **THEN** its line is in the border color
-
-### Requirement: Type
-
-The separator MUST draw its line after `type`: `solid`, `dashed` or `dotted`. An unknown type MUST fall back to solid.
-
-#### Scenario: with type solid
-
-- **WHEN** `type` is `solid`
-- **THEN** its line is solid
-
-#### Scenario: with type dashed
-
-- **WHEN** `type` is `dashed`
-- **THEN** its line is dashed
-
-#### Scenario: with type dotted
-
-- **WHEN** `type` is `dotted`
-- **THEN** its line is dotted
-
-#### Scenario: with type unknown
-
-- **WHEN** `type` is not a type, like `double`
-- **THEN** its line is solid
-
-### Requirement: Size
-
-The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`, `lg` or `xl`. An unknown size MUST fall back to sm.
-
-#### Scenario: with size xs
-
-- **WHEN** `size` is `xs`
-- **THEN** its line is 1px thick
-
-#### Scenario: with size sm
-
-- **WHEN** `size` is `sm`
-- **THEN** its line is 2px thick
-
-#### Scenario: with size md
-
-- **WHEN** `size` is `md`
-- **THEN** its line is 3px thick
-
-#### Scenario: with size lg
-
-- **WHEN** `size` is `lg`
-- **THEN** its line is 4px thick
-
-#### Scenario: with size xl
-
-- **WHEN** `size` is `xl`
-- **THEN** its line is 5px thick
-
-#### Scenario: with size unknown
-
-- **WHEN** `size` is not a size, like `xxl`
-- **THEN** it is sm
+- **WHEN** `label` is empty or not given
+- **THEN** there is no label
 
 ### Requirement: Orientation
 
-The separator MUST run its line after `orientation`, `horizontal` or `vertical`, and mark it in `data-orientation`. A vertical separator MUST take the full height of its row, with its size as the line's width. An unknown orientation MUST fall back to horizontal.
+The separator MUST run its line after `orientation`, `horizontal` or `vertical`, horizontal by default, and mark it in `data-orientation`. A vertical separator MUST take the full height of its row, with its size as the line's width. An unknown orientation MUST fall back to horizontal.
+
+#### Scenario: with orientation horizontal
+
+- **WHEN** `orientation` is `horizontal` or not given
+- **THEN** it is as wide as its container, laid out as a row (`w-full flex-row`), with its line on its top border
+- **AND** it is marked horizontal (`data-orientation="horizontal"`)
 
 #### Scenario: with orientation vertical
 
 - **WHEN** `orientation` is `vertical`
-- **THEN** it takes the full height of its row, top to bottom
+- **THEN** it takes the full height of its row, laid out as a column (`h-full flex-col self-stretch`), with its line on its start border
 - **AND** it is marked vertical (`data-orientation="vertical"`)
 
 #### Scenario: with orientation vertical and size xs
 
 - **WHEN** `orientation` is `vertical` and `size` is `xs`
-- **THEN** its line is 1px wide
+- **THEN** its line is the thinnest (`w-px border-l`)
 
 #### Scenario: with orientation vertical and size sm
 
 - **WHEN** `orientation` is `vertical` and `size` is `sm`
-- **THEN** its line is 2px wide
+- **THEN** its line is thin (`w-[2px] border-l-[2px]`)
 
 #### Scenario: with orientation vertical and size md
 
 - **WHEN** `orientation` is `vertical` and `size` is `md`
-- **THEN** its line is 3px wide
+- **THEN** its line is medium (`w-[3px] border-l-[3px]`)
 
 #### Scenario: with orientation vertical and size lg
 
 - **WHEN** `orientation` is `vertical` and `size` is `lg`
-- **THEN** its line is 4px wide
+- **THEN** its line is thick (`w-[4px] border-l-[4px]`)
 
 #### Scenario: with orientation vertical and size xl
 
 - **WHEN** `orientation` is `vertical` and `size` is `xl`
-- **THEN** its line is 5px wide
+- **THEN** its line is the thickest (`w-[5px] border-l-[5px]`)
 
 #### Scenario: with orientation unknown
 
 - **WHEN** `orientation` is not an orientation, like `diagonal`
-- **THEN** it is horizontal
+- **THEN** it looks like horizontal
 
 ### Requirement: Decorative
 
-The separator MUST be announced as a separator, with its orientation, when `decorative` is false.
+The separator MUST be skipped by screen readers while `decorative` is true, true by default, and be announced as a separator, with its orientation, when it is false.
 
-#### Scenario: with decorative false
+#### Scenario: with decorative
+
+- **WHEN** `decorative` is true or not given
+- **THEN** it is skipped by screen readers (`role="none"`)
+
+#### Scenario: without decorative
 
 - **WHEN** `decorative` is false
-- **THEN** it is announced as a separator (`role="separator"`)
-- **AND** it has its orientation (`aria-orientation="horizontal"`)
+- **THEN** it is announced as a separator (`role="separator"`), with its orientation (`aria-orientation="horizontal"`)
 
-### Requirement: Label
+### Requirement: Type
 
-The separator MUST show `label` over its line, on the page background. An empty label MUST render no label.
+The separator MUST draw its line after `type`: `solid`, `dashed` or `dotted`, solid by default. An unknown type MUST fall back to solid.
 
-#### Scenario: with label
+#### Scenario: with type solid
 
-- **WHEN** `label` is `or`
-- **THEN** the label shows over the line, on the page background
-- **AND** it is 14px muted text
+- **WHEN** `type` is `solid` or not given
+- **THEN** its line is solid (`border-solid`)
 
-#### Scenario: with label empty
+#### Scenario: with type dashed
 
-- **WHEN** `label` is empty
-- **THEN** there is no label
+- **WHEN** `type` is `dashed`
+- **THEN** its line is dashed (`border-dashed`)
+
+#### Scenario: with type dotted
+
+- **WHEN** `type` is `dotted`
+- **THEN** its line is dotted (`border-dotted`)
+
+#### Scenario: with type unknown
+
+- **WHEN** `type` is not a type, like `double`
+- **THEN** it looks like solid
+
+### Requirement: Size
+
+The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`, `lg` or `xl`, sm by default. An unknown size MUST fall back to sm.
+
+#### Scenario: with size xs
+
+- **WHEN** `size` is `xs`
+- **THEN** its line is the thinnest (`h-px border-t`)
+
+#### Scenario: with size sm
+
+- **WHEN** `size` is `sm` or not given
+- **THEN** its line is thin (`h-[2px] border-t-[2px]`)
+
+#### Scenario: with size md
+
+- **WHEN** `size` is `md`
+- **THEN** its line is medium (`h-[3px] border-t-[3px]`)
+
+#### Scenario: with size lg
+
+- **WHEN** `size` is `lg`
+- **THEN** its line is thick (`h-[4px] border-t-[4px]`)
+
+#### Scenario: with size xl
+
+- **WHEN** `size` is `xl`
+- **THEN** its line is the thickest (`h-[5px] border-t-[5px]`)
+
+#### Scenario: with size unknown
+
+- **WHEN** `size` is not a size, like `xxl`
+- **THEN** it looks like sm
+
+### Requirement: Color
+
+Without `color`, the separator MUST draw its line in the border color. With `color` naming a token, it MUST set `--separator-color` (the fill `--<color>`), `--separator-color-foreground` (`--<color>-foreground`) and `--separator-color-text` (`--<color>-text`) on its root and draw its line in the text tone. A token the theme does not define MUST fall back to neutral for the fill, with its text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to the border color.
+
+#### Scenario: with color empty
+
+- **WHEN** `color` is empty or not given
+- **THEN** its line is in the border color (`border-border`), with no color variables
+
+#### Scenario: with color primary
+
+- **WHEN** `color` is `primary`
+- **THEN** its line is in the text tone (`border-(--separator-color-text)`)
+- **AND** `--separator-color`, `--separator-color-foreground` and `--separator-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
+
+#### Scenario: with color neutral
+
+- **WHEN** `color` is `neutral`
+- **THEN** its line uses the `--neutral` tokens
+
+#### Scenario: with color info
+
+- **WHEN** `color` is `info`
+- **THEN** its line uses the `--info` tokens
+
+#### Scenario: with color success
+
+- **WHEN** `color` is `success`
+- **THEN** its line uses the `--success` tokens
+
+#### Scenario: with color warning
+
+- **WHEN** `color` is `warning`
+- **THEN** its line uses the `--warning` tokens
+
+#### Scenario: with color error
+
+- **WHEN** `color` is `error`
+- **THEN** its line uses the `--error` tokens
+
+#### Scenario: with color custom token
+
+- **WHEN** `color` names a token of the user's own, like `custom`
+- **THEN** its line uses `--custom`, `--custom-foreground` and `--custom-text`
+- **AND** where the theme does not define `--custom`, it is neutral
+
+#### Scenario: with color not a token
+
+- **WHEN** `color` is a CSS color, like `#db2777`
+- **THEN** it looks like color empty
 
 ### Requirement: Position
 
-The separator MUST place its label along the line after `position`: `left`, `center` or `right`. An unknown position MUST fall back to center.
+The separator MUST place its label along the line after `position`: `left`, `center` or `right`, center by default. An unknown position MUST fall back to center.
 
 #### Scenario: with position left
 
-- **WHEN** `position` is `left`
-- **THEN** the label sits at the start of the line
+- **WHEN** `position` is `left`, with a label
+- **THEN** the label sits at the start of the line (`justify-start`)
 
 #### Scenario: with position center
 
-- **WHEN** `position` is `center`
-- **THEN** the label sits in the middle of the line
+- **WHEN** `position` is `center` or not given, with a label
+- **THEN** the label sits in the middle of the line (`justify-center`)
 
 #### Scenario: with position right
 
-- **WHEN** `position` is `right`
-- **THEN** the label sits at the end of the line
+- **WHEN** `position` is `right`, with a label
+- **THEN** the label sits at the end of the line (`justify-end`)
 
 #### Scenario: with position unknown
 
-- **WHEN** `position` is not a position, like `top`
-- **THEN** the label sits in the middle of the line
+- **WHEN** `position` is not a position, like `top`, with a label
+- **THEN** it looks like center
 
 ### Requirement: Slots
 
-The separator MUST render the `default` slot in its label. The slot MUST win over `label`.
+The `default` slot MUST render in the label, in place of `label`, and the label MUST render when either the slot or `label` is given.
 
 #### Scenario: with default slot
 
-- **WHEN** the default slot is given without `label`
-- **THEN** the slot content shows in the label
-
-#### Scenario: with default slot (label prop is ignored)
-
-- **WHEN** the default slot is given along with `label`
-- **THEN** the slot content shows in the label
+- **WHEN** the default slot is given, with or without `label`
+- **THEN** the slot content shows in the label, in place of its text
