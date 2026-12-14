@@ -4,7 +4,8 @@ import { RouterLink, useRoute } from 'vue-router'
 import * as ui from '@nono/ui'
 import type { ComponentSnapshotsConfig } from '@docs/config/component-docs'
 import { docsComponentsBySlug } from '@docs/config/docs-components'
-import { renderShowcase, type ShowcaseConfig, type Showcases } from '@test/shared/showcases'
+import { showcasesOf } from '@docs/snapshots/vitest'
+import { renderShowcase, type ShowcaseConfig } from '@test/shared/showcases'
 
 interface Snapshot {
   group: string
@@ -24,29 +25,21 @@ const specs = import.meta.glob<string>('@test/packages/components/*/*.spec.brows
   import: 'default',
 })
 
-const showcaseModules = import.meta.glob<Showcases>('@test/packages/components/*/*.showcases.tsx', {
-  import: 'default',
-})
-
-const showcaseSources = import.meta.glob<string>('@test/packages/components/*/*.showcases.tsx', {
-  query: '?raw',
-  import: 'default',
-})
+const specModules = import.meta.glob('@test/packages/components/*/*.spec.browser.tsx')
 
 const kebab = (name: string) => name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase()
 
 const files = Object.entries(modules).map(([path, load]) => {
   const name = path.match(/__snapshots__\/([^/.]+)\./)![1]!
   const specPath = path.replace('__snapshots__/', '').replace(/\.snap$/, '')
-  const showcasesPath = specPath.replace(/\.spec\.browser\.tsx$/, '.showcases.tsx')
+  const loadSpecModule = specModules[specPath]
 
   return {
     name,
     slug: kebab(name),
     load,
     loadSpec: specs[specPath],
-    loadShowcases: showcaseModules[showcasesPath],
-    loadShowcasesSource: showcaseSources[showcasesPath],
+    loadShowcases: loadSpecModule && (() => loadSpecModule().then(() => showcasesOf(name))),
   }
 })
 
@@ -54,10 +47,13 @@ const files = Object.entries(modules).map(([path, load]) => {
 // showcases list; a mapped entry spans as many cases as the exported constant it maps.
 function showcaseSections(source: string, count: number): string[] {
   const constants = ui as Record<string, unknown>
-  const list = source.slice(source.indexOf('defineShowcases('))
+  const call = source.slice(source.indexOf('snapshotShowcases('))
+  const indent = call.match(/^( +)(?:\/\/ |\.\.\.|\[)/m)?.[1] ?? ''
+  const list = call.slice(0, call.indexOf(`\n${indent.slice(2)}])`))
+  const entry = new RegExp(`^${indent}(?:\\/\\/ (.+)|\\.\\.\\.(\\w+)\\.map\\(|\\[)`, 'gm')
   const sections: string[] = []
   let section = ''
-  for (const [, comment, constant] of list.matchAll(/^ {2}(?:\/\/ (.+)|\.\.\.(\w+)\.map\(|\[)/gm)) {
+  for (const [, comment, constant] of list.matchAll(entry)) {
     if (comment) {
       section = comment
       continue
@@ -146,11 +142,11 @@ watchEffect(async () => {
   const file = current.value
   snapshots.value = []
   if (!file) return
-  if (file.loadShowcases) {
-    const [{ component, cases }, source] = await Promise.all([
-      file.loadShowcases(),
-      file.loadShowcasesSource?.() ?? '',
-    ])
+  const showcases = await file.loadShowcases?.()
+  if (current.value !== file) return
+  if (showcases) {
+    const { component, cases } = showcases
+    const source = (await file.loadSpec?.()) ?? ''
     if (current.value !== file) return
     const sections = showcaseSections(source, cases.length)
     snapshots.value = cases.map(([name, config], index) => ({

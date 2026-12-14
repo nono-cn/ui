@@ -10,6 +10,12 @@ export type DocsRadius = (typeof radii)[number]
 
 const defaultRadius: DocsRadius = '0.5'
 
+export const spacings = ['0.2', '0.225', '0.25', '0.275', '0.3'] as const
+
+export type DocsSpacing = (typeof spacings)[number]
+
+const defaultSpacing: DocsSpacing = '0.25'
+
 function read(key: string) {
   try {
     return localStorage.getItem(key)
@@ -59,12 +65,26 @@ watch(
   { immediate: true },
 )
 
+export const spacing = ref<DocsSpacing>(
+  spacings.find((value) => value === read('nono-ui-spacing')) ?? defaultSpacing,
+)
+
 watch(
   radius,
   (value) => {
     if (value === defaultRadius) document.documentElement.style.removeProperty('--radius')
     else document.documentElement.style.setProperty('--radius', `${value}rem`)
     write('nono-ui-radius', value)
+  },
+  { immediate: true },
+)
+
+watch(
+  spacing,
+  (value) => {
+    if (value === defaultSpacing) document.documentElement.style.removeProperty('--spacing')
+    else document.documentElement.style.setProperty('--spacing', `${value}rem`)
+    write('nono-ui-spacing', value)
   },
   { immediate: true },
 )

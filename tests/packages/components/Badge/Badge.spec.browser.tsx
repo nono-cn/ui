@@ -1,8 +1,13 @@
 import { describe } from 'vitest'
-import { Badge, iconAttrsExclude } from '@nono/ui'
-import badgeShowcases from '@test/packages/components/Badge/Badge.showcases'
+import { Badge, badgeSizes, badgeVariantNames, iconAttrsExclude, themeColors } from '@nono/ui'
+import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
+import { slot, slotDot } from '@test/shared/slots'
 import { attrsTests, uiTests } from '@test/shared/ui'
+
+const label = 'Badge'
+const icon = 'heart'
+const trailingIcon = 'chevronDown'
 
 const viewBadge = (props: Record<string, unknown> = {}) => (
   <Badge label="Badge" icon="heart" trailingIcon="chevronDown" {...props} />
@@ -10,7 +15,39 @@ const viewBadge = (props: Record<string, unknown> = {}) => (
 
 describe('Badge', () => {
   describe('showcases', () => {
-    snapshotShowcases(badgeShowcases)
+    snapshotShowcases(Badge, [
+      // Default
+      ['every badge', { props: { label } }],
+      // Label
+      ['with label', { props: { label } }],
+      ['with label empty', {}],
+      // Variant
+      ...badgeVariantNames.map((variant): Showcase => [
+        `with variant ${variant}`,
+        { props: { label, variant } },
+      ]),
+      ['with variant unknown', { props: { label, variant: 'ghost' } }],
+      // Color
+      ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { label, color } }]),
+      ['with color custom token', { props: { label, color: 'custom' } }],
+      ['with color not a token', { props: { label, color: '#db2777' } }],
+      // Size
+      ...badgeSizes.map((size): Showcase => [
+        `with size ${size}`,
+        { props: { label, icon, trailingIcon, size } },
+      ]),
+      ['with size unknown', { props: { label, icon, trailingIcon, size: 'xxl' } }],
+      // Icon
+      ['with icon', { props: { label, icon } }],
+      ['with icon empty', { props: { label, icon: '' } }],
+      // TrailingIcon
+      ['with trailingIcon', { props: { label, trailingIcon } }],
+      ['with trailingIcon empty', { props: { label, trailingIcon: '' } }],
+      // Slots
+      ['with default slot', { slots: { default: slot('default') } }],
+      ['with leading slot', { props: { label }, slots: { leading: slotDot('leading') } }],
+      ['with trailing slot', { props: { label }, slots: { trailing: slotDot('trailing') } }],
+    ])
   })
 
   describe('behaviors', () => {

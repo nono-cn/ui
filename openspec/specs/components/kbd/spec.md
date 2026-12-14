@@ -6,64 +6,64 @@ A keyboard key or shortcut, written the way the user's platform names its keys, 
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The key MUST render `shortcut` uppercase and monospace, subtle, neutral and md, when no other props are given. Its text MUST read left to right on right-to-left pages.
+Every kbd MUST render as a `kbd` as wide as its content, with a border and rounded corners, showing its text centered, monospace and uppercase.
 
-#### Scenario: default
+#### Scenario: every kbd
 
-- **WHEN** the key renders with only `shortcut` set to `k`
-- **THEN** it shows K, uppercase and monospace
-- **AND** it has rounded corners
-- **AND** its text is isolated so it reads left to right on right-to-left pages (U+2066…U+2069)
-- **AND** it is subtle, neutral and md
+- **WHEN** the kbd renders, whatever its props
+- **THEN** it is a `kbd`
+- **AND** it is as wide as its content, with its text centered (`inline-flex w-fit items-center justify-center gap-1`)
+- **AND** it has a border and rounded corners (`rounded-md border`)
+- **AND** its text is monospace, medium weight and uppercase (`font-mono font-medium uppercase`)
 
 ### Requirement: Shortcut
 
-The key MUST show `shortcut` with `mod` as the modifier key of the platform. Without a shortcut, or with an empty one, it MUST render empty.
+The kbd MUST show `shortcut` with `mod` as the modifier key of the platform, isolated so it reads left to right on right-to-left pages. An empty or missing `shortcut` MUST render an empty kbd.
+
+#### Scenario: with shortcut
+
+- **WHEN** `shortcut` is `k`
+- **THEN** it shows K, isolated so it reads left to right on right-to-left pages (U+2066…U+2069)
 
 #### Scenario: with shortcut mod+k
 
 - **WHEN** `shortcut` is `mod+k`
 - **THEN** mod shows as the platform's modifier: Ctrl+K in the test browser
 
-#### Scenario: with shortcut none
-
-- **WHEN** the key renders without `shortcut`
-- **THEN** it is an empty key, with no text
-
 #### Scenario: with shortcut empty
 
-- **WHEN** `shortcut` is empty
-- **THEN** it is an empty key, with no text
+- **WHEN** `shortcut` is empty or not given
+- **THEN** it is an empty kbd, with no text
 
 ### Requirement: Variant
 
-The key MUST style its border, background and text after `variant`: `solid`, `outline`, `soft` or `subtle`. An unknown variant MUST fall back to subtle.
+The kbd MUST style its border, background and text after `variant`: `solid`, `outline`, `soft` or `subtle`, subtle by default. An unknown variant MUST fall back to subtle.
 
 #### Scenario: with variant solid
 
 - **WHEN** `variant` is `solid`
-- **THEN** it has no visible border
-- **AND** it is filled with the color, with its text in the color's foreground
+- **THEN** it has no visible border (`border-transparent`)
+- **AND** it is filled with the color, with its text in the color's foreground (`bg-(--kbd-color) text-(--kbd-color-foreground)`)
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline`
-- **THEN** it has a border in the text tone at 40%
-- **AND** it has no background, with its text in the text tone
+- **THEN** it has a border in the text tone at 40% (`border-(--kbd-color-text)/40`)
+- **AND** it has no background, with its text in the text tone (`bg-transparent text-(--kbd-color-text)`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
-- **THEN** it has no visible border
-- **AND** its background is the color at 10%, with its text in the text tone
+- **THEN** it has no visible border (`border-transparent`)
+- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--kbd-color)/10 text-(--kbd-color-text)`)
 
 #### Scenario: with variant subtle
 
-- **WHEN** `variant` is `subtle`
-- **THEN** it has a border in the text tone at 20%
-- **AND** its background is the color at 10%, with its text in the text tone
+- **WHEN** `variant` is `subtle` or not given
+- **THEN** it has a border in the text tone at 20% (`border-(--kbd-color-text)/20`)
+- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--kbd-color)/10 text-(--kbd-color-text)`)
 
 #### Scenario: with variant unknown
 
@@ -72,43 +72,43 @@ The key MUST style its border, background and text after `variant`: `solid`, `ou
 
 ### Requirement: Color
 
-The key MUST take its color from the theme token named by `color`: the color `--<color>`, its foreground `--<color>-foreground` for text over the color, and its text tone `--<color>-text` for text on the page. A value that is not a token name MUST fall back to neutral, and so MUST a token the theme does not define.
+The kbd MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--kbd-color` (the fill `--<color>`), `--kbd-color-foreground` (`--<color>-foreground`) and `--kbd-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to neutral.
 
 #### Scenario: with color primary
 
 - **WHEN** `color` is `primary`
-- **THEN** it uses the `--primary` token
+- **THEN** it uses the `--primary` tokens
 
 #### Scenario: with color neutral
 
-- **WHEN** `color` is `neutral`
-- **THEN** it uses the `--neutral` token
+- **WHEN** `color` is `neutral` or not given
+- **THEN** `--kbd-color`, `--kbd-color-foreground` and `--kbd-color-text` are `--neutral`, `--neutral-foreground` and `--neutral-text`
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** it uses the `--info` token
+- **THEN** it uses the `--info` tokens
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** it uses the `--success` token
+- **THEN** it uses the `--success` tokens
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** it uses the `--warning` token
+- **THEN** it uses the `--warning` tokens
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** it uses the `--error` token
+- **THEN** it uses the `--error` tokens
 
 #### Scenario: with color custom token
 
 - **WHEN** `color` names a token of the user's own, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** it is neutral where `--custom` is not defined
+- **AND** where the theme does not define `--custom`, it is neutral
 
 #### Scenario: with color not a token
 
@@ -117,54 +117,49 @@ The key MUST take its color from the theme token named by `color`: the color `--
 
 ### Requirement: Size
 
-The key MUST set its height and text size after `size`: `sm`, `md` or `lg`. An unknown size MUST fall back to md.
+The kbd MUST set its height, minimum width, side padding and text size after `size`: `sm`, `md` or `lg`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** it is 16px tall with 10px text
+- **THEN** it is the smallest, with tiny text (`h-4 min-w-4 px-1 text-[10px]`)
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md`
-- **THEN** it is 20px tall with 11px text
+- **WHEN** `size` is `md` or not given
+- **THEN** it is medium, with tiny text (`h-5 min-w-5 px-1 text-[11px]`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** it is 24px tall with 12px text
+- **THEN** it is the largest, with extra small text (`h-6 min-w-6 px-1 text-xs`)
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
-- **THEN** it is md
+- **THEN** it looks like md
 
 ### Requirement: Slots
 
-The key MUST render the `default` slot in place of the shortcut text. The slot MUST win over `shortcut`.
+The `default` slot MUST render in place of the shortcut text.
 
 #### Scenario: with default slot
 
-- **WHEN** the default slot is given without `shortcut`
-- **THEN** the slot content shows in place of the shortcut text
-
-#### Scenario: with default slot (shortcut prop is ignored)
-
-- **WHEN** the default slot is given along with `shortcut`
+- **WHEN** the default slot is given, with or without `shortcut`
 - **THEN** the slot content shows in place of the shortcut text
 
 ### Requirement: Slot props
 
-The key MUST pass the `default` slot the shortcut as it would show it.
+The kbd MUST pass the `default` slot the shortcut as it would show it, `text`.
 
 #### Scenario: default slot receives the text
 
 - **WHEN** the default slot is given and `shortcut` is `mod+k`
-- **THEN** the slot receives `text`, Ctrl+K in the test browser
+- **THEN** the slot receives `text`, the same text the kbd shows without the slot
 
 ### Requirement: Reactivity
 
-The key MUST update its text when `shortcut` changes.
+The kbd MUST update its text when `shortcut` changes.
 
 #### Scenario: shortcut changes after mounting
 

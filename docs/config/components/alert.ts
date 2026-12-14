@@ -4,7 +4,14 @@ import {
   type ExampleState,
 } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { alertDefaults, alertVariantNames, Alert, iconAttrsExclude, iconNames } from '@nono/ui'
+import {
+  Alert,
+  alertDefaults,
+  alertRootAttrsExclude,
+  alertVariantNames,
+  iconAttrsExclude,
+  iconNames,
+} from '@nono/ui'
 
 const booleans = ['false', 'true']
 const icons = ['none', ...iconNames]
@@ -187,8 +194,10 @@ const alert: ComponentDocConfig = {
     emits: [
       {
         name: 'close',
-        type: '[]',
-        description: 'Emitted when the alert is closed with the button or the close slot.',
+        type: '[details: AlertCloseDetails]',
+        typeLink: '#alert-close-details',
+        description:
+          'Emitted when the alert closes from the button, the close slot or close and setOpen of its expose, with why and the event behind it. Not emitted when open is set to false.',
       },
     ],
     slots: [
@@ -239,7 +248,7 @@ const alert: ComponentDocConfig = {
           {
             name: 'root',
             type: '() => HTMLAttributes',
-            kept: 'data-open, data-closed, data-ending-style',
+            kept: alertRootAttrsExclude.join(', '),
           },
           { name: 'leading', type: '() => HTMLAttributes', kept: '—' },
           { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
@@ -251,6 +260,29 @@ const alert: ComponentDocConfig = {
       {
         name: 'AlertFinalFocus',
         type: "'none' | string | HTMLElement | (() => HTMLElement | null | undefined)",
+      },
+      {
+        name: 'AlertOpenChangeReason',
+        type: "'close-press' | 'imperative'",
+      },
+      {
+        name: 'AlertCloseDetails',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: 'AlertOpenChangeReason',
+            typeLink: '#alert-open-change-reason',
+            description:
+              'close-press from the close button or the close slot, imperative from the expose unless it passes another.',
+          },
+          {
+            name: 'event',
+            type: 'Event',
+            description:
+              'The DOM event behind it, like the click on the close button. Undefined from the expose unless it passes one.',
+          },
+        ],
       },
     ],
   },

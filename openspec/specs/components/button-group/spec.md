@@ -6,74 +6,77 @@ A row or column of buttons joined into one control: their borders overlap, only 
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The group MUST render its buttons joined in a row, md, when no other props are given. A focused button MUST show above its neighbors.
+Every button group MUST render as a group whose buttons overlap their borders and only round their outer corners. A focused button MUST show above its neighbors.
 
-#### Scenario: default
+#### Scenario: every button group
 
-- **WHEN** the group renders with three buttons
-- **THEN** it is a group (`role="group"`)
-- **AND** the buttons sit in a row, their borders overlapping by 1px
-- **AND** only the outer corners are rounded
-- **AND** it is marked horizontal (`data-orientation="horizontal"`)
-- **AND** a focused button shows above its neighbors
-- **AND** the buttons are md
+- **WHEN** the button group renders with three buttons, whatever its props
+- **THEN** it is a group (`role="group"`), marked with its orientation (`data-orientation`)
+- **AND** a focused button shows above its neighbors (`relative *:focus-visible:z-1`)
 
 ### Requirement: Size
 
-The group MUST give its buttons the size in `size`: `xs`, `sm`, `md`, `lg` or `xl`, over their own size. An unknown size MUST fall back to md.
+The button group MUST give its buttons the size in `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default, over their own size. An unknown size MUST fall back to md.
 
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
-- **THEN** the buttons are xs, 28px tall
+- **THEN** the buttons are xs
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** the buttons are sm, 32px tall
+- **THEN** the buttons are sm
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md`
-- **THEN** the buttons are md, 36px tall
+- **WHEN** `size` is `md` or not given
+- **THEN** the buttons are md
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** the buttons are lg, 40px tall
+- **THEN** the buttons are lg
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
-- **THEN** the buttons are xl, 44px tall
+- **THEN** the buttons are xl
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
-- **THEN** the buttons are md
+- **THEN** it looks like md
 
 #### Scenario: with size and buttons with their own size
 
 - **WHEN** `size` is `lg` and the buttons set their own `xs` and `xl` sizes
-- **THEN** the buttons ignore their own size and are lg, 40px tall
+- **THEN** the buttons are lg
 
 ### Requirement: Orientation
 
-The group MUST lay out its buttons after `orientation`, `horizontal` or `vertical`, and mark it in `data-orientation`. An unknown orientation MUST fall back to horizontal.
+The button group MUST lay out its buttons after `orientation`, `horizontal` or `vertical`, horizontal by default, and mark it in `data-orientation`. An unknown orientation MUST fall back to horizontal.
+
+#### Scenario: with orientation horizontal
+
+- **WHEN** `orientation` is `horizontal` or not given
+- **THEN** the buttons sit in a row, their borders overlapping (`inline-flex -space-x-px`)
+- **AND** only the outer corners are rounded: the start ones of the first button and the end ones of the last (`*:not-first:rounded-s-none *:not-last:rounded-e-none`)
+- **AND** it is marked horizontal (`data-orientation="horizontal"`)
 
 #### Scenario: with orientation vertical
 
 - **WHEN** `orientation` is `vertical`
-- **THEN** the buttons sit in a column, their borders overlapping by 1px
-- **AND** only the outer corners are rounded: the top ones of the first button and the bottom ones of the last
+- **THEN** the buttons sit in a column, their borders overlapping (`flex flex-col -space-y-px`)
+- **AND** only the outer corners are rounded: the top ones of the first button and the bottom ones of the last (`*:not-first:rounded-t-none *:not-last:rounded-b-none`)
 - **AND** it is marked vertical (`data-orientation="vertical"`)
 
 #### Scenario: with orientation unknown
 
 - **WHEN** `orientation` is not an orientation, like `diagonal`
-- **THEN** it is horizontal
+- **THEN** it looks like horizontal
 
 ### Requirement: Anatomy
 

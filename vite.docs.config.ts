@@ -22,8 +22,7 @@ function reloadSnapshots(): Plugin {
     configureServer(server) {
       server.watcher.add(components)
       const reload = (file: string) => {
-        if (/\.snap$|\.spec\.browser\.tsx$|\.showcases\.tsx$/.test(file))
-          server.ws.send({ type: 'full-reload' })
+        if (/\.snap$|\.spec\.browser\.tsx$/.test(file)) server.ws.send({ type: 'full-reload' })
       }
       for (const event of ['add', 'change', 'unlink']) server.watcher.on(event, reload)
     },
@@ -34,7 +33,16 @@ export default defineConfig({
   root: docs,
   base: process.env.DOCS_BASE ?? '/',
   plugins: [tailwindcss(), vue(), vueJsx({ include: jsx }), reloadSnapshots()],
-  resolve: { alias: aliases },
+  resolve: {
+    alias: [
+      {
+        find: /^vitest(\/browser)?$|^vitest-browser-vue$/,
+        replacement: path.join(docs, 'snapshots/vitest.ts'),
+      },
+      { find: '@test/shared/snapshots', replacement: path.join(docs, 'snapshots/snapshots.ts') },
+      ...Object.entries(aliases).map(([find, replacement]) => ({ find, replacement })),
+    ],
+  },
   define: { 'import.meta.env.NONO_UI_VERSION': JSON.stringify(version) },
   build: {
     outDir: path.resolve(root, 'docs-dist'),

@@ -373,6 +373,12 @@
   border-top: 2px solid var(--muted-foreground);
   border-left: 2px solid var(--muted-foreground);
 }
+.docs-spacing-swatch {
+  height: 19px;
+  flex: none;
+  border-right: 2px solid var(--muted-foreground);
+  border-left: 2px solid var(--muted-foreground);
+}
 .docs-popover-heading {
   display: flex;
   justify-content: space-between;

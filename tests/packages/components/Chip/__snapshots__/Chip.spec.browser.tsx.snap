@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Chip > showcases > default 1`] = `
+exports[`Chip > showcases > every chip 1`] = `
 "<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, oklch(from var(--chip-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --chip-color-text: var(--primary-text, light-dark(oklch(from var(--chip-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--chip-color) max(l, 0.74) min(c, 0.2) h)));">
   <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span class="rounded-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">s</span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
 </div>"
@@ -54,9 +54,9 @@ exports[`Chip > showcases > with color warning 1`] = `
 </div>"
 `;
 
-exports[`Chip > showcases > with indicator slot (text prop is ignored) 1`] = `
+exports[`Chip > showcases > with default slot 1`] = `
 "<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, oklch(from var(--chip-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --chip-color-text: var(--primary-text, light-dark(oklch(from var(--chip-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--chip-color) max(l, 0.74) min(c, 0.2) h)));">
-  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span class="rounded-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">s</span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums px-1 text-[0.625rem]" data-slot="chip-indicator"><span title="! slot" style="display: inline-block; width: 0.75rem; height: 0.75rem; outline: gray dashed 1px;"></span></span>
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span class="rounded-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">s</span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
 </div>"
 `;
 
@@ -120,10 +120,9 @@ exports[`Chip > showcases > with position unknown 1`] = `
 </div>"
 `;
 
-exports[`Chip > showcases > with show false 1`] = `
+exports[`Chip > showcases > with show 1`] = `
 "<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, oklch(from var(--chip-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --chip-color-text: var(--primary-text, light-dark(oklch(from var(--chip-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--chip-color) max(l, 0.74) min(c, 0.2) h)));">
-  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span class="rounded-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">s</span></div>
-  <!---->
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span class="rounded-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">s</span></div><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
 </div>"
 `;
 
@@ -262,5 +261,12 @@ exports[`Chip > showcases > with text zero 1`] = `
 exports[`Chip > showcases > without default slot 1`] = `
 "<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, oklch(from var(--chip-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --chip-color-text: var(--primary-text, light-dark(oklch(from var(--chip-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--chip-color) max(l, 0.74) min(c, 0.2) h)));">
   <!--v-if--><span data-ui="chip-indicator" class="absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)] [--chip-dot-size:--spacing(2)] bottom-(--chip-offset) left-(--chip-offset) size-(--chip-dot-size)" data-slot="chip-indicator"></span>
+</div>"
+`;
+
+exports[`Chip > showcases > without show 1`] = `
+"<div data-ui="chip-root" class="relative inline-flex shrink-0 items-center justify-center" data-slot="chip" style="--chip-color: var(--primary, var(--primary)); --chip-color-foreground: var(--primary-foreground, oklch(from var(--chip-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --chip-color-text: var(--primary-text, light-dark(oklch(from var(--chip-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--chip-color) max(l, 0.74) min(c, 0.2) h)));">
+  <div data-ui="chip-content" class="inline-flex items-center justify-center" data-slot="chip-content"><span class="rounded-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">s</span></div>
+  <!---->
 </div>"
 `;

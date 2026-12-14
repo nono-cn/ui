@@ -11,7 +11,15 @@ import DocsIcon from '@docs/components/DocsIcon.vue'
 import DocsToc, { type DocsTocItem } from '@docs/components/DocsToc.vue'
 import DocsTypography from '@docs/components/DocsTypography.vue'
 import { useActiveSection } from '@docs/components/useActiveSection'
-import { dark, neutral, neutralColors, radii, radius } from '@docs/components/useDocsTheme'
+import {
+  dark,
+  neutral,
+  neutralColors,
+  radii,
+  radius,
+  spacing,
+  spacings,
+} from '@docs/components/useDocsTheme'
 
 const version = import.meta.env.NONO_UI_VERSION
 const route = useRoute()
@@ -157,6 +165,25 @@ watch(pageTitle, (value) => (document.title = value), { immediate: true })
                     <span
                       class="docs-radius-swatch"
                       :style="{ borderTopLeftRadius: `${value}rem` }"
+                    />
+                    <span>{{ value }}</span>
+                  </button>
+                </div>
+              </fieldset>
+              <fieldset class="docs-neutral-picker">
+                <legend>Spacing</legend>
+                <div class="docs-neutral-options docs-radius-options">
+                  <button
+                    v-for="value in spacings"
+                    :key="value"
+                    type="button"
+                    class="docs-neutral-option"
+                    :aria-pressed="spacing === value"
+                    @click="spacing = value"
+                  >
+                    <span
+                      class="docs-spacing-swatch"
+                      :style="{ width: `${Number(value) * 4}rem` }"
                     />
                     <span>{{ value }}</span>
                   </button>

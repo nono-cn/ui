@@ -6,109 +6,100 @@ A row for a list: an icon in a tile or other media, a label and a description, a
 
 ## Requirements
 
-### Requirement: Default
+### Requirement: Common
 
-The item MUST render only its row when no props or slots are given: a div, subtle and md, with rounded corners. It MUST show a pointer cursor only when it can be pressed, like a link.
+Every item MUST render as a full-width row with rounded corners and a border, laying out its media, content and actions in a centered line, and show its keyboard focus in neutral.
 
-#### Scenario: default
+#### Scenario: every item
 
-- **WHEN** the item renders with no props or slots
-- **THEN** it shows only the row, with no media, content or actions
-- **AND** the row is a div
-- **AND** it is subtle and md
-- **AND** it has rounded corners
-- **AND** keyboard focus shows a 3px ring in neutral at 30%
-- **AND** only when it can be pressed, like a link, it has a pointer cursor
+- **WHEN** the item renders, whatever its props
+- **THEN** it is a full-width row that can shrink, centering its parts (`relative flex w-full min-w-0 items-center`)
+- **AND** it has rounded corners and a border, transparent unless the variant colors it (`rounded-md border border-transparent`)
+- **AND** its text is in the foreground color (`text-foreground`)
+- **AND** its background changes smoothly (`transition-[background-color,box-shadow]`)
+- **AND** keyboard focus shows a ring in neutral (`focus-visible:ring-[3px] focus-visible:ring-neutral/30`)
 
 ### Requirement: Label
 
-The item MUST show `label` in its content. An empty label MUST render no content.
+The item MUST render `label` as the title of its content, a column that takes the remaining width. An empty or missing `label` MUST render no title, and no content when there is nothing else to hold.
 
 #### Scenario: with label
 
-- **WHEN** `label` is set
-- **THEN** the content shows only the label
-- **AND** the label is medium weight
+- **WHEN** `label` is `Quarterly report`
+- **THEN** the content takes the remaining width, as a column with a small gap (`flex min-w-0 flex-1 flex-col gap-0.5`)
+- **AND** its title shows Quarterly report, medium weight with snug line height (`leading-snug font-medium`)
 
 #### Scenario: with label empty
 
-- **WHEN** `label` is empty
-- **THEN** there is no content, like the default
+- **WHEN** `label` is empty or not given, with nothing else in the content
+- **THEN** there is no title and no content
 
 ### Requirement: Description
 
-The item MUST show `description` in its content, under the label, in muted text cut after two lines. An empty description MUST render no content.
+The item MUST render `description` in its content, under the label, in muted text cut after two lines. An empty or missing `description` MUST render no description.
 
 #### Scenario: with description
 
-- **WHEN** `description` is set
-- **THEN** the content shows only the description
-- **AND** the description is muted text
-- **AND** it is cut after two lines
+- **WHEN** `description` is `Updated two hours ago.`
+- **THEN** the content shows the description, muted, balanced and cut after two lines (`line-clamp-2 text-muted-foreground text-pretty`)
 
 #### Scenario: with description empty
 
-- **WHEN** `description` is empty
-- **THEN** there is no content, like the default
+- **WHEN** `description` is empty or not given, with nothing else in the content
+- **THEN** there is no description and no content
 
 #### Scenario: with label and description
 
 - **WHEN** `label` and `description` are set
-- **THEN** the label shows above the description
-- **AND** the content takes the remaining width
+- **THEN** the title shows above the description
 
 ### Requirement: Icon
 
-The item MUST show `icon` in a bordered muted tile before its content. The tile MUST be centered in the row, and aligned to the top, next to the label, when there is a description.
+The item MUST render `icon` in a tile before its content, centered in the row, and aligned to the top when there is a description. Without `icon`, there MUST be no media.
 
 #### Scenario: with icon
 
-- **WHEN** `icon` is set
-- **THEN** the icon shows in a tile with a border and a muted background
-- **AND** the tile is centered in the row
-- **AND** there is no content
-
-#### Scenario: with icon and label
-
-- **WHEN** `icon` and `label` are set
-- **THEN** the tile shows before the label
-- **AND** the tile is centered: there is no description
+- **WHEN** `icon` is `fileText`, with a label
+- **THEN** the media is a centered box that does not shrink (`flex shrink-0 items-center justify-center`), centered in the row
+- **AND** it is a tile with rounded corners, a border and a muted background (`rounded-md border border-border bg-muted text-foreground`), sized after the item's size
 
 #### Scenario: with icon and description
 
 - **WHEN** `icon`, `label` and `description` are set
-- **THEN** the tile is aligned to the top, next to the label
+- **THEN** the tile is aligned to the top, next to the title (`self-start`)
+
+#### Scenario: with icon empty
+
+- **WHEN** `icon` is empty or not given
+- **THEN** there is no media
 
 ### Requirement: Variant
 
-The item MUST style its border and background after `variant`: `plain`, `outline`, `soft` or `subtle`. When it can be pressed, its background MUST get stronger on hover. An unknown variant MUST fall back to subtle.
+The item MUST style its border and background after `variant`: `plain`, `outline`, `soft` or `subtle`, subtle by default. When it is pressable, its background MUST get stronger on hover. An unknown variant MUST fall back to subtle.
 
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
 - **THEN** it has no visible border and no background
-- **AND** when pressable, its background is muted at 50% on hover
+- **AND** when pressable, its background is muted at 50% on hover (`pressable:hover:bg-muted/50`)
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline`
-- **THEN** it has a visible border in the border color
-- **AND** it has no background
-- **AND** when pressable, its background is muted at 50% on hover
+- **THEN** it has a border in the border color (`border-border`), and no background
+- **AND** when pressable, its background is muted at 50% on hover (`pressable:hover:bg-muted/50`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
-- **THEN** it has no visible border
-- **AND** its background is muted at 50%
-- **AND** when pressable, its background is fully muted on hover
+- **THEN** it has no visible border, and its background is muted at 50% (`bg-muted/50`)
+- **AND** when pressable, its background is muted on hover (`pressable:hover:bg-muted`)
 
 #### Scenario: with variant subtle
 
-- **WHEN** `variant` is `subtle`
-- **THEN** it has a visible border in the border color
-- **AND** its background is muted at 50%
-- **AND** when pressable, its background is fully muted on hover
+- **WHEN** `variant` is `subtle` or not given
+- **THEN** it has a border in the border color and its background is muted at 50% (`border-border bg-muted/50`)
+- **AND** when pressable, its background is muted on hover (`pressable:hover:bg-muted`)
 
 #### Scenario: with variant unknown
 
@@ -117,51 +108,46 @@ The item MUST style its border and background after `variant`: `plain`, `outline
 
 ### Requirement: Size
 
-The item MUST set its padding, text size, icon tile and icon after `size`: `xs`, `sm`, `md`, `lg` or `xl`. An unknown size MUST fall back to md.
+The item MUST set its gap, padding and text size, and the size of its icon tile and icon, after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
-- **THEN** its padding is 10px on the sides and 6px above and below
-- **AND** it has 12px text
-- **AND** the icon tile is 24px and the icon 14px
+- **THEN** it has the tightest gap and padding, with extra small text (`gap-2 px-2.5 py-1.5 text-xs`)
+- **AND** its icon tile is the smallest (`size-6 [&_svg]:size-3.5`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** its padding is 12px on the sides and 8px above and below
-- **AND** it has 14px text
-- **AND** the icon tile is 28px and the icon 16px
+- **THEN** it has a tight gap and padding, with small text (`gap-2.5 px-3 py-2 text-sm`)
+- **AND** its icon tile is small (`size-7 [&_svg]:size-4`)
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md`
-- **THEN** its padding is 16px on the sides and 12px above and below
-- **AND** it has 14px text
-- **AND** the icon tile is 32px and the icon 16px
+- **WHEN** `size` is `md` or not given
+- **THEN** it has a medium gap and padding, with small text (`gap-3 px-4 py-3 text-sm`)
+- **AND** its icon tile is medium (`size-8 [&_svg]:size-4`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** its padding is 16px
-- **AND** it has 16px text
-- **AND** the icon tile is 40px and the icon 20px
+- **THEN** it has a large gap and padding, with base text (`gap-4 p-4 text-base`)
+- **AND** its icon tile is large (`size-10 [&_svg]:size-5`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
-- **THEN** its padding is 20px
-- **AND** it has 18px text
-- **AND** the icon tile is 48px and the icon 24px
+- **THEN** it has a large gap, the widest padding and large text (`gap-4 p-5 text-lg`)
+- **AND** its icon tile is the largest (`size-12 [&_svg]:size-6`)
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
-- **THEN** it is md
+- **THEN** it looks like md
 
 ### Requirement: As
 
-The item MUST render its row as the element given by `as`, with the attrs reaching it.
+The item MUST render its row as the element given by `as`, a `div` by default, with the attrs reaching it. A link or a button MUST be pressable, with a pointer cursor.
 
 #### Scenario: with as li
 
@@ -171,12 +157,12 @@ The item MUST render its row as the element given by `as`, with the attrs reachi
 #### Scenario: with as a
 
 - **WHEN** `as` is `a` and `href` is set
-- **THEN** the row is a link
-- **AND** `href` reaches it as an attr (`href="#security"`)
+- **THEN** the row is a link, and `href` reaches it (`href="#security"`)
+- **AND** it has a pointer cursor (`pressable:cursor-pointer`), with the hover background of its variant
 
 ### Requirement: AsChild
 
-The item MUST render its row as the element of its default slot when `asChild` is true, with the item's look, keeping that element's own attributes and holding the media, content and actions in place of its text. `asChild` MUST win over `as`, and without a default slot the item MUST render nothing.
+When `asChild` is true, false by default, the item MUST render its row as the element of its default slot, with the item's look, keeping that element's own attributes and holding the media, content and actions in place of its text. `asChild` MUST win over `as`, and without a default slot the item MUST render nothing.
 
 #### Scenario: with asChild
 
@@ -188,61 +174,46 @@ The item MUST render its row as the element of its default slot when `asChild` i
 #### Scenario: with asChild and as
 
 - **WHEN** `asChild` is true, `as` is `li` and the default slot is a link
-- **THEN** asChild wins: the row is the slot's link, not an `li`
+- **THEN** the row is the slot's link, not an `li`
 
 #### Scenario: with asChild without default slot
 
 - **WHEN** `asChild` is true and there is no default slot
-- **THEN** it renders nothing: there is no element to be the row
+- **THEN** it renders nothing
 
 ### Requirement: Slots
 
-The item MUST render the `default` slot in its content after the description, `media` in place of the icon and its tile, `label` and `description` in the label and the description, and `actions` at the end of the row. A slot MUST win over the prop it replaces. The default slot alone MUST render the content.
+The `default` slot MUST render in the content after the description, and alone MUST render the content. The `media` slot MUST render in place of the icon and its tile. The `label` and `description` slots MUST render in place of their props, and their node MUST render when either the slot or the prop is given. The `actions` slot MUST render at the end of the row, and the actions node only when it is given.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given along with an icon, a label and a description
-- **THEN** the slot content shows after the description
+- **THEN** the slot content shows in the content, after the description
 
 #### Scenario: with default slot alone
 
 - **WHEN** the default slot is the only thing given
-- **THEN** the content holds only the slot
-
-#### Scenario: with media slot (icon prop is ignored)
-
-- **WHEN** the media slot is given along with `icon`
-- **THEN** the slot content shows in place of the icon, without the tile
+- **THEN** the content holds only the slot content
 
 #### Scenario: with media slot
 
-- **WHEN** the media slot is given without `icon`
-- **THEN** the slot content shows in place of the icon, without the tile
-
-#### Scenario: with label slot (label prop is ignored)
-
-- **WHEN** the label slot is given along with `label`
-- **THEN** the slot content shows in the label
+- **WHEN** the media slot is given, with or without `icon`
+- **THEN** the slot content shows in the media, in place of the icon, without the tile
 
 #### Scenario: with label slot
 
-- **WHEN** the label slot is given without `label`
-- **THEN** the slot content shows in the label
-
-#### Scenario: with description slot (description prop is ignored)
-
-- **WHEN** the description slot is given along with `description`
-- **THEN** the slot content shows in the description
+- **WHEN** the label slot is given, with or without `label`
+- **THEN** the slot content shows in the title, in place of the label
 
 #### Scenario: with description slot
 
-- **WHEN** the description slot is given without `description`
-- **THEN** the slot content shows in the description
+- **WHEN** the description slot is given, with or without `description`
+- **THEN** the slot content shows in the description, in place of its text
 
 #### Scenario: with actions slot
 
 - **WHEN** the actions slot is given
-- **THEN** the slot content shows at the end of the row
+- **THEN** the slot content shows at the end of the row, in a row with a gap that does not shrink (`flex shrink-0 items-center gap-2`)
 
 ### Requirement: Anatomy
 

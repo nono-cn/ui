@@ -72,7 +72,7 @@ export default defineConfig({
           name: 'unit',
           environment: 'jsdom',
           setupFiles: ['./tests/setup/jsdom.ts'],
-          include: ['tests/packages/**/*.spec.ts', 'tests/packages/**/*.spec.anatomy.ts'],
+          include: ['tests/packages/**/*.spec.ts'],
         },
       },
       browserProject({
@@ -80,7 +80,7 @@ export default defineConfig({
         include: ['tests/packages/**/*.spec.browser.{ts,tsx}'],
         setupFiles: ['./tests/setup/vue.ts'],
         plugins: [vue(), vueJsx({ include: jsx })],
-        optimizeDeps: ['@ui-sdk/vue', 'vitest-browser-vue', 'vue'],
+        optimizeDeps: ['@ui-sdk/core/testing', '@ui-sdk/vue', 'vitest-browser-vue', 'vue'],
       }),
     ],
   },

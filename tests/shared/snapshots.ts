@@ -1,8 +1,9 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import { renderShowcase, type Showcases } from '@test/shared/showcases'
+import type { Component } from 'vue'
+import { renderShowcase, type Showcase } from '@test/shared/showcases'
 
-export const snapshotShowcases = ({ component, cases }: Showcases) =>
+export const snapshotShowcases = (component: Component, cases: Showcase[]) =>
   it.each(cases)('%s', async (_, config) => {
     const wrapper = mount(() => renderShowcase(component, config), { attachTo: document.body })
     await flushPromises()
