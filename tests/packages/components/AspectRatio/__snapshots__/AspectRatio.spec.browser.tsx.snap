@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AspectRatio > showcases > default 1`] = `"<div data-ui="aspect-ratio-root" class="relative min-h-0 aspect-(--aspect-ratio)" data-slot="aspect-ratio" style="--aspect-ratio: 1;"><span class="size-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">default slot</span></div>"`;
+
+exports[`AspectRatio > showcases > with ratio 0 1`] = `"<div data-ui="aspect-ratio-root" class="relative min-h-0 aspect-(--aspect-ratio)" data-slot="aspect-ratio" style="--aspect-ratio: 1;"><span class="size-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">default slot</span></div>"`;
+
+exports[`AspectRatio > showcases > with ratio 16 / 9 1`] = `"<div data-ui="aspect-ratio-root" class="relative min-h-0 aspect-(--aspect-ratio)" data-slot="aspect-ratio" style="--aspect-ratio: 1.7777777777777777;"><span class="size-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">default slot</span></div>"`;
+
+exports[`AspectRatio > showcases > with ratio not a number 1`] = `"<div data-ui="aspect-ratio-root" class="relative min-h-0 aspect-(--aspect-ratio)" data-slot="aspect-ratio" style="--aspect-ratio: 1;"><span class="size-full" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">default slot</span></div>"`;
