@@ -91,6 +91,7 @@ export default defineShowcases(Input, [
 ```
 
 - **`config`:** `props`, `slots`, and `wrap`, a function that receives the rendered component and places it in TSX inside a parent it reads, like a `FormField` (`(input) => <FormField label="Website">{input}</FormField>`).
+- **`until`:** a condition on the rendered element that the snapshot waits for, when the state comes later than `flushPromises` (Avatar's image loaded or broken: `until: status('loaded')`).
 - **`snapshotShowcases`** mounts each case attached to `document.body` and waits with `flushPromises`, because ui-sdk sets some state after mounting (Input's clear button only shows once the group knows it has text). Then it compares `html()` with the snapshot.
 - **Sections:** a `// Section` comment above each group, in the order of the docs: `// Default`, `// Value`, `// Variant`, `// Color`, `// Size`, one per prop, `// Slots`, `// FormField`.
 - **Shared data** at the top of the file: the `wrap` helpers (Input's `formField(props)`) and the props several cases share (`complete`).

@@ -4,6 +4,7 @@ export interface ShowcaseConfig {
   props?: Record<string, unknown>
   slots?: Record<string, () => VNodeChild>
   wrap?: (child: VNodeChild) => VNodeChild
+  until?: (element: Element) => boolean
 }
 
 export type Showcase = [title: string, config: ShowcaseConfig, expected?: string[]]
