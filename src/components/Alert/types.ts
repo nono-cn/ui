@@ -1,10 +1,14 @@
-import type { AlertController, AlertFinalFocus } from '@/components/Alert/anatomy'
+import type {
+  AlertController,
+  AlertFinalFocus,
+  AlertOpenChangeReason,
+} from '@/components/Alert/anatomy'
 import type { alertVariantNames } from '@/components/Alert/constants'
 import type { ButtonProps } from '@/components/Button/types'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
-export type { AlertFinalFocus }
+export type { AlertFinalFocus, AlertOpenChangeReason }
 
 export type AlertVariant = (typeof alertVariantNames)[number]
 
@@ -29,8 +33,13 @@ export interface AlertProps {
   ui?: AlertUi
 }
 
+export interface AlertCloseDetails {
+  reason: AlertOpenChangeReason
+  event?: Event
+}
+
 export interface AlertEmits {
-  close: []
+  close: [details: AlertCloseDetails]
 }
 
 export type AlertExpose = Pick<AlertController, 'open' | 'close' | 'setOpen' | 'isOpen'>

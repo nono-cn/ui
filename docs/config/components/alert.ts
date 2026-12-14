@@ -194,8 +194,10 @@ const alert: ComponentDocConfig = {
     emits: [
       {
         name: 'close',
-        type: '[]',
-        description: 'Emitted when the alert is closed with the button or the close slot.',
+        type: '[details: AlertCloseDetails]',
+        typeLink: '#alert-close-details',
+        description:
+          'Emitted when the alert closes from the button, the close slot or close and setOpen of its expose, with why and the event behind it. Not emitted when open is set to false.',
       },
     ],
     slots: [
@@ -256,18 +258,30 @@ const alert: ComponentDocConfig = {
         ],
       },
       {
-        name: 'AlertExpose',
-        type: `{
-  open: (options?) => boolean
-  close: (options?) => boolean
-  setOpen: (open: boolean, options?) => boolean
-  isOpen: () => boolean
-}`,
-        typePre: true,
-      },
-      {
         name: 'AlertFinalFocus',
         type: "'none' | string | HTMLElement | (() => HTMLElement | null | undefined)",
+      },
+      {
+        name: 'AlertOpenChangeReason',
+        type: "'close-press' | 'imperative'",
+      },
+      {
+        name: 'AlertCloseDetails',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: 'AlertOpenChangeReason',
+            typeLink: '#alert-open-change-reason',
+            description:
+              'close-press from the close button or the close slot, imperative from the expose unless it passes another.',
+          },
+          {
+            name: 'event',
+            type: 'Event',
+            description: 'The DOM event behind it, like the click on the close button. Undefined from the expose unless it passes one.',
+          },
+        ],
       },
     ],
   },

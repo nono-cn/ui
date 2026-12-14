@@ -84,10 +84,11 @@ export const alert = definePrimitive({
     }
   },
   slots: (slot) => ({
-    root: slot({
+    root: slot<{ role?: string }>({
+      props: { role: 'string' },
       present: (state) => state.open || state.exiting,
       state: (state) => ({ open: state.open }),
-      attrs: (state) => openAttrs(state.open),
+      attrs: (state, { props }) => ({ role: props.role ?? 'alert', ...openAttrs(state.open) }),
       bind(el, { store }) {
         let stop: (() => void) | undefined
         const unsubscribe = store.subscribe(() => {

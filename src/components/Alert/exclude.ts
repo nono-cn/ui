@@ -6,7 +6,7 @@ import Icon from '@/components/Icon/Icon.vue'
 export const alertRootAttrsExclude: readonly string[] = ['data-open']
 
 export const alertUiExclude = {
-  root: propsOf(AlertRoot),
+  root: propsOf(AlertRoot).filter((p) => p !== 'role'),
   leading: [],
   icon: propsOf(Icon),
   label: [],

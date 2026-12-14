@@ -4,7 +4,13 @@ import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import { alertDefaults, alertVariantNames } from '@/components/Alert/constants'
 import { alertUiExclude } from '@/components/Alert/exclude'
-import type { AlertEmits, AlertExpose, AlertProps, AlertSlots } from '@/components/Alert/types'
+import type {
+  AlertCloseDetails,
+  AlertEmits,
+  AlertExpose,
+  AlertProps,
+  AlertSlots,
+} from '@/components/Alert/types'
 import {
   alertActionVariants,
   alertDescriptionVariants,
@@ -49,7 +55,6 @@ const rootProps = computed(() => ({
   ...useUi({
     base: [
       {
-        role: 'alert',
         class: alertVariants({ variant: variant.value, icon: hasIcon.value }),
         style: getColorVariables(props.color, 'alert', alertDefaults.color),
       },
@@ -62,8 +67,8 @@ const rootProps = computed(() => ({
   finalFocus: props.finalFocus,
   controller,
   'onUpdate:open': (value: boolean) => (open.value = value),
-  onOpenChange: (value: boolean) => {
-    if (!value) emit('close')
+  onOpenChange: (value: boolean, { reason, event }: AlertCloseDetails) => {
+    if (!value) emit('close', { reason, event })
   },
 }))
 
