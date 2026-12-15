@@ -5,18 +5,7 @@ import { status } from '@/components/Status/anatomy'
 import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { attrsTests, uiTests } from '@test/shared/ui'
-
-const dot = () => (
-  <span
-    style={{
-      display: 'inline-block',
-      width: '0.5em',
-      height: '0.5em',
-      borderRadius: '50%',
-      background: 'white',
-    }}
-  />
-)
+import { slotDot } from '@test/shared/slots'
 
 const rootAttrs = (props: { ariaLabel?: string; ariaLabelledby?: string }) =>
   partAttrs(status({ id: 'status' }).part('root', props))
@@ -42,7 +31,10 @@ describe('Status', () => {
       ['with icon', { props: { icon: 'check', size: 'xl' } }],
       ['with icon empty', { props: { icon: '', size: 'xl' } }],
       // Slots
-      ['with default slot', { props: { icon: 'check', size: 'xl' }, slots: { default: dot } }],
+      [
+        'with default slot',
+        { props: { icon: 'check', size: 'xl' }, slots: { default: slotDot('d') } },
+      ],
     ])
   })
 
