@@ -32,6 +32,7 @@ import password from '@docs/config/components/password'
 import popover from '@docs/config/components/popover'
 import progress from '@docs/config/components/progress'
 import progressCircular from '@docs/config/components/progress-circular'
+import radioGroup from '@docs/config/components/radio-group'
 import rating from '@docs/config/components/rating'
 import segmentedControl from '@docs/config/components/segmented-control'
 import separator from '@docs/config/components/separator'
@@ -82,6 +83,7 @@ export const docsComponents: ComponentDocConfig[] = [
   popover,
   progress,
   progressCircular,
+  radioGroup,
   rating,
   segmentedControl,
   separator,

@@ -103,6 +103,8 @@ snapshotShowcases(Input, [
 - **`until`:** a condition on the rendered element that the snapshot waits for, when the state comes later than `flushPromises` (Avatar's image loaded or broken: `until: status('loaded')`).
 - **`snapshotShowcases`** mounts each case attached to `document.body` and waits with `flushPromises`, because ui-sdk sets some state after mounting (Input's clear button only shows once the group knows it has text). Then it compares `html()` with the snapshot.
 - **Sections:** a `// Section` comment above each group, in the order of the docs: `// Default`, `// Value`, `// Variant`, `// Color`, `// Size`, one per prop, `// Slots`, `// FormField`.
+- **Combinations get their own section**, after the prop's unknown value: `// Size and variant card`, then `// Size and variant table`. The snapshots page starts a new titled group at each section; in the spec they stay in the prop's requirement.
+- **Each entry is a literal case or an `...exportedConstant.map(`**: the snapshots page reads the sections from the source, and a local constant or a `flatMap` leaves the whole page without groups.
 - **Shared data** at the top of the file: the `wrap` helpers (Input's `formField(props)`) and the props several cases share (`complete`).
 
 ### Cases
@@ -112,6 +114,7 @@ Add a case for:
 - **The default:** `every <component>`, the case of the spec's `Common` requirement: the component with no props, or only the ones it can't render without (Icon's `name`, Kbd's `shortcut`).
 - **Each prop that renders a node**, alone, plus its empty value when that hides the node (`with label`, `with label empty`). No combinations of props whose nodes don't depend on each other: Empty's icon, label and description each get one case, not icon+label, icon+description…
 - **Every value of each variant prop:** map over the exported constants (`inputSizes`, `themeColors`) so a new value gets its case. Give it the props that show its effect: Input's `size` cases have the icons and clear button, whose size it sets; Item's and Empty's have icon, label and description.
+- **Every combination of two variant props whose classes depend on both** (a `compoundVariants` entry, like RadioGroup's padding by `size` and `variant`): one case each, `with size xs and variant card`, in the section of the first prop of the title. Not the pairs that don't affect each other, like `color` and `size`.
 - **Colors:** a custom color token and a color that is not a token.
 - **Each invalid value that falls back** (`with size unknown`).
 - **Each prop that only goes through to ui-sdk** (`disabled`, `readOnly`, `required`): one case, with what it shows.
