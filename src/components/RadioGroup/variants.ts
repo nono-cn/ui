@@ -30,7 +30,7 @@ export const radioGroupVariants = cva('group/radio-group flex', {
 
 export const radioGroupItemVariants = cva(
   [
-    'relative flex cursor-pointer text-foreground',
+    'relative flex cursor-pointer items-start text-foreground',
     'transition-[color,background-color,border-color,box-shadow]',
     'has-data-readonly:cursor-default has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50',
   ],
@@ -46,13 +46,10 @@ export const radioGroupItemVariants = cva(
         table: 'has-focus-visible:z-1 has-data-checked:z-1',
       } satisfies Record<RadioGroupVariant, string>,
       indicator: {
-        start: 'items-start',
-        end: 'items-start',
-        hidden: [
-          'flex-col items-center text-center',
-          'has-focus-visible:ring-[3px] has-focus-visible:ring-(--radio-group-color-text)/30',
-        ],
-      } satisfies Record<RadioGroupIndicator, string | string[]>,
+        start: '',
+        end: '',
+        hidden: 'has-focus-visible:ring-[3px] has-focus-visible:ring-(--radio-group-color-text)/30',
+      } satisfies Record<RadioGroupIndicator, string>,
       size: {
         xs: 'gap-2 text-xs',
         sm: 'gap-2 text-xs',

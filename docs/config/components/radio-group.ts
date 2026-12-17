@@ -147,7 +147,7 @@ const radioGroup: ComponentDocConfig = {
     {
       title: 'Indicator',
       description:
-        'Place the radio at the start or the end of each option, or hide it: the option then shows its icon above the text and marks itself as checked and focused.',
+        'Place the radio at the start or the end of each option, or hide it: the option then marks itself as checked and focused.',
       controls: [
         {
           key: 'indicator',
@@ -456,7 +456,7 @@ const radioGroup: ComponentDocConfig = {
           {
             name: 'icon',
             type: 'IconName',
-            description: 'Icon before the text, or above it with the indicator hidden.',
+            description: 'Icon before the text.',
           },
           {
             name: 'disabled',

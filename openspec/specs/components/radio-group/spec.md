@@ -14,7 +14,7 @@ Every radio group MUST render its options in a group announced as a radio group,
 
 - **WHEN** the radio group renders, whatever its props
 - **THEN** it is announced as a radio group (`role="radiogroup"`), and lays its options out in a flex box (`flex`)
-- **AND** each option is a `<label>` in the text color, with a pointer cursor, whose colors change smoothly (`relative flex cursor-pointer text-foreground`, `transition-[color,background-color,border-color,box-shadow]`)
+- **AND** each option is a `<label>` in the text color, with a pointer cursor, whose colors change smoothly (`relative flex cursor-pointer items-start text-foreground`, `transition-[color,background-color,border-color,box-shadow]`)
 - **AND** each radio is a button (`role="radio"`, `aria-checked`), a circle with a border and a light shadow on the page background, marked as checked or not (`rounded-full border border-input bg-background shadow-xs`, `data-checked`, `data-unchecked`)
 - **AND** the checked radio is filled with the color, with a dot in the color's foreground in its center (`data-checked:border-(--radio-group-color) data-checked:bg-(--radio-group-color)`, `rounded-full bg-(--radio-group-color-foreground)`)
 - **AND** the dot grows and fades in, and shrinks and fades out (`transition-[opacity,scale] duration-150`, `scale-50 opacity-0` while `data-starting-style` or `data-ending-style`)
@@ -99,15 +99,20 @@ The radio group MUST draw its options after `variant`: `list`, `card` or `table`
 - **THEN** the options are padded boxes joined in a column, sharing their borders, with only the outer corners rounded (`border border-border not-first:-mt-px first:rounded-t-lg last:rounded-b-lg`)
 - **AND** the checked one is marked like a card's, with its whole border above its neighbors' (`has-data-checked:z-1`)
 
-#### Scenario: with variant table and orientation horizontal
-
-- **WHEN** `variant` is `table` and `orientation` is `horizontal`
-- **THEN** the options are joined in a row that does not wrap, with only its start and end corners rounded (`not-first:-ms-px first:rounded-s-lg last:rounded-e-lg`)
-
 #### Scenario: with variant unknown
 
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like list
+
+#### Scenario: with variant card and orientation horizontal
+
+- **WHEN** `variant` is `card` and `orientation` is `horizontal`
+- **THEN** the cards are in a row that wraps (`flex-wrap`)
+
+#### Scenario: with variant table and orientation horizontal
+
+- **WHEN** `variant` is `table` and `orientation` is `horizontal`
+- **THEN** the options are joined in a row that does not wrap, with only its start and end corners rounded (`not-first:-ms-px first:rounded-s-lg last:rounded-e-lg`)
 
 ### Requirement: Indicator
 
@@ -128,19 +133,24 @@ The radio group MUST place each radio after `indicator`: at the `start` of its o
 
 - **WHEN** `indicator` is `hidden`
 - **THEN** the radio is hidden from sight but not from the keyboard or screen readers (`sr-only`)
-- **AND** the icon shows above the text, both centered (`flex-col items-center text-center`)
+- **AND** it takes no space: the icon and the text start the option, side by side like with `start`
 - **AND** keyboard focus shows a ring in the text tone on the option (`has-focus-visible:ring-[3px] has-focus-visible:ring-(--radio-group-color-text)/30`)
 - **AND** in a list the options are muted, and the checked one is in the text tone (`text-muted-foreground has-data-checked:text-(--radio-group-color-text)`)
+
+#### Scenario: with indicator unknown
+
+- **WHEN** `indicator` is not a position, like `middle`
+- **THEN** it looks like start
 
 #### Scenario: with indicator hidden and variant card
 
 - **WHEN** `indicator` is `hidden` and `variant` is `card`
 - **THEN** the options keep the text color, and only the box marks the checked one
 
-#### Scenario: with indicator unknown
+#### Scenario: with indicator hidden and variant table
 
-- **WHEN** `indicator` is not a position, like `middle`
-- **THEN** it looks like start
+- **WHEN** `indicator` is `hidden` and `variant` is `table`
+- **THEN** the options keep the text color, and only the box marks the checked one
 
 ### Requirement: Color
 
@@ -195,36 +205,81 @@ The radio group MUST set the size of its radios and their dot, the text of its o
 
 - **WHEN** `size` is `xs`
 - **THEN** it has the smallest radios, with extra small text (`size-3`, with a `size-1` dot, and `gap-2 text-xs`)
-- **AND** its cards have the least padding (`p-2.5`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
 - **THEN** it has small radios, with extra small text (`size-3.5`, with a `size-1` dot, and `gap-2 text-xs`)
-- **AND** its cards have little padding (`p-3`)
 
 #### Scenario: with size md
 
 - **WHEN** `size` is `md` or not given
 - **THEN** it has medium radios, with small text (`size-4`, with a `size-1.5` dot, and `gap-2 text-sm`)
-- **AND** its cards have medium padding (`p-3.5`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
 - **THEN** it has large radios, with small text and a wider gap (`size-4.5`, with a `size-1.5` dot, and `gap-2.5 text-sm`)
-- **AND** its cards have large padding (`p-4`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
 - **THEN** it has the largest radios, with base text and the widest gap (`size-5`, with a `size-2` dot, and `gap-3 text-base`)
-- **AND** its cards have the most padding (`p-4.5`)
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
+
+#### Scenario: with size xs and variant card
+
+- **WHEN** `size` is `xs` and `variant` is `card`
+- **THEN** its cards have the least padding (`p-2.5`)
+
+#### Scenario: with size sm and variant card
+
+- **WHEN** `size` is `sm` and `variant` is `card`
+- **THEN** its cards have little padding (`p-3`)
+
+#### Scenario: with size md and variant card
+
+- **WHEN** `size` is `md` and `variant` is `card`
+- **THEN** its cards have medium padding (`p-3.5`)
+
+#### Scenario: with size lg and variant card
+
+- **WHEN** `size` is `lg` and `variant` is `card`
+- **THEN** its cards have large padding (`p-4`)
+
+#### Scenario: with size xl and variant card
+
+- **WHEN** `size` is `xl` and `variant` is `card`
+- **THEN** its cards have the most padding (`p-4.5`)
+
+#### Scenario: with size xs and variant table
+
+- **WHEN** `size` is `xs` and `variant` is `table`
+- **THEN** its boxes have the least padding (`p-2.5`)
+
+#### Scenario: with size sm and variant table
+
+- **WHEN** `size` is `sm` and `variant` is `table`
+- **THEN** its boxes have little padding (`p-3`)
+
+#### Scenario: with size md and variant table
+
+- **WHEN** `size` is `md` and `variant` is `table`
+- **THEN** its boxes have medium padding (`p-3.5`)
+
+#### Scenario: with size lg and variant table
+
+- **WHEN** `size` is `lg` and `variant` is `table`
+- **THEN** its boxes have large padding (`p-4`)
+
+#### Scenario: with size xl and variant table
+
+- **WHEN** `size` is `xl` and `variant` is `table`
+- **THEN** its boxes have the most padding (`p-4.5`)
 
 ### Requirement: Disabled
 

@@ -12,7 +12,6 @@ import {
   radioGroupRadioAttrsExclude,
   radioGroupRootAttrsExclude,
   radioGroupSizes,
-  type RadioGroupUi,
   radioGroupVariantNames,
   themeColors,
 } from '@nono/ui'
@@ -51,11 +50,6 @@ const formField =
 const viewRadioGroup = (props: Record<string, unknown> = {}) => (
   <RadioGroup items={[completeItems[0]]} defaultValue={defaultValue} {...props} />
 )
-
-const radio = (container: Element, name: string) =>
-  [...container.querySelectorAll<HTMLElement>('[data-ui="radio-group-item"]')]
-    .find((item) => item.textContent?.includes(name))!
-    .querySelector<HTMLElement>('[data-ui="radio-group-radio"]')!
 
 const checkedName = (container: Element) =>
   container.querySelector(CHECKED)?.closest('label')?.textContent
@@ -108,21 +102,31 @@ describe('RadioGroup', () => {
         `with variant ${variant}`,
         { props: { ...complete, variant } },
       ]),
+      ['with variant unknown', { props: { ...complete, variant: 'ghost' } }],
+      // Variant and orientation
+      [
+        'with variant card and orientation horizontal',
+        { props: { ...basic, variant: 'card', orientation: 'horizontal' } },
+      ],
       [
         'with variant table and orientation horizontal',
-        { props: { ...complete, variant: 'table', orientation: 'horizontal' } },
+        { props: { ...basic, variant: 'table', orientation: 'horizontal' } },
       ],
-      ['with variant unknown', { props: { ...complete, variant: 'ghost' } }],
       // Indicator
       ...radioGroupIndicators.map((indicator): Showcase => [
         `with indicator ${indicator}`,
         { props: { ...complete, indicator } },
       ]),
+      ['with indicator unknown', { props: { ...complete, indicator: 'middle' } }],
+      // Indicator and variant
       [
         'with indicator hidden and variant card',
         { props: { ...complete, indicator: 'hidden', variant: 'card' } },
       ],
-      ['with indicator unknown', { props: { ...complete, indicator: 'middle' } }],
+      [
+        'with indicator hidden and variant table',
+        { props: { ...complete, indicator: 'hidden', variant: 'table' } },
+      ],
       // Color
       ...themeColors.map((color): Showcase => [
         `with color ${color}`,
@@ -133,9 +137,19 @@ describe('RadioGroup', () => {
       // Size
       ...radioGroupSizes.map((size): Showcase => [
         `with size ${size}`,
-        { props: { ...complete, variant: 'card', size } },
+        { props: { ...complete, size } },
       ]),
-      ['with size unknown', { props: { ...complete, variant: 'card', size: 'xxl' } }],
+      ['with size unknown', { props: { ...complete, size: 'xxl' } }],
+      // Size and variant card
+      ...radioGroupSizes.map((size): Showcase => [
+        `with size ${size} and variant card`,
+        { props: { ...complete, size, variant: 'card' } },
+      ]),
+      // Size and variant table
+      ...radioGroupSizes.map((size): Showcase => [
+        `with size ${size} and variant table`,
+        { props: { ...complete, size, variant: 'table' } },
+      ]),
       // Disabled
       ['with disabled', { props: { ...basic, disabled: true } }],
       // ReadOnly
@@ -203,115 +217,128 @@ describe('RadioGroup', () => {
       kept: radioGroupRootAttrsExclude,
     })
 
-    // it('emits valueChange with its reason and update:modelValue as an option is pressed', async () => {
-    //   const onUpdate = vi.fn()
-    //   const onValueChange = vi.fn()
-    //   const { container } = await render(() => (
-    //     <RadioGroup {...basic} onUpdate:modelValue={onUpdate} onValueChange={onValueChange} />
-    //   ))
+    // Model
+    it('emits update:modelValue with the value of the pressed option', async () => {
+      const onUpdate = vi.fn()
+      const screen = await render(() => <RadioGroup {...basic} onUpdate:modelValue={onUpdate} />)
 
-    //   await userEvent.click(radio(container, 'Team'))
+      await screen.getByRole('radio', { name: 'Team' }).click()
 
-    //   expect(onUpdate.mock.calls).toEqual([['team']])
-    //   expect(onValueChange.mock.calls).toEqual([
-    //     ['team', expect.objectContaining({ reason: 'item-press' })],
-    //   ])
-    // })
+      expect(onUpdate.mock.calls).toEqual([['team']])
+    })
 
-    // it('follows modelValue', async () => {
-    //   const model = ref('personal')
-    //   const { container } = await render(() => (
-    //     <RadioGroup items={items} modelValue={model.value} />
-    //   ))
+    it('follows modelValue, and only modelValue', async () => {
+      const model = ref<string | null>('personal')
+      const screen = await render(() => <RadioGroup items={items} modelValue={model.value} />)
 
-    //   expect(checkedName(container)).toBe('Personal')
+      await screen.getByRole('radio', { name: 'Team' }).click()
+      expect(checkedName(screen.container)).toBe('Personal')
 
-    //   model.value = 'team'
-    //   await expect.poll(() => checkedName(container)).toBe('Team')
-    // })
+      model.value = 'team'
+      await expect.poll(() => checkedName(screen.container)).toBe('Team')
 
-    // it('submits the checked value under name, in the form that form names', async () => {
-    //   const { container } = await render(() => (
-    //     <div>
-    //       <form id="checkout" />
-    //       <RadioGroup {...basic} name="workspace" form="checkout" />
-    //     </div>
-    //   ))
+      model.value = null
+      await expect.poll(() => checkedName(screen.container)).toBeUndefined()
+    })
 
-    //   expect([...new FormData(container.querySelector('form')!)]).toEqual([
-    //     ['workspace', 'personal'],
-    //   ])
-    // })
+    it('submits the checked value under name, in the form that form names', async () => {
+      const screen = await render(() => (
+        <div>
+          <form id="checkout" />
+          <RadioGroup {...basic} name="workspace" form="checkout" />
+        </div>
+      ))
 
-    // it('gives the state of each option to its slots and ui', async () => {
-    //   const options = [items[0]!, { ...items[1]!, disabled: true }]
-    //   const states = [
-    //     { item: options[0], index: 0, checked: true, disabled: false },
-    //     { item: options[1], index: 1, checked: false, disabled: true },
-    //   ]
-    //   const label = vi.fn<(state: RadioGroupItemState) => string>(() => 'Label')
-    //   const description = vi.fn<(state: RadioGroupItemState) => string>(() => 'Description')
-    //   const ui = vi.fn<NonNullable<RadioGroupUi['item']>>(() => ({}))
-    //   await render(() => (
-    //     <RadioGroup items={options} defaultValue="personal" ui={{ item: ui }}>
-    //       {{ label, description }}
-    //     </RadioGroup>
-    //   ))
+      expect([...new FormData(screen.container.querySelector('form')!)]).toEqual([
+        ['workspace', 'personal'],
+      ])
+    })
 
-    //   for (const received of [label, description, ui]) {
-    //     expect(received.mock.calls.slice(-2).map(([state]) => state)).toMatchObject(states)
-    //   }
-    // })
+    // Events
+    it('emits valueChange with the value and its details', async () => {
+      const onValueChange = vi.fn()
+      const screen = await render(() => <RadioGroup {...basic} onValueChange={onValueChange} />)
 
-    // it('gives the state of each option to the item slot, all disabled in a disabled group', async () => {
-    //   const item = vi.fn<(state: RadioGroupItemState) => string>(() => 'Option')
-    //   await render(() => (
-    //     <RadioGroup {...basic} disabled>
-    //       {{ item }}
-    //     </RadioGroup>
-    //   ))
+      await screen.getByRole('radio', { name: 'Team' }).click()
 
-    //   expect(item.mock.calls.slice(-2).map(([state]) => state)).toMatchObject([
-    //     { item: items[0], index: 0, checked: true, disabled: true },
-    //     { item: items[1], index: 1, checked: false, disabled: true },
-    //   ])
-    // })
+      expect(onValueChange.mock.calls).toEqual([
+        ['team', expect.objectContaining({ reason: 'item-press' })],
+      ])
+    })
 
-    // it('exposes getValue, setValue and focus', async () => {
-    //   const expose = ref<InstanceType<typeof RadioGroup>>()
-    //   const onValueChange = vi.fn()
-    //   const { container } = await render(() => (
-    //     <RadioGroup ref={expose} {...basic} onValueChange={onValueChange} />
-    //   ))
+    // Slot props
+    it.each(['item', 'label', 'description'])(
+      'gives the state of each option to the %s slot',
+      async (name) => {
+        const options = [items[0]!, { ...items[1]!, disabled: true }]
+        const content = vi.fn<(state: RadioGroupItemState) => string>(() => 'Content')
+        await render(() => (
+          <RadioGroup items={options} defaultValue={defaultValue}>
+            {{ [name]: content }}
+          </RadioGroup>
+        ))
 
-    //   expect(expose.value!.getValue()).toBe('personal')
+        expect(content.mock.calls.slice(-2).map(([state]) => state)).toMatchObject([
+          { item: options[0], index: 0, checked: true, disabled: false },
+          { item: options[1], index: 1, checked: false, disabled: true },
+        ])
+      },
+    )
 
-    //   expect(expose.value!.setValue('team', { reason: 'item-press' })).toBe(true)
-    //   expect(expose.value!.getValue()).toBe('team')
-    //   expect(onValueChange.mock.calls).toEqual([
-    //     ['team', expect.objectContaining({ reason: 'item-press' })],
-    //   ])
+    it('gives every option as disabled to its slots in a disabled group', async () => {
+      const label = vi.fn<(state: RadioGroupItemState) => string>(() => 'Label')
+      await render(() => (
+        <RadioGroup {...basic} disabled>
+          {{ label }}
+        </RadioGroup>
+      ))
 
-    //   await expect.poll(() => checkedName(container)).toBe('Team')
-    //   expose.value!.focus()
-    //   await expect.poll(() => document.activeElement).toBe(radio(container, 'Team'))
-    // })
+      expect(label.mock.calls.slice(-2).map(([state]) => state.disabled)).toEqual([true, true])
+    })
 
-    // it('arrow keys wrap, unless loop is false', async () => {
-    //   const loop = ref<boolean>()
-    //   const { container } = await render(() => (
-    //     <RadioGroup items={items} defaultValue="team" loop={loop.value} />
-    //   ))
+    // Expose
+    it('exposes getValue and setValue, which takes a reason', async () => {
+      const expose = ref<InstanceType<typeof RadioGroup>>()
+      const onValueChange = vi.fn()
+      const screen = await render(() => (
+        <RadioGroup ref={expose} {...basic} onValueChange={onValueChange} />
+      ))
 
-    //   radio(container, 'Team').focus()
-    //   await userEvent.keyboard('{ArrowDown}')
-    //   await expect.poll(() => checkedName(container)).toBe('Personal')
+      expect(expose.value!.getValue()).toBe('personal')
+      expect(expose.value!.setValue('team', { reason: 'item-press' })).toBe(true)
 
-    //   loop.value = false
-    //   await userEvent.keyboard('{ArrowDown}')
-    //   await expect.poll(() => checkedName(container)).toBe('Team')
-    //   await userEvent.keyboard('{ArrowDown}')
-    //   expect(checkedName(container)).toBe('Team')
-    // })
+      expect(expose.value!.getValue()).toBe('team')
+      expect(onValueChange.mock.calls).toEqual([
+        ['team', expect.objectContaining({ reason: 'item-press' })],
+      ])
+      await expect.poll(() => checkedName(screen.container)).toBe('Team')
+    })
+
+    it('exposes focus, which focuses the checked radio', async () => {
+      const expose = ref<InstanceType<typeof RadioGroup>>()
+      const screen = await render(() => (
+        <RadioGroup ref={expose} items={items} defaultValue="team" />
+      ))
+
+      expose.value!.focus()
+
+      await expect.element(screen.getByRole('radio', { name: 'Team' })).toHaveFocus()
+    })
+
+    // Keyboard
+    it.each([
+      ['wrap by default', undefined, 'Personal'],
+      ['stop at the ends when loop is false', false, 'Team'],
+    ])('arrow keys %s', async (_, loop, checked) => {
+      const screen = await render(() => (
+        <RadioGroup items={items} defaultValue="team" loop={loop} />
+      ))
+
+      await userEvent.tab()
+      await expect.element(screen.getByRole('radio', { name: 'Team' })).toHaveFocus()
+      await userEvent.keyboard('{ArrowDown}')
+
+      await expect.poll(() => checkedName(screen.container)).toBe(checked)
+    })
   })
 })
