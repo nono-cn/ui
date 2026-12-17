@@ -8,13 +8,12 @@ An image that represents a person, with a fallback of text or an icon while the 
 
 ### Requirement: Common
 
-Every avatar MUST render as a round box announced as one image, that clips its content and does not shrink, with a round fallback that fills it while there is no loaded image. It MUST mark the status of its image.
+Every avatar MUST render as a round box that clips its content and does not shrink, with a round fallback that fills it while there is no loaded image. It MUST mark the status of its image.
 
 #### Scenario: every avatar
 
 - **WHEN** the avatar renders, whatever its props
-- **THEN** it is announced as one image (`role="img"`)
-- **AND** it is a round box that centers its content, clips it and does not shrink, aligned with the text around it (`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full align-middle select-none`)
+- **THEN** it is a round box that centers its content, clips it and does not shrink, aligned with the text around it (`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full align-middle select-none`)
 - **AND** it is marked with the status of its image (`data-loading-status`)
 - **AND** while there is no loaded image, its fallback fills it, round, with a border, centering medium weight uppercase text (`flex size-full items-center justify-center rounded-full border font-medium uppercase`)
 
@@ -32,7 +31,7 @@ The avatar MUST render `image` as the source of an image with an empty alt, sinc
 #### Scenario: with image broken
 
 - **WHEN** `image` is a URL that fails to load
-- **THEN** the image is hidden from screen readers (`aria-hidden="true"`)
+- **THEN** the image is out of sight and hidden from screen readers (`aria-hidden="true"`)
 - **AND** the fallback shows
 - **AND** it is marked as failed (`data-loading-status="error"`)
 
@@ -64,7 +63,7 @@ Without text, the avatar MUST show `icon` as its fallback, at half its size, `us
 #### Scenario: with icon user
 
 - **WHEN** `icon` is `user` or not given, without text
-- **THEN** the fallback shows the user icon, at half the avatar's size (`size-1/2`)
+- **THEN** the fallback shows the user icon, at half the avatar's size, hidden from screen readers (`size-1/2`, `aria-hidden="true"`)
 
 #### Scenario: with icon
 
@@ -232,14 +231,33 @@ Inside an avatar group, the avatar MUST take the group's variant and color unles
 
 ### Requirement: Events
 
-The avatar MUST emit `loadingStatusChange` with the image status, `idle`, `loading`, `loaded` or `error`, and the details of the change, every time the status changes.
+The avatar MUST emit `loadingStatusChange` every time the status of its image changes, with the new status, `idle`, `loading`, `loaded` or `error`, and the details of the change, with its reason.
+
+#### Scenario: an image that loads reports its load
+
+- **WHEN** `image` is a URL that loads
+- **THEN** it emits `loadingStatusChange` with `loaded`, and details whose reason is `image-load`
 
 #### Scenario: a broken image reports its error
 
 - **WHEN** `image` is a URL that fails to load
 - **THEN** it emits `loadingStatusChange` with `error`, and details whose reason is `image-error`
 
-#### Scenario: a loading image reports its load
+### Requirement: Announcements
 
-- **WHEN** `image` is a URL that loads
-- **THEN** it emits `loadingStatusChange` with `loaded`, and details whose reason is `image-load`
+With an `aria-label` or `aria-labelledby`, the avatar MUST be announced as one image named by it. Without either, or with an empty one, it MUST be hidden from screen readers. A `role` passed to it MUST win, without hiding it.
+
+#### Scenario: an avatar without a name is hidden
+
+- **WHEN** the avatar renders without `aria-label` or `aria-labelledby`, or with an empty one
+- **THEN** it is hidden from screen readers (`aria-hidden="true"`), with no role
+
+#### Scenario: a named avatar is an image
+
+- **WHEN** the avatar renders with `aria-label` or `aria-labelledby`
+- **THEN** it is announced as one image named by it (`role="img"`), not hidden
+
+#### Scenario: an avatar with a role of its own keeps it
+
+- **WHEN** the avatar renders with `role` `presentation` and no name
+- **THEN** it keeps that role, not hidden

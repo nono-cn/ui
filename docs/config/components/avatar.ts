@@ -149,7 +149,12 @@ const avatar: ComponentDocConfig = {
           [
             'role="img"',
             'Root',
-            'The avatar is announced as one image, named by aria-label. Pass role="none" for a decorative avatar.',
+            'With aria-label or aria-labelledby, the avatar is announced as one image named by it. A role passed to Avatar wins.',
+          ],
+          [
+            'aria-hidden="true"',
+            'Root',
+            'Without a name or a role, the avatar is hidden from screen readers.',
           ],
           ['alt=""', 'Image', 'The name is on the root.'],
           [
@@ -164,7 +169,7 @@ const avatar: ComponentDocConfig = {
     {
       title: 'Alternative text',
       description:
-        'Pass aria-label with the name of the person. Leave it out only when the name is already next to the avatar, and pass role="none" so the avatar is treated as decorative.',
+        'Pass aria-label with the name of the person. Leave it out only when the name is already next to the avatar, so screen readers skip the avatar instead of hearing the name twice.',
     },
   ],
   api: {
@@ -232,7 +237,7 @@ const avatar: ComponentDocConfig = {
       {
         name: 'default',
         type: '-',
-        description: 'Fallback content; overrides the text, initials and icon.',
+        description: 'Fallback content; replaces the text and the icon.',
       },
     ],
     expose: [],

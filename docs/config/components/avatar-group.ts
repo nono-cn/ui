@@ -143,7 +143,7 @@ const avatarGroup: ComponentDocConfig = {
           [
             'role="img"',
             'Avatar and count',
-            'Each avatar is announced as one image, named by its aria-label.',
+            'Each avatar with an aria-label is announced as one image named by it. Without one, it is hidden.',
           ],
           [
             'aria-label',

@@ -76,11 +76,10 @@ const iconProps = computed(() => ({
   name: props.icon,
 }))
 
-const rootProps = computed(() => ({
-  ...useUi({
+const rootAttrs = computed(() =>
+  useUi({
     base: [
       {
-        role: 'img',
         class: avatarVariants({
           size: avatarGroup
             ? avatarGroup.size()
@@ -93,6 +92,17 @@ const rootProps = computed(() => ({
     ui: props.ui?.root?.(),
     exclude: avatarUiExclude.root,
   }),
+)
+
+const accessibility = computed((): Record<string, unknown> => {
+  const { role, 'aria-label': label, 'aria-labelledby': labelledby } = rootAttrs.value
+  if (role) return {}
+  return label || labelledby ? { role: 'img' } : { 'aria-hidden': 'true' }
+})
+
+const rootProps = computed(() => ({
+  ...accessibility.value,
+  ...rootAttrs.value,
   onLoadingStatusChange: (status: AvatarLoadingStatus, details: AvatarLoadingStatusChangeDetails) =>
     emit('loadingStatusChange', status, details),
 }))

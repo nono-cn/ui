@@ -16,6 +16,8 @@ import { snapshotShowcases } from '@test/shared/snapshots'
 import { slot } from '@test/shared/slots'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
+const ROOT = '[data-ui="avatar-root"]'
+
 const text = 'AL'
 const brokenImage = '/missing-avatar.png'
 const slots = { default: slot('', '', 's') }
@@ -34,6 +36,11 @@ const viewAvatar = (props: Record<string, unknown> = {}) => (
 )
 
 const viewIconAvatar = (props: Record<string, unknown> = {}) => <Avatar {...props} />
+
+const renderRoot = async (props: Record<string, unknown>) => {
+  const { container } = await render(() => <Avatar {...props} />)
+  return container.querySelector(ROOT)!
+}
 
 describe('Avatar', () => {
   describe('showcases', () => {
@@ -93,15 +100,43 @@ describe('Avatar', () => {
     })
     attrsTests({ name: 'avatar', render: viewAvatar })
 
-    it('emits loadingStatusChange with the status and its details', async () => {
+    it.each([
+      ['loaded', 'image-load', avatarImage],
+      ['error', 'image-error', brokenImage],
+    ])('emits loadingStatusChange with %s and its reason', async (value, reason, image) => {
       const onChange = vi.fn()
-      await render(() => <Avatar image={brokenImage} onLoadingStatusChange={onChange} />)
+      await render(() => <Avatar image={image} onLoadingStatusChange={onChange} />)
 
-      await expect.poll(() => onChange.mock.calls.length).toBeGreaterThan(0)
-      expect(onChange).toHaveBeenCalledWith(
-        expect.any(String),
-        expect.objectContaining({ reason: expect.any(String) }),
-      )
+      await expect.poll(() => onChange.mock.lastCall?.[0]).toBe(value)
+      expect(onChange).toHaveBeenLastCalledWith(value, expect.objectContaining({ reason }))
+    })
+
+    it.each([
+      ['no name', {}],
+      ['an empty aria-label', { 'aria-label': '' }],
+    ])('is hidden from screen readers with %s', async (_, props) => {
+      const root = await renderRoot(props)
+
+      expect(root.getAttribute('aria-hidden')).toBe('true')
+      expect(root.hasAttribute('role')).toBe(false)
+    })
+
+    it.each([
+      ['aria-label', { 'aria-label': 'Ada Lovelace' }],
+      ['aria-labelledby', { 'aria-labelledby': 'name' }],
+      ['an aria-label from ui.root', { ui: { root: () => ({ 'aria-label': 'Ada Lovelace' }) } }],
+    ])('is an image with %s', async (_, props) => {
+      const root = await renderRoot(props)
+
+      expect(root.getAttribute('role')).toBe('img')
+      expect(root.hasAttribute('aria-hidden')).toBe(false)
+    })
+
+    it('keeps a role of its own without hiding', async () => {
+      const root = await renderRoot({ role: 'presentation' })
+
+      expect(root.getAttribute('role')).toBe('presentation')
+      expect(root.hasAttribute('aria-hidden')).toBe(false)
     })
   })
 })
