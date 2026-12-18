@@ -8,12 +8,12 @@ A chat message: a text in a rounded bubble, aligned to either side of its row, w
 
 ### Requirement: Common
 
-Every bubble MUST render as a box as wide as its content, holding its content in a column, with small text that wraps long words.
+Every bubble MUST render as a `div` as wide as its content, holding its content in a column, with small text that wraps long words.
 
 #### Scenario: every bubble
 
 - **WHEN** the bubble renders, whatever its props
-- **THEN** it is a column as wide as its content that can shrink in its row (`relative flex w-fit min-w-0 flex-col`)
+- **THEN** it is a `div`, a column as wide as its content that can shrink in its row (`relative flex w-fit min-w-0 flex-col`)
 - **AND** its content has a border and small text, aligned to the start, that wraps long words (`border text-start text-sm break-words`)
 - **AND** it is marked with its align (`data-align`)
 
@@ -208,7 +208,7 @@ The bubble MUST render its content as the element given by `as`, a `div` by defa
 
 ### Requirement: Slots
 
-The `default` slot MUST render in place of `text`. The `reactions` slot MUST render in a pill on an edge of the content, and the reactions node MUST render only when it is given.
+The `default` slot MUST render in place of `text`. The `reactions` slot MUST render in a `div`, a pill on an edge of the content, and the reactions node MUST render only when it is given.
 
 #### Scenario: with default slot
 
@@ -218,21 +218,7 @@ The `default` slot MUST render in place of `text`. The `reactions` slot MUST ren
 #### Scenario: with reactions slot
 
 - **WHEN** the reactions slot is given
-- **THEN** the slot content shows in a rounded pill over an edge of the content, above it (`absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full px-2`)
+- **THEN** the slot content shows in a `div`, a rounded pill over an edge of the content, above it (`absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full px-2`)
 - **AND** the pill has a border, the card background and text, and a light shadow, set off by a ring in the card color (`border border-border bg-card text-card-foreground shadow-xs ring-2 ring-card`)
 - **AND** its text is extra small and on one line (`text-xs whitespace-nowrap`)
 - **AND** it has no padding when it holds a button (`has-[button]:p-0`)
-
-### Requirement: Anatomy
-
-The bubble anatomy MUST have three parts, the root, the content and the reactions, each rendered as a `div`. The root MUST mark its align in `data-align`, start by default. The reactions MUST mark their side in `data-side`, bottom by default, and their align in `data-align`, end by default.
-
-#### Scenario: root is at the start by default
-
-- **WHEN** the root part renders without `align`
-- **THEN** it is marked as start (`data-align="start"`)
-
-#### Scenario: reactions are at the end of the bottom edge by default
-
-- **WHEN** the reactions part renders without `side` or `align`
-- **THEN** they are marked as bottom (`data-side="bottom"`) and end (`data-align="end"`)
