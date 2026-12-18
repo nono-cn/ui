@@ -14,7 +14,7 @@ rules:
     - Write a node's look in plain words followed by the Tailwind utilities that give it, in parentheses and backticks, never in px - "a full-width box with rounded corners (`w-full rounded-lg px-4 py-3`)", "its background is the color at 10% (`bg-(--alert-color)/10`)". The theme spec (specs/theme/spec.md) says which token each utility follows and its default value; a component spec does not repeat them.
     - Name what a consumer relies on as such, not only through a utility - the CSS variables the component sets (--alert-color-text), aria-* and data-* attributes.
     - Do not name the libraries a component is built on (ui-sdk).
-    - 'A spec has no `Anatomy` requirement and never describes parts. What a component''s own anatomy (src/components/<Component>/anatomy.ts) does is stated as what the component does: the element each node renders in `Common` or in the requirement of the prop or slot that renders it, the effect of a prop in that prop''s requirement, and a contract (role and aria-* from a name, state that follows a prop) in its contract requirement (`Announcements`, `Reactivity`…).'
+    - "A spec has no `Anatomy` requirement and never describes parts. What a component's own anatomy (src/components/<Component>/anatomy.ts) does is stated as what the component does: the element each node renders in `Common` or in the requirement of the prop or slot that renders it, the effect of a prop in that prop's requirement, and a contract (role and aria-* from a name, state that follows a prop) in its contract requirement (`Announcements`, `Reactivity`…)."
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
