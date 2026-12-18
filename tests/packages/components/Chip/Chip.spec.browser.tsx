@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { ref } from 'vue'
 import { Chip, chipPositions, chipSizes, themeColors } from '@nono/ui'
-import { chip } from '@/components/Chip/anatomy'
 import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { slot, slotDot } from '@test/shared/slots'
@@ -77,12 +76,6 @@ describe('Chip', () => {
 
       show.value = true
       await expect.poll(indicator).not.toBeNull()
-    })
-  })
-
-  describe('anatomy', () => {
-    it('indicator shows by default', () => {
-      expect(chip({ id: 'chip' }).get().show).toBe(true)
     })
   })
 })

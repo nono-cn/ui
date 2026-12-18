@@ -13,8 +13,8 @@ Every chip MUST render its content in a box that is the positioning context of i
 #### Scenario: every chip
 
 - **WHEN** the chip renders with its content, whatever its props
-- **THEN** it is a box that centers its content and does not shrink, a positioning context for the indicator (`relative inline-flex shrink-0 items-center justify-center`)
-- **AND** the indicator is round, placed over the content, filled with the color and surrounded by a ring in the page background (`absolute rounded-full bg-(--chip-color) ring-2 ring-background`)
+- **THEN** it is a `div` that centers its content and does not shrink, a positioning context for the indicator (`relative inline-flex shrink-0 items-center justify-center`)
+- **AND** the indicator is a `span`, round, placed over the content, filled with the color and surrounded by a ring in the page background (`absolute rounded-full bg-(--chip-color) ring-2 ring-background`)
 - **AND** it overlaps the content by half a dot, so a badge with a long text grows outwards (`[--chip-offset:calc(100%-var(--chip-dot-size)/2)]`)
 
 ### Requirement: Text
@@ -255,7 +255,7 @@ The `default` slot MUST render as the content, with no content node without it. 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given
-- **THEN** the slot content shows in a centered box (`inline-flex items-center justify-center`)
+- **THEN** the slot content shows in a centered `div` (`inline-flex items-center justify-center`)
 
 #### Scenario: without default slot
 
@@ -275,17 +275,3 @@ The chip MUST remove its indicator when `show` turns false and add it back when 
 
 - **WHEN** `show` turns false and then true again
 - **THEN** the indicator is removed and then shows again
-
-### Requirement: Anatomy
-
-The chip anatomy MUST have three parts: the root and the content, rendered as a `div`, and the indicator, rendered as a `span`. It MUST hold `show` in its state, true by default, and render the indicator only while `show` is true.
-
-#### Scenario: indicator shows by default
-
-- **WHEN** the chip anatomy is created without the `show` option
-- **THEN** its state has `show` true
-
-#### Scenario: indicator is not present when show is false
-
-- **WHEN** the `show` option is false
-- **THEN** the indicator part is not present
