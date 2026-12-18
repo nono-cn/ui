@@ -26,11 +26,11 @@ describe('Card', () => {
       ['every card', { props: complete, slots: { default: slot('default') } }],
       // Label
       ['with label', { props: { label } }],
-      ['with label empty', { props: { label: '' } }],
       // Description
       ['with description', { props: { description } }],
-      ['with description empty', { props: { description: '' } }],
-      ['with description and label', { props: complete }],
+      // Label and description
+      ['with label and description', { props: complete }],
+      ['with label and description empty', { props: { label: '', description: '' } }],
       // As
       ['with as a', { props: { ...complete, as: 'a', href: '#team-plan' } }],
       // Slots
