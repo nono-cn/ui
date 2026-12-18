@@ -200,12 +200,3 @@ The `default`, `leading` and `trailing` slots MUST render in place of the label,
 
 - **WHEN** the trailing slot is given, with or without `trailingIcon`
 - **THEN** the slot content shows in the trailing box, in place of the trailing icon
-
-### Requirement: Anatomy
-
-The badge anatomy MUST have one part, the root, rendered as a `span`.
-
-#### Scenario: root is a span
-
-- **WHEN** the root part renders
-- **THEN** it is a `span`
