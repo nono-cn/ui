@@ -33,6 +33,7 @@ const fieldSet: ComponentDocConfig = {
   description: 'Groups related form fields under a legend and a description.',
   component: FieldSet,
   slot: address,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -104,13 +105,6 @@ const fieldSet: ComponentDocConfig = {
         class: 'max-w-sm',
       }),
     },
-    {
-      title: 'Disabled',
-      description:
-        'Disable every control inside the group at once. The controls leave the form, so they do not submit.',
-      controls: [],
-      props: () => ({ legend, description, disabled: true, class: 'max-w-sm' }),
-    },
   ],
   accessibility: [
     {
@@ -122,12 +116,6 @@ const fieldSet: ComponentDocConfig = {
         rows: [
           ['aria-labelledby', 'Root', 'Id of the legend.'],
           ['aria-describedby', 'Root', 'Id of the description.'],
-          ['disabled', 'Root', 'Set while disabled, so the browser disables every control inside.'],
-          [
-            'data-disabled',
-            'Root, legend, description',
-            'Set while disabled, by itself or by a FieldSet around it.',
-          ],
         ],
       },
     },
@@ -148,12 +136,6 @@ const fieldSet: ComponentDocConfig = {
         name: 'description',
         type: 'string',
         description: 'Note under the legend that describes the group.',
-      },
-      {
-        name: 'disabled',
-        type: 'boolean',
-        default: 'false',
-        description: 'Disables every control inside and leaves them out of the form.',
       },
       {
         name: 'ui',

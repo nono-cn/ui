@@ -13,9 +13,7 @@ import {
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<FieldSetProps>(), {
-  disabled: undefined,
-})
+const props = defineProps<FieldSetProps>()
 
 const slots = defineSlots<FieldSetSlots>()
 const attrs = useAttrs()
@@ -23,14 +21,13 @@ const attrs = useAttrs()
 const hasLegend = computed(() => Boolean(props.legend || slots.legend))
 const hasDescription = computed(() => Boolean(props.description || slots.description))
 
-const rootProps = computed(() => ({
-  ...useUi({
+const rootProps = computed(() =>
+  useUi({
     base: [{ class: fieldSetVariants() }, attrs],
     ui: props.ui?.root?.(),
     exclude: fieldSetUiExclude.root,
   }),
-  disabled: props.disabled,
-}))
+)
 
 const legendProps = computed(() =>
   useUi({
