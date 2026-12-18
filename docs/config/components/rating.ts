@@ -257,7 +257,7 @@ const rating: ComponentDocConfig = {
         type: 'boolean',
         default: 'false',
         description:
-          'Blocks its form until there is a score. Inside a FormField, it follows the field.',
+          'Blocks its form until there is a score.',
       },
       { name: 'name', type: 'string', description: 'Name the score submits under.' },
       {

@@ -23,7 +23,7 @@ const toggles: ExampleSlotContent[] = [
 ].map(([label, note]) => ({
   name: 'FormField',
   component: FormField,
-  props: { label: label!, description: note!, orientation: 'horizontal' },
+  props: { label: label!, description: note! },
   children: [{ name: 'Switch', component: Switch, props: {} }],
 }))
 
@@ -51,7 +51,7 @@ const fieldSet: ComponentDocConfig = {
     },
     {
       title: 'Choice controls',
-      description: 'Group related switches or checkboxes, each in its own horizontal FormField.',
+      description: 'Group related switches or checkboxes, each in its own FormField.',
       controls: [],
       slot: toggles,
       props: () => ({

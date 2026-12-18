@@ -3,7 +3,8 @@ import { propsOf } from '@/composables/useUi'
 import type { FormFieldUi } from '@/components/FormField/types'
 
 export const formFieldUiExclude = {
-  root: [...propsOf(Field), 'dataOrientation', 'dataVariant'],
+  root: propsOf(Field),
+  header: [],
   label: propsOf(FieldLabel),
   hint: [],
   description: propsOf(FieldDescription),

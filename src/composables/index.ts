@@ -10,6 +10,7 @@ export {
   type ShortcutOptions,
 } from '@/composables/useShortcut'
 export type { UiAttributes, UiResolver } from '@/composables/useUi'
+export { useFormFieldControl } from '@/composables/useFormFieldControl'
 export {
   useDates,
   type DateFormatOptions,

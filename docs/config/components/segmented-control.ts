@@ -330,7 +330,7 @@ const segmentedControl: ComponentDocConfig = {
         type: 'boolean',
         default: 'false',
         description:
-          'Blocks form submission until a segment is checked, with the browser message. Inside a FormField, it follows the field.',
+          'Blocks form submission until a segment is checked, with the browser message.',
       },
       {
         name: 'name',

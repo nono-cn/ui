@@ -292,7 +292,7 @@ const sliderDocs: ComponentDocConfig = {
         type: 'boolean',
         default: 'false',
         description:
-          'Marks it required with data-required. A slider always has a value, so it never blocks its form. Inside a FormField, it follows the field.',
+          'Marks it required with data-required. A slider always has a value, so it never blocks its form.',
       },
       {
         name: 'name',

@@ -7,7 +7,7 @@ import {
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import { inputSizes, inputVariantNames } from '@/components/Input/constants'
 import { passwordDefaults } from '@/components/Password/constants'
 import { passwordUiExclude } from '@/components/Password/exclude'
@@ -47,11 +47,12 @@ const emit = defineEmits<PasswordEmits>()
 const slots = defineSlots<PasswordSlots>()
 const attrs = useAttrs()
 const { t } = useLocale()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => props.name,
+})
 
-const size = computed(() =>
-  oneOf(props.size ?? formField?.size(), inputSizes, passwordDefaults.size),
-)
+const size = computed(() => oneOf(formField.size.value, inputSizes, passwordDefaults.size))
 const hasLeading = computed(() => Boolean(props.icon || slots.leading))
 
 const rootProps = computed(() => ({
@@ -73,11 +74,11 @@ const rootProps = computed(() => ({
   defaultVisible: props.defaultVisible,
   'onUpdate:visible': (visible: boolean) => emit('update:visible', visible),
   autoComplete: props.autoComplete,
-  name: props.name,
+  name: formField.name.value,
   form: props.form,
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
+  required: props.required,
 }))
 
 const inputProps = computed(() => {

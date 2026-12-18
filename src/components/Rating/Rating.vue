@@ -4,7 +4,7 @@ import { Rating as RatingRoot, RatingItem } from '@ui-sdk/vue/rating'
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import { useLocale } from '@/i18n/useLocale'
 import { ratingDefaults, ratingOrientations, ratingSizes } from '@/components/Rating/constants'
 import { ratingUiExclude } from '@/components/Rating/exclude'
@@ -45,14 +45,15 @@ const props = withDefaults(defineProps<RatingProps>(), {
 const emit = defineEmits<RatingEmits>()
 defineSlots<RatingSlots>()
 const attrs = useAttrs()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => props.name,
+})
 const { locale, t } = useLocale()
 
 const controller = createRatingController()
 
-const size = computed(() =>
-  oneOf(props.size ?? formField?.size(), ratingSizes, ratingDefaults.size),
-)
+const size = computed(() => oneOf(formField.size.value, ratingSizes, ratingDefaults.size))
 
 const orientation = computed(() =>
   oneOf(props.orientation, ratingOrientations, ratingDefaults.orientation),
@@ -89,8 +90,8 @@ const rootProps = computed(() => ({
   deselectable: props.deselectable,
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
-  name: props.name,
+  required: props.required,
+  name: formField.name.value,
   form: props.form,
   loop: props.loop,
   getValueLabel: props.getValueLabel ?? valueLabel.value,
