@@ -1,13 +1,10 @@
-import { describe, expect, it } from 'vitest'
-import { render } from 'vitest-browser-vue'
-import { ref } from 'vue'
+import { describe } from 'vitest'
 import { Chip, chipPositions, chipSizes, themeColors } from '@nono/ui'
+import { reactivityTests } from '@test/shared/reactivity'
 import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { slot, slotDot } from '@test/shared/slots'
 import { attrsTests, uiTests } from '@test/shared/ui'
-
-const INDICATOR = '[data-ui="chip-indicator"]'
 
 const content = { default: slot('', 'rounded-full', 's') }
 
@@ -65,17 +62,6 @@ describe('Chip', () => {
   describe('behaviors', () => {
     uiTests({ name: 'chip', nodes: ['root', 'content', 'indicator'], render: viewChip })
     attrsTests({ name: 'chip', render: viewChip })
-
-    it('removes the indicator and adds it back when show changes', async () => {
-      const show = ref(true)
-      const screen = await render(() => viewChip({ show: show.value }))
-      const indicator = () => screen.container.querySelector(INDICATOR)
-
-      show.value = false
-      await expect.poll(indicator).toBeNull()
-
-      show.value = true
-      await expect.poll(indicator).not.toBeNull()
-    })
+    reactivityTests({ render: viewChip, changes: { show: [true, false] } })
   })
 })

@@ -1,5 +1,4 @@
-import { describe, expect, it } from 'vitest'
-import { render } from 'vitest-browser-vue'
+import { describe } from 'vitest'
 import {
   Button,
   ButtonGroup,
@@ -7,12 +6,10 @@ import {
   buttonGroupOrientations,
   buttonGroupSizes,
 } from '@nono/ui'
+import { reactivityTests } from '@test/shared/reactivity'
 import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { attrsTests, uiTests } from '@test/shared/ui'
-
-const ROOT = '[data-ui="button-group-root"]'
-const BUTTON = '[data-ui="button-root"]'
 
 const buttons = {
   default: () =>
@@ -56,31 +53,9 @@ describe('ButtonGroup', () => {
       kept: { root: buttonGroupAttrsExclude },
     })
     attrsTests({ name: 'button-group', render: viewButtonGroup, kept: buttonGroupAttrsExclude })
-
-    it('updates the size of its buttons when the size changes', async () => {
-      const { container, rerender } = await render(ButtonGroup, {
-        props: { size: 'sm' },
-        slots: buttons,
-      })
-
-      await rerender({ size: 'lg' })
-
-      for (const button of container.querySelectorAll(BUTTON)) {
-        expect(button.classList).toContain('h-10')
-      }
-    })
-
-    it('updates the layout when the orientation changes', async () => {
-      const { container, rerender } = await render(ButtonGroup, {
-        props: { orientation: 'horizontal' },
-        slots: buttons,
-      })
-
-      await rerender({ orientation: 'vertical' })
-
-      const root = container.querySelector(ROOT)!
-      expect(root.getAttribute('data-orientation')).toBe('vertical')
-      expect(root.classList).toContain('flex-col')
+    reactivityTests({
+      render: viewButtonGroup,
+      changes: { orientation: ['horizontal', 'vertical'], size: ['sm', 'lg'] },
     })
   })
 })

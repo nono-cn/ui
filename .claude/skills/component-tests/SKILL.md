@@ -131,7 +131,7 @@ Add a case for:
 
 ### The spec
 
-Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. After the showcase requirements, the spec states the component's functionality (`Model`, `Events`, `Slot props`, `Expose`…, as `openspec/config.yaml` lists them), independent of the behavior tests. There is no `Anatomy` requirement: what an `anatomy.ts` does goes in `Common`, in the requirement of the prop that drives it or in its contract (`Announcements`, `Reactivity`…), as what the component does.
+Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. After the showcase requirements, the spec states the component's functionality (`Model`, `Events`, `Slot props`, `Expose`…, as `openspec/config.yaml` lists them), independent of the behavior tests. There is no `Anatomy` requirement: what an `anatomy.ts` does goes in `Common`, in the requirement of the prop that drives it or in its contract (`Announcements`…), as what the component does.
 
 The `THEN` and `AND` lines are short facts the case shows, so the spec reads as a table without opening the `.snap`.
 
@@ -169,7 +169,7 @@ The `THEN` and `AND` lines are short facts the case shows, so the spec reads as 
 
 ### Structure
 
-Flat `it`s inside `describe('behaviors')`, in this order: `uiTests`, `attrsTests`, then one `it` per contract of ours (props with logic, emits, expose, keyboard). Leave out what has nothing of ours to test.
+Flat `it`s inside `describe('behaviors')`, in this order: `uiTests`, `attrsTests`, `reactivityTests`, then one `it` per contract of ours (props with logic, emits, expose, keyboard). Leave out what has nothing of ours to test.
 
 ### `ui` and attrs
 
@@ -184,6 +184,14 @@ Every component has both. They are contracts checked with probes, not states to 
 - **`node`:** pass it to `attrsTests` when the attrs go to a node other than the root. Attrs go to one node, `class` and `style` included; the others are styled through `ui` (Input's attrs reach the `<input>`, its group takes `ui.root`).
 - **Nodes that show later**, like Input's clear button or Button's loading icon: pass `act`, an action that receives the container, runs after rendering and waits until the node is there (`showClear`, `pressButton`).
 - So a component test checks only the default value it sets (`role` is `img` by default), never that it can be overridden.
+
+### Reactivity
+
+Following a prop that changes after mounting is what every component does, so the spec never states it and no `it` checks it by hand. `reactivityTests` covers it where Vue alone does not guarantee it, which no snapshot sees because each case mounts with its final props.
+
+- **List a prop when it reaches the DOM through code of ours that runs outside a `computed`:** the anatomy's `sync` (ButtonGroup's `orientation`, Chip's `show`, Time's `datetime`), a `provide` (ButtonGroup's `size` for its buttons) or a composable that takes a getter (Kbd's `shortcut` through `useShortcutHint`). Leave out props that a `computed` in the `.vue` reads directly.
+- **`changes`:** each prop with two values whose HTML differs: `reactivityTests({ render: viewChip, changes: { show: [true, false] } })`. The helper mounts with the first, changes it to the second and expects the same HTML as a fresh mount with the second.
+- A value the component reads from a provider of another module (the locale of the app) is tested once where that provider lives (`provideLocale`), not in each component.
 
 ### Conventions
 

@@ -156,12 +156,3 @@ The kbd MUST pass the `default` slot the shortcut as it would show it, `text`.
 
 - **WHEN** the default slot is given and `shortcut` is `mod+k`
 - **THEN** the slot receives `text`, the same text the kbd shows without the slot
-
-### Requirement: Reactivity
-
-The kbd MUST update its text when `shortcut` changes.
-
-#### Scenario: shortcut changes after mounting
-
-- **WHEN** `shortcut` changes from `k` to `j`
-- **THEN** it shows J
