@@ -256,8 +256,7 @@ const rating: ComponentDocConfig = {
         name: 'required',
         type: 'boolean',
         default: 'false',
-        description:
-          'Blocks its form until there is a score.',
+        description: 'Blocks its form until there is a score.',
       },
       { name: 'name', type: 'string', description: 'Name the score submits under.' },
       {
