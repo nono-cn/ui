@@ -10,7 +10,6 @@ export interface FieldSetUi {
 export interface FieldSetProps {
   legend?: string
   description?: string
-  disabled?: boolean
   ui?: FieldSetUi
 }
 
