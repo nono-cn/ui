@@ -22,7 +22,13 @@ const icon = 'heart'
 const trailingIcon = 'chevronDown'
 const complete = { label, icon, trailingIcon } as const
 
-const buttonGroup = (button: VNodeChild) => <ButtonGroup size="lg">{button}</ButtonGroup>
+const buttonGroup = (button: VNodeChild) => (
+  <ButtonGroup size="lg">
+    <Button label="Copy" variant="outline" color="neutral" />
+    {button}
+    <Button label="Cut" variant="outline" color="neutral" />
+  </ButtonGroup>
+)
 
 const viewButton = (props: Record<string, unknown> = {}) => <Button {...complete} {...props} />
 
