@@ -37,12 +37,11 @@ Before writing a behavior test, say which of our lines it protects. If none, don
 
 One spec per component, in `tests/packages/components/<Component>/`. Input is the reference.
 
-- **`<Component>.spec.browser.tsx`:** everything: the showcase cases, the behavior tests and the anatomy tests. No separate showcases or anatomy files.
+- **`<Component>.spec.browser.tsx`:** everything: the showcase cases and the behavior tests. No separate showcases file.
 - **`__snapshots__/<Component>.spec.browser.tsx.snap`:** written by the showcases.
 - **Imports:**
-  - The component and its constants from `@nono/ui`, like an external consumer; the anatomy from `@/components/<Component>/anatomy`.
+  - The component and its constants from `@nono/ui`, like an external consumer.
   - `snapshotShowcases` from `@test/shared/snapshots`, and the `Showcase` type from `@test/shared/showcases`.
-  - `partAttrs`, `partState` and `mount` from `@ui-sdk/core/testing`, for the anatomy.
   - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`.
   - `slot` or `slotDot` from `@test/shared/slots`, the placeholders for slots.
@@ -51,7 +50,7 @@ Every component with tests uses this layout. A new component gets it from the st
 
 ## 3. Structure
 
-Up to three blocks under the component, in this order: `showcases`, `behaviors` and, for a component with its own `anatomy.ts` and tests for it, `anatomy`. No `describe` inside any of them.
+Two blocks under the component, in this order: `showcases` and `behaviors`. No `describe` inside either of them.
 
 ```ts
 import { snapshotShowcases } from '@test/shared/snapshots'
@@ -70,14 +69,10 @@ describe('<Component>', () => {
     attrsTests({ ... })
     it('emits update:modelValue as the text changes', async () => { ... })
   })
-
-  describe('anatomy', () => {
-    it('root is a group', () => { ... })
-  })
 })
 ```
 
-- **Anatomy tests** are named after the spec's `Anatomy` scenarios, starting with the part (`root is horizontal by default`).
+- **No anatomy tests:** what a component's own `anatomy.ts` does (Icon's `role` and `aria-hidden` from its name, Chip's `show`) is tested through the rendered component, as a showcase when the HTML shows it or as a behavior, never through its parts (`partAttrs`, `partState`).
 - **The snapshots page** imports the spec itself: in the docs, `vitest` and `vitest/browser` resolve to a stub (`docs/snapshots/vitest.ts`) whose `describe` runs and whose tests don't, and `snapshotShowcases` only registers the cases. So keep module-level code free of test calls: everything that runs a test goes inside an `it`.
 
 ## 4. Showcases
@@ -136,7 +131,7 @@ Add a case for:
 
 ### The spec
 
-Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. After the showcase requirements, the spec states the component's functionality (`Model`, `Events`, `Slot props`, `Expose`…, as `openspec/config.yaml` lists them), independent of the behavior tests. A component with its own `anatomy.ts` ends its spec with `### Requirement: Anatomy`.
+Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. After the showcase requirements, the spec states the component's functionality (`Model`, `Events`, `Slot props`, `Expose`…, as `openspec/config.yaml` lists them), independent of the behavior tests. There is no `Anatomy` requirement: what an `anatomy.ts` does goes in `Common`, in the requirement of the prop that drives it or in its contract (`Announcements`, `Reactivity`…), as what the component does.
 
 The `THEN` and `AND` lines are short facts the case shows, so the spec reads as a table without opening the `.snap`.
 
