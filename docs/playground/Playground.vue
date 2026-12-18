@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, ref, watch } from 'vue'
 import {
   Button,
+  ButtonGroup,
+  buttonGroupOrientations,
+  buttonGroupSizes,
   FieldSet,
   FormField,
   RadioGroup,
@@ -64,12 +67,68 @@ function submit(event: Event) {
 function validate(value: string | null) {
   channelError.value = value === 'standard' ? 'Standard is not available here.' : undefined
 }
+
+const groupOrientation = ref<(typeof buttonGroupOrientations)[number]>('horizontal')
+const groupSize = ref<(typeof buttonGroupSizes)[number]>('md')
+const groupPreview = ref<HTMLElement>()
+const renderedOrientation = ref('')
+
+watch(
+  [groupOrientation, groupSize],
+  async () => {
+    await nextTick()
+    renderedOrientation.value =
+      groupPreview.value
+        ?.querySelector('[data-ui="button-group-root"]')
+        ?.getAttribute('data-orientation') ?? ''
+  },
+  { immediate: true, flush: 'post' },
+)
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-5xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
+    <h1 class="text-2xl font-semibold">ButtonGroup</h1>
+
+    <section>
+      <h2>Orientation and size after mounting</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="flex gap-2">
+          <Button
+            v-for="orientation in buttonGroupOrientations"
+            :key="orientation"
+            size="sm"
+            :variant="groupOrientation === orientation ? 'solid' : 'outline'"
+            :label="orientation"
+            @click="groupOrientation = orientation"
+          />
+        </div>
+        <div class="flex gap-2">
+          <Button
+            v-for="size in buttonGroupSizes"
+            :key="size"
+            size="sm"
+            :variant="groupSize === size ? 'solid' : 'outline'"
+            :label="size"
+            @click="groupSize = size"
+          />
+        </div>
+      </div>
+      <div ref="groupPreview">
+        <ButtonGroup :orientation="groupOrientation" :size="groupSize">
+          <Button label="Copy" variant="outline" color="neutral" />
+          <Button label="Paste" variant="outline" color="neutral" />
+          <Button label="Cut" variant="outline" color="neutral" />
+        </ButtonGroup>
+      </div>
+      <p class="text-sm">
+        orientation prop: {{ groupOrientation }}. data-orientation rendered:
+        {{ renderedOrientation }}.
+      </p>
+    </section>
+
     <h1 class="text-2xl font-semibold">RadioGroup</h1>
 
     <section>
