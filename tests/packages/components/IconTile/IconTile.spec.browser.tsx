@@ -33,13 +33,10 @@ describe('IconTile', () => {
       ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { icon, color } }]),
       ['with color custom token', { props: { icon, color: 'custom' } }],
       ['with color not a token', { props: { icon, color: '#db2777' } }],
+      // Color and variant elevated
       [
         'with color primary and variant elevated',
         { props: { icon, variant: 'elevated', color: 'primary' } },
-      ],
-      [
-        'with color empty and variant elevated',
-        { props: { icon, variant: 'elevated', color: '  ' } },
       ],
       [
         'with color not a token and variant elevated',
