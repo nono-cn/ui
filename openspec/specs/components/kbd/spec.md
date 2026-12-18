@@ -165,12 +165,3 @@ The kbd MUST update its text when `shortcut` changes.
 
 - **WHEN** `shortcut` changes from `k` to `j`
 - **THEN** it shows J
-
-### Requirement: Anatomy
-
-The kbd anatomy MUST have one part, the root, rendered as a `kbd`.
-
-#### Scenario: root is a kbd
-
-- **WHEN** the root part renders
-- **THEN** it is a `kbd`
