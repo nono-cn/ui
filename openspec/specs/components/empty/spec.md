@@ -13,7 +13,7 @@ Every empty MUST render as a full-width `div` with rounded corners that centers 
 #### Scenario: every empty
 
 - **WHEN** the empty renders, whatever its props
-- **THEN** it is a full-width `div` that grows to fill its container, with rounded corners and a border, transparent unless the variant colors it (`relative flex w-full min-w-0 flex-1 rounded-xl border border-transparent`)
+- **THEN** it is a full-width `div` that grows to fill its container, with rounded corners and a border (`relative flex w-full min-w-0 flex-1 rounded-xl border`)
 - **AND** its parts sit centered in a column, with centered text (`flex-col items-center justify-center text-center`)
 - **AND** when it has a header, the header is a narrow centered column with a small gap (`flex max-w-sm flex-col items-center gap-2 text-center`)
 - **AND** the header, the icon tile, the label, the description and the content are `div`s
@@ -69,7 +69,7 @@ The empty MUST style its border and background, and the background of its icon t
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
-- **THEN** it has no visible border and no background
+- **THEN** it has no visible border and no background (`border-transparent`)
 - **AND** the icon tile is on a muted background (`bg-muted`)
 
 #### Scenario: with variant outline
@@ -81,7 +81,7 @@ The empty MUST style its border and background, and the background of its icon t
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
-- **THEN** it has no visible border, and its background is muted at 50% (`bg-muted/50`)
+- **THEN** it has no visible border, and its background is muted at 50% (`border-transparent bg-muted/50`)
 - **AND** the icon tile is on the page background, to stand out (`bg-background`)
 
 #### Scenario: with variant subtle
