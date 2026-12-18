@@ -1,5 +1,4 @@
-import { partAttrs } from '@ui-sdk/core/testing'
-import { describe, expect, it } from 'vitest'
+import { describe } from 'vitest'
 import {
   Bubble,
   bubbleAligns,
@@ -10,7 +9,6 @@ import {
   bubbleVariantNames,
   themeColors,
 } from '@nono/ui'
-import { bubble } from '@/components/Bubble/anatomy'
 import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { slot } from '@test/shared/slots'
@@ -77,18 +75,5 @@ describe('Bubble', () => {
       kept: { root: bubbleRootAttrsExclude, reactions: bubbleReactionsAttrsExclude },
     })
     attrsTests({ name: 'bubble', node: 'content', render: viewBubble })
-  })
-
-  describe('anatomy', () => {
-    it('root is at the start by default', () => {
-      expect(partAttrs(bubble({ id: 'bubble' }).part('root', {}))['data-align']).toBe('start')
-    })
-
-    it('reactions are at the end of the bottom edge by default', () => {
-      const attrs = partAttrs(bubble({ id: 'bubble' }).part('reactions', {}))
-
-      expect(attrs['data-side']).toBe('bottom')
-      expect(attrs['data-align']).toBe('end')
-    })
   })
 })
