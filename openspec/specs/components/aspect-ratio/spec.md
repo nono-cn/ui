@@ -8,12 +8,12 @@ A box that keeps a ratio of width to height, taking its width from the layout an
 
 ### Requirement: Common
 
-Every aspect ratio MUST render as a box that takes its height from its ratio, holds its content and is a positioning context for it. It MUST keep its ratio when its content is taller, letting the content overflow.
+Every aspect ratio MUST render as a div that takes its height from its ratio, holds its content and is a positioning context for it. It MUST keep its ratio when its content is taller, letting the content overflow.
 
 #### Scenario: every aspect ratio
 
 - **WHEN** the aspect ratio renders, whatever its props
-- **THEN** its height follows its ratio, set as `--aspect-ratio` (`aspect-(--aspect-ratio)`)
+- **THEN** it is a div whose height follows its ratio, set as `--aspect-ratio` (`aspect-(--aspect-ratio)`)
 - **AND** it keeps its ratio when its content is taller, letting it overflow (`min-h-0`)
 - **AND** it is a positioning context for its content (`relative`)
 - **AND** the slot content shows inside
@@ -41,12 +41,3 @@ The aspect ratio MUST take its height from `ratio`, its width divided by its hei
 
 - **WHEN** `ratio` is not a number, like the string `'16 / 9'`
 - **THEN** it looks like 1
-
-### Requirement: Anatomy
-
-The aspect ratio anatomy MUST have one part, the root, rendered as a `div`.
-
-#### Scenario: root is a div
-
-- **WHEN** the root part renders
-- **THEN** it is a `div`
