@@ -8,12 +8,12 @@ A round dot that tells a state at a glance, with an optional ping ring and an ic
 
 ### Requirement: Common
 
-Every status MUST render as a round dot filled with its color that centers what it holds and does not shrink.
+Every status MUST render as a span, a round dot filled with its color that centers what it holds and does not shrink.
 
 #### Scenario: every status
 
 - **WHEN** the status renders, whatever its props
-- **THEN** it is a round dot that centers its content and does not shrink (`relative inline-flex shrink-0 items-center justify-center rounded-full`)
+- **THEN** it is a span, a round dot that centers its content and does not shrink (`relative inline-flex shrink-0 items-center justify-center rounded-full`)
 - **AND** it is filled with the color, with its content in the color's foreground (`bg-(--status-color) text-(--status-color-foreground)`)
 
 ### Requirement: Color
@@ -102,7 +102,7 @@ The status MUST show a ping ring over its dot, in its color, when `pulse` is tru
 #### Scenario: with pulse
 
 - **WHEN** `pulse` is true
-- **THEN** a round ring in the color at 75% covers the dot and grows and fades (`absolute inset-0 animate-ping rounded-full bg-(--status-color) opacity-75`)
+- **THEN** a round span in the color at 75% covers the dot as a ring that grows and fades (`absolute inset-0 animate-ping rounded-full bg-(--status-color) opacity-75`)
 
 #### Scenario: without pulse
 
@@ -134,33 +134,19 @@ The `default` slot MUST render inside the dot, in place of the icon.
 
 ### Requirement: Announcements
 
-Without `aria-label` or `aria-labelledby`, the status MUST be hidden from screen readers. With either, it MUST be announced as an image named by it. A `role` or `aria-hidden` passed to it MUST be ignored.
+With an `aria-label` or `aria-labelledby`, the status MUST be announced as one image named by it. Without either it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
 
-#### Scenario: a status without a label is hidden
+#### Scenario: a status without a name is hidden
 
 - **WHEN** the status renders without `aria-label` or `aria-labelledby`
-- **THEN** it is hidden from screen readers (`aria-hidden="true"`)
+- **THEN** it is hidden from screen readers (`aria-hidden="true"`), with no role
 
-#### Scenario: a labelled status is an image
+#### Scenario: a named status is an image
 
-- **WHEN** the status renders with `aria-label` Online
-- **THEN** it is announced as an image named Online (`role="img"`, `aria-label="Online"`)
+- **WHEN** the status renders with `aria-label` or `aria-labelledby`
+- **THEN** it is announced as one image named by it (`role="img"`), not hidden
 
-### Requirement: Anatomy
+#### Scenario: a status ignores a role and aria-hidden of its own
 
-The status anatomy MUST have two parts, the root and the ping, each rendered as a `span`. Without `aria-label` or `aria-labelledby` the root MUST be hidden from screen readers; with either it MUST be an image named by it. The `role` and `aria-hidden` passed to it MUST be ignored.
-
-#### Scenario: root is hidden without a label
-
-- **WHEN** the root part renders without `aria-label` or `aria-labelledby`
-- **THEN** it is hidden (`aria-hidden="true"`), with no role
-
-#### Scenario: root is an image named by aria-label
-
-- **WHEN** the root part renders with `aria-label`
-- **THEN** it is an image (`role="img"`), not hidden, and keeps the `aria-label`
-
-#### Scenario: root is an image named by aria-labelledby
-
-- **WHEN** the root part renders with `aria-labelledby`
-- **THEN** it is an image (`role="img"`), not hidden, and keeps the `aria-labelledby`
+- **WHEN** the status renders with a `role` or `aria-hidden` of its own
+- **THEN** they are ignored: only its name decides its role and whether it is hidden
