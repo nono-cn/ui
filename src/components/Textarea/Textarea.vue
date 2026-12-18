@@ -3,7 +3,7 @@ import { Textarea as TextareaRoot } from '@ui-sdk/vue/textarea'
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import {
   textareaDefaults,
   textareaSizes,
@@ -32,7 +32,10 @@ const props = withDefaults(defineProps<TextareaProps>(), {
 
 const emit = defineEmits<TextareaEmits>()
 const attrs = useAttrs()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => attrs.name as string | undefined,
+})
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -40,7 +43,7 @@ const rootProps = computed(() => ({
       {
         rows: textareaDefaults.rows,
         class: textareaVariants({
-          size: oneOf(props.size ?? formField?.size(), textareaSizes, textareaDefaults.size),
+          size: oneOf(formField.size.value, textareaSizes, textareaDefaults.size),
           variant: oneOf(props.variant, textareaVariantNames, textareaDefaults.variant),
           autoResize: props.autoResize,
           highlight: props.highlight,
@@ -58,7 +61,8 @@ const rootProps = computed(() => ({
   autoResize: props.autoResize,
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
+  required: props.required,
+  name: formField.name.value,
   submitShortcut: props.submitShortcut,
   onSubmit: props.onSubmit,
 }))

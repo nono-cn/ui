@@ -9,7 +9,7 @@ import {
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import {
   segmentedControlDefaults,
   segmentedControlOrientations,
@@ -54,7 +54,10 @@ const props = withDefaults(defineProps<SegmentedControlProps>(), {
 const emit = defineEmits<SegmentedControlEmits>()
 const slots = defineSlots<SegmentedControlSlots>()
 const attrs = useAttrs()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => props.name,
+})
 const controller = createSegmentedControlController()
 
 const orientation = computed(() =>
@@ -64,7 +67,7 @@ const variant = computed(() =>
   oneOf(props.variant, segmentedControlVariantNames, segmentedControlDefaults.variant),
 )
 const size = computed(() =>
-  oneOf(props.size ?? formField?.size(), segmentedControlSizes, segmentedControlDefaults.size),
+  oneOf(formField.size.value, segmentedControlSizes, segmentedControlDefaults.size),
 )
 
 const rootProps = computed(() => ({
@@ -88,8 +91,8 @@ const rootProps = computed(() => ({
   loop: props.loop,
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
-  name: props.name,
+  required: props.required,
+  name: formField.name.value,
   form: props.form,
   controller,
 }))

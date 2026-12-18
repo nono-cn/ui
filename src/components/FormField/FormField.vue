@@ -2,15 +2,11 @@
 import { Field, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/vue/field'
 import { computed, useAttrs } from 'vue'
 import { oneOf } from '@/composables/useTheme'
+import { provideFormField } from '@/composables/useFormFieldControl'
 import { useUi } from '@/composables/useUi'
-import {
-  formFieldDefaults,
-  formFieldOrientations,
-  formFieldSizes,
-  formFieldVariantNames,
-} from '@/components/FormField/constants'
-import { provideFormField } from '@/components/FormField/context'
+import { formFieldDefaults, formFieldSizes } from '@/components/FormField/constants'
 import { formFieldUiExclude } from '@/components/FormField/exclude'
+import FormFieldNativeControl from '@/components/FormField/FormFieldNativeControl'
 import type { FormFieldProps, FormFieldSlots } from '@/components/FormField/types'
 import {
   formFieldContainerVariants,
@@ -27,22 +23,12 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<FormFieldProps>(), {
   error: undefined,
   size: formFieldDefaults.size,
-  orientation: formFieldDefaults.orientation,
-  variant: formFieldDefaults.variant,
-  required: undefined,
-  disabled: undefined,
 })
 
 const slots = defineSlots<FormFieldSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, formFieldSizes, formFieldDefaults.size))
-const orientation = computed(() =>
-  oneOf(props.orientation, formFieldOrientations, formFieldDefaults.orientation),
-)
-const variant = computed(() =>
-  oneOf(props.variant, formFieldVariantNames, formFieldDefaults.variant),
-)
 const errorMessage = computed(() => (typeof props.error === 'string' ? props.error : ''))
 const invalid = computed(() => (props.error === undefined ? undefined : Boolean(props.error)))
 const hasLabel = computed(() => Boolean(props.label || slots.label))
@@ -51,32 +37,29 @@ const hasDescription = computed(() => Boolean(props.description || slots.descrip
 
 provideFormField({
   size: () => size.value,
-  required: () => props.required,
 })
 
 const rootProps = computed(() => ({
   ...useUi({
-    base: [
-      { class: formFieldVariants({ orientation: orientation.value, variant: variant.value }) },
-      attrs,
-    ],
+    base: [{ class: formFieldVariants() }, attrs],
     ui: props.ui?.root?.(),
     exclude: formFieldUiExclude.root,
   }),
   name: props.name,
-  disabled: props.disabled,
   invalid: invalid.value,
-  'data-orientation': orientation.value,
-  'data-variant': variant.value,
 }))
 
-const headerProps = computed(() => ({
-  class: formFieldHeaderVariants({ orientation: orientation.value }),
-}))
+const headerProps = computed(() =>
+  useUi({
+    base: { class: formFieldHeaderVariants() },
+    ui: props.ui?.header?.(),
+    exclude: formFieldUiExclude.header,
+  }),
+)
 
 const labelProps = computed(() =>
   useUi({
-    base: { class: formFieldLabelVariants({ size: size.value, variant: variant.value }) },
+    base: { class: formFieldLabelVariants({ size: size.value }) },
     ui: props.ui?.label?.(),
     exclude: formFieldUiExclude.label,
   }),
@@ -92,9 +75,7 @@ const hintProps = computed(() =>
 
 const descriptionProps = computed(() =>
   useUi({
-    base: {
-      class: formFieldDescriptionVariants({ size: size.value, orientation: orientation.value }),
-    },
+    base: { class: formFieldDescriptionVariants({ size: size.value }) },
     ui: props.ui?.description?.(),
     exclude: formFieldUiExclude.description,
   }),
@@ -102,7 +83,7 @@ const descriptionProps = computed(() =>
 
 const containerProps = computed(() =>
   useUi({
-    base: { class: formFieldContainerVariants({ orientation: orientation.value }) },
+    base: { class: formFieldContainerVariants() },
     ui: props.ui?.container?.(),
     exclude: formFieldUiExclude.container,
   }),
@@ -110,7 +91,7 @@ const containerProps = computed(() =>
 
 const errorProps = computed(() =>
   useUi({
-    base: { class: formFieldErrorVariants({ size: size.value, orientation: orientation.value }) },
+    base: { class: formFieldErrorVariants({ size: size.value }) },
     ui: props.ui?.error?.(),
     exclude: formFieldUiExclude.error,
   }),
@@ -129,7 +110,7 @@ const errorProps = computed(() =>
         </span>
       </div>
       <div data-ui="form-field-container" v-bind="containerProps">
-        <slot />
+        <FormFieldNativeControl :content="slots.default" />
       </div>
       <FieldError data-ui="form-field-error" v-bind="errorProps">
         <template #default="{ state: errorState }">

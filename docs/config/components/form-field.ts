@@ -1,18 +1,8 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
-import {
-  FormField,
-  formFieldDefaults,
-  formFieldOrientations,
-  formFieldSizes,
-  formFieldVariantNames,
-  Input,
-  Switch,
-} from '@nono/ui'
+import { FormField, formFieldDefaults, formFieldSizes, Input } from '@nono/ui'
 
 const booleans = ['false', 'true']
 const label = 'Email'
-const setting = { label: 'Weekly digest', description: 'A summary of your week, every Monday.' }
-const toggle = { name: 'Switch', component: Switch, props: {} }
 
 const formField: ComponentDocConfig = {
   slug: 'form-field',
@@ -20,6 +10,11 @@ const formField: ComponentDocConfig = {
   description: 'Wraps a form control with its label, description and error message.',
   component: FormField,
   slot: { name: 'Input', component: Input, props: { placeholder: 'you@example.com' } },
+  snapshots: {
+    cases:
+      'grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] items-start gap-x-8 gap-y-6 [&_figcaption]:w-full [&_figcaption]:truncate',
+    preview: 'w-full',
+  },
   usage: [
     {
       title: 'Basic usage',
@@ -43,47 +38,6 @@ const formField: ComponentDocConfig = {
       props: () => ({ label, hint: 'Optional' }),
     },
     {
-      title: 'Orientation',
-      description:
-        'Put the label and description beside the control, for a Switch or other choice control. The error takes the place of the description.',
-      controls: [
-        {
-          key: 'orientation',
-          label: 'Orientation',
-          type: 'select',
-          options: formFieldOrientations,
-          default: 'horizontal',
-        },
-      ],
-      slot: toggle,
-      props: (state) => ({
-        ...setting,
-        orientation: state.orientation!,
-        class: 'max-w-sm',
-      }),
-    },
-    {
-      title: 'Card',
-      description:
-        'Frame the field as a card. A click anywhere on it reaches the control, and the card tints while a Switch inside it is on.',
-      controls: [
-        {
-          key: 'variant',
-          label: 'Variant',
-          type: 'select',
-          options: formFieldVariantNames,
-          default: 'card',
-        },
-      ],
-      slot: toggle,
-      props: (state) => ({
-        ...setting,
-        orientation: 'horizontal',
-        variant: state.variant!,
-        class: 'max-w-sm',
-      }),
-    },
-    {
       title: 'Error',
       description:
         'Pass a message to show it and mark the control invalid, or true to mark it without a message.',
@@ -103,12 +57,6 @@ const formField: ComponentDocConfig = {
       }),
     },
     {
-      title: 'Required',
-      description: 'Make the control required, so its form needs a value before it submits.',
-      controls: [],
-      props: () => ({ label, required: true }),
-    },
-    {
       title: 'Size',
       description: 'Size the texts, and the control unless it sets its own size.',
       controls: [
@@ -125,12 +73,6 @@ const formField: ComponentDocConfig = {
         description: 'We never share your email.',
         size: state.size!,
       }),
-    },
-    {
-      title: 'Disabled',
-      description: 'Disable the control and dim the whole field.',
-      controls: [],
-      props: () => ({ label, disabled: true }),
     },
   ],
   accessibility: [
@@ -157,6 +99,11 @@ const formField: ComponentDocConfig = {
       description:
         'The hint is not read with the control. Put what a screen reader needs in the label or the description.',
     },
+    {
+      title: 'Custom controls',
+      description:
+        'A native input, select, textarea or button placed right in the default slot is wired as it renders, server included, and takes the name of the field. Deeper inside another element or component, the field still finds it, but only once mounted. A control without one, such as a div with role combobox, calls useFormFieldControl and binds attrs() on the element that takes focus: it gets the ids and aria-* of the field from the server render on. It also returns size, its own winning over the field, and name, the one of the field winning over its own, for the control to apply.',
+    },
   ],
   api: {
     props: [
@@ -180,7 +127,7 @@ const formField: ComponentDocConfig = {
       {
         name: 'name',
         type: 'string',
-        description: 'Name the control submits under, when it has none of its own.',
+        description: 'Name the control submits under, over its own name.',
       },
       {
         name: 'size',
@@ -188,34 +135,6 @@ const formField: ComponentDocConfig = {
         typeLink: '#form-field-size',
         default: `'${formFieldDefaults.size}'`,
         description: 'Text size of the parts, and size of a control that sets none.',
-      },
-      {
-        name: 'orientation',
-        type: 'FormFieldOrientation',
-        typeLink: '#form-field-orientation',
-        default: `'${formFieldDefaults.orientation}'`,
-        description:
-          'vertical stacks the parts; horizontal puts the label and description beside the control.',
-      },
-      {
-        name: 'variant',
-        type: 'FormFieldVariant',
-        typeLink: '#form-field-variant',
-        default: `'${formFieldDefaults.variant}'`,
-        description:
-          'card frames the field and makes the whole card a target for the control. Meant for horizontal choice controls such as Switch.',
-      },
-      {
-        name: 'required',
-        type: 'boolean',
-        default: 'false',
-        description: 'Makes the control required, unless it sets required itself.',
-      },
-      {
-        name: 'disabled',
-        type: 'boolean',
-        default: 'false',
-        description: 'Disables the control and marks every part.',
       },
       {
         name: 'ui',
@@ -251,18 +170,11 @@ const formField: ComponentDocConfig = {
         type: formFieldSizes.map((value) => `'${value}'`).join(' | '),
       },
       {
-        name: 'FormFieldOrientation',
-        type: formFieldOrientations.map((value) => `'${value}'`).join(' | '),
-      },
-      {
-        name: 'FormFieldVariant',
-        type: formFieldVariantNames.map((value) => `'${value}'`).join(' | '),
-      },
-      {
         name: 'FormFieldUi',
         type: 'interface',
         ui: [
-          { name: 'root', type: '() => HTMLAttributes', kept: 'data-orientation, data-variant' },
+          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'header', type: '() => HTMLAttributes', kept: '—' },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
           { name: 'hint', type: '() => HTMLAttributes', kept: '—' },
           { name: 'container', type: '() => HTMLAttributes', kept: '—' },

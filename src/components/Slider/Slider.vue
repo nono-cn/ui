@@ -10,7 +10,7 @@ import {
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import { useLocale } from '@/i18n/useLocale'
 import { sliderDefaults, sliderOrientations, sliderSizes } from '@/components/Slider/constants'
 import { sliderUiExclude } from '@/components/Slider/exclude'
@@ -52,14 +52,15 @@ const props = withDefaults(defineProps<SliderProps<V>>(), {
 const emit = defineEmits<SliderEmits<V>>()
 defineSlots<SliderSlots>()
 const attrs = useAttrs()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => props.name,
+})
 const { tag } = useLocale()
 
 const controller = createSliderController<V>()
 
-const size = computed(() =>
-  oneOf(props.size ?? formField?.size(), sliderSizes, sliderDefaults.size),
-)
+const size = computed(() => oneOf(formField.size.value, sliderSizes, sliderDefaults.size))
 
 const orientation = computed(() =>
   oneOf(props.orientation, sliderOrientations, sliderDefaults.orientation),
@@ -92,8 +93,8 @@ const rootProps = computed(() => ({
   locale: props.locale ?? tag.value,
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
-  name: props.name,
+  required: props.required,
+  name: formField.name.value,
   form: props.form,
   controller,
 }))

@@ -195,7 +195,7 @@ const switchDocs: ComponentDocConfig = {
         name: 'required',
         type: 'boolean',
         default: 'false',
-        description: 'Blocks its form until it is on. Inside a FormField, it follows the field.',
+        description: 'Blocks its form until it is on.',
       },
       { name: 'name', type: 'string', description: 'Name it submits under while on.' },
       {

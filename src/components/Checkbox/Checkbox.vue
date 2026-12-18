@@ -4,7 +4,7 @@ import { Checkbox as CheckboxRoot, CheckboxIndicator } from '@ui-sdk/vue/checkbo
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import { checkboxDefaults, checkboxSizes } from '@/components/Checkbox/constants'
 import { checkboxUiExclude } from '@/components/Checkbox/exclude'
 import type {
@@ -39,13 +39,14 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
 const emit = defineEmits<CheckboxEmits>()
 defineSlots<CheckboxSlots>()
 const attrs = useAttrs()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => props.name,
+})
 
 const controller = createCheckboxController()
 
-const size = computed(() =>
-  oneOf(props.size ?? formField?.size(), checkboxSizes, checkboxDefaults.size),
-)
+const size = computed(() => oneOf(formField.size.value, checkboxSizes, checkboxDefaults.size))
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -66,8 +67,8 @@ const rootProps = computed(() => ({
     emit('checkedChange', checked, details),
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
-  name: props.name,
+  required: props.required,
+  name: formField.name.value,
   value: props.value,
   form: props.form,
   controller,

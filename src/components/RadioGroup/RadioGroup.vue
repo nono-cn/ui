@@ -9,7 +9,7 @@ import {
 import { computed, useAttrs, useId } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import Icon from '@/components/Icon/Icon.vue'
 import {
   radioGroupDefaults,
@@ -34,7 +34,6 @@ import {
   radioGroupIconVariants,
   radioGroupIndicatorVariants,
   radioGroupItemVariants,
-  radioGroupLabelVariants,
   radioGroupRadioVariants,
   radioGroupVariants,
 } from '@/components/RadioGroup/variants'
@@ -59,7 +58,10 @@ const props = withDefaults(defineProps<RadioGroupProps>(), {
 const emit = defineEmits<RadioGroupEmits>()
 const slots = defineSlots<RadioGroupSlots>()
 const attrs = useAttrs()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => props.name,
+})
 const controller = createRadioGroupController()
 const id = useId()
 
@@ -72,9 +74,7 @@ const variant = computed(() =>
 const indicator = computed(() =>
   oneOf(props.indicator, radioGroupIndicators, radioGroupDefaults.indicator),
 )
-const size = computed(() =>
-  oneOf(props.size ?? formField?.size(), radioGroupSizes, radioGroupDefaults.size),
-)
+const size = computed(() => oneOf(formField.size.value, radioGroupSizes, radioGroupDefaults.size))
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -96,8 +96,8 @@ const rootProps = computed(() => ({
   loop: props.loop,
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
-  name: props.name,
+  required: props.required,
+  name: formField.name.value,
   form: props.form,
   controller,
 }))
@@ -196,7 +196,7 @@ function contentProps(itemState: RadioGroupItemState) {
 
 function labelProps(itemState: RadioGroupItemState) {
   return useUi({
-    base: { id: labelId(itemState), class: radioGroupLabelVariants() },
+    base: { id: labelId(itemState) },
     ui: props.ui?.label?.(itemState),
     exclude: radioGroupUiExclude.label,
   })

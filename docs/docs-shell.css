@@ -14,6 +14,10 @@
   letter-spacing: var(--letter-spacing);
   line-height: var(--line-height);
 }
+/* Tailwind's preflight strips native controls; unstyled ones get their browser look back. */
+.docs-preview :is(input, select, textarea, button):not([class], [data-slot]) {
+  all: revert;
+}
 .docs-header {
   position: sticky;
   z-index: 5;

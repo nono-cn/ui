@@ -27,7 +27,7 @@ The radio group MUST render one option for each of its `items`, in order, with t
 #### Scenario: with items label
 
 - **WHEN** the items have a `label`
-- **THEN** each label shows next to its radio, in medium weight (`font-medium`)
+- **THEN** each label shows next to its radio, in the normal weight of the text around it
 - **AND** it names its radio (`aria-labelledby`)
 
 #### Scenario: with items without label
@@ -333,7 +333,7 @@ The `label` and `description` slots MUST render in each option in place of the i
 
 ### Requirement: FormField
 
-Inside a FormField, the radio group MUST take its name, description, invalid state, required, size and disabled from the field. Its own `required` and `size` MUST win over the field's. The field MUST name the group, while each radio keeps the name of its own option.
+Inside a FormField, the radio group MUST take its name, description, invalid state and size from the field. The field's name MUST win over its own, and its own `size` over the field's. The field MUST name the group, while each radio keeps the name of its own option.
 
 #### Scenario: in formField
 
@@ -347,16 +347,6 @@ Inside a FormField, the radio group MUST take its name, description, invalid sta
 - **THEN** the group shows as invalid (`aria-invalid="true"`), described by the error
 - **AND** the borders of the radios that are not checked, and of their cards, are in error, and so is the focus ring (`group-aria-invalid/radio-group:border-error`, `group-aria-invalid/radio-group:focus-visible:ring-error/30`)
 
-#### Scenario: in formField required
-
-- **WHEN** the FormField is required
-- **THEN** the radio group is required (`aria-required="true"`)
-
-#### Scenario: in formField required with own required
-
-- **WHEN** the FormField is required and the radio group's `required` is false
-- **THEN** the radio group is not required
-
 #### Scenario: in formField size
 
 - **WHEN** the FormField's size is `xl`
@@ -366,11 +356,6 @@ Inside a FormField, the radio group MUST take its name, description, invalid sta
 
 - **WHEN** the FormField's size is `lg` and the radio group's `size` is `xs`
 - **THEN** the radio group is xs
-
-#### Scenario: in formField disabled
-
-- **WHEN** the FormField is disabled
-- **THEN** the radio group and its radios are disabled (`aria-disabled="true"`, `data-disabled`)
 
 ### Requirement: Model
 

@@ -175,17 +175,11 @@ describe('RadioGroup', () => {
         'in formField invalid',
         { wrap: formField({ error: 'Choose a workspace.' }), props: { items } },
       ],
-      ['in formField required', { wrap: formField({ required: true }), props: { items } }],
-      [
-        'in formField required with own required',
-        { wrap: formField({ required: true }), props: { items, required: false } },
-      ],
       ['in formField size', { wrap: formField({ size: 'xl' }), props: basic }],
       [
         'in formField size with own size',
         { wrap: formField({ size: 'lg' }), props: { ...basic, size: 'xs' } },
       ],
-      ['in formField disabled', { wrap: formField({ disabled: true }), props: basic }],
     ])
   })
 

@@ -156,6 +156,4 @@ export const radioGroupIconVariants = cva('size-[1lh] shrink-0')
 
 export const radioGroupContentVariants = cva('flex min-w-0 flex-1 flex-col')
 
-export const radioGroupLabelVariants = cva('font-medium')
-
 export const radioGroupDescriptionVariants = cva('text-muted-foreground')

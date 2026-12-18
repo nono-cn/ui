@@ -19,7 +19,7 @@ import { attrsTests, uiTests } from '@test/shared/ui'
 const ROOT = '[data-ui="avatar-root"]'
 
 const text = 'AL'
-const brokenImage = '/missing-avatar.png'
+const brokenImage = 'data:image/png;base64,broken'
 const slots = { default: slot('', '', 's') }
 
 const status = (value: string) => (element: Element) =>

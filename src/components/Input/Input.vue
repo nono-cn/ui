@@ -4,7 +4,7 @@ import type { InputGroupState } from '@ui-sdk/vue/input'
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import { inputDefaults, inputSizes, inputVariantNames } from '@/components/Input/constants'
 import { inputUiExclude } from '@/components/Input/exclude'
 import type { InputEmits, InputProps, InputSlots } from '@/components/Input/types'
@@ -38,9 +38,12 @@ const emit = defineEmits<InputEmits>()
 const slots = defineSlots<InputSlots>()
 const attrs = useAttrs()
 const { t } = useLocale()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => attrs.name as string | undefined,
+})
 
-const size = computed(() => oneOf(props.size ?? formField?.size(), inputSizes, inputDefaults.size))
+const size = computed(() => oneOf(formField.size.value, inputSizes, inputDefaults.size))
 const hasLeading = computed(() => Boolean(props.icon || slots.leading))
 const hasTrailing = computed(() => Boolean(props.trailingIcon || slots.trailing))
 
@@ -124,7 +127,8 @@ const inputProps = computed(() => ({
   'onUpdate:modelValue': (value: string) => emit('update:modelValue', value),
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
+  required: props.required,
+  name: formField.name.value,
 }))
 
 function showsClear(state: InputGroupState) {

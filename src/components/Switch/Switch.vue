@@ -4,7 +4,7 @@ import { Switch as SwitchRoot, SwitchThumb } from '@ui-sdk/vue/switch'
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormField } from '@/components/FormField/context'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import { switchDefaults, switchSizes } from '@/components/Switch/constants'
 import { switchUiExclude } from '@/components/Switch/exclude'
 import type {
@@ -39,13 +39,14 @@ const props = withDefaults(defineProps<SwitchProps>(), {
 const emit = defineEmits<SwitchEmits>()
 defineSlots<SwitchSlots>()
 const attrs = useAttrs()
-const formField = useFormField()
+const formField = useFormFieldControl({
+  size: () => props.size,
+  name: () => props.name,
+})
 
 const controller = createSwitchController()
 
-const size = computed(() =>
-  oneOf(props.size ?? formField?.size(), switchSizes, switchDefaults.size),
-)
+const size = computed(() => oneOf(formField.size.value, switchSizes, switchDefaults.size))
 
 function onCheckedChange(checked: boolean, details: SwitchChangeDetails) {
   if (props.loading && details.reason !== 'imperative') {
@@ -74,8 +75,8 @@ const rootProps = computed(() => ({
   'aria-busy': props.loading || undefined,
   disabled: props.disabled,
   readOnly: props.readOnly,
-  required: props.required ?? formField?.required(),
-  name: props.name,
+  required: props.required,
+  name: formField.name.value,
   value: props.value,
   form: props.form,
   controller,

@@ -192,8 +192,7 @@ const checkbox: ComponentDocConfig = {
         name: 'required',
         type: 'boolean',
         default: 'false',
-        description:
-          'Blocks its form until it is checked. Inside a FormField, it follows the field.',
+        description: 'Blocks its form until it is checked.',
       },
       { name: 'name', type: 'string', description: 'Name it submits under while checked.' },
       {

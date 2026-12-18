@@ -366,8 +366,7 @@ const radioGroup: ComponentDocConfig = {
         name: 'required',
         type: 'boolean',
         default: 'false',
-        description:
-          'Blocks form submission until an option is checked, with the browser message. Inside a FormField, it follows the field.',
+        description: 'Blocks form submission until an option is checked, with the browser message.',
       },
       {
         name: 'name',
