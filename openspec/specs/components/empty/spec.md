@@ -8,14 +8,15 @@ A placeholder for a place with nothing to show yet: a centered box with an icon 
 
 ### Requirement: Common
 
-Every empty MUST render as a full-width box with rounded corners that centers everything in a column. Its header, when it has one, MUST center its parts in a narrow column.
+Every empty MUST render as a full-width `div` with rounded corners that centers everything in a column. Its header, when it has one, MUST center its parts in a narrow column. Every node it renders other than the icon MUST be a `div`.
 
 #### Scenario: every empty
 
 - **WHEN** the empty renders, whatever its props
-- **THEN** it is a full-width box that grows to fill its container, with rounded corners and a border, transparent unless the variant colors it (`relative flex w-full min-w-0 flex-1 rounded-xl border border-transparent`)
+- **THEN** it is a full-width `div` that grows to fill its container, with rounded corners and a border, transparent unless the variant colors it (`relative flex w-full min-w-0 flex-1 rounded-xl border border-transparent`)
 - **AND** its parts sit centered in a column, with centered text (`flex-col items-center justify-center text-center`)
 - **AND** when it has a header, the header is a narrow centered column with a small gap (`flex max-w-sm flex-col items-center gap-2 text-center`)
+- **AND** the header, the icon tile, the label, the description and the content are `div`s
 
 ### Requirement: Icon
 
@@ -161,12 +162,3 @@ The `default` slot MUST render below the header, in a centered row that wraps. T
 
 - **WHEN** the description slot is given, with or without `description`
 - **THEN** the slot content shows in the description, in place of its text
-
-### Requirement: Anatomy
-
-The empty anatomy MUST have six parts: the root, header, media, title, description and content, each rendered as a `div`.
-
-#### Scenario: parts are divs
-
-- **WHEN** any part renders
-- **THEN** it is a `div`
