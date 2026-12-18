@@ -8,14 +8,13 @@ An outlined drawing from the icon set, sized after the theme and colored like th
 
 ### Requirement: Common
 
-Every icon MUST render as an outlined svg in a 24 by 24 box that does not shrink, its lines in the current text color with round ends. Without a label it MUST be hidden from screen readers.
+Every icon MUST render as an outlined svg in a 24 by 24 box that does not shrink, its lines in the current text color with round ends.
 
 #### Scenario: every icon
 
 - **WHEN** the icon renders, whatever its props
 - **THEN** it is an svg in a 24 by 24 box (`viewBox="0 0 24 24"`) that does not shrink (`shrink-0`)
 - **AND** it is outlined, not filled (`fill="none"`), its lines in the current text color (`stroke="currentColor"`) with round ends and joins (`stroke-linecap="round"`, `stroke-linejoin="round"`)
-- **AND** without a label it is decorative, hidden from screen readers (`aria-hidden="true"`)
 
 ### Requirement: Name
 
@@ -150,21 +149,21 @@ The icon MUST draw its lines with the width in `stroke`, read as a number, 2 by 
 - **WHEN** `stroke` is not a number, like `thick`
 - **THEN** it looks like 2
 
-### Requirement: Anatomy
+### Requirement: Announcements
 
-The icon anatomy MUST have one part, the root, rendered as an `svg`. Without `aria-label` or `aria-labelledby` it MUST be hidden from screen readers; with either it MUST be an image named by it. The `role` and `aria-hidden` passed to it MUST be ignored.
+With an `aria-label` or `aria-labelledby`, the icon MUST be announced as one image named by it. Without either it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
 
-#### Scenario: root is hidden without a label
+#### Scenario: an icon without a name is hidden
 
-- **WHEN** the root part renders without `aria-label` or `aria-labelledby`
-- **THEN** it is hidden (`aria-hidden="true"`), with no role
+- **WHEN** the icon renders without `aria-label` or `aria-labelledby`
+- **THEN** it is decorative, hidden from screen readers (`aria-hidden="true"`), with no role
 
-#### Scenario: root is an image named by aria-label
+#### Scenario: a named icon is an image
 
-- **WHEN** the root part renders with `aria-label`
-- **THEN** it is an image (`role="img"`), not hidden, and keeps the `aria-label`
+- **WHEN** the icon renders with `aria-label` or `aria-labelledby`
+- **THEN** it is announced as one image named by it (`role="img"`), not hidden
 
-#### Scenario: root is an image named by aria-labelledby
+#### Scenario: an icon ignores a role and aria-hidden of its own
 
-- **WHEN** the root part renders with `aria-labelledby`
-- **THEN** it is an image (`role="img"`), not hidden, and keeps the `aria-labelledby`
+- **WHEN** the icon renders with a `role` or `aria-hidden` of its own
+- **THEN** they are ignored: only its name decides its role and whether it is hidden

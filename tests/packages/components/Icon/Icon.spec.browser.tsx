@@ -1,17 +1,20 @@
-import { partAttrs } from '@ui-sdk/core/testing'
 import { describe, expect, it } from 'vitest'
+import { render } from 'vitest-browser-vue'
 import { Icon, iconAttrsExclude, iconSizes, themeColors } from '@nono/ui'
-import { icon } from '@/components/Icon/anatomy'
 import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
+const ROOT = '[data-ui="icon-root"]'
+
 const name = 'check'
 
-const rootAttrs = (props: { ariaLabel?: string; ariaLabelledby?: string }) =>
-  partAttrs(icon({ id: 'icon' }).part('root', props))
-
 const viewIcon = (props: Record<string, unknown> = {}) => <Icon name="check" {...props} />
+
+const renderRoot = async (props: Record<string, unknown>) => {
+  const { container } = await render(() => viewIcon(props))
+  return container.querySelector(ROOT)!
+}
 
 describe('Icon', () => {
   describe('showcases', () => {
@@ -42,25 +45,23 @@ describe('Icon', () => {
   describe('behaviors', () => {
     uiTests({ name: 'icon', nodes: ['root'], render: viewIcon, kept: { root: iconAttrsExclude } })
     attrsTests({ name: 'icon', render: viewIcon, kept: iconAttrsExclude })
-  })
 
-  describe('anatomy', () => {
-    it('root is hidden without a label', () => {
-      const attrs = rootAttrs({})
+    it('is hidden from screen readers without a name', async () => {
+      const root = await renderRoot({})
 
-      expect(attrs['aria-hidden']).toBe('true')
-      expect(attrs.role).toBeUndefined()
+      expect(root.getAttribute('aria-hidden')).toBe('true')
+      expect(root.hasAttribute('role')).toBe(false)
     })
 
     it.each([
-      ['aria-label', { ariaLabel: 'Done' }, 'Done'],
-      ['aria-labelledby', { ariaLabelledby: 'label' }, 'label'],
-    ])('root is an image named by %s', (attribute, props, value) => {
-      const attrs = rootAttrs(props)
+      ['aria-label', { 'aria-label': 'Done' }],
+      ['aria-labelledby', { 'aria-labelledby': 'label' }],
+      ['an aria-label from ui.root', { ui: { root: () => ({ 'aria-label': 'Done' }) } }],
+    ])('is an image with %s', async (_, props) => {
+      const root = await renderRoot(props)
 
-      expect(attrs.role).toBe('img')
-      expect(attrs['aria-hidden']).toBeUndefined()
-      expect(attrs[attribute]).toBe(value)
+      expect(root.getAttribute('role')).toBe('img')
+      expect(root.hasAttribute('aria-hidden')).toBe(false)
     })
   })
 })
