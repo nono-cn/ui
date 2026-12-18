@@ -1,8 +1,8 @@
-import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { defineComponent, ref } from 'vue'
+import { defineComponent } from 'vue'
 import { Time, provideLocale } from '@nono/ui'
+import { reactivityTests } from '@test/shared/reactivity'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { slot } from '@test/shared/slots'
 import { attrsTests, uiTests } from '@test/shared/ui'
@@ -45,6 +45,10 @@ describe('Time', () => {
   describe('behaviors', () => {
     uiTests({ name: 'time', nodes: ['root'], render: viewTime, kept: { root: ['datetime'] } })
     attrsTests({ name: 'time', render: viewTime })
+    reactivityTests({
+      render: viewTime,
+      changes: { datetime: [datetime, '2027-01-05T10:00:00Z'], options: [{}, { locale: 'es-ES' }] },
+    })
 
     it('passes the formatted text to the default slot', async () => {
       const fallback = await render(() => <Time datetime={datetime} />)
@@ -63,15 +67,6 @@ describe('Time', () => {
       expect(container.querySelector(FORMATTED)!.textContent).toBe(text)
     })
 
-    it('updates the text and datetime when datetime changes', async () => {
-      const wrapper = mount(Time, { props: { datetime } })
-
-      await wrapper.setProps({ datetime: '2027-01-05T10:00:00Z' })
-
-      expect(wrapper.text()).toBe('1/5/2027')
-      expect(wrapper.attributes('datetime')).toBe('2027-01-05T10:00:00.000Z')
-    })
-
     it('formats in the locale of the app, region included', async () => {
       const { container } = await render(() => (
         <LocaleProvider locale="en-GB">
@@ -80,19 +75,6 @@ describe('Time', () => {
       ))
 
       expect(container.querySelector(ROOT)!.textContent).toBe('22/04/2026')
-    })
-
-    it('updates the text when the locale of the app changes', async () => {
-      const locale = ref('en-GB')
-      const { container } = await render(() => (
-        <LocaleProvider locale={locale.value}>
-          <Time datetime={datetime} />
-        </LocaleProvider>
-      ))
-
-      locale.value = 'es-ES'
-
-      await expect.poll(() => container.querySelector(ROOT)!.textContent).toBe('22/4/2026')
     })
   })
 })

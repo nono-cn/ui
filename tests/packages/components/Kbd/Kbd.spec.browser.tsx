@@ -1,7 +1,7 @@
-import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { Kbd, kbdSizes, kbdVariantNames, themeColors, type KbdState } from '@nono/ui'
+import { reactivityTests } from '@test/shared/reactivity'
 import type { Showcase } from '@test/shared/showcases'
 import { snapshotShowcases } from '@test/shared/snapshots'
 import { attrsTests, uiTests } from '@test/shared/ui'
@@ -46,14 +46,7 @@ describe('Kbd', () => {
   describe('behaviors', () => {
     uiTests({ name: 'kbd', nodes: ['root'], render: viewKbd })
     attrsTests({ name: 'kbd', render: viewKbd })
-
-    it('updates the text when the shortcut changes', async () => {
-      const wrapper = mount(Kbd, { props: { shortcut: 'k' } })
-
-      await wrapper.setProps({ shortcut: 'j' })
-
-      expect(wrapper.text()).toContain('J')
-    })
+    reactivityTests({ render: viewKbd, changes: { shortcut: ['k', 'j'] } })
 
     it('passes KbdState to the default slot', async () => {
       const fallback = await render(() => <Kbd shortcut="mod+k" />)

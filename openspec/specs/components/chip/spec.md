@@ -266,12 +266,3 @@ The `default` slot MUST render as the content, with no content node without it. 
 
 - **WHEN** the indicator slot is given, with or without `text`
 - **THEN** the slot content shows in the indicator, a badge, in place of the text
-
-### Requirement: Reactivity
-
-The chip MUST remove its indicator when `show` turns false and add it back when `show` turns true.
-
-#### Scenario: show changes after mounting
-
-- **WHEN** `show` turns false and then true again
-- **THEN** the indicator is removed and then shows again
