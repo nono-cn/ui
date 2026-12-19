@@ -65,8 +65,11 @@ describe('<Component>', () => {
   })
 
   describe('behaviors', () => {
+    // Ui
     uiTests({ ... })
+    // Attrs
     attrsTests({ ... })
+    // Model
     it('emits update:modelValue as the text changes', async () => { ... })
   })
 })
@@ -170,6 +173,8 @@ The `THEN` and `AND` lines are short facts the case shows, so the spec reads as 
 ### Structure
 
 Flat `it`s inside `describe('behaviors')`, in this order: `uiTests`, `attrsTests`, `reactivityTests`, then one `it` per contract of ours (props with logic, emits, expose, keyboard). Leave out what has nothing of ours to test.
+
+Group them with a `// Section` comment, like the showcases: `// Ui`, `// Attrs`, `// Reactivity`, then one per requirement of the spec they test, named after it and in its order (`// Model`, `// Focus`, `// Localization`).
 
 ### `ui` and attrs
 
