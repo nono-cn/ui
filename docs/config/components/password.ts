@@ -15,6 +15,7 @@ const password: ComponentDocConfig = {
   title: 'Password',
   description: 'Takes a password, with a button that shows or hides it.',
   component: Password,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -98,7 +99,7 @@ const password: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'Password renders the ui-sdk password input. class and style reach the root; every other attribute, such as id or aria-label, reaches the input.',
+        'Password renders the ui-sdk password input. Every attribute, such as id, aria-label, class or style, reaches the input; style the root with ui.root.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [

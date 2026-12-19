@@ -1,0 +1,199 @@
+import { describe, expect, it, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
+import { render } from 'vitest-browser-vue'
+import { defineComponent, type VNodeChild } from 'vue'
+import {
+  FormField,
+  iconAttrsExclude,
+  inputSizes,
+  inputVariantNames,
+  Password,
+  type PasswordSlotProps,
+  provideLocale,
+  themeColors,
+} from '@nono/ui'
+import type { Showcase } from '@test/shared/showcases'
+import { snapshotShowcases } from '@test/shared/snapshots'
+import { slotDot } from '@test/shared/slots'
+import { attrsTests, uiTests } from '@test/shared/ui'
+
+const INPUT = '[data-ui="password-input"]'
+const TOGGLE = '[data-ui="password-toggle"]'
+
+const defaultValue = 'correct horse'
+const icon = 'lock'
+
+const formField =
+  (props: Record<string, unknown> = {}) =>
+  (password: VNodeChild) => (
+    <FormField label="Password" description="Use at least 8 characters." {...props}>
+      {password}
+    </FormField>
+  )
+
+const viewPassword = (props: Record<string, unknown> = {}) => (
+  <Password icon={icon} defaultValue={defaultValue} {...props} />
+)
+
+const Localized = defineComponent((_, { slots }) => {
+  provideLocale('en', { messages: { showPassword: 'show-password-message' } })
+  return () => slots.default?.()
+})
+
+describe('Password', () => {
+  describe('showcases', () => {
+    snapshotShowcases(Password, [
+      // Default
+      ['every password', {}],
+      // DefaultVisible
+      ['with defaultVisible', { props: { defaultValue, defaultVisible: true } }],
+      ['without defaultVisible', { props: { defaultValue } }],
+      // AutoComplete
+      ['with autoComplete current-password', { props: { autoComplete: 'current-password' } }],
+      ['with autoComplete new-password', { props: { autoComplete: 'new-password' } }],
+      // Variant
+      ...inputVariantNames.map((variant): Showcase => [
+        `with variant ${variant}`,
+        { props: { defaultValue, variant } },
+      ]),
+      ['with variant unknown', { props: { defaultValue, variant: 'ghost' } }],
+      // Color
+      ...themeColors.map((color): Showcase => [
+        `with color ${color}`,
+        { props: { defaultValue, color } },
+      ]),
+      ['with color custom token', { props: { defaultValue, color: 'custom' } }],
+      ['with color not a token', { props: { defaultValue, color: '#db2777' } }],
+      // Size
+      ...inputSizes.map((size): Showcase => [
+        `with size ${size}`,
+        { props: { defaultValue, icon, size } },
+      ]),
+      ['with size unknown', { props: { defaultValue, icon, size: 'xxl' } }],
+      // Size and trailing slot
+      ...inputSizes.map((size): Showcase => [
+        `with size ${size} and trailing slot`,
+        { props: { defaultValue, size }, slots: { trailing: slotDot('trailing') } },
+      ]),
+      // Icon
+      ['with icon', { props: { defaultValue, icon } }],
+      ['with icon empty', { props: { defaultValue, icon: '' } }],
+      // Highlight
+      ['with highlight', { props: { defaultValue, highlight: true } }],
+      // Disabled
+      ['with disabled', { props: { defaultValue, disabled: true } }],
+      // ReadOnly
+      ['with readOnly', { props: { defaultValue, readOnly: true } }],
+      // Required
+      ['with required', { props: { required: true } }],
+      // Slots
+      ['with leading slot', { props: { defaultValue }, slots: { leading: slotDot('leading') } }],
+      [
+        'with trailing slot',
+        { props: { defaultValue, icon }, slots: { trailing: slotDot('trailing') } },
+      ],
+      [
+        'with iconToggle slot',
+        { props: { defaultValue }, slots: { iconToggle: slotDot('iconToggle') } },
+      ],
+      // FormField
+      ['in formField', { wrap: formField(), props: { defaultValue } }],
+      [
+        'in formField invalid',
+        { wrap: formField({ error: 'Enter your password.' }), props: { defaultValue } },
+      ],
+      [
+        'in formField name with own name',
+        { wrap: formField({ name: 'password' }), props: { defaultValue, name: 'secret' } },
+      ],
+      ['in formField size', { wrap: formField({ size: 'xl' }), props: { defaultValue, icon } }],
+      [
+        'in formField size with own size',
+        { wrap: formField({ size: 'lg' }), props: { defaultValue, icon, size: 'xs' } },
+      ],
+    ])
+  })
+
+  describe('behaviors', () => {
+    uiTests({
+      name: 'password',
+      nodes: ['root', 'input', 'icon', 'toggle', 'toggleIcon'],
+      render: viewPassword,
+      kept: {
+        input: ['type'],
+        icon: iconAttrsExclude,
+        toggle: ['type', 'aria-pressed', 'aria-controls'],
+        toggleIcon: iconAttrsExclude,
+      },
+    })
+
+    attrsTests({ name: 'password', render: viewPassword, node: 'input', kept: ['type'] })
+
+    // Model
+    it('emits update:modelValue as the password changes', async () => {
+      const onUpdate = vi.fn()
+      const screen = await render(() => <Password onUpdate:modelValue={onUpdate} />)
+
+      await userEvent.type(screen.container.querySelector<HTMLElement>(INPUT)!, 'ab')
+
+      expect(onUpdate.mock.calls).toEqual([['a'], ['ab']])
+    })
+
+    it('emits update:visible as the toggle shows and hides the password', async () => {
+      const onUpdate = vi.fn()
+      const screen = await render(() => <Password onUpdate:visible={onUpdate} />)
+      const toggle = screen.container.querySelector<HTMLElement>(TOGGLE)!
+
+      await userEvent.click(toggle)
+      await userEvent.click(toggle)
+
+      expect(onUpdate.mock.calls).toEqual([[true], [false]])
+    })
+
+    it('submits the password under name, in the form that form names', async () => {
+      const screen = await render(() => (
+        <div>
+          <form id="sign-in" />
+          <Password defaultValue={defaultValue} name="password" form="sign-in" />
+        </div>
+      ))
+
+      expect([...new FormData(screen.container.querySelector('form')!)]).toEqual([
+        ['password', defaultValue],
+      ])
+    })
+
+    // Slot props
+    it('gives whether the password is shown to the trailing and iconToggle slots', async () => {
+      const trailing = vi.fn<(props: PasswordSlotProps) => string>(() => 'Trailing')
+      const iconToggle = vi.fn<(props: { visible: boolean }) => string>(() => 'Toggle')
+      const screen = await render(() => <Password>{{ trailing, iconToggle }}</Password>)
+
+      expect(trailing.mock.lastCall?.[0]).toEqual({ visible: false, capsLock: false })
+      expect(iconToggle.mock.lastCall?.[0]).toEqual({ visible: false })
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(TOGGLE)!)
+
+      await expect
+        .poll(() => trailing.mock.lastCall?.[0])
+        .toEqual({
+          visible: true,
+          capsLock: false,
+        })
+      expect(iconToggle.mock.lastCall?.[0]).toEqual({ visible: true })
+    })
+
+    // Localization
+    it('names the toggle with the showPassword message of the locale', async () => {
+      const screen = await render(() => (
+        <Localized>
+          <Password />
+        </Localized>
+      ))
+
+      expect(screen.container.querySelector(TOGGLE)?.getAttribute('aria-label')).toBe(
+        'show-password-message',
+      )
+    })
+  })
+})

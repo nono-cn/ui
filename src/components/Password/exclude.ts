@@ -9,7 +9,7 @@ import Icon from '@/components/Icon/Icon.vue'
 
 export const passwordUiExclude = {
   root: propsOf(PasswordInputRoot),
-  input: propsOf(PasswordInputControl),
+  input: propsOf(PasswordInputControl).filter((prop) => prop !== 'id'),
   icon: propsOf(Icon),
   toggle: propsOf(PasswordInputToggle),
   toggleIcon: propsOf(Icon),

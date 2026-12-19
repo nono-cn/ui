@@ -57,13 +57,10 @@ const hasLeading = computed(() => Boolean(props.icon || slots.leading))
 
 const rootProps = computed(() => ({
   ...useUi({
-    base: [
-      {
-        class: passwordRootVariants(),
-        style: getColorVariables(props.color, 'input', passwordDefaults.color),
-      },
-      { class: attrs.class, style: attrs.style },
-    ],
+    base: {
+      class: passwordRootVariants(),
+      style: getColorVariables(props.color, 'input', passwordDefaults.color),
+    },
     ui: props.ui?.root?.(),
     exclude: passwordUiExclude.root,
   }),
@@ -81,33 +78,27 @@ const rootProps = computed(() => ({
   required: props.required,
 }))
 
-const inputProps = computed(() => {
-  const rest = Object.fromEntries(
-    Object.entries(attrs).filter(([key]) => key !== 'class' && key !== 'style'),
-  )
-
-  return {
-    ...useUi({
-      base: [
-        {
-          class: [
-            passwordInputVariants({
-              size: size.value,
-              variant: oneOf(props.variant, inputVariantNames, passwordDefaults.variant),
-              highlight: props.highlight,
-              leading: hasLeading.value,
-              trailing: true,
-            }),
-            slots.trailing && passwordTrailingPaddingVariants({ size: size.value }),
-          ],
-        },
-        rest,
-      ],
-      ui: props.ui?.input?.(),
-      exclude: passwordUiExclude.input,
-    }),
-  }
-})
+const inputProps = computed(() =>
+  useUi({
+    base: [
+      {
+        class: [
+          passwordInputVariants({
+            size: size.value,
+            variant: oneOf(props.variant, inputVariantNames, passwordDefaults.variant),
+            highlight: props.highlight,
+            leading: hasLeading.value,
+            trailing: true,
+          }),
+          slots.trailing && passwordTrailingPaddingVariants({ size: size.value }),
+        ],
+      },
+      attrs,
+    ],
+    ui: props.ui?.input?.(),
+    exclude: passwordUiExclude.input,
+  }),
+)
 
 const leadingProps = computed(() => ({ class: passwordLeadingVariants({ size: size.value }) }))
 
