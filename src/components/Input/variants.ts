@@ -20,7 +20,7 @@ export const inputRootVariants = cva(
         xl: 'h-11 px-4 text-xl',
       } satisfies Record<InputSize, string>,
       variant: {
-        outline: 'border-input shadow-xs dark:bg-input/30',
+        outline: 'border-input dark:bg-input/30',
         soft: 'border-transparent bg-muted/50 interactive:hover:bg-muted has-[input:focus-visible]:bg-muted',
         subtle: 'border-input bg-muted',
         plain: 'border-transparent',
