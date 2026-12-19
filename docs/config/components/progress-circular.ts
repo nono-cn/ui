@@ -301,7 +301,7 @@ const progressCircular: ComponentDocConfig = {
             name: 'label',
             type: '(state: ProgressState) => HTMLAttributes',
             typeLink: '#progress-state',
-            kept: 'id',
+            kept: '—',
           },
         ],
       },

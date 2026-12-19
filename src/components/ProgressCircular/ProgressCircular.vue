@@ -53,8 +53,10 @@ const size = computed(() => oneOf(props.size, progressCircularSizes, progressCir
 const hasLabel = computed(() => Boolean(props.label || slots.label))
 const hasValue = computed(() => Boolean(props.showValue || slots.value))
 const strokeWidth = computed(() => {
-  const thickness = props.thickness ?? progressCircularThickness[size.value]
-  return Number.isFinite(thickness) ? Math.min(Math.max(thickness, 1), 25) : 10
+  const thickness = props.thickness ?? NaN
+  return Number.isFinite(thickness)
+    ? Math.min(Math.max(thickness, 1), 25)
+    : progressCircularThickness[size.value]
 })
 const circle = computed(() => ({
   cx: 50,
