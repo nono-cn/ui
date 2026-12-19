@@ -27,6 +27,7 @@ const alert: ComponentDocConfig = {
   title: 'Alert',
   description: 'Communicates important information, statuses and actions within an interface.',
   component: Alert,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -142,6 +143,11 @@ const alert: ComponentDocConfig = {
   ],
   api: {
     props: [
+      {
+        name: 'open',
+        type: 'boolean',
+        description: 'Whether it is shown, for v-model:open. Without it, it starts shown.',
+      },
       { name: 'label', type: 'string', description: 'Short title on the first line.' },
       { name: 'description', type: 'string', description: 'Supporting text below the label.' },
       {
@@ -192,6 +198,11 @@ const alert: ComponentDocConfig = {
       },
     ],
     emits: [
+      {
+        name: 'update:open',
+        type: '(open: boolean) => void',
+        description: 'Runs when it shows or hides from inside. Not when the change is canceled.',
+      },
       {
         name: 'close',
         type: '[details: AlertCloseDetails]',
@@ -283,6 +294,10 @@ const alert: ComponentDocConfig = {
               'The DOM event behind it, like the click on the close button. Undefined from the expose unless it passes one.',
           },
         ],
+      },
+      {
+        name: 'AlertExpose',
+        type: "Pick<AlertController, 'open' | 'close' | 'setOpen' | 'isOpen'>",
       },
     ],
   },

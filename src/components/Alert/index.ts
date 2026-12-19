@@ -4,6 +4,7 @@ export { alertRootAttrsExclude } from '@/components/Alert/exclude'
 export type {
   AlertCloseDetails,
   AlertEmits,
+  AlertExpose,
   AlertFinalFocus,
   AlertOpenChangeReason,
   AlertProps,

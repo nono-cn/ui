@@ -22,6 +22,7 @@ export interface AlertUi {
 }
 
 export interface AlertProps {
+  open?: boolean
   label?: string
   description?: string
   icon?: IconName
@@ -39,6 +40,7 @@ export interface AlertCloseDetails {
 }
 
 export interface AlertEmits {
+  'update:open': [open: boolean]
   close: [details: AlertCloseDetails]
 }
 

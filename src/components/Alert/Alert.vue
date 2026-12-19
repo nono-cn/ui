@@ -36,9 +36,9 @@ const props = withDefaults(defineProps<AlertProps>(), {
   color: alertDefaults.color,
   closable: alertDefaults.closable,
   closeButton: undefined,
+  open: undefined,
 })
 
-const open = defineModel<boolean>('open', { default: true })
 const emit = defineEmits<AlertEmits>()
 const slots = defineSlots<AlertSlots>()
 const attrs = useAttrs()
@@ -63,10 +63,10 @@ const rootProps = computed(() => ({
     ui: props.ui?.root?.(),
     exclude: alertUiExclude.root,
   }),
-  open: open.value,
+  open: props.open,
   finalFocus: props.finalFocus,
   controller,
-  'onUpdate:open': (value: boolean) => (open.value = value),
+  'onUpdate:open': (value: boolean) => emit('update:open', value),
   onOpenChange: (value: boolean, { reason, event }: AlertCloseDetails) => {
     if (!value) emit('close', { reason, event })
   },
