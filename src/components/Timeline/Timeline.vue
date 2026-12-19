@@ -137,8 +137,27 @@ function itemProps(context: TimelineItemContext) {
   }
 }
 
-function railProps() {
-  return { class: timelineRailVariants({ orientation: orientation.value }) }
+function oppositeProps(context: TimelineItemContext) {
+  return useUi({
+    base: {
+      class: timelineContentVariants({
+        orientation: orientation.value,
+        size: size.value,
+        last: context.last,
+        side: sideOf(context) === 'start' ? 'end' : 'start',
+      }),
+    },
+    ui: props.ui?.opposite?.(context),
+    exclude: timelineUiExclude.opposite,
+  })
+}
+
+function railProps(context: TimelineItemContext) {
+  return useUi({
+    base: { class: timelineRailVariants({ orientation: orientation.value }) },
+    ui: props.ui?.rail?.(context),
+    exclude: timelineUiExclude.rail,
+  })
 }
 
 function markerProps(context: TimelineItemContext) {
@@ -177,25 +196,18 @@ function connectorProps(context: TimelineItemContext) {
 }
 
 function contentProps(context: TimelineItemContext) {
-  return {
-    class: timelineContentVariants({
-      orientation: orientation.value,
-      size: size.value,
-      last: context.last,
-      side: sideOf(context),
-    }),
-  }
-}
-
-function oppositeProps(context: TimelineItemContext) {
-  return {
-    class: timelineContentVariants({
-      orientation: orientation.value,
-      size: size.value,
-      last: context.last,
-      side: sideOf(context) === 'start' ? 'end' : 'start',
-    }),
-  }
+  return useUi({
+    base: {
+      class: timelineContentVariants({
+        orientation: orientation.value,
+        size: size.value,
+        last: context.last,
+        side: sideOf(context),
+      }),
+    },
+    ui: props.ui?.content?.(context),
+    exclude: timelineUiExclude.content,
+  })
 }
 
 function dateProps(attrs: Record<string, unknown>, context: TimelineItemContext) {
@@ -242,7 +254,7 @@ defineExpose<TimelineExpose>({
       <div v-if="hasOpposite" data-ui="timeline-opposite" v-bind="oppositeProps(context)">
         <slot name="opposite" v-bind="context" />
       </div>
-      <div data-ui="timeline-rail" v-bind="railProps()">
+      <div data-ui="timeline-rail" v-bind="railProps(context)">
         <TimelineMarker data-ui="timeline-marker" v-bind="markerProps(context)">
           <slot name="marker" v-bind="context">
             <Icon v-if="context.item.icon" data-ui="timeline-icon" v-bind="iconProps(context)" />

@@ -4,16 +4,33 @@ import { withSource } from '@docs/config/component-docs'
 import {
   iconAttrsExclude,
   Timeline,
-  type TimelineItemContext,
   timelineAligns,
+  timelineConnectorAttrsExclude,
   timelineDefaults,
+  timelineItemAttrsExclude,
+  type TimelineItemContext,
+  timelineMarkerAttrsExclude,
   timelineOrientations,
+  timelineRootAttrsExclude,
   timelineSizes,
   timelineStatuses,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
 const itemContextSlot = { type: 'TimelineItemContext', typeLink: '#timeline-item-context' }
+
+const itemContextUi = {
+  type: '(state: TimelineItemContext) => HTMLAttributes',
+  typeLink: '#timeline-item-context',
+}
+
+const dateSlotProps = `{
+  item: TimelineItem
+  index: number
+  status: TimelineStatus | undefined
+  last: boolean
+  formatted: string
+}`
 
 const order: ExampleValue = [
   {
@@ -75,6 +92,7 @@ const timeline: ComponentDocConfig = {
   description:
     'A list of dated events, like the steps of an order or an activity feed, with one tab stop and arrow keys between events.',
   component: Timeline,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -388,9 +406,9 @@ const timeline: ComponentDocConfig = {
       },
       {
         name: 'date',
-        type: 'TimelineItemContext & { formatted: string }',
-        typeLink: '#timeline-item-context',
-        description: 'Content of each date; Time gives the formatted date as formatted.',
+        type: 'TimelineDateSlotProps',
+        typeLink: '#timeline-date-slot-props',
+        description: 'Content of each date; formatted is the date as Time formats it.',
       },
       {
         name: 'description',
@@ -459,13 +477,9 @@ const timeline: ComponentDocConfig = {
             description: 'The status of the item, or the one value gives. Undefined without both.',
           },
           { name: 'last', type: 'boolean', description: 'Whether it is the last event.' },
-          {
-            name: 'formatted',
-            type: 'string',
-            description: 'Only in the date slot: the date as Time formats it.',
-          },
         ],
       },
+      { name: 'TimelineDateSlotProps', type: dateSlotProps, typePre: true },
       {
         name: 'TimelineOrientation',
         type: timelineOrientations.map((value) => `'${value}'`).join(' | '),
@@ -486,49 +500,17 @@ const timeline: ComponentDocConfig = {
         name: 'TimelineUi',
         type: 'interface',
         ui: [
-          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
-          {
-            name: 'item',
-            type: '(state: TimelineItemContext) => HTMLAttributes',
-            typeLink: '#timeline-item-context',
-            kept: 'role, tabindex, aria-current',
-          },
-          {
-            name: 'marker',
-            type: '(state: TimelineItemContext) => HTMLAttributes',
-            typeLink: '#timeline-item-context',
-            kept: 'aria-hidden',
-          },
-          {
-            name: 'icon',
-            type: '(state: TimelineItemContext) => HTMLAttributes',
-            typeLink: '#timeline-item-context',
-            kept: iconAttrsExclude.join(', '),
-          },
-          {
-            name: 'connector',
-            type: '(state: TimelineItemContext) => HTMLAttributes',
-            typeLink: '#timeline-item-context',
-            kept: 'aria-hidden',
-          },
-          {
-            name: 'label',
-            type: '(state: TimelineItemContext) => HTMLAttributes',
-            typeLink: '#timeline-item-context',
-            kept: '—',
-          },
-          {
-            name: 'date',
-            type: '(state: TimelineItemContext) => HTMLAttributes',
-            typeLink: '#timeline-item-context',
-            kept: '—',
-          },
-          {
-            name: 'description',
-            type: '(state: TimelineItemContext) => HTMLAttributes',
-            typeLink: '#timeline-item-context',
-            kept: '—',
-          },
+          { name: 'root', type: '() => HTMLAttributes', kept: timelineRootAttrsExclude.join(', ') },
+          { name: 'item', ...itemContextUi, kept: timelineItemAttrsExclude.join(', ') },
+          { name: 'opposite', ...itemContextUi, kept: '—' },
+          { name: 'rail', ...itemContextUi, kept: '—' },
+          { name: 'marker', ...itemContextUi, kept: timelineMarkerAttrsExclude.join(', ') },
+          { name: 'icon', ...itemContextUi, kept: iconAttrsExclude.join(', ') },
+          { name: 'connector', ...itemContextUi, kept: timelineConnectorAttrsExclude.join(', ') },
+          { name: 'content', ...itemContextUi, kept: '—' },
+          { name: 'label', ...itemContextUi, kept: '—' },
+          { name: 'date', ...itemContextUi, kept: '—' },
+          { name: 'description', ...itemContextUi, kept: '—' },
         ],
       },
     ],

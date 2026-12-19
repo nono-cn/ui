@@ -6,7 +6,12 @@ export {
   timelineSizes,
   timelineStatuses,
 } from '@/components/Timeline/constants'
-export { timelineUiExclude } from '@/components/Timeline/exclude'
+export {
+  timelineConnectorAttrsExclude,
+  timelineItemAttrsExclude,
+  timelineMarkerAttrsExclude,
+  timelineRootAttrsExclude,
+} from '@/components/Timeline/exclude'
 export type {
   TimelineAlign,
   TimelineDateSlotProps,
