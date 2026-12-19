@@ -1,6 +1,13 @@
 import { type ComponentDocConfig } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
-import { Checkbox, checkboxDefaults, checkboxSizes, iconAttrsExclude, iconNames } from '@nono/ui'
+import {
+  Checkbox,
+  checkboxDefaults,
+  checkboxRootAttrsExclude,
+  checkboxSizes,
+  iconAttrsExclude,
+  iconNames,
+} from '@nono/ui'
 
 const name = { 'aria-label': 'Accept terms and conditions' }
 
@@ -117,7 +124,7 @@ const checkbox: ComponentDocConfig = {
           [
             'aria-invalid="true"',
             'Root',
-            'Set by FormField while it shows as invalid. Shows the error ring.',
+            'Set by FormField while it shows as invalid. Turns the border to the error color.',
           ],
         ],
       },
@@ -269,7 +276,7 @@ const checkbox: ComponentDocConfig = {
           {
             name: 'root',
             type: '() => HTMLAttributes',
-            kept: 'role, tabindex, aria-checked, aria-disabled, aria-readonly',
+            kept: checkboxRootAttrsExclude.join(', '),
           },
           {
             name: 'indicator',
