@@ -13,7 +13,7 @@ const placeholder = 'Password'
 const password: ComponentDocConfig = {
   slug: 'password',
   title: 'Password',
-  description: 'Takes a password, with a button that shows or hides it.',
+  description: 'Takes a password, with an optional button that shows or hides it.',
   component: Password,
   snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
   usage: [
@@ -65,17 +65,18 @@ const password: ComponentDocConfig = {
           default: passwordDefaults.size,
         },
       ],
-      props: (state) => ({ placeholder, icon: 'lock', size: state.size! }),
+      props: (state) => ({ placeholder, icon: 'lock', mask: true, size: state.size! }),
     },
     {
-      title: 'Icon',
-      description: 'Place an icon before the text. Use the leading slot for anything else.',
-      props: () => ({ placeholder, icon: 'lock' }),
+      title: 'Icons',
+      description:
+        'Place an icon before the text, or at the end after the toggle. Use the slots for anything else.',
+      props: () => ({ placeholder, icon: 'lock', trailingIcon: 'info', mask: true }),
     },
     {
-      title: 'Shown at first',
-      description: 'Start with the password shown. Bind v-model:visible to control it.',
-      props: () => ({ defaultValue: 'correct horse', defaultVisible: true }),
+      title: 'Toggle',
+      description: 'Set mask to add a button that shows or hides the password.',
+      props: () => ({ defaultValue: 'correct horse', mask: true }),
     },
     {
       title: 'New password',
@@ -87,12 +88,12 @@ const password: ComponentDocConfig = {
       title: 'Read-only',
       description:
         'Keep the password from changing. The toggle still shows it and it still submits.',
-      props: () => ({ defaultValue: 'correct horse', readOnly: true }),
+      props: () => ({ defaultValue: 'correct horse', mask: true, readOnly: true }),
     },
     {
       title: 'Disabled',
       description: 'Stop editing and disable the toggle.',
-      props: () => ({ placeholder, disabled: true }),
+      props: () => ({ placeholder, mask: true, disabled: true }),
     },
   ],
   accessibility: [
@@ -103,7 +104,7 @@ const password: ComponentDocConfig = {
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
-          ['div', 'Root', 'Holds the input, its icon and the toggle.'],
+          ['div', 'Root', 'Holds the input, its icons and the toggle.'],
           [
             'input',
             'Input',
@@ -146,13 +147,14 @@ const password: ComponentDocConfig = {
       {
         name: 'visible',
         type: 'boolean',
-        description: 'Whether the password is shown, for v-model:visible.',
+        description:
+          'Whether the password is shown, for v-model:visible. Without it, the toggle shows and hides it on its own.',
       },
       {
-        name: 'defaultVisible',
+        name: 'mask',
         type: 'boolean',
-        default: 'false',
-        description: 'Shows the password at first when visible is uncontrolled.',
+        default: String(passwordDefaults.mask),
+        description: 'Adds a toggle that shows and hides the password.',
       },
       {
         name: 'autoComplete',
@@ -161,11 +163,6 @@ const password: ComponentDocConfig = {
         description: 'Tells password managers whether to fill a saved password or offer a new one.',
       },
       { name: 'name', type: 'string', description: 'Submits the password under this name.' },
-      {
-        name: 'form',
-        type: 'string',
-        description: 'Id of the form it belongs to, when it is not inside it.',
-      },
       {
         name: 'variant',
         type: 'InputVariant',
@@ -189,6 +186,11 @@ const password: ComponentDocConfig = {
           'Height, padding, text, icon and toggle size. Inside a FormField, it defaults to the field size.',
       },
       { name: 'icon', type: 'IconName', description: 'Icon before the text.' },
+      {
+        name: 'trailingIcon',
+        type: 'IconName',
+        description: 'Icon at the end, after the toggle.',
+      },
       {
         name: 'highlight',
         type: 'boolean',
@@ -241,13 +243,9 @@ const password: ComponentDocConfig = {
       },
       {
         name: 'trailing',
-        type: `{
-  visible: boolean
-  capsLock: boolean
-}`,
-        typePre: true,
+        type: '-',
         description:
-          'Content displayed before the toggle, such as a Caps Lock hint. capsLock is true while Caps Lock is on and the field has focus.',
+          'Content displayed at the end, after the toggle; overrides the trailingIcon fallback.',
       },
       {
         name: 'iconToggle',
@@ -276,6 +274,11 @@ const password: ComponentDocConfig = {
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'input', type: '() => HTMLAttributes', kept: 'type' },
           { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+          {
+            name: 'trailingIcon',
+            type: '() => HTMLAttributes',
+            kept: iconAttrsExclude.join(', '),
+          },
           {
             name: 'toggle',
             type: '() => HTMLAttributes',

@@ -11,6 +11,7 @@ export const passwordUiExclude = {
   root: propsOf(PasswordInputRoot),
   input: propsOf(PasswordInputControl).filter((prop) => prop !== 'id'),
   icon: propsOf(Icon),
+  trailingIcon: propsOf(Icon),
   toggle: propsOf(PasswordInputToggle),
   toggleIcon: propsOf(Icon),
 } satisfies Record<keyof PasswordUi, readonly string[]>

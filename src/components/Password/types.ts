@@ -8,6 +8,7 @@ export interface PasswordUi {
   root?: UiResolver
   input?: UiResolver
   icon?: UiResolver
+  trailingIcon?: UiResolver
   toggle?: UiResolver
   toggleIcon?: UiResolver
 }
@@ -16,14 +17,14 @@ export interface PasswordProps {
   modelValue?: string
   defaultValue?: string
   visible?: boolean
-  defaultVisible?: boolean
+  mask?: boolean
   autoComplete?: PasswordAutoComplete
   name?: string
-  form?: string
   variant?: InputVariant
   color?: string
   size?: InputSize
   icon?: IconName
+  trailingIcon?: IconName
   highlight?: boolean
   disabled?: boolean
   readOnly?: boolean
@@ -36,13 +37,8 @@ export interface PasswordEmits {
   'update:visible': [visible: boolean]
 }
 
-export interface PasswordSlotProps {
-  visible: boolean
-  capsLock: boolean
-}
-
 export interface PasswordSlots {
   leading?(): unknown
-  trailing?(props: PasswordSlotProps): unknown
+  trailing?(): unknown
   iconToggle?(props: { visible: boolean }): unknown
 }

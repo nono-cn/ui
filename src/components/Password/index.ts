@@ -5,11 +5,7 @@ export type {
   PasswordAutoComplete,
   PasswordEmits,
   PasswordProps,
-  PasswordSlotProps,
   PasswordSlots,
   PasswordUi,
 } from '@/components/Password/types'
-export {
-  passwordToggleVariants,
-  passwordTrailingPaddingVariants,
-} from '@/components/Password/variants'
+export { passwordToggleVariants } from '@/components/Password/variants'
