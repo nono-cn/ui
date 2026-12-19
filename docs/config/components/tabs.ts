@@ -60,6 +60,7 @@ const tabs: ComponentDocConfig = {
   title: 'Tabs',
   description: 'Layered panels of content, with one tab selected at a time.',
   component: Tabs,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -459,12 +460,18 @@ const tabs: ComponentDocConfig = {
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: '—' },
           { name: 'list', type: '() => HTMLAttributes', kept: 'role' },
-          { name: 'indicator', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'indicator', type: '() => HTMLAttributes', kept: 'role' },
           {
             name: 'tab',
             type: '(state: TabsItemContext) => HTMLAttributes',
             typeLink: '#tabs-item-context',
             kept: 'role, tabindex, aria-selected, aria-controls',
+          },
+          {
+            name: 'leading',
+            type: '(state: TabsItemContext) => HTMLAttributes',
+            typeLink: '#tabs-item-context',
+            kept: '—',
           },
           {
             name: 'icon',
@@ -474,6 +481,12 @@ const tabs: ComponentDocConfig = {
           },
           {
             name: 'label',
+            type: '(state: TabsItemContext) => HTMLAttributes',
+            typeLink: '#tabs-item-context',
+            kept: '—',
+          },
+          {
+            name: 'trailing',
             type: '(state: TabsItemContext) => HTMLAttributes',
             typeLink: '#tabs-item-context',
             kept: '—',

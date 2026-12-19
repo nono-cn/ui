@@ -112,10 +112,6 @@ const indicatorProps = computed(() =>
   }),
 )
 
-const leadingProps = computed(() => ({ class: tabsLeadingVariants({ size: size.value }) }))
-
-const trailingProps = computed(() => ({ class: tabsTrailingVariants({ size: size.value }) }))
-
 function itemContexts(state: TabsState): TabsItemContext[] {
   return props.items.map((item, index) => ({
     item,
@@ -160,6 +156,14 @@ function tabProps(context: TabsItemContext) {
   }
 }
 
+function leadingProps(context: TabsItemContext) {
+  return useUi({
+    base: { class: tabsLeadingVariants({ size: size.value }) },
+    ui: props.ui?.leading?.(context),
+    exclude: tabsUiExclude.leading,
+  })
+}
+
 function iconProps(context: TabsItemContext) {
   return {
     ...useUi({
@@ -176,6 +180,14 @@ function labelProps(context: TabsItemContext) {
     base: {},
     ui: props.ui?.label?.(context),
     exclude: tabsUiExclude.label,
+  })
+}
+
+function trailingProps(context: TabsItemContext) {
+  return useUi({
+    base: { class: tabsTrailingVariants({ size: size.value }) },
+    ui: props.ui?.trailing?.(context),
+    exclude: tabsUiExclude.trailing,
   })
 }
 
@@ -220,7 +232,7 @@ defineExpose<TabsExpose>({
           data-ui="tabs-tab"
           v-bind="tabProps(context)"
         >
-          <span v-if="hasLeading(context)" data-ui="tabs-leading" v-bind="leadingProps">
+          <span v-if="hasLeading(context)" data-ui="tabs-leading" v-bind="leadingProps(context)">
             <slot name="leading" v-bind="context">
               <Icon v-if="context.item.icon" data-ui="tabs-icon" v-bind="iconProps(context)" />
             </slot>
@@ -228,7 +240,7 @@ defineExpose<TabsExpose>({
           <span v-if="hasLabel(context)" data-ui="tabs-label" v-bind="labelProps(context)">
             <slot name="label" v-bind="context">{{ context.item.label }}</slot>
           </span>
-          <span v-if="hasTrailing(context)" data-ui="tabs-trailing" v-bind="trailingProps">
+          <span v-if="hasTrailing(context)" data-ui="tabs-trailing" v-bind="trailingProps(context)">
             <slot name="trailing" v-bind="context">
               <Icon
                 v-if="context.item.trailingIcon"

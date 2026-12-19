@@ -8,8 +8,10 @@ export const tabsUiExclude = {
   list: propsOf(TabsList),
   indicator: propsOf(TabsIndicator),
   tab: propsOf(TabsTab),
+  leading: [],
   icon: propsOf(Icon),
   label: [],
+  trailing: [],
   trailingIcon: propsOf(Icon),
   panel: propsOf(TabsPanel),
 } satisfies Record<keyof TabsUi, readonly string[]>

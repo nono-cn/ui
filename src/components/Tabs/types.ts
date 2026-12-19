@@ -41,8 +41,10 @@ export interface TabsUi {
   list?: UiResolver
   indicator?: UiResolver
   tab?: UiResolver<TabsItemContext>
+  leading?: UiResolver<TabsItemContext>
   icon?: UiResolver<TabsItemContext>
   label?: UiResolver<TabsItemContext>
+  trailing?: UiResolver<TabsItemContext>
   trailingIcon?: UiResolver<TabsItemContext>
   panel?: UiResolver<TabsItemContext>
 }
