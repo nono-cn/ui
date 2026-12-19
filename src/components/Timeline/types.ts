@@ -40,11 +40,14 @@ export interface TimelineDateSlotProps extends TimelineItemContext {
 export interface TimelineUi {
   root?: UiResolver
   item?: UiResolver<TimelineItemContext>
+  opposite?: UiResolver<TimelineItemContext>
+  rail?: UiResolver<TimelineItemContext>
   marker?: UiResolver<TimelineItemContext>
   icon?: UiResolver<TimelineItemContext>
   connector?: UiResolver<TimelineItemContext>
-  date?: UiResolver<TimelineItemContext>
+  content?: UiResolver<TimelineItemContext>
   label?: UiResolver<TimelineItemContext>
+  date?: UiResolver<TimelineItemContext>
   description?: UiResolver<TimelineItemContext>
 }
 

@@ -12,13 +12,24 @@ import type { TimelineUi } from '@/components/Timeline/types'
 import Icon from '@/components/Icon/Icon.vue'
 import Time from '@/components/Time/Time.vue'
 
+export const timelineRootAttrsExclude: readonly string[] = ['role']
+
+export const timelineItemAttrsExclude: readonly string[] = ['role', 'tabindex', 'aria-current']
+
+export const timelineMarkerAttrsExclude: readonly string[] = ['aria-hidden']
+
+export const timelineConnectorAttrsExclude: readonly string[] = ['aria-hidden']
+
 export const timelineUiExclude = {
   root: propsOf(TimelineRoot),
   item: propsOf(TimelineItem),
+  opposite: [],
+  rail: [],
   marker: propsOf(TimelineMarker),
   icon: propsOf(Icon),
   connector: propsOf(TimelineConnector),
-  date: [...propsOf(TimelineTime), ...propsOf(Time)],
+  content: [],
   label: propsOf(TimelineTitle),
+  date: [...propsOf(TimelineTime), ...propsOf(Time)],
   description: propsOf(TimelineDescription),
 } satisfies Record<keyof TimelineUi, readonly string[]>
