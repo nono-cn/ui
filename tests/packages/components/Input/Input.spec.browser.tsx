@@ -18,6 +18,8 @@ import { attrsTests, uiTests } from '@test/shared/ui'
 
 const INPUT = '[data-ui="input-input"]'
 const CLEAR = '[data-ui="input-clear"]'
+const LEADING = '[data-ui="input-leading"]'
+const TRAILING = '[data-ui="input-trailing"]'
 
 const defaultValue = 'Design systems'
 
@@ -47,6 +49,14 @@ describe('Input', () => {
     snapshotShowcases(Input, [
       // Default
       ['every input', {}],
+      ['with placeholder', { props: { placeholder: 'Search docs' } }],
+      // Value
+      ['with defaultValue', { props: { defaultValue } }],
+      ['with modelValue', { props: { modelValue: defaultValue } }],
+      [
+        'with modelValue and defaultValue',
+        { props: { modelValue: defaultValue, defaultValue: 'Ignored' } },
+      ],
       // Variant
       ...inputVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
@@ -100,8 +110,17 @@ describe('Input', () => {
       // Required
       ['with required', { props: { required: true } }],
       // Slots
-      ['with leading slot', { props: { defaultValue }, slots: { leading: slotDot('leading') } }],
-      ['with trailing slot', { props: { defaultValue }, slots: { trailing: slotDot('trailing') } }],
+      [
+        'with leading slot',
+        { props: { defaultValue, icon: 'search' }, slots: { leading: slotDot('leading') } },
+      ],
+      [
+        'with trailing slot',
+        {
+          props: { defaultValue, trailingIcon: 'chevronDown' },
+          slots: { trailing: slotDot('trailing') },
+        },
+      ],
       [
         'with clearIcon slot',
         { props: { defaultValue, clearable: true }, slots: { clearIcon: slotDot('clearIcon') } },
@@ -112,6 +131,14 @@ describe('Input', () => {
         'in formField invalid',
         { wrap: formField({ error: 'Enter a valid URL.' }), props: { defaultValue: 'nono' } },
       ],
+      [
+        'in formField invalid with highlight',
+        {
+          wrap: formField({ error: 'Enter a valid URL.' }),
+          props: { defaultValue: 'nono', highlight: true },
+        },
+      ],
+      ['with aria-invalid', { props: { defaultValue: 'nono', 'aria-invalid': 'true' } }],
       ['in formField size', { wrap: formField({ size: 'xl' }) }],
       [
         'in formField size with own size',
@@ -121,6 +148,7 @@ describe('Input', () => {
   })
 
   describe('behaviors', () => {
+    // Ui
     uiTests({
       name: 'input',
       nodes: ['root', 'input', 'leading', 'icon', 'trailing', 'trailingIcon', 'clear', 'clearIcon'],
@@ -133,8 +161,10 @@ describe('Input', () => {
       act: showClear,
     })
 
+    // Attrs
     attrsTests({ name: 'input', node: 'input', render: viewInput })
 
+    // Model
     it('emits update:modelValue as the text changes', async () => {
       const onUpdate = vi.fn()
       const screen = await render(() => <Input onUpdate:modelValue={onUpdate} />)
@@ -144,6 +174,44 @@ describe('Input', () => {
       expect(onUpdate.mock.calls).toEqual([['a'], ['ab']])
     })
 
+    it('emits update:modelValue with an empty text when cleared', async () => {
+      const onUpdate = vi.fn()
+      const screen = await render(() => <Input {...complete} onUpdate:modelValue={onUpdate} />)
+      await showClear(screen.container)
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(CLEAR)!)
+
+      expect(screen.container.querySelector<HTMLInputElement>(INPUT)!.value).toBe('')
+      expect(onUpdate.mock.calls).toEqual([['']])
+    })
+
+    // Focus
+    it('returns focus to the field when cleared', async () => {
+      const screen = await render(() => viewInput())
+      await showClear(screen.container)
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(CLEAR)!)
+
+      await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
+    })
+
+    it('focuses the field when the leading icon is pressed', async () => {
+      const screen = await render(() => <Input icon="search" />)
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(LEADING)!)
+
+      await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
+    })
+
+    it('focuses the field when the trailing icon is pressed', async () => {
+      const screen = await render(() => <Input trailingIcon="chevronDown" />)
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(TRAILING)!)
+
+      await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
+    })
+
+    // Localization
     it('names the clear button with the clear message', async () => {
       const Root = defineComponent(() => {
         provideLocale('en', { messages: { clear: 'clear-message' } })

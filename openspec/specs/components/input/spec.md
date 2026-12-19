@@ -16,32 +16,56 @@ Every input MUST render as a full-width group with rounded corners and a border 
 - **THEN** it is a full-width row with rounded corners and a border, in the text color (`inline-flex w-full min-w-0 items-center rounded-md border text-foreground`)
 - **AND** its colors change smoothly (`transition-[color,background-color,border-color,box-shadow]`)
 - **AND** the `<input>` fills the space left by its icons, with no background or outline of its own, and its placeholder is muted (`h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground`)
-- **AND** keyboard focus in the `<input>` shows a border and a ring in the text tone on the group (`has-[input:focus-visible]:border-(--input-color-text) has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30`)
+- **AND** keyboard focus in the `<input>` shows a border in the text tone and a ring in the text tone at 30% on the group (`has-[input:focus-visible]:border-(--input-color-text) has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30`)
+
+#### Scenario: with placeholder
+
+- **WHEN** `placeholder` is `Search docs` and it has no text
+- **THEN** the `<input>` shows Search docs, muted (`placeholder="Search docs"`, `placeholder:text-muted-foreground`)
+
+### Requirement: Value
+
+The input MUST show `modelValue`, or `defaultValue` without it, and mark its group and `<input>` as filled while it has text.
+
+#### Scenario: with defaultValue
+
+- **WHEN** `defaultValue` is `Design systems`
+- **THEN** the `<input>` shows Design systems (`value="Design systems"`), and its group and `<input>` are marked as filled (`data-filled`)
+
+#### Scenario: with modelValue
+
+- **WHEN** `modelValue` is `Design systems`
+- **THEN** it looks like with defaultValue
+
+#### Scenario: with modelValue and defaultValue
+
+- **WHEN** `modelValue` is `Design systems` and `defaultValue` is `Ignored`
+- **THEN** the `<input>` shows Design systems
 
 ### Requirement: Variant
 
-The input MUST style its border, background and shadow after `variant`: `outline`, `soft`, `subtle` or `plain`, outline by default. An unknown variant MUST fall back to outline.
+The input MUST style its border and background after `variant`: `outline`, `soft`, `subtle` or `plain`, outline by default. An unknown variant MUST fall back to outline.
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline` or not given
-- **THEN** it has a border in the input border color and a light shadow, with a tinted background in dark mode (`border-input shadow-xs dark:bg-input/30`)
+- **THEN** it has a border in the input border color, with a tinted background in dark mode (`border-input dark:bg-input/30`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
-- **THEN** it has no visible border and no shadow (`border-transparent`)
+- **THEN** it has no visible border (`border-transparent`)
 - **AND** its background is muted at 50%, fully muted on hover and while focused (`bg-muted/50 interactive:hover:bg-muted has-[input:focus-visible]:bg-muted`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
-- **THEN** it has a border in the input border color and a muted background, with no shadow (`border-input bg-muted`)
+- **THEN** it has a border in the input border color and a muted background (`border-input bg-muted`)
 
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
-- **THEN** it has no visible border, no background and no shadow (`border-transparent`)
+- **THEN** it has no visible border and no background (`border-transparent`)
 
 #### Scenario: with variant unknown
 
@@ -171,7 +195,7 @@ When `clearable` is true, false by default, and it has text, the input MUST show
 - **WHEN** `clearable` is true and it has text
 - **THEN** a clear button with the x icon shows in the trailing box, named Clear (`aria-label="Clear"`)
 - **AND** it is a square as tall as the trailing box, muted, darker on hover (`inline-flex aspect-square h-full shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground interactive:hover:text-foreground`)
-- **AND** keyboard focus on it shows a ring in the text tone (`focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
+- **AND** keyboard focus on it shows a ring in the text tone at 30% (`focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
 
 #### Scenario: with clearable empty
 
@@ -248,12 +272,12 @@ The `leading` and `trailing` slots MUST render in the leading and trailing boxes
 
 #### Scenario: with leading slot
 
-- **WHEN** the leading slot is given, with or without `icon`
+- **WHEN** the leading slot is given and `icon` is `search`
 - **THEN** the slot content shows in the leading box, in place of the icon, and the text starts after it
 
 #### Scenario: with trailing slot
 
-- **WHEN** the trailing slot is given, with or without `trailingIcon`
+- **WHEN** the trailing slot is given and `trailingIcon` is `chevronDown`
 - **THEN** the slot content shows in the trailing box, in place of the trailing icon, and the text ends before it
 
 #### Scenario: with clearIcon slot
@@ -275,7 +299,17 @@ Inside a FormField, the input MUST take its name, description, invalid state and
 - **WHEN** the FormField has an error
 - **THEN** the input shows as invalid (`aria-invalid="true"`, `data-invalid`), described by the error
 - **AND** its border is in error, in place of its variant's and its highlight's, and there is no ring (`has-[input[aria-invalid=true]]:border-error`)
-- **AND** keyboard focus keeps the border in error and shows the ring in error (`has-[input[aria-invalid=true]:focus-visible]:ring-error/30`)
+- **AND** keyboard focus keeps the border in error and shows the ring in error at 30% (`has-[input[aria-invalid=true]:focus-visible]:ring-error/30`)
+
+#### Scenario: in formField invalid with highlight
+
+- **WHEN** the FormField has an error and `highlight` is true
+- **THEN** its border is in error, in place of the text tone
+
+#### Scenario: with aria-invalid
+
+- **WHEN** `aria-invalid="true"` is given to the input outside a FormField
+- **THEN** it looks like an input in an invalid FormField
 
 #### Scenario: in formField size
 
@@ -289,12 +323,7 @@ Inside a FormField, the input MUST take its name, description, invalid state and
 
 ### Requirement: Model
 
-The input MUST take `modelValue` as its v-model, or start from `defaultValue` without one, and mark its group and `<input>` as filled while it has text (`data-filled`). It MUST emit `update:modelValue` with its text on every change, whether the user types or clears it.
-
-#### Scenario: shows the model
-
-- **WHEN** `modelValue` or `defaultValue` is `Design systems`
-- **THEN** it shows Design systems, and is marked as filled (`data-filled`)
+The input MUST take `modelValue` as its v-model and emit `update:modelValue` with its text on every change, whether the user types or clears it.
 
 #### Scenario: typing updates the model
 
@@ -315,9 +344,14 @@ The input MUST keep focus in its field: pressing the clear button MUST return fo
 - **WHEN** the user presses the clear button
 - **THEN** focus is in the field
 
-#### Scenario: pressing an icon focuses the field
+#### Scenario: pressing the leading icon focuses the field
 
 - **WHEN** the user presses the leading icon
+- **THEN** focus is in the field
+
+#### Scenario: pressing the trailing icon focuses the field
+
+- **WHEN** the user presses the trailing icon
 - **THEN** focus is in the field
 
 ### Requirement: Localization
