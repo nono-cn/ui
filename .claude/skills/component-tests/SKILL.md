@@ -7,22 +7,17 @@ description: How to test a component of @nono/ui. Use whenever writing, reviewin
 
 ## 1. The rule
 
-Test only our own logic.
+Test the spec. A test checks what the component's spec says it does, whoever does it: our code, ui-sdk or any library the component is built on. Tests don't know or care which one; swapping ui-sdk's toggle for a button of our own must leave them passing only if the component still does what the spec says.
 
-**Not ours, not tested:**
+**Native, neither specified nor tested:** what the browser does by itself with the elements the component renders. A `<button>` activates with Enter and Space, Tab follows the DOM order, an `<input name>` submits with its form, a form reset restores the default value, Enter in an input submits its form.
 
-- ui-sdk's primitives and helpers: roles it writes, `animateOut`, focus helpers, ARIA checks.
+**Everything else the component does is specified and tested**, including what a library does for it: a pointer press on a toggle that keeps focus in the input, a password hidden when its form submits, an icon press that focuses the field, a default it sets, a condition it checks, an order it relies on (`onClick: close` after the spread of `closeButton`), a prop it reads to choose behavior (`finalFocus`), what it emits and exposes.
+
+**Tested elsewhere, not in each component:**
+
 - `useUi`: how `ui` and attrs merge (later layers win, classes merge, styles combine, `on*`, `data-ui` and `data-slot` are dropped, `exclude`). It has its own tests.
-- Another component's props: passing `variant` through `closeButton` to `Button` is not an Alert test.
-- Vue and the browser: `defineModel` emits `update:<model>`, a `<button>` activates with Enter and Space.
-
-**Ours, tested:**
-
-- A default it sets.
-- A condition it checks.
-- An order it relies on (`onClick: close` after the spread of `closeButton`).
-- A prop it reads to choose behavior (`finalFocus`).
-- What it emits and exposes.
+- Another component's props: passing `variant` through `closeButton` to `Button` is not an Alert test; Button's spec and tests cover it.
+- Vue itself: `defineModel` emits `update:<model>`.
 
 **Which kind of test:**
 
@@ -31,7 +26,7 @@ Test only our own logic.
 | The HTML for some props and slots | Snapshot | which nodes render, the classes of a variant or size, color variables, a slot's content, an invalid value falling back, the `role`, `aria-*` and `data-*` ui-sdk writes from a prop we pass (Separator's `orientation`, `decorative`) |
 | An action, time or an API         | Behavior | events, `v-model`, expose, focus, keyboard, a pending state, a prop passed to ui-sdk that the HTML doesn't show (Button's `pendingAnnouncement`)                                                                                      |
 
-Before writing a behavior test, say which of our lines it protects. If none, don't write it. Snapshots go further: they are also the visual record of every state (see [Cases](#cases)).
+Before writing a behavior test, say which scenario of the spec it covers. If none, the scenario is missing or the behavior is native: add the scenario, or don't write the test. Every scenario that is not a showcase has a behavior test. Snapshots go further: they are also the visual record of every state (see [Cases](#cases)).
 
 ## 2. Files and imports
 
@@ -115,15 +110,15 @@ Add a case for:
 - **Every combination of two variant props whose classes depend on both** (a `compoundVariants` entry, like RadioGroup's padding by `size` and `variant`): one case each, `with size xs and variant card`, in the section of the first prop of the title. Not the pairs that don't affect each other, like `color` and `size`.
 - **Colors:** a custom color token and a color that is not a token.
 - **Each invalid value that falls back** (`with size unknown`).
-- **Each prop that only goes through to ui-sdk** (`disabled`, `readOnly`, `required`): one case, with what it shows.
+- **Each state prop** (`disabled`, `readOnly`, `required`): one case, with what it shows, whoever applies it.
 - **Each condition of ours:** a branch the component chooses (Input's clear button with text, empty, disabled and read-only).
 - **Each slot, once**: its scenario says `with or without <prop>`. When the component decides with a condition of its own whether the slot's area renders (`hasLeading = icon || slots.leading`), give the slot without the prop, so the case protects that condition.
 - **Slot cases show a complete component**: a `complete` const at the top with the props that make sense together (Item's `{ icon, label, description }`), so the slot is seen in place. Only the slot under test: no actions slot in the label slot case.
 - **A slot alone** only when it protects a condition: Item's `with default slot alone` is the only case where the content node renders because of the default slot (`hasContent = … || hasDefault`).
 - **Placeholders:** `slot('<name>')`, a dashed box with "<name> slot"; `slot(name, className, text)` shapes it like what it stands for (Chip's content: `slot('', 'rounded-full', 's')`). `slotDot('<name>')`, a 12px dashed square, where a wide placeholder would hide the layout. `slot` draws its outline inside, so an `overflow-hidden` parent (`line-clamp`) doesn't clip it.
 - **Inside a FormField**, for components that read it: what the component takes from the field, each with its own value winning (`in formField size` and `in formField size with own size`), plus the field states that change how it looks (invalid, disabled). The same for any other parent the component reads.
-- Not what belongs to another component or ui-sdk only (FormField's orientation, how ui-sdk combines `disabled`, what `Children` renders for an `as` component).
-- **No redundant cases:** before adding one, name the line of the component it protects. If another case already protects it, drop it: `as li` and `as article` go through the same line, so keep one; the alignment of Item's media depends only on the description, so a media-slot case without description adds nothing to `with icon and label`.
+- Not what belongs to another component (FormField's orientation, what `Children` renders for an `as` component): its own spec covers it.
+- **No redundant cases:** before adding one, name the fact of the spec it shows. If another case already shows it, drop it: `as li` and `as article` go through the same line, so keep one; the alignment of Item's media depends only on the description, so a media-slot case without description adds nothing to `with icon and label`.
 - **A showcase that shows odd behavior** (an invalid value handled unlike a similar one) is a question for the user, not a change to `src/`: Icon's non-token color turned primary while a blank one inherited the text color, and the user chose to make both inherit.
 
 ### Titles
@@ -134,7 +129,7 @@ Add a case for:
 
 ### The spec
 
-Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. After the showcase requirements, the spec states the component's functionality (`Model`, `Events`, `Slot props`, `Expose`…, as `openspec/config.yaml` lists them), independent of the behavior tests. There is no `Anatomy` requirement: what an `anatomy.ts` does goes in `Common`, in the requirement of the prop that drives it or in its contract (`Announcements`…), as what the component does.
+Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. After the showcase requirements, the spec states the component's functionality (`Model`, `Events`, `Slot props`, `Expose`…, as `openspec/config.yaml` lists them), each scenario with its behavior test. There is no `Anatomy` requirement: what an `anatomy.ts` does goes in `Common`, in the requirement of the prop that drives it or in its contract (`Announcements`…), as what the component does.
 
 The `THEN` and `AND` lines are short facts the case shows, so the spec reads as a table without opening the `.snap`.
 
@@ -172,7 +167,7 @@ The `THEN` and `AND` lines are short facts the case shows, so the spec reads as 
 
 ### Structure
 
-Flat `it`s inside `describe('behaviors')`, in this order: `uiTests`, `attrsTests`, `reactivityTests`, then one `it` per contract of ours (props with logic, emits, expose, keyboard). Leave out what has nothing of ours to test.
+Flat `it`s inside `describe('behaviors')`, in this order: `uiTests`, `attrsTests`, `reactivityTests`, then one `it` per scenario of the spec's functional requirements (`Model`, `Events`, `Slot props`, `Expose`, `Keyboard`, `Focus`, `Privacy`, `Announcements`, `Localization`).
 
 Group them with a `// Section` comment, like the showcases: `// Ui`, `// Attrs`, `// Reactivity`, then one per requirement of the spec they test, named after it and in its order (`// Model`, `// Focus`, `// Localization`).
 
@@ -226,10 +221,10 @@ Following a prop that changes after mounting is what every component does, so th
 
 Done by the user, or by Claude only when asked.
 
-1. For each test, break the line it protects: remove the condition, move the spread, skip the call.
+1. For each test, break what makes its scenario true: remove the condition, move the spread, skip the call, or, when a library provides it, swap the part that does it (a plain `<button>` for the library's toggle) or drop the prop that turns it on.
 2. Run the tests and confirm that test fails.
 3. Restore the file.
-4. A test that still passes protects nothing: fix it or delete it.
+4. A test that still passes checks nothing: fix it so it fails when the scenario stops being true.
 5. Report which breaks were caught.
 
 When handing over, list for each test the line to break.

@@ -18,7 +18,6 @@ import {
   passwordLeadingVariants,
   passwordRootVariants,
   passwordToggleVariants,
-  passwordTrailingPaddingVariants,
   passwordTrailingVariants,
 } from '@/components/Password/variants'
 import Icon from '@/components/Icon/Icon.vue'
@@ -30,10 +29,9 @@ const props = withDefaults(defineProps<PasswordProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
   visible: undefined,
-  defaultVisible: undefined,
+  mask: passwordDefaults.mask,
   autoComplete: passwordDefaults.autoComplete,
   name: undefined,
-  form: undefined,
   variant: passwordDefaults.variant,
   color: passwordDefaults.color,
   size: undefined,
@@ -54,16 +52,18 @@ const formField = useFormFieldControl({
 
 const size = computed(() => oneOf(formField.size.value, inputSizes, passwordDefaults.size))
 const hasLeading = computed(() => Boolean(props.icon || slots.leading))
+const hasTrailing = computed(() => Boolean(props.trailingIcon || slots.trailing))
 
 const rootProps = computed(() => ({
   ...useUi({
-    base: [
-      {
-        class: passwordRootVariants(),
-        style: getColorVariables(props.color, 'input', passwordDefaults.color),
-      },
-      { class: attrs.class, style: attrs.style },
-    ],
+    base: {
+      class: passwordRootVariants({
+        size: size.value,
+        variant: oneOf(props.variant, inputVariantNames, passwordDefaults.variant),
+        highlight: props.highlight,
+      }),
+      style: getColorVariables(props.color, 'input', passwordDefaults.color),
+    },
     ui: props.ui?.root?.(),
     exclude: passwordUiExclude.root,
   }),
@@ -71,43 +71,21 @@ const rootProps = computed(() => ({
   defaultValue: props.defaultValue,
   'onUpdate:modelValue': (value: string) => emit('update:modelValue', value),
   visible: props.visible,
-  defaultVisible: props.defaultVisible,
   'onUpdate:visible': (visible: boolean) => emit('update:visible', visible),
   autoComplete: props.autoComplete,
   name: formField.name.value,
-  form: props.form,
   disabled: props.disabled,
   readOnly: props.readOnly,
   required: props.required,
 }))
 
-const inputProps = computed(() => {
-  const rest = Object.fromEntries(
-    Object.entries(attrs).filter(([key]) => key !== 'class' && key !== 'style'),
-  )
-
-  return {
-    ...useUi({
-      base: [
-        {
-          class: [
-            passwordInputVariants({
-              size: size.value,
-              variant: oneOf(props.variant, inputVariantNames, passwordDefaults.variant),
-              highlight: props.highlight,
-              leading: hasLeading.value,
-              trailing: true,
-            }),
-            slots.trailing && passwordTrailingPaddingVariants({ size: size.value }),
-          ],
-        },
-        rest,
-      ],
-      ui: props.ui?.input?.(),
-      exclude: passwordUiExclude.input,
-    }),
-  }
-})
+const inputProps = computed(() =>
+  useUi({
+    base: [{ class: passwordInputVariants() }, attrs],
+    ui: props.ui?.input?.(),
+    exclude: passwordUiExclude.input,
+  }),
+)
 
 const leadingProps = computed(() => ({ class: passwordLeadingVariants({ size: size.value }) }))
 
@@ -118,6 +96,15 @@ const iconProps = computed(() => ({
     exclude: passwordUiExclude.icon,
   }),
   name: props.icon!,
+}))
+
+const trailingIconProps = computed(() => ({
+  ...useUi({
+    base: { class: passwordIconVariants() },
+    ui: props.ui?.trailingIcon?.(),
+    exclude: passwordUiExclude.trailingIcon,
+  }),
+  name: props.trailingIcon!,
 }))
 
 const trailingProps = computed(() => ({ class: passwordTrailingVariants({ size: size.value }) }))
@@ -154,13 +141,15 @@ function toggleIconProps(visible: boolean) {
         </slot>
       </span>
       <PasswordInputControl data-ui="password-input" v-bind="inputProps" />
-      <span data-ui="password-trailing" v-bind="trailingProps">
-        <slot name="trailing" v-bind="{ visible: state.visible, capsLock: state.capsLock }" />
-        <PasswordInputToggle data-ui="password-toggle" v-bind="toggleProps">
-          <slot name="iconToggle" :visible="state.visible">
-            <Icon data-ui="password-toggle-icon" v-bind="toggleIconProps(state.visible)" />
-          </slot>
-        </PasswordInputToggle>
+      <PasswordInputToggle v-if="mask" data-ui="password-toggle" v-bind="toggleProps">
+        <slot name="iconToggle" :visible="state.visible">
+          <Icon data-ui="password-toggle-icon" v-bind="toggleIconProps(state.visible)" />
+        </slot>
+      </PasswordInputToggle>
+      <span v-if="hasTrailing" data-ui="password-trailing" v-bind="trailingProps">
+        <slot name="trailing">
+          <Icon v-if="trailingIcon" data-ui="password-trailing-icon" v-bind="trailingIconProps" />
+        </slot>
       </span>
     </template>
   </PasswordInputRoot>
