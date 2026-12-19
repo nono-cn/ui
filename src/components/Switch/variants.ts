@@ -4,11 +4,11 @@ import type { SwitchSize } from '@/components/Switch/types'
 
 export const switchVariants = cva(
   [
-    'inline-flex shrink-0 cursor-pointer items-center rounded-full bg-input p-0.5',
-    'transition-[background-color,box-shadow] outline-none',
+    'inline-flex shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-input p-px',
+    'transition-[background-color,border-color,box-shadow] outline-none',
     'data-checked:bg-(--switch-color)',
     'focus-visible:ring-[3px] focus-visible:ring-(--switch-color-text)/30',
-    'aria-invalid:ring-[3px] aria-invalid:ring-error/30',
+    'aria-invalid:border-error aria-invalid:focus-visible:ring-error/30',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50',
     'data-readonly:cursor-default aria-busy:cursor-wait',
   ],

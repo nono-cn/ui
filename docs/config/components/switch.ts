@@ -121,7 +121,7 @@ const switchDocs: ComponentDocConfig = {
           [
             'aria-invalid="true"',
             'Root',
-            'Set by FormField while it shows as invalid. Shows the error ring.',
+            'Set by FormField while it shows as invalid. Shows the error border.',
           ],
         ],
       },
@@ -267,7 +267,7 @@ const switchDocs: ComponentDocConfig = {
           {
             name: 'root',
             type: '() => HTMLAttributes',
-            kept: 'role, tabindex, aria-checked, aria-disabled, aria-busy',
+            kept: 'role, aria-checked, aria-busy',
           },
           {
             name: 'thumb',
