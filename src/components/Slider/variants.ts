@@ -101,6 +101,7 @@ export const sliderThumbVariants = cva(
     'block rounded-full border-2 border-(--slider-color-text) bg-background shadow-sm',
     'transition-[box-shadow] outline-none',
     'has-focus-visible:ring-[3px] has-focus-visible:ring-(--slider-color-text)/30',
+    'has-aria-invalid:border-error has-aria-invalid:has-focus-visible:ring-error/30',
   ],
   {
     variants: {
@@ -116,6 +117,7 @@ export const sliderThumbVariants = cva(
         false: [
           'not-data-disabled:hover:ring-[3px] not-data-disabled:hover:ring-(--slider-color-text)/30',
           'data-dragging:ring-[3px] data-dragging:ring-(--slider-color-text)/30',
+          'has-aria-invalid:hover:ring-error/30 has-aria-invalid:data-dragging:ring-error/30',
         ],
       },
     },

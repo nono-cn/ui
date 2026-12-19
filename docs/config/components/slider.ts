@@ -30,6 +30,7 @@ const sliderDocs: ComponentDocConfig = {
   description:
     'Picks a number or a range along a scale by dragging a thumb or with the arrow keys.',
   component: Slider,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
