@@ -37,6 +37,7 @@ const progress: ComponentDocConfig = {
   description:
     'Shows how far a task has come, like an upload or an export, or that it is under way when how far is unknown.',
   component: Progress,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -372,7 +373,7 @@ const progress: ComponentDocConfig = {
             name: 'label',
             type: '(state: ProgressState) => HTMLAttributes',
             typeLink: '#progress-state',
-            kept: 'id',
+            kept: '—',
           },
           {
             name: 'value',

@@ -1,0 +1,635 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Progress > showcases > every progress 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation carousel 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation carousel and inverted 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 not-data-indeterminate:start-auto! end-0 motion-safe:data-indeterminate:animate-progress-carousel-inline motion-safe:data-indeterminate:[animation-direction:reverse]" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation carousel and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation carousel-inverse 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline motion-safe:data-indeterminate:[animation-direction:reverse]" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation carousel-inverse and inverted 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 not-data-indeterminate:start-auto! end-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation carousel-inverse and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block motion-safe:data-indeterminate:[animation-direction:reverse]" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation elastic 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-elastic-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation elastic and inverted 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 not-data-indeterminate:start-auto! end-0 motion-safe:data-indeterminate:[animation-direction:reverse] motion-safe:data-indeterminate:animate-progress-elastic-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation elastic and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-elastic-block" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation swing 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-swing-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation swing and inverted 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 not-data-indeterminate:start-auto! end-0 motion-safe:data-indeterminate:[animation-direction:reverse] motion-safe:data-indeterminate:animate-progress-swing-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation swing and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-swing-block" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with animation unknown 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with color custom token 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--custom, var(--primary)); --progress-color-foreground: var(--custom-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--custom-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with color error 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--error, var(--primary)); --progress-color-foreground: var(--error-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--error-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with color info 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--info, var(--primary)); --progress-color-foreground: var(--info-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--info-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with color neutral 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--neutral, var(--primary)); --progress-color-foreground: var(--neutral-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--neutral-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with color not a token 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with color primary 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with color success 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--success, var(--primary)); --progress-color-foreground: var(--success-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--success-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with color warning 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--warning, var(--primary)); --progress-color-foreground: var(--warning-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--warning-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with format 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="2.4" aria-valuetext="2.4 GB" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 30%;">
+  <!--v-if--><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">2.4 GB</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 30%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with inverted 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 not-data-indeterminate:start-auto! end-0 motion-safe:data-indeterminate:animate-progress-carousel-inline motion-safe:data-indeterminate:[animation-direction:reverse]" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with inverted and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! top-0 motion-safe:data-indeterminate:animate-progress-carousel-block motion-safe:data-indeterminate:[animation-direction:reverse]" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with inverted and valuePosition inside 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-5" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 not-data-indeterminate:start-auto! end-0 motion-safe:data-indeterminate:animate-progress-carousel-inline motion-safe:data-indeterminate:[animation-direction:reverse]" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div><span data-ui="progress-value" class="tabular-nums pointer-events-none absolute inset-0 flex items-center justify-center px-2 font-medium bg-clip-text text-transparent [--progress-fill:var(--progress-value)] transition-[--progress-fill] duration-300 ease-out motion-reduce:transition-none text-xs bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))] rtl:bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with label 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with label empty 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with label slot 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing=""><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">label slot</span></span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with locale 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60&nbsp;%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if--><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60&nbsp;%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with max 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if--><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with min 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="20" aria-valuemax="100" aria-valuenow="60" aria-valuetext="50%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 50%;">
+  <!--v-if--><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">50%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 50%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with orientation horizontal 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with orientation unknown 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with showValue 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if--><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size lg 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-3" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size lg and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-3" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size lg and valuePosition inside 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-6" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div><span data-ui="progress-value" class="tabular-nums pointer-events-none absolute inset-0 flex items-center justify-center px-2 font-medium bg-clip-text text-transparent [--progress-fill:var(--progress-value)] transition-[--progress-fill] duration-300 ease-out motion-reduce:transition-none text-sm bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))] rtl:bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size md 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size md and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size md and valuePosition inside 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-5" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div><span data-ui="progress-value" class="tabular-nums pointer-events-none absolute inset-0 flex items-center justify-center px-2 font-medium bg-clip-text text-transparent [--progress-fill:var(--progress-value)] transition-[--progress-fill] duration-300 ease-out motion-reduce:transition-none text-xs bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))] rtl:bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size sm 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-xs" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-xs text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-1.5" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size sm and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-xs" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-xs text-muted-foreground" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-1.5" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size sm and valuePosition inside 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-xs" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-4.5" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div><span data-ui="progress-value" class="tabular-nums pointer-events-none absolute inset-0 flex items-center justify-center px-2 font-medium bg-clip-text text-transparent [--progress-fill:var(--progress-value)] transition-[--progress-fill] duration-300 ease-out motion-reduce:transition-none text-xs bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))] rtl:bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size unknown 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size xl 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-base" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-base text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-4" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size xl and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-base" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-base text-muted-foreground" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-4" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size xl and valuePosition inside 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-base" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-7" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div><span data-ui="progress-value" class="tabular-nums pointer-events-none absolute inset-0 flex items-center justify-center px-2 font-medium bg-clip-text text-transparent [--progress-fill:var(--progress-value)] transition-[--progress-fill] duration-300 ease-out motion-reduce:transition-none text-sm bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))] rtl:bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size xs 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-xs" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-xs text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-1" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size xs and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-xs" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-xs text-muted-foreground" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-1" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with size xs and valuePosition inside 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-xs" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-4" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div><span data-ui="progress-value" class="tabular-nums pointer-events-none absolute inset-0 flex items-center justify-center px-2 font-medium bg-clip-text text-transparent [--progress-fill:var(--progress-value)] transition-[--progress-fill] duration-300 ease-out motion-reduce:transition-none text-xs bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))] rtl:bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with value 60 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with value 100 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%" data-complete="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 100%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-complete="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-complete="" style="inset-inline-start: 0px; width: 100%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with value null 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h)));">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-indeterminate="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-indeterminate=""></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with value slot 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">value slot</span></span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with valuePosition inside 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-5" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div><span data-ui="progress-value" class="tabular-nums pointer-events-none absolute inset-0 flex items-center justify-center px-2 font-medium bg-clip-text text-transparent [--progress-fill:var(--progress-value)] transition-[--progress-fill] duration-300 ease-out motion-reduce:transition-none text-xs bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))] rtl:bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with valuePosition inside and orientation vertical 1`] = `
+"<div data-ui="progress-root" data-orientation="vertical" class="gap-1.5 flex flex-col items-center h-32" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative overflow-hidden rounded-full bg-input min-h-0 flex-1 w-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-x-0 h-(--progress-value) w-full! bottom-0 motion-safe:data-indeterminate:animate-progress-carousel-block" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with valuePosition inside without showValue 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span>
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with valuePosition outside 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > with valuePosition unknown 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" aria-labelledby="ui-sdk-v-0-label" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;"><span data-ui="progress-label" class="min-w-0 truncate font-medium text-foreground text-sm" data-slot="progress-label" id="ui-sdk-v-0-label" data-progressing="">Exporting video</span><span data-ui="progress-value" class="tabular-nums text-sm text-muted-foreground col-start-2 text-end" data-slot="progress-value" data-progressing="" aria-hidden="true">60%</span>
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > without inverted 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Progress > showcases > without showValue 1`] = `
+"<div data-ui="progress-root" data-orientation="horizontal" class="gap-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-progressing="" style="--progress-color: var(--primary, var(--primary)); --progress-color-foreground: var(--primary-foreground, oklch(from var(--progress-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --progress-color-text: var(--primary-text, light-dark(oklch(from var(--progress-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--progress-color) max(l, 0.74) min(c, 0.2) h))); --progress-value: 60%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-ui="progress-track" class="relative shrink-0 overflow-hidden rounded-full bg-input col-span-2 w-full h-2" data-slot="progress-track" data-progressing="">
+    <div data-ui="progress-indicator" class="absolute rounded-full bg-(--progress-color) transition-[width,height] duration-300 ease-out motion-reduce:transition-none data-indeterminate:inset-0 data-indeterminate:transition-none motion-reduce:data-indeterminate:animate-pulse inset-y-0 motion-safe:data-indeterminate:animate-progress-carousel-inline" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0px; width: 60%;"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
