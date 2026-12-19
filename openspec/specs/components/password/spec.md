@@ -16,11 +16,35 @@ Every password MUST render a full-width box that holds a native input and, at it
 - **THEN** it is a full-width box that places its parts over the input (`relative inline-flex w-full min-w-0 items-center`)
 - **AND** the input is a full-width `input` with a border and rounded corners, a transparent background and text in the foreground color, with a muted placeholder and no outline, whose colors change smoothly (`w-full min-w-0 rounded-md border bg-transparent text-foreground placeholder:text-muted-foreground outline-none`, `transition-[color,background-color,border-color,box-shadow]`)
 - **AND** the input is not autocorrected, capitalized or spellchecked (`autocapitalize="off"`, `autocorrect="off"`, `spellcheck="false"`)
-- **AND** keyboard focus on the input shows a border and a ring in the text tone (`focus-visible:border-(--input-color-text) focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
+- **AND** keyboard focus on the input shows a border in the text tone and a ring in the text tone at 30% (`focus-visible:border-(--input-color-text) focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
 - **AND** at the end, over the input and as tall as it, a muted area holds the toggle (`absolute inset-y-0 end-0 flex items-center gap-1.5 py-1 text-muted-foreground`)
 - **AND** the toggle is a `button` that does not submit, controls the input, and is muted with rounded corners and a pointer cursor, turning to the foreground color on hover (`type="button"`, `aria-controls`, `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground interactive:hover:text-foreground`)
-- **AND** keyboard focus on the toggle shows a ring in the text tone (`focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
+- **AND** keyboard focus on the toggle shows a ring in the text tone at 30% (`focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
 - **AND** the toggle's icon fills it and is hidden from screen readers (`size-full`, `aria-hidden="true"`)
+
+#### Scenario: with placeholder
+
+- **WHEN** `placeholder` is `Enter your password` and it has no text
+- **THEN** the input shows Enter your password, muted (`placeholder="Enter your password"`, `placeholder:text-muted-foreground`)
+
+### Requirement: Value
+
+The password MUST hold `modelValue`, or `defaultValue` without it, and mark its box, input and toggle as filled while it has text.
+
+#### Scenario: with defaultValue
+
+- **WHEN** `defaultValue` is `correct horse`
+- **THEN** the input holds correct horse, hidden (`value="correct horse"`), and its box, input and toggle are marked as filled (`data-filled`)
+
+#### Scenario: with modelValue
+
+- **WHEN** `modelValue` is `correct horse`
+- **THEN** it looks like with defaultValue
+
+#### Scenario: with modelValue and defaultValue
+
+- **WHEN** `modelValue` is `correct horse` and `defaultValue` is `Ignored`
+- **THEN** the input holds correct horse
 
 ### Requirement: DefaultVisible
 
@@ -54,30 +78,28 @@ The password MUST tell password managers what to offer through the input's `auto
 
 ### Requirement: Variant
 
-The password MUST draw its input after `variant`: `outline`, `soft`, `subtle` or `plain`, outline by default. An unknown variant MUST fall back to outline.
+The password MUST style its input's border and background after `variant`: `outline`, `soft`, `subtle` or `plain`, outline by default. An unknown variant MUST fall back to outline.
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline` or not given
-- **THEN** the input has the input border, a transparent background, tinted in dark mode, and a light shadow (`border-input dark:bg-input/30 shadow-xs`)
+- **THEN** the input has the input border, a transparent background, tinted in dark mode (`border-input dark:bg-input/30`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
 - **THEN** the input has no visible border and a muted background at 50% (`border-transparent bg-muted/50`)
 - **AND** its background turns fully muted on hover, unless disabled or read-only, and on keyboard focus (`interactive:hover:bg-muted focus-visible:bg-muted`)
-- **AND** it has no shadow
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
 - **THEN** the input has the input border and a muted background (`border-input bg-muted`)
-- **AND** it has no shadow
 
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
-- **THEN** the input has no visible border, no background and no shadow (`border-transparent`)
+- **THEN** the input has no visible border and no background (`border-transparent`)
 
 #### Scenario: with variant unknown
 
@@ -255,7 +277,7 @@ The `leading` slot MUST render in the leading area in place of `icon`, and that 
 
 #### Scenario: with leading slot
 
-- **WHEN** the leading slot is given, with or without `icon`
+- **WHEN** the leading slot is given and `icon` is `lock`
 - **THEN** its content shows in the leading area, in place of the icon, and the input leaves room for it
 
 #### Scenario: with trailing slot
@@ -270,7 +292,7 @@ The `leading` slot MUST render in the leading area in place of `icon`, and that 
 
 ### Requirement: FormField
 
-Inside a FormField, the password MUST take its name, description, invalid state and size from the field. The field's name MUST win over its own `name`, and its own `size` over the field's. While invalid, the input's border MUST be in the error color, without a ring until it gets keyboard focus.
+Inside a FormField, the password MUST take its name, description, invalid state and size from the field. The field's name MUST win over its own `name`, and its own `size` over the field's. While invalid, the input's border MUST be in error, with no ring; only keyboard focus MUST show a ring, in error instead of its color. The same MUST hold when `aria-invalid="true"` is given to the password outside a FormField.
 
 #### Scenario: in formField
 
@@ -281,8 +303,18 @@ Inside a FormField, the password MUST take its name, description, invalid state 
 
 - **WHEN** the FormField has an error
 - **THEN** the input shows as invalid (`aria-invalid="true"`, `data-invalid`), described by the error
-- **AND** its border is in error, with no ring (`aria-invalid:border-error`)
-- **AND** keyboard focus shows the ring in error (`aria-invalid:focus-visible:ring-error/30`)
+- **AND** its border is in error, in place of its variant's and its highlight's, and there is no ring (`aria-invalid:border-error`)
+- **AND** keyboard focus keeps the border in error and shows the ring in error at 30% (`aria-invalid:focus-visible:ring-error/30`)
+
+#### Scenario: in formField invalid with highlight
+
+- **WHEN** the FormField has an error and `highlight` is true
+- **THEN** its border is in error, in place of the text tone
+
+#### Scenario: with aria-invalid
+
+- **WHEN** `aria-invalid="true"` is given to the password outside a FormField
+- **THEN** it looks like a password in an invalid FormField
 
 #### Scenario: in formField name with own name
 
@@ -301,7 +333,7 @@ Inside a FormField, the password MUST take its name, description, invalid state 
 
 ### Requirement: Model
 
-The password MUST take `modelValue` as its v-model, or start from `defaultValue` without one, and MUST emit `update:modelValue` with the new value as the user types. It MUST take `visible` as its `v-model:visible`, or start from `defaultVisible` without one, and MUST emit `update:visible` each time the password is shown or hidden, by the toggle, its form or the page. It MUST submit the password under `name`, in the form around it or in the one whose id is `form`, and nothing without a `name` or while disabled. Submitting or resetting its form, and leaving the page, MUST hide a shown password; a reset MUST also return it to `defaultValue`.
+The password MUST take `modelValue` as its v-model and MUST emit `update:modelValue` with the new value as the user types. It MUST take `visible` as its `v-model:visible`, or start from `defaultVisible` without one, and MUST emit `update:visible` each time the password is shown or hidden, by the toggle, its form or the page. It MUST submit the password under `name`, in the form around it or in the one whose id is `form`, and nothing without a `name` or while disabled. Submitting or resetting its form, and leaving the page, MUST hide a shown password; a reset MUST also return it to `defaultValue`.
 
 #### Scenario: typing updates the model
 
@@ -353,12 +385,17 @@ Tab MUST move from the input to the toggle. Space or Enter on the toggle MUST sh
 
 ### Requirement: Focus
 
-Pressing the toggle with a pointer MUST keep focus and the caret in the input.
+Pressing the toggle with a pointer MUST keep focus and the caret in the input, and pressing the leading icon MUST move focus to the input.
 
 #### Scenario: a pointer press on the toggle
 
 - **WHEN** the input has focus and the user clicks the toggle
 - **THEN** focus and the caret stay in the input
+
+#### Scenario: pressing the leading icon focuses the field
+
+- **WHEN** the user presses the leading icon
+- **THEN** focus is in the input
 
 ### Requirement: Announcements
 

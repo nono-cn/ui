@@ -19,6 +19,7 @@ import { attrsTests, uiTests } from '@test/shared/ui'
 
 const INPUT = '[data-ui="password-input"]'
 const TOGGLE = '[data-ui="password-toggle"]'
+const LEADING = '[data-ui="password-leading"]'
 
 const defaultValue = 'correct horse'
 const icon = 'lock'
@@ -45,6 +46,14 @@ describe('Password', () => {
     snapshotShowcases(Password, [
       // Default
       ['every password', {}],
+      ['with placeholder', { props: { placeholder: 'Enter your password' } }],
+      // Value
+      ['with defaultValue', { props: { defaultValue } }],
+      ['with modelValue', { props: { modelValue: defaultValue } }],
+      [
+        'with modelValue and defaultValue',
+        { props: { modelValue: defaultValue, defaultValue: 'Ignored' } },
+      ],
       // DefaultVisible
       ['with defaultVisible', { props: { defaultValue, defaultVisible: true } }],
       ['without defaultVisible', { props: { defaultValue } }],
@@ -87,7 +96,10 @@ describe('Password', () => {
       // Required
       ['with required', { props: { required: true } }],
       // Slots
-      ['with leading slot', { props: { defaultValue }, slots: { leading: slotDot('leading') } }],
+      [
+        'with leading slot',
+        { props: { defaultValue, icon }, slots: { leading: slotDot('leading') } },
+      ],
       [
         'with trailing slot',
         { props: { defaultValue, icon }, slots: { trailing: slotDot('trailing') } },
@@ -103,6 +115,14 @@ describe('Password', () => {
         { wrap: formField({ error: 'Enter your password.' }), props: { defaultValue } },
       ],
       [
+        'in formField invalid with highlight',
+        {
+          wrap: formField({ error: 'Enter your password.' }),
+          props: { defaultValue, highlight: true },
+        },
+      ],
+      ['with aria-invalid', { props: { defaultValue, 'aria-invalid': 'true' } }],
+      [
         'in formField name with own name',
         { wrap: formField({ name: 'password' }), props: { defaultValue, name: 'secret' } },
       ],
@@ -115,6 +135,7 @@ describe('Password', () => {
   })
 
   describe('behaviors', () => {
+    // Ui
     uiTests({
       name: 'password',
       nodes: ['root', 'input', 'icon', 'toggle', 'toggleIcon'],
@@ -127,6 +148,7 @@ describe('Password', () => {
       },
     })
 
+    // Attrs
     attrsTests({ name: 'password', render: viewPassword, node: 'input', kept: ['type'] })
 
     // Model
@@ -181,6 +203,26 @@ describe('Password', () => {
           capsLock: false,
         })
       expect(iconToggle.mock.lastCall?.[0]).toEqual({ visible: true })
+    })
+
+    // Focus
+    it('keeps focus in the field when the toggle is pressed', async () => {
+      const screen = await render(() => viewPassword())
+      const input = screen.container.querySelector<HTMLInputElement>(INPUT)!
+      input.focus()
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(TOGGLE)!)
+
+      await expect.poll(() => input.type).toBe('text')
+      expect(document.activeElement).toBe(input)
+    })
+
+    it('focuses the field when the leading icon is pressed', async () => {
+      const screen = await render(() => <Password icon={icon} />)
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(LEADING)!)
+
+      await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
     })
 
     // Localization
