@@ -408,7 +408,7 @@ const attachment: ComponentDocConfig = {
           { name: 'loadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'errorIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'body', type: '() => HTMLAttributes', kept: '—' },
-          { name: 'label', type: '() => HTMLAttributes', kept: 'id' },
+          { name: 'label', type: '() => HTMLAttributes', kept: '—' },
           { name: 'description', type: '() => HTMLAttributes', kept: '—' },
           { name: 'actions', type: '() => HTMLAttributes', kept: '—' },
         ],

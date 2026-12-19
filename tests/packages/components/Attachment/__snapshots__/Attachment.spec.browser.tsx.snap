@@ -1,0 +1,768 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Attachment > showcases > every attachment 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with actions slot 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">actions slot</span>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with closable 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with closable and closeButton 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-(--button-color)/10 text-(--button-color-text) interactive:hover:bg-(--button-color)/20 interactive:active:bg-(--button-color)/30 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with closable and label empty 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content">
+    <!--v-if--><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span>
+  </div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with close slot 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><span data-slot="attachment-close" id="ui-sdk-v-0-close" aria-label="Remove" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">close slot</span></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with content slot 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">content slot</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with description 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with description empty 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with description slot 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">description slot</span></span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with icon 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
+      <circle cx="9" cy="9" r="2"></circle>
+      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with image 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><img data-ui="attachment-image" class="size-full object-cover" alt="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='360'%20viewBox='0%200%20640%20360'%3e%3cdefs%3e%3clinearGradient%20id='sky'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%236366f1'%20/%3e%3cstop%20offset='1'%20stop-color='%23f9a8d4'%20/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='640'%20height='360'%20fill='url(%23sky)'%20/%3e%3ccircle%20cx='460'%20cy='130'%20r='48'%20fill='%23fde68a'%20/%3e%3cpath%20d='M0%20260l140-130%20110%2090%2090-70%20150%20120%20150-110v200H0z'%20fill='%234338ca'%20/%3e%3cpath%20d='M0%20300c120-40%20220-40%20320-10s220%2030%20320-20v90H0z'%20fill='%231e293b'%20/%3e%3c/svg%3e">
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with image empty 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with label 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with label empty 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content">
+    <!--v-if--><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span>
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with label slot 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">label slot</span></span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with media slot 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" aria-busy="true" data-status="uploading">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">media slot</span>
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><svg data-ui="attachment-loading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5 animate-spin" data-slot="icon" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+      </svg></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium shimmer" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation horizontal 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation unknown 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation vertical 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground text-sm shrink-0 flex-col gap-2.5 p-2 w-32" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] aspect-square w-full" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5 scale-150" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col px-0.5" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute end-2.5 top-2.5 [&amp;&gt;[data-ui=attachment-close-button]]:bg-background/75 [&amp;&gt;[data-ui=attachment-close-button]]:backdrop-blur-xs" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation vertical and size lg 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground text-sm shrink-0 flex-col gap-3 p-2.5 w-40" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] aspect-square w-full" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-6 scale-150" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col px-0.5" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute end-2.5 top-2.5 [&amp;&gt;[data-ui=attachment-close-button]]:bg-background/75 [&amp;&gt;[data-ui=attachment-close-button]]:backdrop-blur-xs" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-8 gap-1.5 text-sm bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-8 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-4"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation vertical and size md 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground text-sm shrink-0 flex-col gap-2.5 p-2 w-32" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] aspect-square w-full" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5 scale-150" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col px-0.5" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute end-2.5 top-2.5 [&amp;&gt;[data-ui=attachment-close-button]]:bg-background/75 [&amp;&gt;[data-ui=attachment-close-button]]:backdrop-blur-xs" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation vertical and size sm 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground text-xs shrink-0 flex-col gap-2 p-1.5 w-24" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] aspect-square w-full" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-4 scale-150" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col px-0.5" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-[11px]/4 text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute end-2.5 top-2.5 [&amp;&gt;[data-ui=attachment-close-button]]:bg-background/75 [&amp;&gt;[data-ui=attachment-close-button]]:backdrop-blur-xs" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation vertical and size xl 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground text-base shrink-0 flex-col gap-3.5 p-3 w-48" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] aspect-square w-full" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-7 scale-150" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col px-0.5" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-sm text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute end-2.5 top-2.5 [&amp;&gt;[data-ui=attachment-close-button]]:bg-background/75 [&amp;&gt;[data-ui=attachment-close-button]]:backdrop-blur-xs" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-8 gap-1.5 text-sm bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-8 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-4"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation vertical and size xs 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground text-xs shrink-0 flex-col gap-1.5 p-1 w-20" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] aspect-square w-full" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-3.5 scale-150" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col px-0.5" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-[10px]/3 text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute end-2.5 top-2.5 [&amp;&gt;[data-ui=attachment-close-button]]:bg-background/75 [&amp;&gt;[data-ui=attachment-close-button]]:backdrop-blur-xs" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with orientation vertical and variant thumbnail 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 shrink-0 text-foreground text-sm w-14" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground aspect-square w-full rounded-lg outline -outline-offset-1 outline-border" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col sr-only" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute -end-1.5 -top-1.5 transition-opacity [@media(hover:hover)]:opacity-0 group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [&amp;&gt;[data-ui=attachment-close-button]]:bg-foreground [&amp;&gt;[data-ui=attachment-close-button]]:text-background [&amp;&gt;[data-ui=attachment-close-button]]:hover:bg-foreground/90" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size lg 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-3 p-2.5 min-w-48 pe-3" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-12" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-6" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-8 gap-1.5 text-sm bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-8 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-4"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size lg and variant thumbnail 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 shrink-0 text-foreground text-sm w-20" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground aspect-square w-full rounded-lg outline -outline-offset-1 outline-border" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-6" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col sr-only" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute -end-1.5 -top-1.5 transition-opacity [@media(hover:hover)]:opacity-0 group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [&amp;&gt;[data-ui=attachment-close-button]]:bg-foreground [&amp;&gt;[data-ui=attachment-close-button]]:text-background [&amp;&gt;[data-ui=attachment-close-button]]:hover:bg-foreground/90" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size md 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size md and variant thumbnail 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 shrink-0 text-foreground text-sm w-14" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground aspect-square w-full rounded-lg outline -outline-offset-1 outline-border" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col sr-only" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute -end-1.5 -top-1.5 transition-opacity [@media(hover:hover)]:opacity-0 group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [&amp;&gt;[data-ui=attachment-close-button]]:bg-foreground [&amp;&gt;[data-ui=attachment-close-button]]:text-background [&amp;&gt;[data-ui=attachment-close-button]]:hover:bg-foreground/90" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size sm 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground text-xs w-fit items-center gap-2 p-1.5 pe-2" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-8" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-4" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-[11px]/4 text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size sm and variant thumbnail 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 shrink-0 text-foreground text-xs w-12" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground aspect-square w-full rounded-lg outline -outline-offset-1 outline-border" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-4" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col sr-only" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-[11px]/4 text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute -end-1.5 -top-1.5 transition-opacity [@media(hover:hover)]:opacity-0 group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [&amp;&gt;[data-ui=attachment-close-button]]:bg-foreground [&amp;&gt;[data-ui=attachment-close-button]]:text-background [&amp;&gt;[data-ui=attachment-close-button]]:hover:bg-foreground/90" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size unknown 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size xl 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-base w-fit items-center gap-3.5 p-3 min-w-56 pe-3.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-14" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-7" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-sm text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-8 gap-1.5 text-sm bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-8 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-4"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size xl and variant thumbnail 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 shrink-0 text-foreground text-base w-30" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground aspect-square w-full rounded-lg outline -outline-offset-1 outline-border" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-7" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col sr-only" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-sm text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute -end-1.5 -top-1.5 transition-opacity [@media(hover:hover)]:opacity-0 group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [&amp;&gt;[data-ui=attachment-close-button]]:bg-foreground [&amp;&gt;[data-ui=attachment-close-button]]:text-background [&amp;&gt;[data-ui=attachment-close-button]]:hover:bg-foreground/90" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size xs 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground text-xs w-fit items-center gap-1.5 p-1 pe-1.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-7" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-3.5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-[10px]/3 text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with size xs and variant thumbnail 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 shrink-0 text-foreground text-xs w-10" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground aspect-square w-full rounded-lg outline -outline-offset-1 outline-border" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-3.5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col sr-only" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-[10px]/3 text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute -end-1.5 -top-1.5 transition-opacity [@media(hover:hover)]:opacity-0 group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [&amp;&gt;[data-ui=attachment-close-button]]:bg-foreground [&amp;&gt;[data-ui=attachment-close-button]]:text-background [&amp;&gt;[data-ui=attachment-close-button]]:hover:bg-foreground/90" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with status error 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5 border-error/40" data-slot="attachment" data-status="error">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] bg-error/10 text-error size-10" data-slot="attachment-media">
+    <!--v-if-->
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><svg data-ui="attachment-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" x2="12" y1="8" y2="12"></line>
+        <line x1="12" x2="12.01" y1="16" y2="16"></line>
+      </svg></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-error" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with status error and errorIcon 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5 border-error/40" data-slot="attachment" data-status="error">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] bg-error/10 text-error size-10" data-slot="attachment-media">
+    <!--v-if-->
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><svg data-ui="attachment-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+        <path d="M12 9v4"></path>
+        <path d="M12 17h.01"></path>
+      </svg></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-error" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with status error and image 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5 border-error/40" data-slot="attachment" data-status="error">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] bg-error/10 text-error size-10" data-slot="attachment-media"><img data-ui="attachment-image" class="size-full object-cover opacity-50" alt="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='360'%20viewBox='0%200%20640%20360'%3e%3cdefs%3e%3clinearGradient%20id='sky'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%236366f1'%20/%3e%3cstop%20offset='1'%20stop-color='%23f9a8d4'%20/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='640'%20height='360'%20fill='url(%23sky)'%20/%3e%3ccircle%20cx='460'%20cy='130'%20r='48'%20fill='%23fde68a'%20/%3e%3cpath%20d='M0%20260l140-130%20110%2090%2090-70%20150%20120%20150-110v200H0z'%20fill='%234338ca'%20/%3e%3cpath%20d='M0%20300c120-40%20220-40%20320-10s220%2030%20320-20v90H0z'%20fill='%231e293b'%20/%3e%3c/svg%3e">
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><svg data-ui="attachment-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" x2="12" y1="8" y2="12"></line>
+        <line x1="12" x2="12.01" y1="16" y2="16"></line>
+      </svg></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-error" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with status idle 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with status slot 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" aria-busy="true" data-status="uploading">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media">
+    <!--v-if-->
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><span title="status slot" style="display: inline-block; width: 0.75rem; height: 0.75rem; outline: gray dashed 1px;"></span></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium shimmer" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with status unknown 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with status uploading 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" aria-busy="true" data-status="uploading">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media">
+    <!--v-if-->
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><svg data-ui="attachment-loading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5 animate-spin" data-slot="icon" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+      </svg></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium shimmer" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with status uploading and image 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" aria-busy="true" data-status="uploading">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><img data-ui="attachment-image" class="size-full object-cover opacity-50" alt="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='360'%20viewBox='0%200%20640%20360'%3e%3cdefs%3e%3clinearGradient%20id='sky'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%236366f1'%20/%3e%3cstop%20offset='1'%20stop-color='%23f9a8d4'%20/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='640'%20height='360'%20fill='url(%23sky)'%20/%3e%3ccircle%20cx='460'%20cy='130'%20r='48'%20fill='%23fde68a'%20/%3e%3cpath%20d='M0%20260l140-130%20110%2090%2090-70%20150%20120%20150-110v200H0z'%20fill='%234338ca'%20/%3e%3cpath%20d='M0%20300c120-40%20220-40%20320-10s220%2030%20320-20v90H0z'%20fill='%231e293b'%20/%3e%3c/svg%3e">
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><svg data-ui="attachment-loading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5 animate-spin" data-slot="icon" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+      </svg></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium shimmer" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with status uploading and loadingIcon 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" aria-busy="true" data-status="uploading">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media">
+    <!--v-if-->
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><svg data-ui="attachment-loading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5 animate-spin" data-slot="icon" aria-hidden="true">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+        <path d="M21 3v5h-5"></path>
+        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+        <path d="M8 16H3v5"></path>
+      </svg></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium shimmer" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Attachment > showcases > with variant card 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><img data-ui="attachment-image" class="size-full object-cover" alt="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='360'%20viewBox='0%200%20640%20360'%3e%3cdefs%3e%3clinearGradient%20id='sky'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%236366f1'%20/%3e%3cstop%20offset='1'%20stop-color='%23f9a8d4'%20/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='640'%20height='360'%20fill='url(%23sky)'%20/%3e%3ccircle%20cx='460'%20cy='130'%20r='48'%20fill='%23fde68a'%20/%3e%3cpath%20d='M0%20260l140-130%20110%2090%2090-70%20150%20120%20150-110v200H0z'%20fill='%234338ca'%20/%3e%3cpath%20d='M0%20300c120-40%20220-40%20320-10s220%2030%20320-20v90H0z'%20fill='%231e293b'%20/%3e%3c/svg%3e">
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with variant thumbnail 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 shrink-0 text-foreground text-sm w-14" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground aspect-square w-full rounded-lg outline -outline-offset-1 outline-border" data-slot="attachment-media"><img data-ui="attachment-image" class="size-full object-cover" alt="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='360'%20viewBox='0%200%20640%20360'%3e%3cdefs%3e%3clinearGradient%20id='sky'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%236366f1'%20/%3e%3cstop%20offset='1'%20stop-color='%23f9a8d4'%20/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='640'%20height='360'%20fill='url(%23sky)'%20/%3e%3ccircle%20cx='460'%20cy='130'%20r='48'%20fill='%23fde68a'%20/%3e%3cpath%20d='M0%20260l140-130%20110%2090%2090-70%20150%20120%20150-110v200H0z'%20fill='%234338ca'%20/%3e%3cpath%20d='M0%20300c120-40%20220-40%20320-10s220%2030%20320-20v90H0z'%20fill='%231e293b'%20/%3e%3c/svg%3e">
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col sr-only" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute -end-1.5 -top-1.5 transition-opacity [@media(hover:hover)]:opacity-0 group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [&amp;&gt;[data-ui=attachment-close-button]]:bg-foreground [&amp;&gt;[data-ui=attachment-close-button]]:text-background [&amp;&gt;[data-ui=attachment-close-button]]:hover:bg-foreground/90" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with variant thumbnail and status error 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full min-w-0 shrink-0 text-foreground text-sm w-14" data-slot="attachment" data-status="error">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden aspect-square w-full rounded-lg outline -outline-offset-1 bg-error/10 text-error outline-error/40" data-slot="attachment-media">
+    <!--v-if-->
+    <div data-ui="attachment-status" class="absolute inset-0 flex items-center justify-center"><svg data-ui="attachment-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" x2="12" y1="8" y2="12"></line>
+        <line x1="12" x2="12.01" y1="16" y2="16"></line>
+      </svg></div>
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col sr-only" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-error" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1 absolute -end-1.5 -top-1.5 transition-opacity [@media(hover:hover)]:opacity-0 group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [&amp;&gt;[data-ui=attachment-close-button]]:bg-foreground [&amp;&gt;[data-ui=attachment-close-button]]:text-background [&amp;&gt;[data-ui=attachment-close-button]]:hover:bg-foreground/90" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > with variant unknown 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><img data-ui="attachment-image" class="size-full object-cover" alt="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='360'%20viewBox='0%200%20640%20360'%3e%3cdefs%3e%3clinearGradient%20id='sky'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%236366f1'%20/%3e%3cstop%20offset='1'%20stop-color='%23f9a8d4'%20/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='640'%20height='360'%20fill='url(%23sky)'%20/%3e%3ccircle%20cx='460'%20cy='130'%20r='48'%20fill='%23fde68a'%20/%3e%3cpath%20d='M0%20260l140-130%20110%2090%2090-70%20150%20120%20150-110v200H0z'%20fill='%234338ca'%20/%3e%3cpath%20d='M0%20300c120-40%20220-40%20320-10s220%2030%20320-20v90H0z'%20fill='%231e293b'%20/%3e%3c/svg%3e">
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <div data-ui="attachment-actions" class="flex shrink-0 items-center gap-1" data-slot="attachment-actions"><button data-ui="attachment-close-button" class="inline-flex shrink-0 cursor-pointer items-center justify-center border border-transparent font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30 data-disabled:not-data-pending:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-50 h-7 gap-1 text-xs bg-transparent text-(--button-color-text) interactive:hover:bg-(--button-color)/10 interactive:active:bg-(--button-color)/20 p-0 w-7 rounded-full" data-slot="button" id="ui-sdk-v-0-close" aria-label="Remove" type="button" aria-labelledby="ui-sdk-v-0-close ui-sdk-v-0-title" style="--button-color: var(--neutral, var(--primary)); --button-color-foreground: var(--neutral-foreground, oklch(from var(--button-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --button-color-text: var(--neutral-text, light-dark(oklch(from var(--button-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--button-color) max(l, 0.74) min(c, 0.2) h)));"><span data-ui="button-leading" class="inline-flex shrink-0 items-center justify-center size-3"><svg data-ui="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-full" data-slot="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`Attachment > showcases > without closable 1`] = `
+"<div data-ui="attachment-root" class="group/attachment relative flex max-w-full rounded-lg border border-border bg-card text-card-foreground text-sm w-fit items-center gap-2.5 p-2 min-w-40 pe-2.5" data-slot="attachment" data-status="idle">
+  <div data-ui="attachment-media" class="relative flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground rounded-[max(0px,calc(--theme(--radius-lg)-0.25rem))] size-10" data-slot="attachment-media"><svg data-ui="attachment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 absolute size-5" data-slot="icon" aria-hidden="true">
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+    </svg>
+    <!--v-if-->
+  </div>
+  <div data-ui="attachment-body" class="flex min-w-0 flex-1 flex-col" data-slot="attachment-content"><span data-ui="attachment-label" class="truncate font-medium" data-slot="attachment-title" id="ui-sdk-v-0-title">report.pdf</span><span data-ui="attachment-description" class="truncate text-xs text-muted-foreground" data-slot="attachment-description">PDF · 1.8 MB</span></div>
+  <!--v-if-->
+</div>"
+`;
