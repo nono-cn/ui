@@ -34,13 +34,7 @@ const formField =
   )
 
 const viewPassword = (props: Record<string, unknown> = {}) => (
-  <Password
-    icon={icon}
-    trailingIcon={trailingIcon}
-    mask
-    defaultValue={defaultValue}
-    {...props}
-  />
+  <Password icon={icon} trailingIcon={trailingIcon} mask defaultValue={defaultValue} {...props} />
 )
 
 const Localized = defineComponent((_, { slots }) => {
