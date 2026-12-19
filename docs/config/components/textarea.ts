@@ -10,6 +10,7 @@ const textarea: ComponentDocConfig = {
   title: 'Textarea',
   description: 'Takes text over several lines, and can grow with it.',
   component: Textarea,
+  snapshots: { cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3', preview: 'w-full' },
   usage: [
     {
       title: 'Basic usage',
@@ -151,7 +152,7 @@ const textarea: ComponentDocConfig = {
         type: 'string',
         default: `'${textareaDefaults.color}'`,
         description:
-          'Theme token such as primary or error, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). Only the focus border and ring use it.',
+          'Theme token such as primary or error, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). Only the focus border and ring, and the border with highlight, use it.',
       },
       {
         name: 'size',
@@ -185,6 +186,17 @@ const textarea: ComponentDocConfig = {
         type: 'boolean',
         default: 'false',
         description: 'Needs text before its form submits.',
+      },
+      {
+        name: 'submitShortcut',
+        type: "'enter' | 'mod+enter'",
+        description:
+          'Keys that submit: Enter, with Shift+Enter for a new line, or Command or Control+Enter, with Enter for a new line. Without it, Enter always starts a new line.',
+      },
+      {
+        name: 'onSubmit',
+        type: '(value: string, details: TextareaSubmitDetails) => void',
+        description: 'Runs on the submit shortcut with the text, in place of submitting the form.',
       },
       {
         name: 'ui',
