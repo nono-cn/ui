@@ -58,6 +58,10 @@ const meterGroup: ComponentDocConfig = {
   description:
     'Shows how a known total splits into parts, like storage used by kind of file, in one bar with a legend.',
   component: MeterGroup,
+  snapshots: {
+    cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3',
+    preview: 'h-40 w-full',
+  },
   usage: [
     {
       title: 'Basic usage',
@@ -477,13 +481,13 @@ const meterGroup: ComponentDocConfig = {
             name: 'meter',
             type: '(state: MeterGroupContext) => HTMLAttributes',
             typeLink: '#meter-group-context',
-            kept: 'role, aria-value*, aria-labelledby',
+            kept: 'role, aria-valuenow, aria-valuemin, aria-valuemax',
           },
           {
             name: 'label',
             type: '(state: MeterGroupContext) => HTMLAttributes',
             typeLink: '#meter-group-context',
-            kept: 'id',
+            kept: '—',
           },
           {
             name: 'value',
