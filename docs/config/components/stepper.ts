@@ -12,7 +12,7 @@ import {
   stepperDefaults,
   stepperOrientations,
   stepperSizes,
-  stepperStepStates,
+  stepperStatuses,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
@@ -37,12 +37,20 @@ const withDisabled: ExampleValue = [
   { value: 'done', label: 'Done' },
 ]
 
-const listLabel = (label: string): ExampleValue =>
-  withSource(`() => ({ 'aria-label': '${label}' })`, () => ({ 'aria-label': label }))
+const withCompleted: ExampleValue = [
+  { value: 'account', label: 'Account', description: 'Your name and email' },
+  { value: 'workspace', label: 'Workspace', description: 'Already set up', completed: true },
+  { value: 'invite', label: 'Invite', description: 'Bring your team' },
+  { value: 'billing', label: 'Billing', description: 'Pick a plan' },
+]
 
 const panelRow = withSource("() => ({ class: 'flex gap-2' })", () => ({ class: 'flex gap-2' }))
 
-function navigation(label: string, action: 'prev' | 'next', variant?: string): ExampleSlotContent {
+function navigation(
+  label: string,
+  action: 'previous' | 'next',
+  variant?: string,
+): ExampleSlotContent {
   return {
     slot: 'panel',
     name: 'Button',
@@ -72,12 +80,12 @@ const stepper: ComponentDocConfig = {
     {
       title: 'Basic usage',
       description:
-        'Pass the steps as items, each with a unique value and a label. Bind the current step with v-model, or set defaultValue to leave it uncontrolled. Without either, the first enabled step is current. Steps before it are complete and show a check. The panel slot renders the panel of the current step.',
+        'Pass the steps as items, each with a unique value and a label. Bind the current step with v-model, or set defaultValue to leave it uncontrolled. Without either, the first enabled step is current. Steps before it are complete and show a check. The panel slot renders the panel of the current step. Name the stepper with aria-label.',
       props: () => ({
         items: checkout,
         defaultValue: 'shipping',
         class: width,
-        ui: { list: listLabel('Checkout') },
+        'aria-label': 'Checkout',
       }),
     },
   ],
@@ -93,24 +101,44 @@ const stepper: ComponentDocConfig = {
         items: checkout,
         linear: state.linear === 'true',
         class: width,
-        ui: { list: listLabel('Checkout') },
+        'aria-label': 'Checkout',
       }),
     },
     {
-      title: 'Navigation',
+      title: 'Completed',
       description:
-        'The panel slot receives next and prev, which move to the next or previous enabled step, and hasNext and hasPrev. Use them for the buttons of a wizard. From outside, call next and prev through a template ref.',
+        'Mark an item completed to show it as complete while it is still ahead, like a step done in an earlier visit. With linear, people can jump past it to the step that follows.',
+      props: () => ({ items: withCompleted, class: width, 'aria-label': 'Setup' }),
+    },
+    {
+      title: 'Navigation buttons',
+      description:
+        'previousButton and nextButton add Back and Next buttons under the panel. They move to the previous or next enabled step, are disabled at the ends, and take Button props to change their label, variant or icons. Their labels come from the locale.',
+      props: () => ({
+        items: checkout,
+        previousButton: true,
+        nextButton: true,
+        class: width,
+        'aria-label': 'Checkout',
+      }),
+      slot: [{ slot: 'panel', text: 'Panel of the current step.' }],
+    },
+    {
+      title: 'Custom navigation',
+      description:
+        'The panel slot receives next and previous, which move to the next or previous enabled step, and hasNext and hasPrevious. Use them for buttons of your own. From outside, call next and previous through a template ref.',
       props: () => ({
         items: checkout,
         class: width,
-        ui: { list: listLabel('Checkout'), panel: panelRow },
+        'aria-label': 'Checkout',
+        ui: { panel: panelRow },
       }),
-      slot: [navigation('Back', 'prev', 'outline'), navigation('Next', 'next')],
+      slot: [navigation('Back', 'previous', 'outline'), navigation('Next', 'next')],
     },
     {
       title: 'Orientation',
       description:
-        'vertical stacks the steps in a column beside the panel. Up and Down move between steps instead of Left and Right.',
+        'vertical stacks the steps in a column beside the panel and its buttons. Up and Down move between steps instead of Left and Right.',
       controls: [
         {
           key: 'orientation',
@@ -123,10 +151,12 @@ const stepper: ComponentDocConfig = {
       props: (state) => ({
         items: checkout,
         orientation: state.orientation!,
+        previousButton: true,
+        nextButton: true,
         class: width,
-        ui: { list: listLabel('Checkout'), panel: panelRow },
+        'aria-label': 'Checkout',
       }),
-      slot: [navigation('Back', 'prev', 'outline'), navigation('Next', 'next')],
+      slot: [{ slot: 'panel', text: 'Panel of the current step.' }],
     },
     {
       title: 'Size and color',
@@ -154,49 +184,57 @@ const stepper: ComponentDocConfig = {
         size: state.size!,
         color: state.color!,
         class: width,
-        ui: { list: listLabel('Checkout') },
+        'aria-label': 'Checkout',
       }),
     },
     {
       title: 'Icons',
       description:
         'Give items an icon to show it in the indicator in place of the number, also once the step is complete.',
-      props: () => ({ items: withIcons, class: width, ui: { list: listLabel('Setup') } }),
+      props: () => ({ items: withIcons, class: width, 'aria-label': 'Setup' }),
     },
     {
       title: 'Disabled',
       description:
-        'A disabled step is never current: next and prev skip it, and with linear the step after it becomes the next one. It stays reachable with the arrow keys.',
-      props: () => ({ items: withDisabled, class: width, ui: { list: listLabel('Project') } }),
+        'A disabled step is never current: next and previous skip it, and with linear the step after it becomes the next one. It stays reachable with the arrow keys.',
+      props: () => ({ items: withDisabled, class: width, 'aria-label': 'Project' }),
     },
   ],
   accessibility: [
     {
       title: 'Roles and attributes',
       description:
-        'Stepper renders an ordered list of buttons, the pattern ui-sdk recommends for a stepper; not tabs or radios. Attributes passed to Stepper reach the root.',
+        'Stepper renders a group around an ordered list of buttons, the pattern ui-sdk recommends for a stepper; not tabs or radios. Attributes passed to Stepper reach the root.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
+          ['role="group"', 'Root', 'Named with the aria-label passed to Stepper.'],
+          ['role="list", role="listitem"', 'List, item', 'The steps, in order.'],
           ['aria-current="step"', 'Trigger', 'The current step.'],
           [
             'aria-disabled="true"',
             'Trigger',
-            'A disabled step, or with linear a step further than the next one. It keeps focus.',
+            'A disabled step, or with linear a step out of reach. It keeps focus.',
           ],
           [
-            'aria-hidden="true"',
-            'Indicator, separator',
-            'The number, icon and line are decoration.',
+            'aria-labelledby, aria-describedby',
+            'Trigger',
+            'The label of the step names it, and its description describes it.',
           ],
-          ['role="group"', 'Panel', 'Labelled by its step with aria-labelledby.'],
+          ['aria-hidden="true"', 'Separator', 'The line between steps is decoration.'],
+          ['role="group"', 'Panel', 'Labelled by the label of its step with aria-labelledby.'],
+          [
+            'aria-disabled="true"',
+            'Previous and next buttons',
+            'There is no enabled step to move to. They keep focus.',
+          ],
         ],
       },
     },
     {
       title: 'Keyboard',
       description:
-        'The steps are one tab stop, on the current step. Arrow keys only move focus; Enter or Space goes to the focused step.',
+        'The steps are one tab stop, on the current step. Arrow keys only move focus, and wrap at the ends unless loop is false; Enter or Space goes to the focused step.',
       table: {
         columns: ['Key', 'Action'],
         rows: [
@@ -214,7 +252,7 @@ const stepper: ComponentDocConfig = {
     {
       title: 'Labelling',
       description:
-        'Each step is named by its label and description. Name the list with an aria-label through ui.list. Nothing is announced when the step changes: move focus to the heading or the first field of the new panel.',
+        'Each step is named by its label and described by its description; a step without a label is named by its number. Name the stepper with an aria-label. Nothing is announced when the step changes: move focus to the heading or the first field of the new panel.',
     },
   ],
   api: {
@@ -228,12 +266,12 @@ const stepper: ComponentDocConfig = {
       },
       {
         name: 'modelValue',
-        type: 'string',
-        description: 'Value of the current step, for v-model.',
+        type: 'string | null',
+        description: 'Value of the current step, for v-model. null makes the first step current.',
       },
       {
         name: 'defaultValue',
-        type: 'string',
+        type: 'string | null',
         description: 'Step current at first when uncontrolled. Defaults to the first enabled step.',
       },
       {
@@ -249,7 +287,13 @@ const stepper: ComponentDocConfig = {
         type: 'boolean',
         default: String(stepperDefaults.linear),
         description:
-          'Lets steps go back to any earlier step but forward only to the next one. Set it to false to reach any step.',
+          'Lets steps go back to any earlier step but forward only to the next one, or past steps marked completed. Set it to false to reach any step.',
+      },
+      {
+        name: 'loop',
+        type: 'boolean',
+        default: 'true',
+        description: 'Whether the arrow keys wrap from the last step to the first.',
       },
       {
         name: 'keepMounted',
@@ -257,6 +301,22 @@ const stepper: ComponentDocConfig = {
         default: String(stepperDefaults.keepMounted),
         description:
           'Keeps the panels of other steps in the page, hidden, so a form keeps what was typed in them.',
+      },
+      {
+        name: 'previousButton',
+        type: 'boolean | ButtonProps',
+        typeLink: '/components/button#props',
+        default: 'false',
+        description:
+          'Adds a Back button under the panel that goes to the previous enabled step. Pass Button props to change it.',
+      },
+      {
+        name: 'nextButton',
+        type: 'boolean | ButtonProps',
+        typeLink: '/components/button#props',
+        default: 'false',
+        description:
+          'Adds a Next button under the panel that goes to the next enabled step. Pass Button props to change it.',
       },
       {
         name: 'color',
@@ -282,14 +342,14 @@ const stepper: ComponentDocConfig = {
     emits: [
       {
         name: 'update:modelValue',
-        type: '(value: string) => void',
+        type: '(value: string | null) => void',
         description: 'Runs when another step becomes current. Not when the change is canceled.',
       },
       {
         name: 'valueChange',
-        type: '(value: string, details: StepperValueChangeDetails) => void',
+        type: '(value: string | null, details: StepperValueChangeDetails) => void',
         description:
-          'Runs before a change. details.reason says why (item-press or imperative), and details.cancel() stops it, like when the current step is not valid yet.',
+          'Runs before a change. details.reason says why, and details.cancel() stops it, like when the current step is not valid yet.',
       },
     ],
     slots: [
@@ -313,7 +373,7 @@ const stepper: ComponentDocConfig = {
         name: 'setValue',
         type: '(value: string, options?: { reason?, event? }) => boolean',
         description:
-          'Goes to a step, under the same rules as a press: never to a disabled step, and with linear never past the next one. Returns false when it does not move.',
+          'Goes to a step, under the same rules as a press: never to a disabled step, and with linear never to a step out of reach. Returns false when it does not move.',
       },
       {
         name: 'next',
@@ -321,7 +381,7 @@ const stepper: ComponentDocConfig = {
         description: 'Goes to the next enabled step. Returns false when there is none.',
       },
       {
-        name: 'prev',
+        name: 'previous',
         type: '(options?: { reason?, event? }) => boolean',
         description: 'Goes to the previous enabled step. Returns false when there is none.',
       },
@@ -331,7 +391,7 @@ const stepper: ComponentDocConfig = {
         description: 'Whether there is an enabled step after the current one.',
       },
       {
-        name: 'hasPrev',
+        name: 'hasPrevious',
         type: '() => boolean',
         description: 'Whether there is an enabled step before the current one.',
       },
@@ -360,6 +420,12 @@ const stepper: ComponentDocConfig = {
             type: 'boolean',
             description: 'Keeps the step focusable but stops it from becoming current.',
           },
+          {
+            name: 'completed',
+            type: 'boolean',
+            description:
+              'Shows a step after the current one as complete, and with linear lets people jump past it.',
+          },
         ],
       },
       {
@@ -374,15 +440,16 @@ const stepper: ComponentDocConfig = {
           },
           { name: 'index', type: 'number', description: 'Position of the step in items.' },
           {
-            name: 'state',
-            type: 'StepperStepState',
-            typeLink: '#stepper-step-state',
-            description: 'complete before the current step, current, and upcoming after it.',
+            name: 'status',
+            type: 'StepperStatus',
+            typeLink: '#stepper-status',
+            description:
+              'complete before the current step or when marked completed, current, and upcoming after it.',
           },
           { name: 'disabled', type: 'boolean', description: 'Whether the step is disabled.' },
           { name: 'next', type: '() => boolean', description: 'Goes to the next enabled step.' },
           {
-            name: 'prev',
+            name: 'previous',
             type: '() => boolean',
             description: 'Goes to the previous enabled step.',
           },
@@ -392,15 +459,15 @@ const stepper: ComponentDocConfig = {
             description: 'Whether there is an enabled step after the current one.',
           },
           {
-            name: 'hasPrev',
+            name: 'hasPrevious',
             type: 'boolean',
             description: 'Whether there is an enabled step before the current one.',
           },
         ],
       },
       {
-        name: 'StepperStepState',
-        type: stepperStepStates.map((value) => `'${value}'`).join(' | '),
+        name: 'StepperStatus',
+        type: stepperStatuses.map((value) => `'${value}'`).join(' | '),
       },
       {
         name: 'StepperOrientation',
@@ -410,7 +477,10 @@ const stepper: ComponentDocConfig = {
         name: 'StepperSize',
         type: stepperSizes.map((value) => `'${value}'`).join(' | '),
       },
-      { name: 'StepperValueChangeReason', type: "'item-press' | 'imperative'" },
+      {
+        name: 'StepperValueChangeReason',
+        type: "'item-press' | 'next-press' | 'previous-press' | 'item-removed' | 'imperative'",
+      },
       {
         name: 'StepperValueChangeDetails',
         type: 'ChangeDetails<StepperValueChangeReason>',
@@ -420,25 +490,25 @@ const stepper: ComponentDocConfig = {
         name: 'StepperUi',
         type: 'interface',
         ui: [
-          { name: 'root', type: '() => HTMLAttributes', kept: 'data-orientation' },
-          { name: 'list', type: '() => HTMLAttributes', kept: 'data-orientation' },
+          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
+          { name: 'list', type: '() => HTMLAttributes', kept: 'role' },
           {
             name: 'item',
             type: '(state: StepperItemContext) => HTMLAttributes',
             typeLink: '#stepper-item-context',
-            kept: 'data-state',
+            kept: 'role',
           },
           {
             name: 'trigger',
             type: '(state: StepperItemContext) => HTMLAttributes',
             typeLink: '#stepper-item-context',
-            kept: 'role, type, id, tabindex, aria-current, aria-disabled, data-state',
+            kept: '—',
           },
           {
             name: 'indicator',
             type: '(state: StepperItemContext) => HTMLAttributes',
             typeLink: '#stepper-item-context',
-            kept: 'aria-hidden, data-state',
+            kept: '—',
           },
           {
             name: 'icon',
@@ -450,26 +520,27 @@ const stepper: ComponentDocConfig = {
             name: 'label',
             type: '(state: StepperItemContext) => HTMLAttributes',
             typeLink: '#stepper-item-context',
-            kept: 'data-state',
+            kept: 'id',
           },
           {
             name: 'description',
             type: '(state: StepperItemContext) => HTMLAttributes',
             typeLink: '#stepper-item-context',
-            kept: 'data-state',
+            kept: 'id',
           },
           {
             name: 'separator',
             type: '(state: StepperItemContext) => HTMLAttributes',
             typeLink: '#stepper-item-context',
-            kept: 'aria-hidden, data-state, data-orientation',
+            kept: '—',
           },
           {
             name: 'panel',
             type: '(state: StepperItemContext) => HTMLAttributes',
             typeLink: '#stepper-item-context',
-            kept: 'role, aria-labelledby, hidden, data-state',
+            kept: 'role',
           },
+          { name: 'footer', type: '() => HTMLAttributes', kept: '—' },
         ],
       },
     ],

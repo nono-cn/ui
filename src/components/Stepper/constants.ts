@@ -2,7 +2,7 @@ export const stepperOrientations = ['horizontal', 'vertical'] as const
 
 export const stepperSizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 
-export const stepperStepStates = ['complete', 'current', 'upcoming'] as const
+export const stepperStatuses = ['complete', 'current', 'upcoming'] as const
 
 export const stepperDefaults = {
   orientation: 'horizontal',

@@ -244,7 +244,3 @@ Experiments (break runs, probes) leave nothing in the repo.
 - Restore every file you broke.
 - Failure screenshots are off (`screenshotFailures: false` in `vitest.config.ts`). The only screenshots that belong are the showcase references (`light-desktop-chromium.png`, `dark-desktop-chromium.png`, …).
 - Before reporting, check `git status --short --untracked-files=all` for new untracked files.
-
-## 10. Components without tests
-
-- **Stepper:** no tests for now, by the user's decision (2026-12-10). Don't write, recover or propose them, nor flag them as missing, until the user asks.

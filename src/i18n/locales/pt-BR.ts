@@ -5,6 +5,8 @@ export default {
   clear: 'Limpar',
   cancel: 'Cancelar',
   confirm: 'Confirmar',
+  next: 'Próximo',
+  previous: 'Voltar',
   ratingValue: '{value} de {max}',
   remove: 'Remover',
   showPassword: 'Mostrar senha',

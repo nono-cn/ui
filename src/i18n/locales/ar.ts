@@ -5,6 +5,8 @@ export default {
   clear: 'مسح',
   cancel: 'إلغاء',
   confirm: 'تأكيد',
+  next: 'التالي',
+  previous: 'السابق',
   ratingValue: '{value} من {max}',
   remove: 'إزالة',
   showPassword: 'إظهار كلمة المرور',

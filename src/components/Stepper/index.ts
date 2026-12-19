@@ -3,7 +3,7 @@ export {
   stepperDefaults,
   stepperOrientations,
   stepperSizes,
-  stepperStepStates,
+  stepperStatuses,
 } from '@/components/Stepper/constants'
 export type {
   StepperEmits,
@@ -14,7 +14,7 @@ export type {
   StepperProps,
   StepperSize,
   StepperSlots,
-  StepperStepState,
+  StepperStatus,
   StepperUi,
   StepperValueChangeDetails,
   StepperValueChangeReason,

@@ -1,19 +1,22 @@
 <script setup lang="ts">
-import { computed, useAttrs } from 'vue'
-import { getColorVariables, oneOf } from '@/composables/useTheme'
-import { useUi } from '@/composables/useUi'
+import type { StepperState } from '@ui-sdk/core/stepper'
 import {
   createStepperController,
   StepperDescription,
   StepperIndicator,
-  StepperItemPart,
+  StepperItem,
   StepperList,
+  StepperNext,
   StepperPanel,
-  StepperRoot,
+  StepperPrevious,
+  Stepper as StepperRoot,
   StepperSeparator,
   StepperTitle,
   StepperTrigger,
-} from '@/components/Stepper/anatomy'
+} from '@ui-sdk/vue/stepper'
+import { computed, useAttrs } from 'vue'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
+import { useUi } from '@/composables/useUi'
 import { stepperDefaults, stepperOrientations, stepperSizes } from '@/components/Stepper/constants'
 import { stepperUiExclude } from '@/components/Stepper/exclude'
 import type {
@@ -22,23 +25,29 @@ import type {
   StepperItemContext,
   StepperProps,
   StepperSlots,
-  StepperStepState,
+  StepperStatus,
   StepperValueChangeDetails,
 } from '@/components/Stepper/types'
 import {
   stepperDescriptionVariants,
+  stepperFooterVariants,
   stepperIconVariants,
   stepperIndicatorVariants,
   stepperItemVariants,
   stepperLabelVariants,
   stepperListVariants,
+  stepperNextButtonVariants,
   stepperPanelVariants,
   stepperSeparatorVariants,
   stepperTextVariants,
   stepperTriggerVariants,
   stepperVariants,
 } from '@/components/Stepper/variants'
+import Button from '@/components/Button/Button.vue'
+import type { ButtonProps } from '@/components/Button/types'
+import Children from '@/components/Children/Children'
 import Icon from '@/components/Icon/Icon.vue'
+import { useLocale } from '@/i18n/useLocale'
 
 defineOptions({ inheritAttrs: false })
 
@@ -48,7 +57,10 @@ const props = withDefaults(defineProps<StepperProps>(), {
   defaultValue: undefined,
   orientation: stepperDefaults.orientation,
   linear: stepperDefaults.linear,
+  loop: undefined,
   keepMounted: stepperDefaults.keepMounted,
+  previousButton: false,
+  nextButton: false,
   color: stepperDefaults.color,
   size: stepperDefaults.size,
 })
@@ -56,6 +68,7 @@ const props = withDefaults(defineProps<StepperProps>(), {
 const emit = defineEmits<StepperEmits>()
 const slots = defineSlots<StepperSlots>()
 const attrs = useAttrs()
+const { t } = useLocale()
 const controller = createStepperController()
 
 const orientation = computed(() =>
@@ -63,7 +76,7 @@ const orientation = computed(() =>
 )
 const size = computed(() => oneOf(props.size, stepperSizes, stepperDefaults.size))
 
-type RootState = { states: StepperStepState[]; hasNext: boolean; hasPrev: boolean }
+const firstEnabled = computed(() => props.items.find((item) => !item.disabled)?.value ?? null)
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -77,14 +90,17 @@ const rootProps = computed(() => ({
     ui: props.ui?.root?.(),
     exclude: stepperUiExclude.root,
   }),
-  steps: props.items.map(({ value, disabled }) => ({ value, disabled })),
   value: props.modelValue,
-  defaultValue: props.defaultValue,
-  'onUpdate:value': (value: string) => emit('update:modelValue', value),
-  onValueChange: (value: string, details: StepperValueChangeDetails) =>
+  defaultValue:
+    props.modelValue !== undefined || props.defaultValue !== undefined
+      ? props.defaultValue
+      : firstEnabled.value,
+  'onUpdate:value': (value: string | null) => emit('update:modelValue', value),
+  onValueChange: (value: string | null, details: StepperValueChangeDetails) =>
     emit('valueChange', value, details),
   orientation: orientation.value,
   linear: props.linear,
+  loop: props.loop,
   controller,
 }))
 
@@ -100,16 +116,62 @@ const textProps = computed(() => ({
   class: stepperTextVariants({ orientation: orientation.value }),
 }))
 
-function itemContexts(state: RootState): StepperItemContext[] {
+const hasFooter = computed(() => Boolean(props.previousButton || props.nextButton))
+
+const footerProps = computed(() =>
+  useUi({
+    base: { class: stepperFooterVariants({ orientation: orientation.value }) },
+    ui: props.ui?.footer?.(),
+    exclude: stepperUiExclude.footer,
+  }),
+)
+
+const previousButtonProps = computed<ButtonProps>(() => ({
+  label: t('previous'),
+  variant: 'outline',
+  color: 'neutral',
+  ...(typeof props.previousButton === 'object' ? props.previousButton : {}),
+}))
+
+const nextButtonProps = computed<ButtonProps & { class: string }>(() => ({
+  class: stepperNextButtonVariants(),
+  label: t('next'),
+  color: props.color,
+  ...(typeof props.nextButton === 'object' ? props.nextButton : {}),
+}))
+
+function currentIndex(value: string | null) {
+  return Math.max(
+    props.items.findIndex((item) => item.value === value),
+    0,
+  )
+}
+
+function statusOf(index: number, current: number): StepperStatus {
+  if (index === current) return 'current'
+  if (props.items[index]?.completed || index < current) return 'complete'
+  return 'upcoming'
+}
+
+function hasStep(by: 1 | -1) {
+  const { items } = props
+  for (let at = currentIndex(controller.getValue()) + by; at >= 0 && at < items.length; at += by) {
+    if (!items[at]!.disabled) return true
+  }
+  return false
+}
+
+function itemContexts(state: StepperState): StepperItemContext[] {
+  const current = currentIndex(state.value)
   return props.items.map((item, index) => ({
     item,
     index,
-    state: state.states[index] ?? 'upcoming',
+    status: statusOf(index, current),
     disabled: Boolean(item.disabled),
     next,
-    prev,
+    previous,
     hasNext: state.hasNext,
-    hasPrev: state.hasPrev,
+    hasPrevious: state.hasPrevious,
   }))
 }
 
@@ -117,8 +179,8 @@ function next() {
   return controller.next()
 }
 
-function prev() {
-  return controller.prev()
+function previous() {
+  return controller.previous()
 }
 
 function isLast({ index }: StepperItemContext) {
@@ -145,6 +207,8 @@ function itemProps(context: StepperItemContext) {
       exclude: stepperUiExclude.item,
     }),
     value: context.item.value,
+    disabled: context.item.disabled,
+    completed: context.item.completed,
   }
 }
 
@@ -169,8 +233,8 @@ function indicatorProps(context: StepperItemContext) {
   })
 }
 
-function indicatorIcon({ item, state }: StepperItemContext) {
-  return item.icon ?? (state === 'complete' ? 'check' : undefined)
+function indicatorIcon({ item, status }: StepperItemContext) {
+  return item.icon ?? (status === 'complete' ? 'check' : undefined)
 }
 
 function iconProps(context: StepperItemContext) {
@@ -184,17 +248,17 @@ function iconProps(context: StepperItemContext) {
   }
 }
 
-function labelProps(context: StepperItemContext) {
+function labelProps(context: StepperItemContext, partAttrs: Record<string, unknown>) {
   return useUi({
-    base: { class: stepperLabelVariants({ size: size.value }) },
+    base: [{ class: stepperLabelVariants({ size: size.value }) }, partAttrs],
     ui: props.ui?.label?.(context),
     exclude: stepperUiExclude.label,
   })
 }
 
-function descriptionProps(context: StepperItemContext) {
+function descriptionProps(context: StepperItemContext, partAttrs: Record<string, unknown>) {
   return useUi({
-    base: { class: stepperDescriptionVariants({ size: size.value }) },
+    base: [{ class: stepperDescriptionVariants({ size: size.value }) }, partAttrs],
     ui: props.ui?.description?.(context),
     exclude: stepperUiExclude.description,
   })
@@ -222,11 +286,11 @@ function panelProps(context: StepperItemContext) {
 
 defineExpose<StepperExpose>({
   getValue: () => controller.getValue(),
-  setValue: (value, cause) => controller.setValue(value, cause),
-  next: (cause) => controller.next(cause),
-  prev: (cause) => controller.prev(cause),
-  hasNext: () => controller.hasNext(),
-  hasPrev: () => controller.hasPrev(),
+  setValue: (value, options) => controller.setValue(value, options),
+  next: (options) => controller.next(options),
+  previous: (options) => controller.previous(options),
+  hasNext: () => hasStep(1),
+  hasPrevious: () => hasStep(-1),
   focus: () => controller.focus(),
 })
 </script>
@@ -235,7 +299,7 @@ defineExpose<StepperExpose>({
   <StepperRoot data-ui="stepper-root" v-bind="rootProps">
     <template #default="{ state }">
       <StepperList data-ui="stepper-list" v-bind="listProps">
-        <StepperItemPart
+        <StepperItem
           v-for="context in itemContexts(state)"
           :key="context.item.value"
           data-ui="stepper-item"
@@ -257,19 +321,19 @@ defineExpose<StepperExpose>({
               data-ui="stepper-text"
               v-bind="textProps"
             >
-              <StepperTitle
-                v-if="hasLabel(context)"
-                data-ui="stepper-label"
-                v-bind="labelProps(context)"
-              >
-                <slot name="label" v-bind="context">{{ context.item.label }}</slot>
+              <StepperTitle v-if="hasLabel(context)">
+                <template #render="{ props: partAttrs }">
+                  <span data-ui="stepper-label" v-bind="labelProps(context, partAttrs)">
+                    <slot name="label" v-bind="context">{{ context.item.label }}</slot>
+                  </span>
+                </template>
               </StepperTitle>
-              <StepperDescription
-                v-if="hasDescription(context)"
-                data-ui="stepper-description"
-                v-bind="descriptionProps(context)"
-              >
-                <slot name="description" v-bind="context">{{ context.item.description }}</slot>
+              <StepperDescription v-if="hasDescription(context)">
+                <template #render="{ props: partAttrs }">
+                  <span data-ui="stepper-description" v-bind="descriptionProps(context, partAttrs)">
+                    <slot name="description" v-bind="context">{{ context.item.description }}</slot>
+                  </span>
+                </template>
               </StepperDescription>
             </span>
           </StepperTrigger>
@@ -279,7 +343,7 @@ defineExpose<StepperExpose>({
             data-ui="stepper-separator"
             v-bind="separatorProps(context)"
           />
-        </StepperItemPart>
+        </StepperItem>
       </StepperList>
       <template v-if="hasPanel()">
         <StepperPanel
@@ -291,6 +355,22 @@ defineExpose<StepperExpose>({
           <slot name="panel" v-bind="context" />
         </StepperPanel>
       </template>
+      <div v-if="hasFooter" data-ui="stepper-footer" v-bind="footerProps">
+        <StepperPrevious v-if="previousButton">
+          <template #render="{ props: partAttrs }">
+            <Children as-child v-bind="partAttrs">
+              <Button data-ui="stepper-previous-button" v-bind="previousButtonProps" />
+            </Children>
+          </template>
+        </StepperPrevious>
+        <StepperNext v-if="nextButton">
+          <template #render="{ props: partAttrs }">
+            <Children as-child v-bind="partAttrs">
+              <Button data-ui="stepper-next-button" v-bind="nextButtonProps" />
+            </Children>
+          </template>
+        </StepperNext>
+      </div>
     </template>
   </StepperRoot>
 </template>

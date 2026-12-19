@@ -3,6 +3,8 @@ export interface Messages {
   clear: string
   cancel: string
   confirm: string
+  next: string
+  previous: string
   ratingValue: string
   remove: string
   showPassword: string
