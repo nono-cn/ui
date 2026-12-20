@@ -24,7 +24,7 @@ The field set MUST show `legend` as a `legend` at its top, naming the group. An 
 
 - **WHEN** `legend` is `Shipping address`
 - **THEN** a `legend` shows Shipping address at the top, apart from what follows (`mb-3`)
-- **AND** it is base size and medium weight, in the foreground color (`text-base leading-none font-medium text-foreground`)
+- **AND** it is base size and semibold weight, in the foreground color (`text-base leading-none font-semibold text-foreground`)
 - **AND** it names the group (`aria-labelledby`)
 
 #### Scenario: with legend empty

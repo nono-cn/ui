@@ -15,7 +15,7 @@ Every label MUST render as a native `label` as wide as its content, in a row tha
 - **WHEN** the label renders, whatever its props
 - **THEN** it is a `label`
 - **AND** it is as wide as its content, in a centered row with a gap, so a wrapped control sits next to its text (`inline-flex items-center gap-2`)
-- **AND** its text is small, medium weight and in the text color (`text-sm font-medium text-foreground`)
+- **AND** its text is small, semibold weight and in the text color (`text-sm font-semibold text-foreground`)
 
 ### Requirement: Label
 

@@ -297,7 +297,7 @@ Inside a FormField, the input MUST take its name, description, invalid state and
 #### Scenario: in formField invalid
 
 - **WHEN** the FormField has an error
-- **THEN** the input shows as invalid (`aria-invalid="true"`, `data-invalid`), described by the error
+- **THEN** the input shows as invalid (`aria-invalid="true"`, `data-invalid`), described by the description and the error, which shows after it
 - **AND** its border is in error, in place of its variant's and its highlight's, and there is no ring (`has-[input[aria-invalid=true]]:border-error`)
 - **AND** keyboard focus keeps the border in error and shows the ring in error at 30% (`has-[input[aria-invalid=true]:focus-visible]:ring-error/30`)
 

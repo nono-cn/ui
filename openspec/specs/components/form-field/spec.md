@@ -8,7 +8,7 @@ A form control with its label, hint, description and error message, tied to the 
 
 ### Requirement: Common
 
-Every form field MUST render as a full-width column holding its header, its control in a container, its error and its description. A native `input`, `select`, `textarea` or `button` at the top of the default slot MUST take the field's id as it renders, server included.
+Every form field MUST render as a full-width column holding its header, its control in a container, its description and its error, in that order. A native `input`, `select`, `textarea` or `button` at the top of the default slot MUST take the field's id as it renders, server included.
 
 #### Scenario: every form field
 
@@ -24,7 +24,7 @@ The form field MUST show `label` above the control, naming it. An empty label MU
 #### Scenario: with label
 
 - **WHEN** `label` is `Email`
-- **THEN** a header row shows the label, in medium weight (`font-medium text-foreground`)
+- **THEN** a header row shows the label, in semibold weight (`font-semibold text-foreground`)
 - **AND** the label points at the control (`for`), which it names (`aria-labelledby`)
 
 #### Scenario: with label empty
@@ -64,7 +64,7 @@ The form field MUST show `hint` at the end of the header row, beside the label, 
 
 ### Requirement: Error
 
-The form field MUST show as invalid while `error` is a non-empty string or `true`, and MUST show a string error under the control in place of the description. An empty error MUST leave the field valid.
+The form field MUST show as invalid while `error` is a non-empty string or `true`, and MUST show a string error under the control, after the description when there is one. An empty error MUST leave the field valid.
 
 #### Scenario: with error
 
@@ -85,7 +85,8 @@ The form field MUST show as invalid while `error` is a non-empty string or `true
 #### Scenario: with error and description
 
 - **WHEN** `error` and `description` are both given
-- **THEN** the error shows and the description does not
+- **THEN** both show, the description first and the error after it
+- **AND** the control is described by both (`aria-describedby`)
 
 ### Requirement: Name
 

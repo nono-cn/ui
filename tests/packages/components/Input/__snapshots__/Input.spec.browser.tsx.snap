@@ -9,7 +9,7 @@ exports[`Input > showcases > every input 1`] = `
 
 exports[`Input > showcases > in formField 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Website</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Website</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
@@ -18,46 +18,46 @@ exports[`Input > showcases > in formField 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">Shown on your public profile.</p>
+  <!---->
 </div>"
 `;
 
 exports[`Input > showcases > in formField invalid 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field" data-invalid="">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Website</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Website</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
     <div data-ui="input-root" class="inline-flex w-full min-w-0 items-center rounded-md border text-foreground transition-[color,background-color,border-color,box-shadow] has-[input:focus-visible]:border-(--input-color-text) has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30 has-[input[aria-invalid=true]]:border-error has-[input[aria-invalid=true]:focus-visible]:ring-error/30 data-disabled:opacity-50 h-9 px-3 text-base border-input dark:bg-input/30" data-slot="input-group" data-filled="" style="--input-color: var(--primary, var(--primary)); --input-color-foreground: var(--primary-foreground, oklch(from var(--input-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --input-color-text: var(--primary-text, light-dark(oklch(from var(--input-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--input-color) max(l, 0.74) min(c, 0.2) h)));">
-      <!--v-if--><input data-ui="input-input" class="h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground data-disabled:cursor-not-allowed" value="nono" data-slot="input" data-filled="" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-error" aria-invalid="true" data-invalid="">
+      <!--v-if--><input data-ui="input-input" class="h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground data-disabled:cursor-not-allowed" value="nono" data-slot="input" data-filled="" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description ui-sdk-v-0-error" aria-invalid="true" data-invalid="">
       <!--v-if-->
     </div>
   </div>
+  <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description" data-invalid="">Shown on your public profile.</p>
   <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid="">Enter a valid URL.</div>
-  <!--v-if-->
 </div>"
 `;
 
 exports[`Input > showcases > in formField invalid with highlight 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field" data-invalid="">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Website</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Website</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
     <div data-ui="input-root" class="inline-flex w-full min-w-0 items-center rounded-md border text-foreground transition-[color,background-color,border-color,box-shadow] has-[input:focus-visible]:border-(--input-color-text) has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30 has-[input[aria-invalid=true]]:border-error has-[input[aria-invalid=true]:focus-visible]:ring-error/30 data-disabled:opacity-50 h-9 px-3 text-base dark:bg-input/30 border-(--input-color-text)" data-slot="input-group" data-filled="" style="--input-color: var(--primary, var(--primary)); --input-color-foreground: var(--primary-foreground, oklch(from var(--input-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --input-color-text: var(--primary-text, light-dark(oklch(from var(--input-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--input-color) max(l, 0.74) min(c, 0.2) h)));">
-      <!--v-if--><input data-ui="input-input" class="h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground data-disabled:cursor-not-allowed" value="nono" data-slot="input" data-filled="" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-error" aria-invalid="true" data-invalid="">
+      <!--v-if--><input data-ui="input-input" class="h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground data-disabled:cursor-not-allowed" value="nono" data-slot="input" data-filled="" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description ui-sdk-v-0-error" aria-invalid="true" data-invalid="">
       <!--v-if-->
     </div>
   </div>
+  <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description" data-invalid="">Shown on your public profile.</p>
   <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid="">Enter a valid URL.</div>
-  <!--v-if-->
 </div>"
 `;
 
 exports[`Input > showcases > in formField size 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-base" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Website</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-base" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Website</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
@@ -66,14 +66,14 @@ exports[`Input > showcases > in formField size 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-base" data-slot="field-description" id="ui-sdk-v-0-description">Shown on your public profile.</p>
+  <!---->
 </div>"
 `;
 
 exports[`Input > showcases > in formField size with own size 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Website</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Website</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
@@ -82,8 +82,8 @@ exports[`Input > showcases > in formField size with own size 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">Shown on your public profile.</p>
+  <!---->
 </div>"
 `;
 
