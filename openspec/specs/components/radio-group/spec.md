@@ -344,7 +344,7 @@ Inside a FormField, the radio group MUST take its name, description, invalid sta
 #### Scenario: in formField invalid
 
 - **WHEN** the FormField has an error
-- **THEN** the group shows as invalid (`aria-invalid="true"`), described by the error
+- **THEN** the group shows as invalid (`aria-invalid="true"`), described by the description and the error, which shows after it
 - **AND** the borders of the radios that are not checked, and of their cards, are in error, and so is the focus ring (`group-aria-invalid/radio-group:border-error`, `group-aria-invalid/radio-group:focus-visible:ring-error/30`)
 
 #### Scenario: in formField size

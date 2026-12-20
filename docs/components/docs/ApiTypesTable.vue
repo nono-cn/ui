@@ -3,15 +3,11 @@ import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/vue/popover'
 import { Info } from 'lucide'
 import DocsIcon from '@docs/components/DocsIcon.vue'
 import ApiType from '@docs/components/docs/ApiType.vue'
-import { uiInfo, type ApiTypeRow } from '@docs/config/component-docs'
+import { typeAnchor, uiInfo, type ApiTypeRow } from '@docs/config/component-docs'
 
 defineProps<{
   rows: ApiTypeRow[]
 }>()
-
-function anchor(name: string) {
-  return name.replace(/(?<=[a-z0-9])[A-Z]/g, (letter) => `-${letter}`).toLowerCase()
-}
 </script>
 
 <template>
@@ -32,7 +28,7 @@ function anchor(name: string) {
         <tbody class="divide-y">
           <template v-for="row in rows" :key="row.name">
             <tr
-              :id="anchor(row.name)"
+              :id="typeAnchor(row.name)"
               class="scroll-mt-8 align-top"
               :class="{ 'border-b-0': row.fields?.length || row.ui?.length }"
             >

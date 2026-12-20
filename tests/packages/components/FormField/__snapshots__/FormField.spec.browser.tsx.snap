@@ -4,112 +4,112 @@ exports[`FormField > showcases > every form field 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
   <!--v-if-->
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with description 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with description empty 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with description slot 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">description slot</span></p>
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with error 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field" data-invalid="">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-error" aria-invalid="true" data-invalid=""></div>
-  <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid="">Enter a valid email.</div>
   <!--v-if-->
+  <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid="">Enter a valid email.</div>
 </div>"
 `;
 
 exports[`FormField > showcases > with error and description 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field" data-invalid="">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Email</label>
     <!--v-if-->
   </div>
-  <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-error" aria-invalid="true" data-invalid=""></div>
+  <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description ui-sdk-v-0-error" aria-invalid="true" data-invalid=""></div>
+  <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description" data-invalid="">We never share your email.</p>
   <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid="">Enter a valid email.</div>
-  <!--v-if-->
 </div>"
 `;
 
 exports[`FormField > showcases > with error empty 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with error slot 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field" data-invalid="">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-error" aria-invalid="true" data-invalid=""></div>
-  <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid=""><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">error slot</span></div>
   <!--v-if-->
+  <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid=""><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">error slot</span></div>
 </div>"
 `;
 
 exports[`FormField > showcases > with error true 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field" data-invalid="">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control" data-invalid="">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-error" aria-invalid="true" data-invalid=""></div>
-  <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid=""></div>
   <!--v-if-->
+  <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid=""></div>
 </div>"
 `;
 
 exports[`FormField > showcases > with hint 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with hint slot 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">hint slot</span></span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">hint slot</span></span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;
 
@@ -119,19 +119,19 @@ exports[`FormField > showcases > with hint without label 1`] = `
     <!--v-if--><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span>
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with label 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
@@ -139,92 +139,92 @@ exports[`FormField > showcases > with label empty 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
   <!--v-if-->
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with label slot 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">label slot</span></label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">label slot</span></label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with name 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" name="email" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with name and own name 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" name="email" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label"></div>
-  <!---->
   <!--v-if-->
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with size lg 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with size md 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with size sm 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-xs" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-xs">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-xs" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-xs">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-xs" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with size unknown 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-sm">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with size xl 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-base" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-base">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-base" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-base">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-base" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;
 
 exports[`FormField > showcases > with size xs 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-xs" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-xs">Optional</span></div>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-xs" data-slot="field-label" id="ui-sdk-v-0-label" for="ui-sdk-v-0-control">Email</label><span data-ui="form-field-hint" class="ms-auto text-muted-foreground text-xs">Optional</span></div>
   <div data-ui="form-field-container" class="relative"><input placeholder="you@example.com" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description"></div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-xs" data-slot="field-description" id="ui-sdk-v-0-description">We never share your email.</p>
+  <!---->
 </div>"
 `;

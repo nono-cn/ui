@@ -15,7 +15,7 @@ export const formFieldVariants = cva('group/field grid w-full gap-1.5')
 export const formFieldHeaderVariants = cva('flex items-center justify-between gap-2')
 
 export const formFieldLabelVariants = cva(
-  'flex items-center gap-2 leading-none font-medium text-foreground select-none',
+  'flex items-center gap-2 leading-none font-semibold text-foreground select-none',
   {
     variants: { size: textSizes },
     defaultVariants: { size: formFieldDefaults.size },

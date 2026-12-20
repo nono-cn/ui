@@ -1,9 +1,9 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Label > showcases > every label 1`] = `"<label data-ui="label-root" class="inline-flex items-center gap-2 text-sm font-medium text-foreground" data-slot="label" id="ui-sdk-v-0">Email</label>"`;
+exports[`Label > showcases > every label 1`] = `"<label data-ui="label-root" class="inline-flex items-center gap-2 text-sm font-semibold text-foreground" data-slot="label" id="ui-sdk-v-0">Email</label>"`;
 
-exports[`Label > showcases > with default slot 1`] = `"<label data-ui="label-root" class="inline-flex items-center gap-2 text-sm font-medium text-foreground" data-slot="label" id="ui-sdk-v-0"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">default slot</span></label>"`;
+exports[`Label > showcases > with default slot 1`] = `"<label data-ui="label-root" class="inline-flex items-center gap-2 text-sm font-semibold text-foreground" data-slot="label" id="ui-sdk-v-0"><span style="display: inline-block; padding: 0.25rem 0.5rem; outline: gray dashed 1px; outline-offset: -1px;">default slot</span></label>"`;
 
-exports[`Label > showcases > with label 1`] = `"<label data-ui="label-root" class="inline-flex items-center gap-2 text-sm font-medium text-foreground" data-slot="label" id="ui-sdk-v-0">Email</label>"`;
+exports[`Label > showcases > with label 1`] = `"<label data-ui="label-root" class="inline-flex items-center gap-2 text-sm font-semibold text-foreground" data-slot="label" id="ui-sdk-v-0">Email</label>"`;
 
-exports[`Label > showcases > with label empty 1`] = `"<label data-ui="label-root" class="inline-flex items-center gap-2 text-sm font-medium text-foreground" data-slot="label" id="ui-sdk-v-0"></label>"`;
+exports[`Label > showcases > with label empty 1`] = `"<label data-ui="label-root" class="inline-flex items-center gap-2 text-sm font-semibold text-foreground" data-slot="label" id="ui-sdk-v-0"></label>"`;

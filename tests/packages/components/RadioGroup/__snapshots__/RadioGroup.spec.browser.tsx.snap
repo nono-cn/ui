@@ -12,7 +12,7 @@ exports[`RadioGroup > showcases > every radio group 1`] = `
 
 exports[`RadioGroup > showcases > in formField 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label">Workspace</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label">Workspace</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
@@ -24,18 +24,18 @@ exports[`RadioGroup > showcases > in formField 1`] = `
         <!--v-if--></span>
       </label></div>
   </div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">You can change it later.</p>
+  <!---->
 </div>"
 `;
 
 exports[`RadioGroup > showcases > in formField invalid 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field" data-invalid="">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" data-invalid="">Workspace</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label" data-invalid="">Workspace</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
-    <div data-ui="radio-group-root" class="group/radio-group flex flex-col gap-x-4 gap-y-2" data-slot="radio-group" role="radiogroup" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-error" aria-invalid="true" data-invalid="" style="--radio-group-color: var(--primary, var(--primary)); --radio-group-color-foreground: var(--primary-foreground, oklch(from var(--radio-group-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --radio-group-color-text: var(--primary-text, light-dark(oklch(from var(--radio-group-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--radio-group-color) max(l, 0.74) min(c, 0.2) h)));"><label data-ui="radio-group-item" class="relative flex cursor-pointer items-start text-foreground transition-[color,background-color,border-color,box-shadow] has-data-readonly:cursor-default has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 gap-2 text-sm"><span data-ui="radio-group-container" class="flex h-lh shrink-0 items-center"><button data-ui="radio-group-radio" aria-labelledby="v-1-0-label" class="relative inline-flex shrink-0 cursor-[inherit] items-center justify-center rounded-full border border-input bg-background shadow-xs transition-[background-color,border-color,box-shadow] outline-none data-checked:border-(--radio-group-color) data-checked:bg-(--radio-group-color) focus-visible:border-(--radio-group-color-text) focus-visible:ring-[3px] focus-visible:ring-(--radio-group-color-text)/30 group-aria-invalid/radio-group:border-error group-aria-invalid/radio-group:focus-visible:ring-error/30 size-4" data-slot="radio" role="radio" type="button" aria-checked="false" tabindex="0" data-unchecked=""><!----></button><input data-slot="radio-input" type="radio" aria-hidden="true" tabindex="-1" value="personal" style="position: absolute; inset: 0px; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;"></span>
+    <div data-ui="radio-group-root" class="group/radio-group flex flex-col gap-x-4 gap-y-2" data-slot="radio-group" role="radiogroup" id="ui-sdk-v-0-control" aria-labelledby="ui-sdk-v-0-label" aria-describedby="ui-sdk-v-0-description ui-sdk-v-0-error" aria-invalid="true" data-invalid="" style="--radio-group-color: var(--primary, var(--primary)); --radio-group-color-foreground: var(--primary-foreground, oklch(from var(--radio-group-color) clamp(0.145, (0.6 - l) * 1000, 0.985) 0 0)); --radio-group-color-text: var(--primary-text, light-dark(oklch(from var(--radio-group-color) min(l, 0.44) min(c, 0.2) h), oklch(from var(--radio-group-color) max(l, 0.74) min(c, 0.2) h)));"><label data-ui="radio-group-item" class="relative flex cursor-pointer items-start text-foreground transition-[color,background-color,border-color,box-shadow] has-data-readonly:cursor-default has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 gap-2 text-sm"><span data-ui="radio-group-container" class="flex h-lh shrink-0 items-center"><button data-ui="radio-group-radio" aria-labelledby="v-1-0-label" class="relative inline-flex shrink-0 cursor-[inherit] items-center justify-center rounded-full border border-input bg-background shadow-xs transition-[background-color,border-color,box-shadow] outline-none data-checked:border-(--radio-group-color) data-checked:bg-(--radio-group-color) focus-visible:border-(--radio-group-color-text) focus-visible:ring-[3px] focus-visible:ring-(--radio-group-color-text)/30 group-aria-invalid/radio-group:border-error group-aria-invalid/radio-group:focus-visible:ring-error/30 size-4" data-slot="radio" role="radio" type="button" aria-checked="false" tabindex="0" data-unchecked=""><!----></button><input data-slot="radio-input" type="radio" aria-hidden="true" tabindex="-1" value="personal" style="position: absolute; inset: 0px; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;"></span>
         <!--v-if--><span data-ui="radio-group-content" class="flex min-w-0 flex-1 flex-col"><span data-ui="radio-group-label" id="v-1-0-label" class="">Personal</span>
         <!--v-if--></span>
       </label><label data-ui="radio-group-item" class="relative flex cursor-pointer items-start text-foreground transition-[color,background-color,border-color,box-shadow] has-data-readonly:cursor-default has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 gap-2 text-sm"><span data-ui="radio-group-container" class="flex h-lh shrink-0 items-center"><button data-ui="radio-group-radio" aria-labelledby="v-1-1-label" class="relative inline-flex shrink-0 cursor-[inherit] items-center justify-center rounded-full border border-input bg-background shadow-xs transition-[background-color,border-color,box-shadow] outline-none data-checked:border-(--radio-group-color) data-checked:bg-(--radio-group-color) focus-visible:border-(--radio-group-color-text) focus-visible:ring-[3px] focus-visible:ring-(--radio-group-color-text)/30 group-aria-invalid/radio-group:border-error group-aria-invalid/radio-group:focus-visible:ring-error/30 size-4" data-slot="radio" role="radio" type="button" aria-checked="false" tabindex="-1" data-unchecked=""><!----></button><input data-slot="radio-input" type="radio" aria-hidden="true" tabindex="-1" value="team" style="position: absolute; inset: 0px; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;"></span>
@@ -43,14 +43,14 @@ exports[`RadioGroup > showcases > in formField invalid 1`] = `
         <!--v-if--></span>
       </label></div>
   </div>
+  <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description" data-invalid="">You can change it later.</p>
   <div data-ui="form-field-error" class="text-error empty:hidden text-sm" data-slot="field-error" id="ui-sdk-v-0-error" data-invalid="">Choose a workspace.</div>
-  <!--v-if-->
 </div>"
 `;
 
 exports[`RadioGroup > showcases > in formField size 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-base" data-slot="field-label" id="ui-sdk-v-0-label">Workspace</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-base" data-slot="field-label" id="ui-sdk-v-0-label">Workspace</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
@@ -62,14 +62,14 @@ exports[`RadioGroup > showcases > in formField size 1`] = `
         <!--v-if--></span>
       </label></div>
   </div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-base" data-slot="field-description" id="ui-sdk-v-0-description">You can change it later.</p>
+  <!---->
 </div>"
 `;
 
 exports[`RadioGroup > showcases > in formField size with own size 1`] = `
 "<div data-ui="form-field-root" class="group/field grid w-full gap-1.5" data-slot="field">
-  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-medium text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label">Workspace</label>
+  <div data-ui="form-field-header" class="flex items-center justify-between gap-2"><label data-ui="form-field-label" class="flex items-center gap-2 font-semibold text-foreground select-none text-sm" data-slot="field-label" id="ui-sdk-v-0-label">Workspace</label>
     <!--v-if-->
   </div>
   <div data-ui="form-field-container" class="relative">
@@ -81,8 +81,8 @@ exports[`RadioGroup > showcases > in formField size with own size 1`] = `
         <!--v-if--></span>
       </label></div>
   </div>
-  <!---->
   <p data-ui="form-field-description" class="text-muted-foreground text-sm" data-slot="field-description" id="ui-sdk-v-0-description">You can change it later.</p>
+  <!---->
 </div>"
 `;
 

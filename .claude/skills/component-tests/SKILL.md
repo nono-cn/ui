@@ -105,7 +105,7 @@ snapshotShowcases(Input, [
 Add a case for:
 
 - **The default:** `every <component>`, the case of the spec's `Common` requirement: the component with no props, or only the ones it can't render without (Icon's `name`, Kbd's `shortcut`).
-- **Each prop that renders a node**, alone, plus its empty value when that hides the node (`with label`, `with label empty`). No combinations of props whose nodes don't depend on each other: Empty's icon, label and description each get one case, not icon+label, icon+description…
+- **Each prop that renders a node**, alone, plus its empty value when that hides the node (`with label`, `with label empty`). No combinations of props whose nodes don't depend on each other: Empty's icon, label and description each get one case, not icon+label, icon+description… Props whose nodes share a node and are laid out together get one case together too (Switch's `with label and description`).
 - **Every value of each variant prop:** map over the exported constants (`inputSizes`, `themeColors`) so a new value gets its case. Give it the props that show its effect: Input's `size` cases have the icons and clear button, whose size it sets; Item's and Empty's have icon, label and description.
 - **Every combination of two variant props whose classes depend on both** (a `compoundVariants` entry, like RadioGroup's padding by `size` and `variant`): one case each, `with size xs and variant card`, in the section of the first prop of the title. Not the pairs that don't affect each other, like `color` and `size`.
 - **Colors:** a custom color token and a color that is not a token.
@@ -118,7 +118,7 @@ Add a case for:
 - **Placeholders:** `slot('<name>')`, a dashed box with "<name> slot"; `slot(name, className, text)` shapes it like what it stands for (Chip's content: `slot('', 'rounded-full', 's')`). `slotDot('<name>')`, a 12px dashed square, where a wide placeholder would hide the layout. `slot` draws its outline inside, so an `overflow-hidden` parent (`line-clamp`) doesn't clip it.
 - **Inside a FormField**, for components that read it: what the component takes from the field, each with its own value winning (`in formField size` and `in formField size with own size`), plus the field states that change how it looks (invalid, disabled). The same for any other parent the component reads.
 - Not what belongs to another component (FormField's orientation, what `Children` renders for an `as` component): its own spec covers it.
-- **No redundant cases:** before adding one, name the fact of the spec it shows. If another case already shows it, drop it: `as li` and `as article` go through the same line, so keep one; the alignment of Item's media depends only on the description, so a media-slot case without description adds nothing to `with icon and label`.
+- **No redundant cases:** before adding one, name the fact of the spec it shows. If another case already shows it as its subject, drop it. A case about something else doesn't count, even when it shows the fact in passing (the `complete` props of a variant case): change that case and the fact is no longer covered. `as li` and `as article` go through the same line, so keep one; the alignment of Item's media depends only on the description, so a media-slot case without description adds nothing to `with icon and label`.
 - **A showcase that shows odd behavior** (an invalid value handled unlike a similar one) is a question for the user, not a change to `src/`: Icon's non-token color turned primary while a blank one inherited the text color, and the user chose to make both inherit.
 
 ### Titles
@@ -176,7 +176,7 @@ Group them with a `// Section` comment, like the showcases: `// Ui`, `// Attrs`,
 Every component has both. They are contracts checked with probes, not states to look at, so they belong here and not in the showcases.
 
 - **`view<Component>`** (`viewInput`) returns the component with the props it receives and whatever else makes all its nodes render.
-- **What the helpers check:** each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `aria-labelledby`, `class`, `style` and `data-*`.
+- **What the helpers check:** each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `aria-labelledby`, `class`, `style` and `data-*`. A kept attribute reaches no node at all, so one a library takes as a prop and writes on another node fails too.
 - **`kept`:** list what cannot be overridden, any attribute, matching `kept` in the docs:
   - `uiTests({ kept: { image: ['src', 'aria-hidden'] } })`
   - `attrsTests({ kept: ['role'] })`

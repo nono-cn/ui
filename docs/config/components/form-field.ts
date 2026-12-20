@@ -115,7 +115,7 @@ const formField: ComponentDocConfig = {
       {
         name: 'description',
         type: 'string',
-        description: 'Note under the control, hidden while the field shows as invalid.',
+        description: 'Note under the control, before the error.',
       },
       { name: 'hint', type: 'string', description: 'Short note beside the label.' },
       {
