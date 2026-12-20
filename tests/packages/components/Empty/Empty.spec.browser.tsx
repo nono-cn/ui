@@ -20,33 +20,36 @@ const viewEmpty = (props: Record<string, unknown> = {}) => (
 describe('Empty', () => {
   describe('showcases', () => {
     snapshotShowcases(Empty, [
-      // Default
+      // Base
       ['every empty', { props: complete }],
-      // Icon
+      // Prop icon
       ['with icon', { props: { icon } }],
       ['with icon empty', { props: { icon: '', label } }],
-      // Label
+      // Prop label
       ['with label', { props: { label } }],
       ['with label empty', { props: { label: '' } }],
-      // Description
+      // Prop description
       ['with description', { props: { description } }],
       ['with description empty', { props: { description: '' } }],
-      // Variant
+      // Prop variant
       ...emptyVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
         { props: { ...complete, variant } },
       ]),
       ['with variant unknown', { props: { ...complete, variant: 'solid' } }],
-      // Size
+      // Prop size
       ...emptySizes.map((size): Showcase => [
         `with size ${size}`,
         { props: { ...complete, size } },
       ]),
       ['with size unknown', { props: { ...complete, size: 'xxl' } }],
-      // Slots
+      // Slot default
       ['with default slot', { props: complete, slots: { default: slot('default') } }],
+      // Slot media
       ['with media slot', { props: { label, description }, slots: { media: slot('media') } }],
+      // Slot label
       ['with label slot', { props: { icon, description }, slots: { label: slot('label') } }],
+      // Slot description
       [
         'with description slot',
         { props: { icon, label }, slots: { description: slot('description') } },

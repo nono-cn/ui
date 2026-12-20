@@ -19,21 +19,22 @@ const viewFieldSet = (props: Record<string, unknown> = {}) => (
 describe('FieldSet', () => {
   describe('showcases', () => {
     snapshotShowcases(FieldSet, [
-      // Default
+      // Base
       ['every field set', { slots: fields }],
-      // Legend
+      // Prop legend
       ['with legend', { props: { legend }, slots: fields }],
       ['with legend empty', { props: { legend: '' }, slots: fields }],
-      // Description
+      // Prop description
       ['with description', { props: { description }, slots: fields }],
       ['with description empty', { props: { description: '' }, slots: fields }],
-      // Legend and description
+      // Prop legend and description
       ['with legend and description', { props: { legend, description }, slots: fields }],
-      // Slots
+      // Slot legend
       [
         'with legend slot',
         { props: { description }, slots: { ...fields, legend: slot('legend') } },
       ],
+      // Slot description
       [
         'with description slot',
         { props: { legend }, slots: { ...fields, description: slot('description') } },

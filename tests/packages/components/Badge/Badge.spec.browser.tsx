@@ -16,36 +16,38 @@ const viewBadge = (props: Record<string, unknown> = {}) => (
 describe('Badge', () => {
   describe('showcases', () => {
     snapshotShowcases(Badge, [
-      // Default
+      // Base
       ['every badge', { props: { label } }],
-      // Label
+      // Prop label
       ['with label', { props: { label } }],
       ['with label empty', {}],
-      // Variant
+      // Prop variant
       ...badgeVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
         { props: { label, variant } },
       ]),
       ['with variant unknown', { props: { label, variant: 'ghost' } }],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { label, color } }]),
       ['with color custom token', { props: { label, color: 'custom' } }],
       ['with color not a token', { props: { label, color: '#db2777' } }],
-      // Size
+      // Prop size
       ...badgeSizes.map((size): Showcase => [
         `with size ${size}`,
         { props: { label, icon, trailingIcon, size } },
       ]),
       ['with size unknown', { props: { label, icon, trailingIcon, size: 'xxl' } }],
-      // Icon
+      // Prop icon
       ['with icon', { props: { label, icon } }],
       ['with icon empty', { props: { label, icon: '' } }],
-      // TrailingIcon
+      // Prop trailingIcon
       ['with trailingIcon', { props: { label, trailingIcon } }],
       ['with trailingIcon empty', { props: { label, trailingIcon: '' } }],
-      // Slots
+      // Slot default
       ['with default slot', { slots: { default: slot('default') } }],
+      // Slot leading
       ['with leading slot', { props: { label }, slots: { leading: slotDot('leading') } }],
+      // Slot trailing
       ['with trailing slot', { props: { label }, slots: { trailing: slotDot('trailing') } }],
     ])
   })

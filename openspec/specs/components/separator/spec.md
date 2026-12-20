@@ -6,7 +6,7 @@ A line that divides content, horizontal or vertical, with an optional label over
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every separator MUST render as a line drawn by its border, that does not shrink and centers its label across it.
 
@@ -16,7 +16,7 @@ Every separator MUST render as a line drawn by its border, that does not shrink 
 - **THEN** it is a flex line that does not shrink, centering its label across it (`flex shrink-0 items-center`)
 - **AND** it is marked with its orientation (`data-orientation`)
 
-### Requirement: Label
+### Requirement: Prop label
 
 The separator MUST show `label` over its line, on the page background. An empty or missing `label` MUST render no label.
 
@@ -31,7 +31,7 @@ The separator MUST show `label` over its line, on the page background. An empty 
 - **WHEN** `label` is empty or not given
 - **THEN** there is no label
 
-### Requirement: Orientation
+### Requirement: Prop orientation
 
 The separator MUST run its line after `orientation`, `horizontal` or `vertical`, horizontal by default, and mark it in `data-orientation`. A vertical separator MUST take the full height of its row, with its size as the line's width. An unknown orientation MUST fall back to horizontal.
 
@@ -77,7 +77,7 @@ The separator MUST run its line after `orientation`, `horizontal` or `vertical`,
 - **WHEN** `orientation` is not an orientation, like `diagonal`
 - **THEN** it looks like horizontal
 
-### Requirement: Decorative
+### Requirement: Prop decorative
 
 The separator MUST be skipped by screen readers while `decorative` is true, true by default, and be announced as a separator, with its orientation, when it is false.
 
@@ -91,7 +91,7 @@ The separator MUST be skipped by screen readers while `decorative` is true, true
 - **WHEN** `decorative` is false
 - **THEN** it is announced as a separator (`role="separator"`), with its orientation (`aria-orientation="horizontal"`)
 
-### Requirement: Type
+### Requirement: Prop type
 
 The separator MUST draw its line after `type`: `solid`, `dashed` or `dotted`, solid by default. An unknown type MUST fall back to solid.
 
@@ -115,7 +115,7 @@ The separator MUST draw its line after `type`: `solid`, `dashed` or `dotted`, so
 - **WHEN** `type` is not a type, like `double`
 - **THEN** it looks like solid
 
-### Requirement: Size
+### Requirement: Prop size
 
 The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`, `lg` or `xl`, sm by default. An unknown size MUST fall back to sm.
 
@@ -149,7 +149,7 @@ The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`,
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like sm
 
-### Requirement: Color
+### Requirement: Prop color
 
 Without `color`, the separator MUST draw its line in the border color. With `color` naming a token, it MUST set `--separator-color` (the fill `--<color>`), `--separator-color-foreground` (`--<color>-foreground`) and `--separator-color-text` (`--<color>-text`) on its root and draw its line in the text tone. A token the theme does not define MUST fall back to neutral for the fill, with its text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to the border color.
 
@@ -200,7 +200,7 @@ Without `color`, the separator MUST draw its line in the border color. With `col
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it looks like color empty
 
-### Requirement: Position
+### Requirement: Prop position
 
 The separator MUST place its label along the line after `position`: `left`, `center` or `right`, center by default. An unknown position MUST fall back to center.
 
@@ -224,7 +224,7 @@ The separator MUST place its label along the line after `position`: `left`, `cen
 - **WHEN** `position` is not a position, like `top`, with a label
 - **THEN** it looks like center
 
-### Requirement: Slots
+### Requirement: Slot default
 
 The `default` slot MUST render in the label, in place of `label`, and the label MUST render when either the slot or `label` is given.
 

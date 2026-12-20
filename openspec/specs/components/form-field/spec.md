@@ -6,7 +6,7 @@ A form control with its label, hint, description and error message, tied to the 
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every form field MUST render as a full-width column holding its header, its control in a container, its description and its error, in that order. A native `input`, `select`, `textarea` or `button` at the top of the default slot MUST take the field's id as it renders, server included.
 
@@ -17,7 +17,7 @@ Every form field MUST render as a full-width column holding its header, its cont
 - **AND** its control, the default slot, shows inside a container (`relative`)
 - **AND** a native control at the top of the default slot takes the field's id (`id`)
 
-### Requirement: Label
+### Requirement: Prop label
 
 The form field MUST show `label` above the control, naming it. An empty label MUST render no header.
 
@@ -32,7 +32,7 @@ The form field MUST show `label` above the control, naming it. An empty label MU
 - **WHEN** `label` is empty
 - **THEN** there is no header and the control has no name from the field
 
-### Requirement: Description
+### Requirement: Prop description
 
 The form field MUST show `description` under the control, read with it. An empty description MUST render nothing.
 
@@ -47,7 +47,7 @@ The form field MUST show `description` under the control, read with it. An empty
 - **WHEN** `description` is empty
 - **THEN** there is no description
 
-### Requirement: Hint
+### Requirement: Prop hint
 
 The form field MUST show `hint` at the end of the header row, beside the label, without reading it with the control.
 
@@ -62,7 +62,7 @@ The form field MUST show `hint` at the end of the header row, beside the label, 
 - **WHEN** `hint` is given without a label
 - **THEN** the hint still shows at the end of the header row
 
-### Requirement: Error
+### Requirement: Prop error
 
 The form field MUST show as invalid while `error` is a non-empty string or `true`, and MUST show a string error under the control, after the description when there is one. An empty error MUST leave the field valid.
 
@@ -88,7 +88,7 @@ The form field MUST show as invalid while `error` is a non-empty string or `true
 - **THEN** both show, the description first and the error after it
 - **AND** the control is described by both (`aria-describedby`)
 
-### Requirement: Name
+### Requirement: Prop name
 
 The form field MUST give `name` to the native control at the top of its default slot, over the control's own name.
 
@@ -102,7 +102,7 @@ The form field MUST give `name` to the native control at the top of its default 
 - **WHEN** `name` is `email` and the control's own name is `contact`
 - **THEN** the control submits as email (`name="email"`)
 
-### Requirement: Size
+### Requirement: Prop size
 
 The form field MUST size its label, hint, description and error after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default, and MUST pass it to the controls inside it that take a size, under their own. An unknown size MUST fall back to md.
 
@@ -136,33 +136,41 @@ The form field MUST size its label, hint, description and error after `size`: `x
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Slots
+### Requirement: Slot label
 
-The `label`, `hint`, `description` and `error` slots MUST render in place of their props' text, in the same node, which keeps its links to the control.
+The `label` slot MUST render in place of the text of `label`, in the same node, which keeps its links to the control.
 
 #### Scenario: with label slot
 
 - **WHEN** the label slot is given, with or without `label`
 - **THEN** the slot content shows in the label, which still names the control
 
+### Requirement: Slot hint
+
+The `hint` slot MUST render in place of the text of `hint`, in the same node.
+
 #### Scenario: with hint slot
 
 - **WHEN** the hint slot is given, with or without `hint`
 - **THEN** the slot content shows in the hint
+
+### Requirement: Slot description
+
+The `description` slot MUST render in place of the text of `description`, in the same node, which keeps its links to the control.
 
 #### Scenario: with description slot
 
 - **WHEN** the description slot is given, with or without `description`
 - **THEN** the slot content shows in the description, which still describes the control
 
+### Requirement: Slot error
+
+The `error` slot MUST render in place of the text of `error`, in the same node, which keeps its links to the control. The form field MUST pass it the message it would show, `message`: `error` when it is a string, else the browser's message for the control.
+
 #### Scenario: with error slot
 
 - **WHEN** the error slot is given and the field is invalid
 - **THEN** the slot content shows in the error, in place of its message
-
-### Requirement: Slot props
-
-The form field MUST pass the `error` slot the message it would show, `message`: `error` when it is a string, else the browser's message for the control.
 
 #### Scenario: error slot receives the message
 

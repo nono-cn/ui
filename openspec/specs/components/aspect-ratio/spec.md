@@ -6,7 +6,7 @@ A box that keeps a ratio of width to height, taking its width from the layout an
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every aspect ratio MUST render as a div that takes its height from its ratio, holds its content and is a positioning context for it. It MUST keep its ratio when its content is taller, letting the content overflow.
 
@@ -18,7 +18,7 @@ Every aspect ratio MUST render as a div that takes its height from its ratio, ho
 - **AND** it is a positioning context for its content (`relative`)
 - **AND** the slot content shows inside
 
-### Requirement: Ratio
+### Requirement: Prop ratio
 
 The aspect ratio MUST take its height from `ratio`, its width divided by its height, 1 by default, and set it as `--aspect-ratio`. A ratio that is not a positive number MUST fall back to 1.
 

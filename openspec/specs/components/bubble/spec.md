@@ -6,7 +6,7 @@ A chat message: a text in a rounded bubble, aligned to either side of its row, w
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every bubble MUST render as a `div` as wide as its content, holding its content in a column, with small text that wraps long words.
 
@@ -17,7 +17,7 @@ Every bubble MUST render as a `div` as wide as its content, holding its content 
 - **AND** its content has a border and small text, aligned to the start, that wraps long words (`border text-start text-sm break-words`)
 - **AND** it is marked with its align (`data-align`)
 
-### Requirement: Text
+### Requirement: Prop text
 
 The bubble MUST render `text` in its content. An empty or missing `text` MUST leave the content empty.
 
@@ -31,7 +31,7 @@ The bubble MUST render `text` in its content. An empty or missing `text` MUST le
 - **WHEN** `text` is empty or not given
 - **THEN** the content renders, empty
 
-### Requirement: Variant
+### Requirement: Prop variant
 
 The bubble MUST style its content's shape, border, background and text, and its width, after `variant`: `solid`, `outline`, `subtle`, `soft` or `plain`, soft by default. When it is pressable, a button or a link, its background MUST change on hover and press. An unknown variant MUST fall back to soft.
 
@@ -84,7 +84,7 @@ The bubble MUST style its content's shape, border, background and text, and its 
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like soft
 
-### Requirement: Color
+### Requirement: Prop color
 
 The bubble MUST take its color from the token named by `color`, primary by default, and set it on its root as `--bubble-color` (the fill `--<color>`), `--bubble-color-foreground` (`--<color>-foreground`) and `--bubble-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
 
@@ -129,7 +129,7 @@ The bubble MUST take its color from the token named by `color`, primary by defau
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is primary
 
-### Requirement: Align
+### Requirement: Prop align
 
 The bubble MUST sit at the side of its row given by `align`, `start` or `end`, start by default, and mark it in `data-align`. An unknown align MUST fall back to start.
 
@@ -150,7 +150,7 @@ The bubble MUST sit at the side of its row given by `align`, `start` or `end`, s
 - **WHEN** `align` is not an align, like `center`
 - **THEN** it looks like start
 
-### Requirement: ReactionsSide
+### Requirement: Prop reactionsSide
 
 With the reactions slot, the bubble MUST place its reactions over the edge given by `reactionsSide`, `top` or `bottom`, bottom by default, leave room for them outside the content, and mark the side in `data-side`. An unknown side MUST fall back to bottom.
 
@@ -173,7 +173,7 @@ With the reactions slot, the bubble MUST place its reactions over the edge given
 - **WHEN** `reactionsSide` is not a side, like `left`, and the reactions slot is given
 - **THEN** it looks like bottom
 
-### Requirement: ReactionsAlign
+### Requirement: Prop reactionsAlign
 
 With the reactions slot, the bubble MUST place its reactions near the corner given by `reactionsAlign`, `start` or `end`, end by default, and mark it in `data-align`. An unknown value MUST fall back to end.
 
@@ -194,7 +194,7 @@ With the reactions slot, the bubble MUST place its reactions near the corner giv
 - **WHEN** `reactionsAlign` is not an align, like `center`, and the reactions slot is given
 - **THEN** it looks like end
 
-### Requirement: As
+### Requirement: Prop as
 
 The bubble MUST render its content as the element given by `as`, a `div` by default. A button or a link MUST be pressable, with its keyboard focus shown in its color, and a disabled one MUST look disabled.
 
@@ -206,14 +206,18 @@ The bubble MUST render its content as the element given by `as`, a `div` by defa
 - **AND** keyboard focus shows a border and a ring in the text tone (`focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30`)
 - **AND** when disabled, it is faded with a not-allowed cursor (`disabled:cursor-not-allowed disabled:opacity-50`)
 
-### Requirement: Slots
+### Requirement: Slot default
 
-The `default` slot MUST render in place of `text`. The `reactions` slot MUST render in a `div`, a pill on an edge of the content, and the reactions node MUST render only when it is given.
+The `default` slot MUST render in place of `text`.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `text`
 - **THEN** the slot content shows in the content, in place of the text
+
+### Requirement: Slot reactions
+
+The `reactions` slot MUST render in a `div`, a pill on an edge of the content, and the reactions node MUST render only when it is given.
 
 #### Scenario: with reactions slot
 

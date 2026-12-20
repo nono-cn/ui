@@ -6,7 +6,7 @@ A round dot that tells a state at a glance, with an optional ping ring and an ic
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every status MUST render as a span, a round dot filled with its color that centers what it holds and does not shrink.
 
@@ -16,7 +16,7 @@ Every status MUST render as a span, a round dot filled with its color that cente
 - **THEN** it is a span, a round dot that centers its content and does not shrink (`relative inline-flex shrink-0 items-center justify-center rounded-full`)
 - **AND** it is filled with the color, with its content in the color's foreground (`bg-(--status-color) text-(--status-color-foreground)`)
 
-### Requirement: Color
+### Requirement: Prop color
 
 The status MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--status-color` (the fill `--<color>`), `--status-color-foreground` (`--<color>-foreground`) and `--status-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to neutral.
 
@@ -61,7 +61,7 @@ The status MUST take its color from the token named by `color`, neutral by defau
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is neutral
 
-### Requirement: Size
+### Requirement: Prop size
 
 The status MUST set the size of its dot after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
@@ -95,7 +95,7 @@ The status MUST set the size of its dot after `size`: `xs`, `sm`, `md`, `lg` or 
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Pulse
+### Requirement: Prop pulse
 
 The status MUST show a ping ring over its dot, in its color, when `pulse` is true, false by default.
 
@@ -109,7 +109,7 @@ The status MUST show a ping ring over its dot, in its color, when `pulse` is tru
 - **WHEN** `pulse` is false or not given
 - **THEN** there is no ping ring
 
-### Requirement: Icon
+### Requirement: Prop icon
 
 The status MUST show `icon` inside its dot, above the ping ring, at 80% of its size. Without `icon`, the dot MUST be empty.
 
@@ -123,7 +123,7 @@ The status MUST show `icon` inside its dot, above the ping ring, at 80% of its s
 - **WHEN** `icon` is empty or not given
 - **THEN** there is no icon
 
-### Requirement: Slots
+### Requirement: Slot default
 
 The `default` slot MUST render inside the dot, in place of the icon.
 
@@ -132,7 +132,7 @@ The `default` slot MUST render inside the dot, in place of the icon.
 - **WHEN** the default slot is given, with or without `icon`
 - **THEN** the slot content shows inside the dot, in place of the icon
 
-### Requirement: Announcements
+### Requirement: Behavior announcements
 
 With an `aria-label` or `aria-labelledby`, the status MUST be announced as one image named by it. Without either it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
 

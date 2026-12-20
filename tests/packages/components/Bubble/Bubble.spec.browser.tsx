@@ -26,31 +26,31 @@ const viewBubble = (props: Record<string, unknown> = {}) => (
 describe('Bubble', () => {
   describe('showcases', () => {
     snapshotShowcases(Bubble, [
-      // Default
+      // Base
       ['every bubble', { props: { text } }],
-      // Text
+      // Prop text
       ['with text', { props: { text } }],
       ['with text empty', {}],
-      // Variant
+      // Prop variant
       ...bubbleVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
         { props: { text, variant } },
       ]),
       ['with variant unknown', { props: { text, variant: 'ghost' } }],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { text, color } }]),
       ['with color custom token', { props: { text, color: 'custom' } }],
       ['with color not a token', { props: { text, color: '#db2777' } }],
-      // Align
+      // Prop align
       ...bubbleAligns.map((align): Showcase => [`with align ${align}`, { props: { text, align } }]),
       ['with align unknown', { props: { text, align: 'center' } }],
-      // ReactionsSide
+      // Prop reactionsSide
       ...bubbleReactionsSides.map((reactionsSide): Showcase => [
         `with reactionsSide ${reactionsSide}`,
         { props: { text, reactionsSide }, slots: reactions },
       ]),
       ['with reactionsSide unknown', { props: { text, reactionsSide: 'left' }, slots: reactions }],
-      // ReactionsAlign
+      // Prop reactionsAlign
       ...bubbleReactionsAligns.map((reactionsAlign): Showcase => [
         `with reactionsAlign ${reactionsAlign}`,
         { props: { text, reactionsAlign }, slots: reactions },
@@ -59,10 +59,11 @@ describe('Bubble', () => {
         'with reactionsAlign unknown',
         { props: { text, reactionsAlign: 'center' }, slots: reactions },
       ],
-      // As
+      // Prop as
       ['with as button', { props: { text, as: 'button', type: 'button' } }],
-      // Slots
+      // Slot default
       ['with default slot', { props: { text }, slots: { default: slot('default') } }],
+      // Slot reactions
       ['with reactions slot', { props: { text }, slots: reactions }],
     ])
   })

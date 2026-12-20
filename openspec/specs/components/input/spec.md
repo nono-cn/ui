@@ -6,7 +6,7 @@ A one-line text field with optional icons on either side and a button to clear i
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every input MUST render as a full-width group with rounded corners and a border around a native `<input>` that fills it. Its keyboard focus MUST show in its color whatever the variant.
 
@@ -23,14 +23,9 @@ Every input MUST render as a full-width group with rounded corners and a border 
 - **WHEN** `placeholder` is `Search docs` and it has no text
 - **THEN** the `<input>` shows Search docs, muted (`placeholder="Search docs"`, `placeholder:text-muted-foreground`)
 
-### Requirement: Value
+### Requirement: Prop modelValue
 
-The input MUST show `modelValue`, or `defaultValue` without it, and mark its group and `<input>` as filled while it has text.
-
-#### Scenario: with defaultValue
-
-- **WHEN** `defaultValue` is `Design systems`
-- **THEN** the `<input>` shows Design systems (`value="Design systems"`), and its group and `<input>` are marked as filled (`data-filled`)
+The input MUST take `modelValue` as its v-model and show it, and emit `update:modelValue` with its text on every change, whether the user types or clears it.
 
 #### Scenario: with modelValue
 
@@ -42,7 +37,26 @@ The input MUST show `modelValue`, or `defaultValue` without it, and mark its gro
 - **WHEN** `modelValue` is `Design systems` and `defaultValue` is `Ignored`
 - **THEN** the `<input>` shows Design systems
 
-### Requirement: Variant
+#### Scenario: typing updates the model
+
+- **WHEN** the user types `ab`
+- **THEN** it emits `update:modelValue` with `a`, then with `ab`
+
+#### Scenario: clearing updates the model
+
+- **WHEN** the user presses the clear button
+- **THEN** the text is emptied, and it emits `update:modelValue` with an empty text
+
+### Requirement: Prop defaultValue
+
+Without `modelValue`, the input MUST show `defaultValue`. It MUST mark its group and `<input>` as filled while it has text.
+
+#### Scenario: with defaultValue
+
+- **WHEN** `defaultValue` is `Design systems`
+- **THEN** the `<input>` shows Design systems (`value="Design systems"`), and its group and `<input>` are marked as filled (`data-filled`)
+
+### Requirement: Prop variant
 
 The input MUST style its border and background after `variant`: `outline`, `soft`, `subtle` or `plain`, outline by default. An unknown variant MUST fall back to outline.
 
@@ -72,7 +86,7 @@ The input MUST style its border and background after `variant`: `outline`, `soft
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like outline
 
-### Requirement: Color
+### Requirement: Prop color
 
 The input MUST take its color, used for focus and highlight, from the token named by `color`, primary by default, and set it on its root as `--input-color` (the fill `--<color>`), `--input-color-foreground` (`--<color>-foreground`) and `--input-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
 
@@ -117,7 +131,7 @@ The input MUST take its color, used for focus and highlight, from the token name
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is primary
 
-### Requirement: Size
+### Requirement: Prop size
 
 The input MUST set its height, side padding and text size, the size of its icons and clear x, and how far the clear button reaches into the end padding, after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
@@ -156,9 +170,9 @@ The input MUST set its height, side padding and text size, the size of its icons
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Icon
+### Requirement: Prop icon
 
-The input MUST render `icon` in a box at its start, muted, before the text. Without `icon` or the leading slot, there MUST be no leading box.
+The input MUST render `icon` in a box at its start, muted, before the text, and pressing it MUST focus the field. Without `icon` or the leading slot, there MUST be no leading box.
 
 #### Scenario: with icon
 
@@ -171,9 +185,14 @@ The input MUST render `icon` in a box at its start, muted, before the text. With
 - **WHEN** `icon` is empty or not given
 - **THEN** there is no leading box
 
-### Requirement: TrailingIcon
+#### Scenario: pressing the leading icon focuses the field
 
-The input MUST render `trailingIcon` in a box at its end, muted, after the text. Without `trailingIcon`, the trailing slot or a clear button, there MUST be no trailing box.
+- **WHEN** the user presses the leading icon
+- **THEN** focus is in the field
+
+### Requirement: Prop trailingIcon
+
+The input MUST render `trailingIcon` in a box at its end, muted, after the text, and pressing it MUST focus the field. Without `trailingIcon`, the trailing slot or a clear button, there MUST be no trailing box.
 
 #### Scenario: with trailingIcon
 
@@ -186,9 +205,14 @@ The input MUST render `trailingIcon` in a box at its end, muted, after the text.
 - **WHEN** `trailingIcon` is empty or not given, without a clear button
 - **THEN** there is no trailing box
 
-### Requirement: Clearable
+#### Scenario: pressing the trailing icon focuses the field
 
-When `clearable` is true, false by default, and it has text, the input MUST show a clear button in its trailing box, before the trailing icon. It MUST NOT show it while empty, disabled or read-only, and without it or a trailing icon there MUST be no trailing box.
+- **WHEN** the user presses the trailing icon
+- **THEN** focus is in the field
+
+### Requirement: Prop clearable
+
+When `clearable` is true, false by default, and it has text, the input MUST show a clear button in its trailing box, before the trailing icon. It MUST NOT show it while empty, disabled or read-only, and without it or a trailing icon there MUST be no trailing box. Pressing the clear button MUST return focus to the field.
 
 #### Scenario: with clearable
 
@@ -222,7 +246,12 @@ When `clearable` is true, false by default, and it has text, the input MUST show
 - **WHEN** `clearable` is true, it has no text and `trailingIcon` is set
 - **THEN** the trailing box shows only the trailing icon
 
-### Requirement: Highlight
+#### Scenario: clearing returns focus to the field
+
+- **WHEN** the user presses the clear button
+- **THEN** focus is in the field
+
+### Requirement: Prop highlight
 
 When `highlight` is true, false by default, the input MUST show its border in its text tone, even without focus, in place of the border of its variant.
 
@@ -236,7 +265,7 @@ When `highlight` is true, false by default, the input MUST show its border in it
 - **WHEN** `highlight` is true and `variant` is `plain`
 - **THEN** its border is in the text tone, though plain has none
 
-### Requirement: Disabled
+### Requirement: Prop disabled
 
 The input MUST NOT be editable when `disabled` is true, and MUST look faded.
 
@@ -246,7 +275,7 @@ The input MUST NOT be editable when `disabled` is true, and MUST look faded.
 - **THEN** it is not editable (`disabled`), and its group and `<input>` are marked as disabled (`data-disabled`)
 - **AND** it is faded, with a not-allowed cursor on the field (`data-disabled:opacity-50`, `data-disabled:cursor-not-allowed`)
 
-### Requirement: ReadOnly
+### Requirement: Prop readOnly
 
 The input MUST keep its text selectable but not editable when `readOnly` is true, and look like an editable input.
 
@@ -256,7 +285,7 @@ The input MUST keep its text selectable but not editable when `readOnly` is true
 - **THEN** its text is selectable but not editable (`readonly`), and its group and `<input>` are marked as read-only (`data-readonly`)
 - **AND** it is not faded
 
-### Requirement: Required
+### Requirement: Prop required
 
 The input MUST need text before its form submits when `required` is true, and look like an optional input.
 
@@ -266,26 +295,34 @@ The input MUST need text before its form submits when `required` is true, and lo
 - **THEN** it needs text before its form submits (`required`), and is marked as required (`data-required`)
 - **AND** it looks like an optional input
 
-### Requirement: Slots
+### Requirement: Slot leading
 
-The `leading` and `trailing` slots MUST render in the leading and trailing boxes, in place of the icon and the trailing icon, and each box MUST render when either the slot or the prop is given. The `clearIcon` slot MUST render in the clear button, in place of the x. The text MUST start after the leading content and end before the trailing content, however wide they are.
+The `leading` slot MUST render in the leading box, in place of the icon, and the box MUST render when either the slot or `icon` is given. The text MUST start after the leading content, however wide it is.
 
 #### Scenario: with leading slot
 
 - **WHEN** the leading slot is given and `icon` is `search`
 - **THEN** the slot content shows in the leading box, in place of the icon, and the text starts after it
 
+### Requirement: Slot trailing
+
+The `trailing` slot MUST render in the trailing box, in place of the trailing icon, and the box MUST render when either the slot or `trailingIcon` is given. The text MUST end before the trailing content, however wide it is.
+
 #### Scenario: with trailing slot
 
 - **WHEN** the trailing slot is given and `trailingIcon` is `chevronDown`
 - **THEN** the slot content shows in the trailing box, in place of the trailing icon, and the text ends before it
+
+### Requirement: Slot clearIcon
+
+The `clearIcon` slot MUST render in the clear button, in place of the x.
 
 #### Scenario: with clearIcon slot
 
 - **WHEN** the clearIcon slot is given while the clear button shows
 - **THEN** the slot content shows in the clear button, in place of the x, and the button keeps its name (`aria-label="Clear"`)
 
-### Requirement: FormField
+### Requirement: Context FormField
 
 Inside a FormField, the input MUST take its name, description, invalid state and size from the field. The field's name MUST win over its own, and its own `size` over the field's. While invalid, its border MUST be in error, with no ring; only keyboard focus MUST show a ring, in error instead of its color. The same MUST hold when `aria-invalid="true"` is given to the input outside a FormField.
 
@@ -321,40 +358,7 @@ Inside a FormField, the input MUST take its name, description, invalid state and
 - **WHEN** the FormField's size is `lg` and the input's `size` is `sm`
 - **THEN** the input is sm
 
-### Requirement: Model
-
-The input MUST take `modelValue` as its v-model and emit `update:modelValue` with its text on every change, whether the user types or clears it.
-
-#### Scenario: typing updates the model
-
-- **WHEN** the user types `ab`
-- **THEN** it emits `update:modelValue` with `a`, then with `ab`
-
-#### Scenario: clearing updates the model
-
-- **WHEN** the user presses the clear button
-- **THEN** the text is emptied, and it emits `update:modelValue` with an empty text
-
-### Requirement: Focus
-
-The input MUST keep focus in its field: pressing the clear button MUST return focus to the field, and pressing the icons MUST focus it.
-
-#### Scenario: clearing returns focus to the field
-
-- **WHEN** the user presses the clear button
-- **THEN** focus is in the field
-
-#### Scenario: pressing the leading icon focuses the field
-
-- **WHEN** the user presses the leading icon
-- **THEN** focus is in the field
-
-#### Scenario: pressing the trailing icon focuses the field
-
-- **WHEN** the user presses the trailing icon
-- **THEN** focus is in the field
-
-### Requirement: Localization
+### Requirement: Behavior localization
 
 The input MUST name its clear button with the `clear` message of the current locale.
 

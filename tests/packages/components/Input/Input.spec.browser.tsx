@@ -47,47 +47,48 @@ const showClear = async (container: HTMLElement) => {
 describe('Input', () => {
   describe('showcases', () => {
     snapshotShowcases(Input, [
-      // Default
+      // Base
       ['every input', {}],
       ['with placeholder', { props: { placeholder: 'Search docs' } }],
-      // Value
+      // Prop defaultValue
       ['with defaultValue', { props: { defaultValue } }],
+      // Prop modelValue
       ['with modelValue', { props: { modelValue: defaultValue } }],
       [
         'with modelValue and defaultValue',
         { props: { modelValue: defaultValue, defaultValue: 'Ignored' } },
       ],
-      // Variant
+      // Prop variant
       ...inputVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
         { props: { defaultValue, variant } },
       ]),
       ['with variant unknown', { props: { defaultValue, variant: 'ghost' } }],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [
         `with color ${color}`,
         { props: { defaultValue, color } },
       ]),
       ['with color custom token', { props: { defaultValue, color: 'custom' } }],
       ['with color not a token', { props: { defaultValue, color: '#db2777' } }],
-      // Size
+      // Prop size
       ...inputSizes.map((size): Showcase => [
         `with size ${size}`,
         { props: { ...complete, size } },
       ]),
       ['with size unknown', { props: { ...complete, size: 'xxl' } }],
-      // Icon
+      // Prop icon
       ['with icon', { props: { defaultValue, icon: 'search' } }],
       ['with icon empty', { props: { defaultValue, icon: '' } }],
-      // TrailingIcon
+      // Prop trailingIcon
       ['with trailingIcon', { props: { defaultValue, trailingIcon: 'chevronDown' } }],
       ['with trailingIcon empty', { props: { defaultValue, trailingIcon: '' } }],
-      // Clearable
+      // Prop clearable
       ['with clearable', { props: { defaultValue, clearable: true } }],
       ['with clearable empty', { props: { clearable: true } }],
       ['with clearable and disabled', { props: { defaultValue, clearable: true, disabled: true } }],
       ['with clearable and readOnly', { props: { defaultValue, clearable: true, readOnly: true } }],
-      // Clearable and trailingIcon
+      // Prop clearable and trailingIcon
       [
         'with clearable and trailingIcon',
         { props: { defaultValue, clearable: true, trailingIcon: 'chevronDown' } },
@@ -96,24 +97,25 @@ describe('Input', () => {
         'with clearable empty and trailingIcon',
         { props: { clearable: true, trailingIcon: 'chevronDown' } },
       ],
-      // Highlight
+      // Prop highlight
       ['with highlight', { props: { defaultValue, highlight: true } }],
-      // Highlight and variant
+      // Prop highlight and variant
       [
         'with highlight and variant plain',
         { props: { defaultValue, highlight: true, variant: 'plain' } },
       ],
-      // Disabled
+      // Prop disabled
       ['with disabled', { props: { defaultValue, disabled: true } }],
-      // ReadOnly
+      // Prop readOnly
       ['with readOnly', { props: { defaultValue, readOnly: true } }],
-      // Required
+      // Prop required
       ['with required', { props: { required: true } }],
-      // Slots
+      // Slot leading
       [
         'with leading slot',
         { props: { defaultValue, icon: 'search' }, slots: { leading: slotDot('leading') } },
       ],
+      // Slot trailing
       [
         'with trailing slot',
         {
@@ -121,11 +123,12 @@ describe('Input', () => {
           slots: { trailing: slotDot('trailing') },
         },
       ],
+      // Slot clearIcon
       [
         'with clearIcon slot',
         { props: { defaultValue, clearable: true }, slots: { clearIcon: slotDot('clearIcon') } },
       ],
-      // FormField
+      // Context FormField
       ['in formField', { wrap: formField(), props: { defaultValue: 'nono.dev' } }],
       [
         'in formField invalid',
@@ -164,7 +167,7 @@ describe('Input', () => {
     // Attrs
     attrsTests({ name: 'input', node: 'input', render: viewInput })
 
-    // Model
+    // Prop modelValue
     it('emits update:modelValue as the text changes', async () => {
       const onUpdate = vi.fn()
       const screen = await render(() => <Input onUpdate:modelValue={onUpdate} />)
@@ -185,7 +188,25 @@ describe('Input', () => {
       expect(onUpdate.mock.calls).toEqual([['']])
     })
 
-    // Focus
+    // Prop icon
+    it('focuses the field when the leading icon is pressed', async () => {
+      const screen = await render(() => <Input icon="search" />)
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(LEADING)!)
+
+      await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
+    })
+
+    // Prop trailingIcon
+    it('focuses the field when the trailing icon is pressed', async () => {
+      const screen = await render(() => <Input trailingIcon="chevronDown" />)
+
+      await userEvent.click(screen.container.querySelector<HTMLElement>(TRAILING)!)
+
+      await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
+    })
+
+    // Prop clearable
     it('returns focus to the field when cleared', async () => {
       const screen = await render(() => viewInput())
       await showClear(screen.container)
@@ -195,23 +216,7 @@ describe('Input', () => {
       await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
     })
 
-    it('focuses the field when the leading icon is pressed', async () => {
-      const screen = await render(() => <Input icon="search" />)
-
-      await userEvent.click(screen.container.querySelector<HTMLElement>(LEADING)!)
-
-      await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
-    })
-
-    it('focuses the field when the trailing icon is pressed', async () => {
-      const screen = await render(() => <Input trailingIcon="chevronDown" />)
-
-      await userEvent.click(screen.container.querySelector<HTMLElement>(TRAILING)!)
-
-      await expect.poll(() => document.activeElement).toBe(screen.container.querySelector(INPUT))
-    })
-
-    // Localization
+    // Behavior localization
     it('names the clear button with the clear message', async () => {
       const Root = defineComponent(() => {
         provideLocale('en', { messages: { clear: 'clear-message' } })

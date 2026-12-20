@@ -6,7 +6,7 @@ A small label that marks or counts something: a text with optional icons on eith
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every badge MUST render as a span as wide as its content, with a border and rounded corners, laying out its icons and label in a row on one line.
 
@@ -17,7 +17,7 @@ Every badge MUST render as a span as wide as its content, with a border and roun
 - **AND** its icons and label sit in a centered row (`items-center justify-center`)
 - **AND** its text is medium weight and on one line (`font-medium whitespace-nowrap`)
 
-### Requirement: Label
+### Requirement: Prop label
 
 The badge MUST render `label` after its leading icon. An empty or missing `label` MUST render no label.
 
@@ -31,7 +31,7 @@ The badge MUST render `label` after its leading icon. An empty or missing `label
 - **WHEN** `label` is empty or not given
 - **THEN** there is no label, and the badge is empty
 
-### Requirement: Variant
+### Requirement: Prop variant
 
 The badge MUST style its border, background and text after `variant`: `solid`, `outline`, `plain`, `subtle` or `soft`, solid by default. An unknown variant MUST fall back to solid.
 
@@ -70,7 +70,7 @@ The badge MUST style its border, background and text after `variant`: `solid`, `
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like solid
 
-### Requirement: Color
+### Requirement: Prop color
 
 The badge MUST take its color from the token named by `color`, primary by default, and set it on its root as `--badge-color` (the fill `--<color>`), `--badge-color-foreground` (`--<color>-foreground`) and `--badge-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
 
@@ -115,7 +115,7 @@ The badge MUST take its color from the token named by `color`, primary by defaul
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is primary
 
-### Requirement: Size
+### Requirement: Prop size
 
 The badge MUST set its text size, side padding and gap, and the box of its icons, after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
@@ -154,7 +154,7 @@ The badge MUST set its text size, side padding and gap, and the box of its icons
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Icon
+### Requirement: Prop icon
 
 The badge MUST render `icon` before the label, in a box of its size that it fills. Without `icon`, there MUST be no leading box.
 
@@ -168,7 +168,7 @@ The badge MUST render `icon` before the label, in a box of its size that it fill
 - **WHEN** `icon` is empty or not given
 - **THEN** there is no leading box
 
-### Requirement: TrailingIcon
+### Requirement: Prop trailingIcon
 
 The badge MUST render `trailingIcon` after the label, in a box of its size that it fills. Without `trailingIcon`, there MUST be no trailing box.
 
@@ -182,19 +182,27 @@ The badge MUST render `trailingIcon` after the label, in a box of its size that 
 - **WHEN** `trailingIcon` is empty or not given
 - **THEN** there is no trailing box
 
-### Requirement: Slots
+### Requirement: Slot default
 
-The `default`, `leading` and `trailing` slots MUST render in place of the label, the icon and the trailing icon, and their node MUST render when either the slot or the prop is given.
+The `default` slot MUST render in place of the label, and its node MUST render when either the slot or `label` is given.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `label`
 - **THEN** the slot content shows in the label, in place of its text
 
+### Requirement: Slot leading
+
+The `leading` slot MUST render in place of the icon, and its node MUST render when either the slot or `icon` is given.
+
 #### Scenario: with leading slot
 
 - **WHEN** the leading slot is given, with or without `icon`
 - **THEN** the slot content shows in the leading box, in place of the icon
+
+### Requirement: Slot trailing
+
+The `trailing` slot MUST render in place of the trailing icon, and its node MUST render when either the slot or `trailingIcon` is given.
 
 #### Scenario: with trailing slot
 

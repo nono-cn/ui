@@ -19,12 +19,12 @@ const viewSeparator = (props: Record<string, unknown> = {}) => <Separator label=
 describe('Separator', () => {
   describe('showcases', () => {
     snapshotShowcases(Separator, [
-      // Default
+      // Base
       ['every separator', {}],
-      // Label
+      // Prop label
       ['with label', { props: { label: 'or' } }],
       ['with label empty', { props: { label: '' } }],
-      // Orientation
+      // Prop orientation
       ['with orientation horizontal', { props: { orientation: 'horizontal' } }],
       ['with orientation vertical', { props: vertical }],
       ...separatorSizes.map((size): Showcase => [
@@ -32,30 +32,30 @@ describe('Separator', () => {
         { props: { ...vertical, size } },
       ]),
       ['with orientation unknown', { props: { orientation: 'diagonal' } }],
-      // Decorative
+      // Prop decorative
       ['with decorative', { props: { decorative: true } }],
       ['without decorative', { props: { decorative: false } }],
-      // Type
+      // Prop type
       ...separatorTypes.map((type): Showcase => [
         `with type ${type}`,
         { props: { type, size: 'md' } },
       ]),
       ['with type unknown', { props: { type: 'double', size: 'md' } }],
-      // Size
+      // Prop size
       ...separatorSizes.map((size): Showcase => [`with size ${size}`, { props: { size } }]),
       ['with size unknown', { props: { size: 'xxl' } }],
-      // Color
+      // Prop color
       ['with color empty', { props: { color: '' } }],
       ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { color } }]),
       ['with color custom token', { props: { color: 'custom' } }],
       ['with color not a token', { props: { color: '#db2777' } }],
-      // Position
+      // Prop position
       ...separatorPositions.map((position): Showcase => [
         `with position ${position}`,
         { props: { label: 'or', position } },
       ]),
       ['with position unknown', { props: { label: 'or', position: 'top' } }],
-      // Slots
+      // Slot default
       ['with default slot', { slots: { default: slot('default') } }],
     ])
   })

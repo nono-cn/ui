@@ -9,7 +9,7 @@ description: How to test a component of @nono/ui. Use whenever writing, reviewin
 
 Test the spec. A test checks what the component's spec says it does, whoever does it: our code, ui-sdk or any library the component is built on. Tests don't know or care which one; swapping ui-sdk's toggle for a button of our own must leave them passing only if the component still does what the spec says.
 
-**Native, neither specified nor tested:** what the browser does by itself with the elements the component renders. A `<button>` activates with Enter and Space, Tab follows the DOM order, an `<input name>` submits with its form, a form reset restores the default value, Enter in an input submits its form.
+**Native, neither specified nor tested:** what the browser does by itself with the elements the component renders. A `<button>` activates with Enter and Space, Tab follows the DOM order, an `<input name>` submits with its form, a form reset restores the default value, Enter in an input submits its form. Not when the component makes a control out of another element: a radio made of a `<button>` checks with Space because the component makes it do so, so it is specified and tested.
 
 **Everything else the component does is specified and tested**, including what a library does for it: a pointer press on a toggle that keeps focus in the input, a password hidden when its form submits, an icon press that focuses the field, a default it sets, a condition it checks, an order it relies on (`onClick: close` after the spread of `closeButton`), a prop it reads to choose behavior (`finalFocus`), what it emits and exposes.
 
@@ -53,7 +53,7 @@ import { snapshotShowcases } from '@test/shared/snapshots'
 describe('<Component>', () => {
   describe('showcases', () => {
     snapshotShowcases(<Component>, [
-      // Default
+      // Base
       ['every <component>', { props: { ... } }],
       ...
     ])
@@ -64,7 +64,7 @@ describe('<Component>', () => {
     uiTests({ ... })
     // Attrs
     attrsTests({ ... })
-    // Model
+    // Prop modelValue
     it('emits update:modelValue as the text changes', async () => { ... })
   })
 })
@@ -95,8 +95,8 @@ snapshotShowcases(Input, [
 - **`config`:** `props`, `slots`, and `wrap`, a function that receives the rendered component and places it in TSX inside a parent it reads, like a `FormField` (`(input) => <FormField label="Website">{input}</FormField>`).
 - **`until`:** a condition on the rendered element that the snapshot waits for, when the state comes later than `flushPromises` (Avatar's image loaded or broken: `until: status('loaded')`).
 - **`snapshotShowcases`** mounts each case attached to `document.body` and waits with `flushPromises`, because ui-sdk sets some state after mounting (Input's clear button only shows once the group knows it has text). Then it compares `html()` with the snapshot.
-- **Sections:** a `// Section` comment above each group, in the order of the docs: `// Default`, `// Value`, `// Variant`, `// Color`, `// Size`, one per prop, `// Slots`, `// FormField`.
-- **Combinations get their own section**, after the prop's unknown value: `// Size and variant card`, then `// Size and variant table`. The snapshots page starts a new titled group at each section; in the spec they stay in the prop's requirement.
+- **Sections:** a `// Section` comment above each group, named and ordered like the spec requirement it shows: `// Base`, then `// Prop value`, `// Prop variant`, `// Prop color`, `// Prop size`…, `// Slot label`…, `// Context FormField`.
+- **Combinations get their own section**, after the prop's unknown value: `// Prop size and variant card`, then `// Prop size and variant table`. The snapshots page starts a new titled group at each section; in the spec they stay in the prop's requirement.
 - **Each entry is a literal case or an `...exportedConstant.map(`**: the snapshots page reads the sections from the source, and a local constant or a `flatMap` leaves the whole page without groups.
 - **Shared data** at the top of the file: the `wrap` helpers (Input's `formField(props)`) and the props several cases share (`complete`).
 
@@ -104,7 +104,7 @@ snapshotShowcases(Input, [
 
 Add a case for:
 
-- **The default:** `every <component>`, the case of the spec's `Common` requirement: the component with no props, or only the ones it can't render without (Icon's `name`, Kbd's `shortcut`).
+- **The default:** `every <component>`, the case of the spec's `Base` requirement: the component with no props, or only the ones it can't render without (Icon's `name`, Kbd's `shortcut`).
 - **Each prop that renders a node**, alone, plus its empty value when that hides the node (`with label`, `with label empty`). No combinations of props whose nodes don't depend on each other: Empty's icon, label and description each get one case, not icon+label, icon+description… Props whose nodes share a node and are laid out together get one case together too (Switch's `with label and description`).
 - **Every value of each variant prop:** map over the exported constants (`inputSizes`, `themeColors`) so a new value gets its case. Give it the props that show its effect: Input's `size` cases have the icons and clear button, whose size it sets; Item's and Empty's have icon, label and description.
 - **Every combination of two variant props whose classes depend on both** (a `compoundVariants` entry, like RadioGroup's padding by `size` and `variant`): one case each, `with size xs and variant card`, in the section of the first prop of the title. Not the pairs that don't affect each other, like `color` and `size`.
@@ -129,7 +129,7 @@ Add a case for:
 
 ### The spec
 
-Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. After the showcase requirements, the spec states the component's functionality (`Model`, `Events`, `Slot props`, `Expose`…, as `openspec/config.yaml` lists them), each scenario with its behavior test. There is no `Anatomy` requirement: what an `anatomy.ts` does goes in `Common`, in the requirement of the prop that drives it or in its contract (`Announcements`…), as what the component does.
+Every component with showcases has a spec, `openspec/specs/components/<component>/spec.md` (kebab case), and its cases have no expectations of their own: their facts are the `THEN` and `AND` lines of the spec's scenarios. Each case's title is a `#### Scenario:` of the spec, in the same order, with one requirement per `// Section`. Write or change the scenario first, then the case. No test checks the spec: keep both in step by hand. Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`): each scenario about how it looks is a showcase, and each of the rest has its behavior test. There is no `Anatomy` requirement: what an `anatomy.ts` does goes in `Base`, in the requirement of the prop that drives it or in a `Behavior` one (`Behavior announcements`…), as what the component does.
 
 The `THEN` and `AND` lines are short facts the case shows, so the spec reads as a table without opening the `.snap`.
 
@@ -167,9 +167,9 @@ The `THEN` and `AND` lines are short facts the case shows, so the spec reads as 
 
 ### Structure
 
-Flat `it`s inside `describe('behaviors')`, in this order: `uiTests`, `attrsTests`, `reactivityTests`, then one `it` per scenario of the spec's functional requirements (`Model`, `Events`, `Slot props`, `Expose`, `Keyboard`, `Focus`, `Privacy`, `Announcements`, `Localization`).
+Flat `it`s inside `describe('behaviors')`, in this order: `uiTests`, `attrsTests`, `reactivityTests`, then one `it` per scenario of the spec that is not a showcase, in the order of the spec.
 
-Group them with a `// Section` comment, like the showcases: `// Ui`, `// Attrs`, `// Reactivity`, then one per requirement of the spec they test, named after it and in its order (`// Model`, `// Focus`, `// Localization`).
+Group them with a `// Section` comment, like the showcases: `// Ui`, `// Attrs`, `// Reactivity`, then one per requirement of the spec they test, named after it and in its order (`// Prop modelValue`, `// Emit valueChange`, `// Behavior keyboard`).
 
 ### `ui` and attrs
 

@@ -6,7 +6,7 @@ A placeholder for a place with nothing to show yet: a centered box with an icon 
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every empty MUST render as a full-width `div` with rounded corners that centers everything in a column. Its header, when it has one, MUST center its parts in a narrow column. Every node it renders other than the icon MUST be a `div`.
 
@@ -18,7 +18,7 @@ Every empty MUST render as a full-width `div` with rounded corners that centers 
 - **AND** when it has a header, the header is a narrow centered column with a small gap (`flex max-w-sm flex-col items-center gap-2 text-center`)
 - **AND** the header, the icon tile, the label, the description and the content are `div`s
 
-### Requirement: Icon
+### Requirement: Prop icon
 
 The empty MUST render `icon` in a rounded tile at the top of its header. An empty or missing `icon` MUST render no tile.
 
@@ -32,7 +32,7 @@ The empty MUST render `icon` in a rounded tile at the top of its header. An empt
 - **WHEN** `icon` is empty or not given, with a label
 - **THEN** there is no tile
 
-### Requirement: Label
+### Requirement: Prop label
 
 The empty MUST render `label` in its header, below the icon. An empty or missing `label` MUST render no label.
 
@@ -47,7 +47,7 @@ The empty MUST render `label` in its header, below the icon. An empty or missing
 - **WHEN** `label` is empty or not given, and so are `icon` and `description`
 - **THEN** there is no label, and no header
 
-### Requirement: Description
+### Requirement: Prop description
 
 The empty MUST render `description` in its header, below the label, in muted text. An empty or missing `description` MUST render no description.
 
@@ -62,7 +62,7 @@ The empty MUST render `description` in its header, below the label, in muted tex
 - **WHEN** `description` is empty or not given, and so are `icon` and `label`
 - **THEN** there is no description, and no header
 
-### Requirement: Variant
+### Requirement: Prop variant
 
 The empty MUST style its border and background, and the background of its icon tile, after `variant`: `plain`, `outline`, `soft` or `subtle`, outline by default. An unknown variant MUST fall back to outline.
 
@@ -95,7 +95,7 @@ The empty MUST style its border and background, and the background of its icon t
 - **WHEN** `variant` is not a variant, like `solid`
 - **THEN** it looks like outline
 
-### Requirement: Size
+### Requirement: Prop size
 
 The empty MUST set its padding and gap, the size of its icon tile and icon, and the text size of its label and description after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
@@ -139,24 +139,36 @@ The empty MUST set its padding and gap, the size of its icon tile and icon, and 
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Slots
+### Requirement: Slot default
 
-The `default` slot MUST render below the header, in a centered row that wraps. The `media` slot MUST render at the top of the header in place of the icon, without the tile. The `label` and `description` slots MUST render in place of their props, and their node MUST render when either the slot or the prop is given.
+The `default` slot MUST render below the header, in a centered row that wraps.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given
 - **THEN** the slot content shows below the header, in a narrow centered row that wraps, with a small gap (`flex w-full max-w-sm min-w-0 flex-wrap items-center justify-center gap-2`)
 
+### Requirement: Slot media
+
+The `media` slot MUST render at the top of the header in place of the icon, without the tile.
+
 #### Scenario: with media slot
 
 - **WHEN** the media slot is given, with or without `icon`
 - **THEN** the slot content shows at the top of the header, in place of the icon, without the tile
 
+### Requirement: Slot label
+
+The `label` slot MUST render in place of the `label` prop, and its node MUST render when either the slot or the prop is given.
+
 #### Scenario: with label slot
 
 - **WHEN** the label slot is given, with or without `label`
 - **THEN** the slot content shows in the label, in place of its text
+
+### Requirement: Slot description
+
+The `description` slot MUST render in place of the `description` prop, and its node MUST render when either the slot or the prop is given.
 
 #### Scenario: with description slot
 

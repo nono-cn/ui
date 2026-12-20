@@ -6,7 +6,7 @@ A dot or a small badge over a corner of its content, to flag it or count somethi
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every chip MUST render its content in a box that is the positioning context of its indicator, a round dot in its color, set off from the content by a ring in the page background.
 
@@ -17,7 +17,7 @@ Every chip MUST render its content in a box that is the positioning context of i
 - **AND** the indicator is a `span`, round, placed over the content, filled with the color and surrounded by a ring in the page background (`absolute rounded-full bg-(--chip-color) ring-2 ring-background`)
 - **AND** it overlaps the content by half a dot, so a badge with a long text grows outwards (`[--chip-offset:calc(100%-var(--chip-dot-size)/2)]`)
 
-### Requirement: Text
+### Requirement: Prop text
 
 The chip MUST grow its dot into a badge that shows `text`, growing away from the content. Zero MUST count as a value; an empty or missing text MUST leave a plain dot.
 
@@ -37,7 +37,7 @@ The chip MUST grow its dot into a badge that shows `text`, growing away from the
 - **WHEN** `text` is empty or not given
 - **THEN** the indicator is a plain dot, as big as the dot size (`size-(--chip-dot-size)`)
 
-### Requirement: Color
+### Requirement: Prop color
 
 The chip MUST take its color from the token named by `color`, primary by default, and set it on its root as `--chip-color` (the fill `--<color>`), `--chip-color-foreground` (`--<color>-foreground`) and `--chip-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
 
@@ -82,7 +82,7 @@ The chip MUST take its color from the token named by `color`, primary by default
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is primary
 
-### Requirement: Size
+### Requirement: Prop size
 
 The chip MUST set the size of its dot after `size`, from `3xs` to `3xl`, md by default, as `--chip-dot-size`, and with text, the side padding and text size of its badge. An unknown size MUST fall back to md.
 
@@ -181,7 +181,7 @@ The chip MUST set the size of its dot after `size`, from `3xs` to `3xl`, md by d
 - **WHEN** `size` is `3xl` and `text` is set
 - **THEN** the badge has a small padding and extra small text (`px-1 text-xs`)
 
-### Requirement: Position
+### Requirement: Prop position
 
 The chip MUST place its indicator on the corner of the content given by `position`: `top-right`, `bottom-right`, `top-left` or `bottom-left`, top-right by default, overlapping the content by half a dot. An unknown position MUST fall back to top-right.
 
@@ -210,7 +210,7 @@ The chip MUST place its indicator on the corner of the content given by `positio
 - **WHEN** `position` is not a position, like `center`
 - **THEN** it looks like top-right
 
-### Requirement: Show
+### Requirement: Prop show
 
 The chip MUST render its indicator only while `show` is true, true by default.
 
@@ -224,7 +224,7 @@ The chip MUST render its indicator only while `show` is true, true by default.
 - **WHEN** `show` is false
 - **THEN** only the content shows, with no indicator
 
-### Requirement: Inset
+### Requirement: Prop inset
 
 The chip MUST place its indicator inside the corner of the content given by `position` when `inset` is true, false by default, instead of half outside it.
 
@@ -248,9 +248,9 @@ The chip MUST place its indicator inside the corner of the content given by `pos
 - **WHEN** `inset` is true and `position` is `bottom-left`
 - **THEN** the indicator sits inside the bottom-left corner (`bottom-0 left-0`)
 
-### Requirement: Slots
+### Requirement: Slot default
 
-The `default` slot MUST render as the content, with no content node without it. The `indicator` slot MUST render in the indicator, in place of `text`, and grow it into a badge.
+The `default` slot MUST render as the content, with no content node without it.
 
 #### Scenario: with default slot
 
@@ -261,6 +261,10 @@ The `default` slot MUST render as the content, with no content node without it. 
 
 - **WHEN** the default slot is not given
 - **THEN** only the indicator shows, with no content node
+
+### Requirement: Slot indicator
+
+The `indicator` slot MUST render in the indicator, in place of `text`, and grow it into a badge.
 
 #### Scenario: with indicator slot
 

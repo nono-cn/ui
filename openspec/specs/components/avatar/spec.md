@@ -6,7 +6,7 @@ An image that represents a person, with a fallback of text or an icon while the 
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every avatar MUST render as a round box that clips its content and does not shrink, with a round fallback that fills it while there is no loaded image. It MUST mark the status of its image.
 
@@ -17,7 +17,7 @@ Every avatar MUST render as a round box that clips its content and does not shri
 - **AND** it is marked with the status of its image (`data-loading-status`)
 - **AND** while there is no loaded image, its fallback fills it, round, with a border, centering medium weight uppercase text (`flex size-full items-center justify-center rounded-full border font-medium uppercase`)
 
-### Requirement: Image
+### Requirement: Prop image
 
 The avatar MUST render `image` as the source of an image with an empty alt, since the root carries the name, covering the box once it loads. The fallback MUST show while the image is missing, loading or broken. An empty or missing `image` MUST render no image.
 
@@ -41,7 +41,7 @@ The avatar MUST render `image` as the source of an image with an empty alt, sinc
 - **THEN** there is no image, and the fallback shows
 - **AND** it is marked as idle (`data-loading-status="idle"`)
 
-### Requirement: Text
+### Requirement: Prop text
 
 The avatar MUST show `text`, trimmed, as its fallback, hidden from screen readers. Text that is empty once trimmed MUST leave the fallback to the icon.
 
@@ -56,7 +56,7 @@ The avatar MUST show `text`, trimmed, as its fallback, hidden from screen reader
 - **WHEN** `text` is empty, only spaces or not given
 - **THEN** the fallback shows the icon
 
-### Requirement: Icon
+### Requirement: Prop icon
 
 Without text, the avatar MUST show `icon` as its fallback, at half its size, `user` by default.
 
@@ -75,7 +75,7 @@ Without text, the avatar MUST show `icon` as its fallback, at half its size, `us
 - **WHEN** `icon` and `text` are both set
 - **THEN** the fallback shows the text, with no icon
 
-### Requirement: Variant
+### Requirement: Prop variant
 
 The avatar MUST style the border, background and text of its fallback after `variant`: `solid`, `outline`, `soft` or `subtle`, soft by default. An unknown variant MUST fall back to soft.
 
@@ -108,7 +108,7 @@ The avatar MUST style the border, background and text of its fallback after `var
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like soft
 
-### Requirement: Color
+### Requirement: Prop color
 
 The avatar MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--avatar-color` (the fill `--<color>`), `--avatar-color-foreground` (`--<color>-foreground`) and `--avatar-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to neutral.
 
@@ -153,7 +153,7 @@ The avatar MUST take its color from the token named by `color`, neutral by defau
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is neutral
 
-### Requirement: Size
+### Requirement: Prop size
 
 The avatar MUST set its box and text size after `size`: `xs`, `sm`, `md`, `lg`, `xl` or `2xl`, md by default. An unknown size MUST fall back to md.
 
@@ -192,7 +192,7 @@ The avatar MUST set its box and text size after `size`: `xs`, `sm`, `md`, `lg`, 
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Delay
+### Requirement: Prop delay
 
 The avatar MUST wait `delay` milliseconds, 0 by default, before showing its fallback, so a fast image does not flash it first.
 
@@ -201,7 +201,21 @@ The avatar MUST wait `delay` milliseconds, 0 by default, before showing its fall
 - **WHEN** `delay` is `1000`
 - **THEN** there is no fallback until one second has passed
 
-### Requirement: Slots
+### Requirement: Emit loadingStatusChange
+
+The avatar MUST emit `loadingStatusChange` every time the status of its image changes, with the new status, `idle`, `loading`, `loaded` or `error`, and the details of the change, with its reason.
+
+#### Scenario: an image that loads reports its load
+
+- **WHEN** `image` is a URL that loads
+- **THEN** it emits `loadingStatusChange` with `loaded`, and details whose reason is `image-load`
+
+#### Scenario: a broken image reports its error
+
+- **WHEN** `image` is a URL that fails to load
+- **THEN** it emits `loadingStatusChange` with `error`, and details whose reason is `image-error`
+
+### Requirement: Slot default
 
 The `default` slot MUST render as the fallback's content, in place of the text and the icon.
 
@@ -210,7 +224,7 @@ The `default` slot MUST render as the fallback's content, in place of the text a
 - **WHEN** the default slot is given, with or without `text` or `icon`
 - **THEN** the slot content shows in the fallback, in place of the text and the icon
 
-### Requirement: AvatarGroup
+### Requirement: Context AvatarGroup
 
 Inside an avatar group, the avatar MUST take the group's variant and color unless it sets its own, and MUST always take the group's size.
 
@@ -229,21 +243,7 @@ Inside an avatar group, the avatar MUST take the group's variant and color unles
 - **WHEN** the avatar sets `size` `xs` in that group
 - **THEN** it is lg, the group's size
 
-### Requirement: Events
-
-The avatar MUST emit `loadingStatusChange` every time the status of its image changes, with the new status, `idle`, `loading`, `loaded` or `error`, and the details of the change, with its reason.
-
-#### Scenario: an image that loads reports its load
-
-- **WHEN** `image` is a URL that loads
-- **THEN** it emits `loadingStatusChange` with `loaded`, and details whose reason is `image-load`
-
-#### Scenario: a broken image reports its error
-
-- **WHEN** `image` is a URL that fails to load
-- **THEN** it emits `loadingStatusChange` with `error`, and details whose reason is `image-error`
-
-### Requirement: Announcements
+### Requirement: Behavior announcements
 
 With an `aria-label` or `aria-labelledby`, the avatar MUST be announced as one image named by it. Without either, or with an empty one, it MUST be hidden from screen readers. A `role` passed to it MUST win, without hiding it.
 

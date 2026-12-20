@@ -18,22 +18,22 @@ const renderRoot = async (props: Record<string, unknown>) => {
 describe('Status', () => {
   describe('showcases', () => {
     snapshotShowcases(Status, [
-      // Default
+      // Base
       ['every status', {}],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { color } }]),
       ['with color custom token', { props: { color: 'custom' } }],
       ['with color not a token', { props: { color: '#db2777' } }],
-      // Size
+      // Prop size
       ...statusSizes.map((size): Showcase => [`with size ${size}`, { props: { size } }]),
       ['with size unknown', { props: { size: 'xxl' } }],
-      // Pulse
+      // Prop pulse
       ['with pulse', { props: { pulse: true } }],
       ['without pulse', { props: { pulse: false } }],
-      // Icon
+      // Prop icon
       ['with icon', { props: { icon: 'check', size: 'xl' } }],
       ['with icon empty', { props: { icon: '', size: 'xl' } }],
-      // Slots
+      // Slot default
       [
         'with default slot',
         { props: { icon: 'check', size: 'xl' }, slots: { default: slotDot('d') } },
@@ -50,6 +50,7 @@ describe('Status', () => {
     })
     attrsTests({ name: 'status', render: viewStatus, kept: statusAttrsExclude })
 
+    // Behavior announcements
     it('is hidden from screen readers without a name', async () => {
       const root = await renderRoot({})
 

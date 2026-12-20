@@ -6,7 +6,7 @@ A text that names a form control, native or not, and lets a press on it reach th
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every label MUST render as a native `label` as wide as its content, in a row that centers what it holds, with small medium weight text.
 
@@ -17,7 +17,7 @@ Every label MUST render as a native `label` as wide as its content, in a row tha
 - **AND** it is as wide as its content, in a centered row with a gap, so a wrapped control sits next to its text (`inline-flex items-center gap-2`)
 - **AND** its text is small, semibold weight and in the text color (`text-sm font-semibold text-foreground`)
 
-### Requirement: Label
+### Requirement: Prop label
 
 The label MUST show `label` as its text. An empty or missing `label` MUST render an empty label.
 
@@ -31,7 +31,7 @@ The label MUST show `label` as its text. An empty or missing `label` MUST render
 - **WHEN** `label` is empty or not given
 - **THEN** it is an empty label, with no text
 
-### Requirement: Slots
+### Requirement: Slot default
 
 The `default` slot MUST render in place of the label text.
 

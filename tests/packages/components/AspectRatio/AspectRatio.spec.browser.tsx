@@ -11,9 +11,9 @@ const viewAspectRatio = (props: Record<string, unknown> = {}) => <AspectRatio {.
 describe('AspectRatio', () => {
   describe('showcases', () => {
     snapshotShowcases(AspectRatio, [
-      // Default
+      // Base
       ['every aspect ratio', { slots }],
-      // Ratio
+      // Prop ratio
       ['with ratio 1', { props: { ratio: 1 }, slots }],
       ['with ratio 16 / 9', { props: { ratio: 16 / 9 }, slots }],
       ['with ratio 0', { props: { ratio: 0 }, slots }],

@@ -6,7 +6,7 @@ A button that runs an action: a label with optional icons on either side, in the
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every button MUST render as a `button` as wide as its content, with a border and rounded corners, laying out its icons and label in a centered row on one line, and showing keyboard focus in its color.
 
@@ -19,7 +19,7 @@ Every button MUST render as a `button` as wide as its content, with a border and
 - **AND** it has a pointer cursor, and its colors change smoothly (`cursor-pointer transition-[color,background-color,border-color,box-shadow,opacity]`)
 - **AND** keyboard focus shows a border and a ring in the text tone (`outline-none focus-visible:border-(--button-color-text) focus-visible:ring-[3px] focus-visible:ring-(--button-color-text)/30`)
 
-### Requirement: Label
+### Requirement: Prop label
 
 The button MUST render `label` between its leading and trailing boxes. An empty or missing `label` MUST render no label.
 
@@ -34,7 +34,7 @@ The button MUST render `label` between its leading and trailing boxes. An empty 
 - **WHEN** `label` is empty or not given
 - **THEN** there is no label, and the button is empty
 
-### Requirement: Variant
+### Requirement: Prop variant
 
 The button MUST style its border, background and text after `variant`: `solid`, `outline`, `plain`, `subtle`, `soft` or `link`, solid by default, and its hover and press colors after it, only while it is neither disabled nor pending. An unknown variant MUST fall back to solid.
 
@@ -85,7 +85,7 @@ The button MUST style its border, background and text after `variant`: `solid`, 
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like solid
 
-### Requirement: Color
+### Requirement: Prop color
 
 The button MUST take its color from the token named by `color`, primary by default, and set it on its root as `--button-color` (the fill `--<color>`), `--button-color-foreground` (`--<color>-foreground`) and `--button-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
 
@@ -130,7 +130,7 @@ The button MUST take its color from the token named by `color`, primary by defau
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is primary
 
-### Requirement: Size
+### Requirement: Prop size
 
 The button MUST set its height, text size, gap and side padding, and the box of its icons, after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. Its side padding MUST be smaller when it has a leading or trailing box, and a square button MUST be as wide as it is tall. An unknown size MUST fall back to md.
 
@@ -199,7 +199,7 @@ The button MUST set its height, text size, gap and side padding, and the box of 
 - **WHEN** `size` is `xl` and the button is square
 - **THEN** it is as wide as it is tall (`w-11`)
 
-### Requirement: Icon
+### Requirement: Prop icon
 
 The button MUST render `icon` before the label, in a box of its size that it fills. Without `icon` or the leading slot, there MUST be no leading box. A button with an icon and no label MUST be square unless `square` is false.
 
@@ -213,7 +213,7 @@ The button MUST render `icon` before the label, in a box of its size that it fil
 - **WHEN** `icon` is `heart`, without a label
 - **THEN** the button is square, as wide as it is tall and with no padding (`p-0 w-9`)
 
-### Requirement: TrailingIcon
+### Requirement: Prop trailingIcon
 
 The button MUST render `trailingIcon` after the label, in a box of its size that it fills. Without `trailingIcon` or the trailing slot, there MUST be no trailing box. A button with a trailing icon and no label MUST be square unless `square` is false.
 
@@ -227,7 +227,7 @@ The button MUST render `trailingIcon` after the label, in a box of its size that
 - **WHEN** `trailingIcon` is `chevronDown`, without a label
 - **THEN** the button is square, as wide as it is tall and with no padding (`p-0 w-9`)
 
-### Requirement: Block
+### Requirement: Prop block
 
 When `block` is true, the button MUST fill the width of its container.
 
@@ -236,7 +236,7 @@ When `block` is true, the button MUST fill the width of its container.
 - **WHEN** `block` is true
 - **THEN** it is full width (`w-full`)
 
-### Requirement: Square
+### Requirement: Prop square
 
 When `square` is true, the button MUST be as wide as it is tall, with no padding, whatever it holds. When `square` is false, it MUST keep the side padding of its size. Without `square`, it MUST be square only when it has a leading or trailing box and no label.
 
@@ -250,7 +250,7 @@ When `square` is true, the button MUST be as wide as it is tall, with no padding
 - **WHEN** `square` is false, with `icon` and no label
 - **THEN** it keeps the side padding of its size (`px-4 has-[>[data-ui$=-leading],>[data-ui$=-trailing]]:px-3`)
 
-### Requirement: Disabled
+### Requirement: Prop disabled
 
 When `disabled` is true, the button MUST NOT be pressed, MUST look faded with a not-allowed cursor, and MUST lose its hover and press colors. It MUST leave the tab order, unless `focusableWhenDisabled` is true: then it MUST stay focusable and be announced as disabled.
 
@@ -266,7 +266,7 @@ When `disabled` is true, the button MUST NOT be pressed, MUST look faded with a 
 - **THEN** it stays focusable, announced as disabled and marked so (`aria-disabled="true"`, `data-disabled`), without the `disabled` attribute
 - **AND** it looks like a disabled button
 
-### Requirement: Type
+### Requirement: Prop type
 
 The button MUST take its type from `type`, `button` by default, so it submits or resets its form only when asked to.
 
@@ -280,9 +280,9 @@ The button MUST take its type from `type`, `button` by default, so it submits or
 - **WHEN** `type` is `submit`
 - **THEN** it submits its form (`type="submit"`)
 
-### Requirement: Pending
+### Requirement: Prop pending
 
-While `pending` is true, the button MUST show a spinning loading icon in its leading box, in place of its icon, and MUST be marked busy. It MUST NOT be pressed, but MUST stay focusable, and MUST look faded with a wait cursor.
+While `pending` is true, the button MUST show a spinning loading icon in its leading box, in place of its icon, and MUST be marked busy. It MUST NOT be pressed, but MUST stay focusable, and MUST look faded with a wait cursor. When `pending` stays true for a second, the button MUST announce `pendingAnnouncement` politely, once. It MUST announce nothing without `pendingAnnouncement`, or when `pending` turns false before that second.
 
 #### Scenario: with pending
 
@@ -297,40 +297,17 @@ While `pending` is true, the button MUST show a spinning loading icon in its lea
 - **WHEN** `pending` is true and `icon` is `heart`
 - **THEN** the spinner icon shows in the leading box, in place of the heart icon
 
-### Requirement: Slots
+#### Scenario: a long pending is announced
 
-The `default`, `leading` and `trailing` slots MUST render in place of the label, the icon and the trailing icon, and their node MUST render when either the slot or the prop is given. While pending, the `loading` slot MUST render in the leading box in place of the spinner icon.
+- **WHEN** `pending` turns true with `pendingAnnouncement` `Saving`, and stays true for a second
+- **THEN** screen readers hear Saving, politely
 
-#### Scenario: with default slot
+#### Scenario: a short pending is not announced
 
-- **WHEN** the default slot is given, with or without `label`
-- **THEN** the slot content shows in the label, in place of its text
+- **WHEN** `pending` turns true with `pendingAnnouncement` `Saving`, and false before a second
+- **THEN** nothing is announced
 
-#### Scenario: with leading slot
-
-- **WHEN** the leading slot is given, with or without `icon`
-- **THEN** the slot content shows in the leading box, in place of the icon
-
-#### Scenario: with trailing slot
-
-- **WHEN** the trailing slot is given, with or without `trailingIcon`
-- **THEN** the slot content shows in the trailing box, in place of the trailing icon
-
-#### Scenario: with loading slot
-
-- **WHEN** the loading slot is given and `pending` is true
-- **THEN** the slot content shows in the leading box, in place of the spinner icon
-
-### Requirement: ButtonGroup
-
-Inside a button group, the button MUST always take the group's size, over its own.
-
-#### Scenario: in buttonGroup with own size
-
-- **WHEN** the button sets `size` `xs` in a group whose `size` is `lg`
-- **THEN** it is lg, the group's size
-
-### Requirement: Events
+### Requirement: Emit click
 
 A press MUST call every `click` listener of the button with its event, and none while it is disabled or pending. A promise a listener returns MUST NOT make the button pending: only `pending` does.
 
@@ -349,16 +326,47 @@ A press MUST call every `click` listener of the button with its event, and none 
 - **WHEN** a `click` listener returns a promise that has not settled
 - **THEN** the button is not marked busy, and can be pressed again
 
-### Requirement: Announcements
+### Requirement: Slot default
 
-When `pending` stays true for a second, the button MUST announce `pendingAnnouncement` politely, once. It MUST announce nothing without `pendingAnnouncement`, or when `pending` turns false before that second.
+The `default` slot MUST render in place of the label, and its node MUST render when either the slot or `label` is given.
 
-#### Scenario: a long pending is announced
+#### Scenario: with default slot
 
-- **WHEN** `pending` turns true with `pendingAnnouncement` `Saving`, and stays true for a second
-- **THEN** screen readers hear Saving, politely
+- **WHEN** the default slot is given, with or without `label`
+- **THEN** the slot content shows in the label, in place of its text
 
-#### Scenario: a short pending is not announced
+### Requirement: Slot leading
 
-- **WHEN** `pending` turns true with `pendingAnnouncement` `Saving`, and false before a second
-- **THEN** nothing is announced
+The `leading` slot MUST render in place of the icon, and its node MUST render when either the slot or `icon` is given.
+
+#### Scenario: with leading slot
+
+- **WHEN** the leading slot is given, with or without `icon`
+- **THEN** the slot content shows in the leading box, in place of the icon
+
+### Requirement: Slot loading
+
+While pending, the `loading` slot MUST render in the leading box in place of the spinner icon.
+
+#### Scenario: with loading slot
+
+- **WHEN** the loading slot is given and `pending` is true
+- **THEN** the slot content shows in the leading box, in place of the spinner icon
+
+### Requirement: Slot trailing
+
+The `trailing` slot MUST render in place of the trailing icon, and its node MUST render when either the slot or `trailingIcon` is given.
+
+#### Scenario: with trailing slot
+
+- **WHEN** the trailing slot is given, with or without `trailingIcon`
+- **THEN** the slot content shows in the trailing box, in place of the trailing icon
+
+### Requirement: Context ButtonGroup
+
+Inside a button group, the button MUST always take the group's size, over its own.
+
+#### Scenario: in buttonGroup with own size
+
+- **WHEN** the button sets `size` `xs` in a group whose `size` is `lg`
+- **THEN** it is lg, the group's size

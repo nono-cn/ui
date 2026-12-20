@@ -6,7 +6,7 @@ A row or column of buttons joined into one control: their borders overlap, only 
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every button group MUST render as a `div` announced as a group, holding its buttons, with a focused button above its neighbours.
 
@@ -17,7 +17,7 @@ Every button group MUST render as a `div` announced as a group, holding its butt
 - **AND** its buttons, the default slot, show inside it
 - **AND** a button with keyboard focus rises above its neighbours, so its ring is not covered (`relative *:focus-visible:z-1`)
 
-### Requirement: Size
+### Requirement: Prop size
 
 The button group MUST set the size of every button inside it after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default, over the button's own size. An unknown size MUST fall back to md.
 
@@ -51,7 +51,7 @@ The button group MUST set the size of every button inside it after `size`: `xs`,
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** every button in it is md
 
-### Requirement: Orientation
+### Requirement: Prop orientation
 
 The button group MUST lay out its buttons after `orientation`: in a row when `horizontal`, by default, or in a column when `vertical`, overlapping their borders and rounding only the outer corners. An unknown orientation MUST fall back to horizontal.
 

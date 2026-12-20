@@ -38,67 +38,70 @@ const viewPendingButton = (props: Record<string, unknown> = {}) =>
 describe('Button', () => {
   describe('showcases', () => {
     snapshotShowcases(Button, [
-      // Default
+      // Base
       ['every button', { props: { label } }],
-      // Label
+      // Prop label
       ['with label', { props: { label } }],
       ['with label empty', {}],
-      // Variant
+      // Prop variant
       ...buttonVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
         { props: { ...complete, variant } },
       ]),
       ['with variant unknown', { props: { ...complete, variant: 'ghost' } }],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { label, color } }]),
       ['with color custom token', { props: { label, color: 'custom' } }],
       ['with color not a token', { props: { label, color: '#db2777' } }],
-      // Size
+      // Prop size
       ...buttonSizes.map((size): Showcase => [
         `with size ${size}`,
         { props: { ...complete, size } },
       ]),
       ['with size unknown', { props: { ...complete, size: 'xxl' } }],
-      // Size and square
+      // Prop size and square
       ...buttonSizes.map((size): Showcase => [
         `with size ${size} and square`,
         { props: { icon, size } },
       ]),
-      // Icon
+      // Prop icon
       ['with icon', { props: { label, icon } }],
       ['with icon only', { props: { icon } }],
-      // TrailingIcon
+      // Prop trailingIcon
       ['with trailingIcon', { props: { label, trailingIcon } }],
       ['with trailingIcon only', { props: { trailingIcon } }],
-      // Block
+      // Prop block
       ['with block', { props: { label, block: true } }],
-      // Square
+      // Prop square
       ['with square', { props: { label: 'A', square: true } }],
       ['without square', { props: { icon, square: false } }],
-      // Disabled
+      // Prop disabled
       ['with disabled', { props: { label, disabled: true } }],
       [
         'with disabled and focusableWhenDisabled',
         { props: { label, disabled: true, focusableWhenDisabled: true } },
       ],
-      // Type
+      // Prop type
       ['with type button', { props: { label, type: 'button' } }],
       ['with type submit', { props: { label, type: 'submit' } }],
-      // Pending
+      // Prop pending
       ['with pending', { props: { label, pending: true } }],
       ['with pending and icon', { props: { label, icon, pending: true } }],
-      // Slots
+      // Slot default
       ['with default slot', { props: { icon, trailingIcon }, slots: { default: slot('default') } }],
+      // Slot leading
       [
         'with leading slot',
         { props: { label, trailingIcon }, slots: { leading: slotDot('leading') } },
       ],
+      // Slot trailing
       ['with trailing slot', { props: { label, icon }, slots: { trailing: slotDot('trailing') } }],
+      // Slot loading
       [
         'with loading slot',
         { props: { label, icon, pending: true }, slots: { loading: slotDot('loading') } },
       ],
-      // ButtonGroup
+      // Context ButtonGroup
       ['in buttonGroup with own size', { props: { ...complete, size: 'xs' }, wrap: buttonGroup }],
     ])
   })
@@ -118,6 +121,18 @@ describe('Button', () => {
     })
     attrsTests({ name: 'button', render: viewButton })
 
+    // Prop pending
+    it('announces pendingAnnouncement while pending', async () => {
+      await render(Button, {
+        props: { label, pending: true, pendingAnnouncement: 'pending-message' },
+      })
+
+      await expect
+        .poll(() => document.querySelector(POLITE)?.textContent, { timeout: 3000 })
+        .toBe('pending-message')
+    })
+
+    // Emit click
     it('calls every click listener with the event', async () => {
       const first = vi.fn()
       const second = vi.fn()
@@ -139,16 +154,6 @@ describe('Button', () => {
 
       expect(onClick).toHaveBeenCalledTimes(2)
       expect(button.element().hasAttribute('aria-busy')).toBe(false)
-    })
-
-    it('announces pendingAnnouncement while pending', async () => {
-      await render(Button, {
-        props: { label, pending: true, pendingAnnouncement: 'pending-message' },
-      })
-
-      await expect
-        .poll(() => document.querySelector(POLITE)?.textContent, { timeout: 3000 })
-        .toBe('pending-message')
     })
   })
 })

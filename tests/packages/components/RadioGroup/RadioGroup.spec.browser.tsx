@@ -57,9 +57,9 @@ const checkedName = (container: Element) =>
 describe('RadioGroup', () => {
   describe('showcases', () => {
     snapshotShowcases(RadioGroup, [
-      // Default
+      // Base
       ['every radio group', { props: { items } }],
-      // Items
+      // Prop items
       ['with items label', { props: basic }],
       [
         'with items without label',
@@ -91,19 +91,19 @@ describe('RadioGroup', () => {
         { props: { ...basic, items: [items[0], { ...items[1], disabled: true }] } },
       ],
       ['with items empty', { props: { items: [] } }],
-      // Orientation
+      // Prop orientation
       ...radioGroupOrientations.map((orientation): Showcase => [
         `with orientation ${orientation}`,
         { props: { ...basic, orientation } },
       ]),
       ['with orientation unknown', { props: { ...basic, orientation: 'diagonal' } }],
-      // Variant
+      // Prop variant
       ...radioGroupVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
         { props: { ...complete, variant } },
       ]),
       ['with variant unknown', { props: { ...complete, variant: 'ghost' } }],
-      // Variant and orientation
+      // Prop variant and orientation
       [
         'with variant card and orientation horizontal',
         { props: { ...basic, variant: 'card', orientation: 'horizontal' } },
@@ -112,13 +112,13 @@ describe('RadioGroup', () => {
         'with variant table and orientation horizontal',
         { props: { ...basic, variant: 'table', orientation: 'horizontal' } },
       ],
-      // Indicator
+      // Prop indicator
       ...radioGroupIndicators.map((indicator): Showcase => [
         `with indicator ${indicator}`,
         { props: { ...complete, indicator } },
       ]),
       ['with indicator unknown', { props: { ...complete, indicator: 'middle' } }],
-      // Indicator and variant
+      // Prop indicator and variant
       [
         'with indicator hidden and variant card',
         { props: { ...complete, indicator: 'hidden', variant: 'card' } },
@@ -127,41 +127,43 @@ describe('RadioGroup', () => {
         'with indicator hidden and variant table',
         { props: { ...complete, indicator: 'hidden', variant: 'table' } },
       ],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [
         `with color ${color}`,
         { props: { ...basic, color } },
       ]),
       ['with color custom token', { props: { ...basic, color: 'custom' } }],
       ['with color not a token', { props: { ...basic, color: '#db2777' } }],
-      // Size
+      // Prop size
       ...radioGroupSizes.map((size): Showcase => [
         `with size ${size}`,
         { props: { ...complete, size } },
       ]),
       ['with size unknown', { props: { ...complete, size: 'xxl' } }],
-      // Size and variant card
+      // Prop size and variant card
       ...radioGroupSizes.map((size): Showcase => [
         `with size ${size} and variant card`,
         { props: { ...complete, size, variant: 'card' } },
       ]),
-      // Size and variant table
+      // Prop size and variant table
       ...radioGroupSizes.map((size): Showcase => [
         `with size ${size} and variant table`,
         { props: { ...complete, size, variant: 'table' } },
       ]),
-      // Disabled
+      // Prop disabled
       ['with disabled', { props: { ...basic, disabled: true } }],
-      // ReadOnly
+      // Prop readOnly
       ['with readOnly', { props: { ...basic, readOnly: true } }],
-      // Required
+      // Prop required
       ['with required', { props: { items, required: true } }],
-      // Slots
+      // Slot item
       ['with item slot', { props: complete, slots: { item: slot('item') } }],
+      // Slot label
       [
         'with label slot',
         { props: { ...complete, items: withoutText('label') }, slots: { label: slot('label') } },
       ],
+      // Slot description
       [
         'with description slot',
         {
@@ -169,7 +171,7 @@ describe('RadioGroup', () => {
           slots: { description: slot('description') },
         },
       ],
-      // FormField
+      // Context FormField
       ['in formField', { wrap: formField(), props: basic }],
       [
         'in formField invalid',
@@ -211,7 +213,7 @@ describe('RadioGroup', () => {
       kept: radioGroupRootAttrsExclude,
     })
 
-    // Model
+    // Prop modelValue
     it('emits update:modelValue with the value of the pressed option', async () => {
       const onUpdate = vi.fn()
       const screen = await render(() => <RadioGroup {...basic} onUpdate:modelValue={onUpdate} />)
@@ -235,6 +237,23 @@ describe('RadioGroup', () => {
       await expect.poll(() => checkedName(screen.container)).toBeUndefined()
     })
 
+    // Prop loop
+    it.each([
+      ['wrap by default', undefined, 'Personal'],
+      ['stop at the ends when loop is false', false, 'Team'],
+    ])('arrow keys %s', async (_, loop, checked) => {
+      const screen = await render(() => (
+        <RadioGroup items={items} defaultValue="team" loop={loop} />
+      ))
+
+      await userEvent.tab()
+      await expect.element(screen.getByRole('radio', { name: 'Team' })).toHaveFocus()
+      await userEvent.keyboard('{ArrowDown}')
+
+      await expect.poll(() => checkedName(screen.container)).toBe(checked)
+    })
+
+    // Prop name
     it('submits the checked value under name, in the form that form names', async () => {
       const screen = await render(() => (
         <div>
@@ -248,7 +267,7 @@ describe('RadioGroup', () => {
       ])
     })
 
-    // Events
+    // Emit valueChange
     it('emits valueChange with the value and its details', async () => {
       const onValueChange = vi.fn()
       const screen = await render(() => <RadioGroup {...basic} onValueChange={onValueChange} />)
@@ -260,7 +279,7 @@ describe('RadioGroup', () => {
       ])
     })
 
-    // Slot props
+    // Slot item
     it.each(['item', 'label', 'description'])(
       'gives the state of each option to the %s slot',
       async (name) => {
@@ -290,7 +309,7 @@ describe('RadioGroup', () => {
       expect(label.mock.calls.slice(-2).map(([state]) => state.disabled)).toEqual([true, true])
     })
 
-    // Expose
+    // Expose getValue and setValue
     it('exposes getValue and setValue, which takes a reason', async () => {
       const expose = ref<InstanceType<typeof RadioGroup>>()
       const onValueChange = vi.fn()
@@ -308,6 +327,7 @@ describe('RadioGroup', () => {
       await expect.poll(() => checkedName(screen.container)).toBe('Team')
     })
 
+    // Expose focus
     it('exposes focus, which focuses the checked radio', async () => {
       const expose = ref<InstanceType<typeof RadioGroup>>()
       const screen = await render(() => (
@@ -317,22 +337,6 @@ describe('RadioGroup', () => {
       expose.value!.focus()
 
       await expect.element(screen.getByRole('radio', { name: 'Team' })).toHaveFocus()
-    })
-
-    // Keyboard
-    it.each([
-      ['wrap by default', undefined, 'Personal'],
-      ['stop at the ends when loop is false', false, 'Team'],
-    ])('arrow keys %s', async (_, loop, checked) => {
-      const screen = await render(() => (
-        <RadioGroup items={items} defaultValue="team" loop={loop} />
-      ))
-
-      await userEvent.tab()
-      await expect.element(screen.getByRole('radio', { name: 'Team' })).toHaveFocus()
-      await userEvent.keyboard('{ArrowDown}')
-
-      await expect.poll(() => checkedName(screen.container)).toBe(checked)
     })
   })
 })

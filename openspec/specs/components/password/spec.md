@@ -6,7 +6,7 @@ A field that takes a password, hidden as it is typed, with an optional button th
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every password MUST render a full-width box with rounded corners and a border around a native input that fills it. Its keyboard focus MUST show in its color whatever the variant. The input MUST NOT be autocorrected, capitalized or spellchecked.
 
@@ -25,14 +25,9 @@ Every password MUST render a full-width box with rounded corners and a border ar
 - **WHEN** `placeholder` is `Enter your password` and it has no text
 - **THEN** the input shows Enter your password, muted (`placeholder="Enter your password"`, `placeholder:text-muted-foreground`)
 
-### Requirement: Value
+### Requirement: Prop modelValue
 
-The password MUST hold `modelValue`, or `defaultValue` without it, and mark its box and input as filled while it has text.
-
-#### Scenario: with defaultValue
-
-- **WHEN** `defaultValue` is `correct horse`
-- **THEN** the input holds correct horse, hidden (`value="correct horse"`), and its box and input are marked as filled (`data-filled`)
+The password MUST take `modelValue` as its v-model, hold it, and mark its box and input as filled while it has text. It MUST emit `update:modelValue` with the new value as the user types.
 
 #### Scenario: with modelValue
 
@@ -44,9 +39,23 @@ The password MUST hold `modelValue`, or `defaultValue` without it, and mark its 
 - **WHEN** `modelValue` is `correct horse` and `defaultValue` is `Ignored`
 - **THEN** the input holds correct horse
 
-### Requirement: Visible
+#### Scenario: typing updates the model
 
-The password MUST be shown when `visible` is true, and hidden otherwise. While shown, the input MUST be a text input, the toggle MUST be pressed and show an eye-off icon; while hidden, the input MUST be a password input, and the toggle MUST NOT be pressed and MUST show an eye icon.
+- **WHEN** the user types in the input
+- **THEN** it emits `update:modelValue` with the whole password after each change
+
+### Requirement: Prop defaultValue
+
+Without `modelValue`, the password MUST hold `defaultValue`.
+
+#### Scenario: with defaultValue
+
+- **WHEN** `defaultValue` is `correct horse`
+- **THEN** the input holds correct horse, hidden (`value="correct horse"`), and its box and input are marked as filled (`data-filled`)
+
+### Requirement: Prop visible
+
+The password MUST be shown when `visible` is true, and hidden otherwise. While shown, the input MUST be a text input, the toggle MUST be pressed and show an eye-off icon; while hidden, the input MUST be a password input, and the toggle MUST NOT be pressed and MUST show an eye icon. It MUST take `visible` as its `v-model:visible`, and MUST emit `update:visible` each time the password is shown or hidden, by the toggle, its form or the page; without `visible`, the toggle MUST still show and hide it.
 
 #### Scenario: with visible
 
@@ -60,9 +69,14 @@ The password MUST be shown when `visible` is true, and hidden otherwise. While s
 - **THEN** the password is hidden: the input is a password input (`type="password"`)
 - **AND** the toggle is not pressed (`aria-pressed="false"`) and shows an eye icon
 
-### Requirement: Mask
+#### Scenario: the toggle updates visible
 
-The password MUST show a button after the text that shows or hides the password when `mask` is true, and MUST render no toggle when it is false, false by default.
+- **WHEN** the user presses the toggle, then presses it again
+- **THEN** it emits `update:visible` with true, then with false
+
+### Requirement: Prop mask
+
+The password MUST show a button after the text that shows or hides the password when `mask` is true, and MUST render no toggle when it is false, false by default. Pressing the toggle with a pointer MUST keep focus and the caret in the input.
 
 #### Scenario: with mask
 
@@ -83,7 +97,12 @@ The password MUST show a button after the text that shows or hides the password 
 - **WHEN** `mask` is true and `trailingIcon` is `info`
 - **THEN** the toggle comes first, and the trailing box with the icon after it
 
-### Requirement: AutoComplete
+#### Scenario: a pointer press on the toggle
+
+- **WHEN** the input has focus and the user clicks the toggle
+- **THEN** focus and the caret stay in the input
+
+### Requirement: Prop autoComplete
 
 The password MUST tell password managers what to offer through the input's `autocomplete`, set to `autoComplete`, `current-password` by default.
 
@@ -97,7 +116,7 @@ The password MUST tell password managers what to offer through the input's `auto
 - **WHEN** `autoComplete` is `new-password`
 - **THEN** the input asks for a new password (`autocomplete="new-password"`)
 
-### Requirement: Variant
+### Requirement: Prop variant
 
 The password MUST style its border and background after `variant`: `outline`, `soft`, `subtle` or `plain`, outline by default. An unknown variant MUST fall back to outline.
 
@@ -127,7 +146,7 @@ The password MUST style its border and background after `variant`: `outline`, `s
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like outline
 
-### Requirement: Color
+### Requirement: Prop color
 
 The password MUST take its color, used for the focus border and ring and for `highlight`, from the token named by `color`, primary by default, and set it on its box as `--input-color` (the fill `--<color>`), `--input-color-foreground` (`--<color>-foreground`) and `--input-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
 
@@ -172,7 +191,7 @@ The password MUST take its color, used for the focus border and ring and for `hi
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is primary
 
-### Requirement: Size
+### Requirement: Prop size
 
 The password MUST set its height, side padding and text size, the size of its icons and the size of the toggle (with `mask`) after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
@@ -211,9 +230,9 @@ The password MUST set its height, side padding and text size, the size of its ic
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Icon
+### Requirement: Prop icon
 
-The password MUST render `icon` in a box at its start, muted, before the text. Without `icon` or the leading slot, there MUST be no leading box.
+The password MUST render `icon` in a box at its start, muted, before the text. Without `icon` or the leading slot, there MUST be no leading box. Pressing the leading icon MUST move focus to the input.
 
 #### Scenario: with icon
 
@@ -226,9 +245,14 @@ The password MUST render `icon` in a box at its start, muted, before the text. W
 - **WHEN** `icon` is empty or not given, without the leading slot
 - **THEN** there is no leading box
 
-### Requirement: TrailingIcon
+#### Scenario: pressing the leading icon focuses the field
 
-The password MUST render `trailingIcon` in a box at its end, muted, after the toggle. Without `trailingIcon` or the trailing slot, there MUST be no trailing box.
+- **WHEN** the user presses the leading icon
+- **THEN** focus is in the input
+
+### Requirement: Prop trailingIcon
+
+The password MUST render `trailingIcon` in a box at its end, muted, after the toggle. Without `trailingIcon` or the trailing slot, there MUST be no trailing box. Pressing the trailing icon MUST move focus to the input.
 
 #### Scenario: with trailingIcon
 
@@ -241,7 +265,12 @@ The password MUST render `trailingIcon` in a box at its end, muted, after the to
 - **WHEN** `trailingIcon` is empty or not given, without the trailing slot
 - **THEN** there is no trailing box
 
-### Requirement: Highlight
+#### Scenario: pressing the trailing icon focuses the field
+
+- **WHEN** the user presses the trailing icon
+- **THEN** focus is in the input
+
+### Requirement: Prop highlight
 
 When `highlight` is true, the password MUST show its border in the text tone of its color, even without focus.
 
@@ -255,7 +284,7 @@ When `highlight` is true, the password MUST show its border in the text tone of 
 - **WHEN** `highlight` is true and `variant` is `plain`
 - **THEN** its border shows in the text tone, in place of the transparent one, with no background
 
-### Requirement: Disabled
+### Requirement: Prop disabled
 
 When `disabled` is true, the password MUST NOT let the password be edited, shown or hidden, and MUST look faded.
 
@@ -265,7 +294,7 @@ When `disabled` is true, the password MUST NOT let the password be edited, shown
 - **THEN** the input is disabled (`disabled`), and it and the box are marked so (`data-disabled`)
 - **AND** the box is faded (`data-disabled:opacity-50`), and the input has a not-allowed cursor (`data-disabled:cursor-not-allowed`)
 
-### Requirement: ReadOnly
+### Requirement: Prop readOnly
 
 When `readOnly` is true, the password MUST keep its value from changing and submitted, and its toggle MUST still show and hide it.
 
@@ -275,7 +304,7 @@ When `readOnly` is true, the password MUST keep its value from changing and subm
 - **THEN** the input is read-only (`readonly`), and it and the box are marked so (`data-readonly`)
 - **AND** it is not faded
 
-### Requirement: Required
+### Requirement: Prop required
 
 The password MUST need a value before its form submits when `required` is true, and look like an optional one.
 
@@ -285,26 +314,39 @@ The password MUST need a value before its form submits when `required` is true, 
 - **THEN** the input is required (`required`), and it and the box are marked so (`data-required`)
 - **AND** it looks like an optional password
 
-### Requirement: Slots
+### Requirement: Slot leading
 
-The `leading` slot MUST render in the leading area in place of `icon`, and that area MUST render when either the slot or `icon` is given. The `trailing` slot MUST render in the trailing box after the toggle, in place of `trailingIcon`, and that box MUST render when either the slot or `trailingIcon` is given. The text MUST start after the leading content and end before the trailing content, however wide they are. The `iconToggle` slot MUST render inside the toggle in place of its icon, and the toggle MUST keep its name and behavior.
+The `leading` slot MUST render in the leading area in place of `icon`, and that area MUST render when either the slot or `icon` is given. The text MUST start after the leading content, however wide it is.
 
 #### Scenario: with leading slot
 
 - **WHEN** the leading slot is given and `icon` is `lock`
 - **THEN** its content shows in the leading area, in place of the icon, and the text starts after it
 
+### Requirement: Slot trailing
+
+The `trailing` slot MUST render in the trailing box after the toggle, in place of `trailingIcon`, and that box MUST render when either the slot or `trailingIcon` is given. The text MUST end before the trailing content, however wide it is.
+
 #### Scenario: with trailing slot
 
 - **WHEN** the trailing slot is given
 - **THEN** its content shows in the trailing box
+
+### Requirement: Slot iconToggle
+
+The `iconToggle` slot MUST render inside the toggle in place of its icon, and the toggle MUST keep its name and behavior. It MUST receive whether the password is shown, `visible`.
 
 #### Scenario: with iconToggle slot
 
 - **WHEN** the iconToggle slot is given and `mask` is true
 - **THEN** its content shows inside the toggle, in place of the eye icon
 
-### Requirement: FormField
+#### Scenario: iconToggle follows the toggle
+
+- **WHEN** the user presses the toggle of a hidden password
+- **THEN** the iconToggle slot receives `visible` true, after false
+
+### Requirement: Context FormField
 
 Inside a FormField, the password MUST take its name, description, invalid state and size from the field. The field's name MUST win over its own `name`, and its own `size` over the field's. While invalid, its border MUST be in error, with no ring; only keyboard focus MUST show a ring, in error instead of its color. The same MUST hold when `aria-invalid="true"` is given to the password outside a FormField.
 
@@ -345,49 +387,7 @@ Inside a FormField, the password MUST take its name, description, invalid state 
 - **WHEN** the FormField's size is `lg` and the password's `size` is `xs`
 - **THEN** the password is xs
 
-### Requirement: Model
-
-The password MUST take `modelValue` as its v-model and MUST emit `update:modelValue` with the new value as the user types. It MUST take `visible` as its `v-model:visible`, and MUST emit `update:visible` each time the password is shown or hidden, by the toggle, its form or the page; without `visible`, the toggle MUST still show and hide it.
-
-#### Scenario: typing updates the model
-
-- **WHEN** the user types in the input
-- **THEN** it emits `update:modelValue` with the whole password after each change
-
-#### Scenario: the toggle updates visible
-
-- **WHEN** the user presses the toggle, then presses it again
-- **THEN** it emits `update:visible` with true, then with false
-
-### Requirement: Slot props
-
-The `iconToggle` slot MUST receive whether the password is shown, `visible`.
-
-#### Scenario: iconToggle follows the toggle
-
-- **WHEN** the user presses the toggle of a hidden password
-- **THEN** the iconToggle slot receives `visible` true, after false
-
-### Requirement: Focus
-
-Pressing the toggle with a pointer MUST keep focus and the caret in the input, and pressing the leading or trailing icon MUST move focus to the input.
-
-#### Scenario: a pointer press on the toggle
-
-- **WHEN** the input has focus and the user clicks the toggle
-- **THEN** focus and the caret stay in the input
-
-#### Scenario: pressing the leading icon focuses the field
-
-- **WHEN** the user presses the leading icon
-- **THEN** focus is in the input
-
-#### Scenario: pressing the trailing icon focuses the field
-
-- **WHEN** the user presses the trailing icon
-- **THEN** focus is in the input
-
-### Requirement: Privacy
+### Requirement: Behavior privacy
 
 Submitting or resetting its form, and leaving the page, MUST hide a shown password.
 
@@ -396,7 +396,7 @@ Submitting or resetting its form, and leaving the page, MUST hide a shown passwo
 - **WHEN** the password is shown and its form submits or is reset
 - **THEN** it is hidden
 
-### Requirement: Localization
+### Requirement: Behavior localization
 
 The password MUST name its toggle with the `showPassword` text of the locale, Show password in English.
 
