@@ -28,15 +28,15 @@ const viewButtonGroup = (props: Record<string, unknown> = {}) => (
 describe('ButtonGroup', () => {
   describe('showcases', () => {
     snapshotShowcases(ButtonGroup, [
-      // Default
+      // Base
       ['every button group', { slots: buttons }],
-      // Size
+      // Prop size
       ...buttonGroupSizes.map((size): Showcase => [
         `with size ${size}`,
         { props: { size }, slots: buttons },
       ]),
       ['with size unknown', { props: { size: 'xxl' }, slots: buttons }],
-      // Orientation
+      // Prop orientation
       ...buttonGroupOrientations.map((orientation): Showcase => [
         `with orientation ${orientation}`,
         { props: { orientation }, slots: buttons },

@@ -45,37 +45,37 @@ const renderRoot = async (props: Record<string, unknown>) => {
 describe('Avatar', () => {
   describe('showcases', () => {
     snapshotShowcases(Avatar, [
-      // Default
+      // Base
       ['every avatar', { props: { text } }],
-      // Image
+      // Prop image
       ['with image', { props: { image: avatarImage, text }, until: status('loaded') }],
       ['with image broken', { props: { image: brokenImage, text }, until: status('error') }],
       ['with image empty', { props: { image: '', text } }],
-      // Text
+      // Prop text
       ['with text', { props: { text } }],
       ['with text empty', { props: { text: '  ' } }],
-      // Icon
+      // Prop icon
       ['with icon user', {}],
       ['with icon', { props: { icon: 'heart' } }],
       ['with icon and text', { props: { icon: 'heart', text } }],
-      // Variant
+      // Prop variant
       ...avatarVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
         { props: { text, variant } },
       ]),
       ['with variant unknown', { props: { text, variant: 'ghost' } }],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { text, color } }]),
       ['with color custom token', { props: { text, color: 'custom' } }],
       ['with color not a token', { props: { text, color: '#db2777' } }],
-      // Size
+      // Prop size
       ...avatarSizes.map((size): Showcase => [`with size ${size}`, { props: { text, size } }]),
       ['with size unknown', { props: { text, size: 'xxl' } }],
-      // Delay
+      // Prop delay
       ['with delay', { props: { text, delay: 1000 } }],
-      // Slots
+      // Slot default
       ['with default slot', { props: { text, icon: 'heart' }, slots }],
-      // AvatarGroup
+      // Context AvatarGroup
       ['in avatarGroup', { props: { text }, wrap: avatarGroup }],
       [
         'in avatarGroup with own variant and color',
@@ -100,6 +100,7 @@ describe('Avatar', () => {
     })
     attrsTests({ name: 'avatar', render: viewAvatar })
 
+    // Emit loadingStatusChange
     it.each([
       ['loaded', 'image-load', avatarImage],
       ['error', 'image-error', brokenImage],
@@ -111,6 +112,7 @@ describe('Avatar', () => {
       expect(onChange).toHaveBeenLastCalledWith(value, expect.objectContaining({ reason }))
     })
 
+    // Behavior announcements
     it.each([
       ['no name', {}],
       ['an empty aria-label', { 'aria-label': '' }],

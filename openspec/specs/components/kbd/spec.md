@@ -6,7 +6,7 @@ A keyboard key or shortcut, written the way the user's platform names its keys, 
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every kbd MUST render as a `kbd` as wide as its content, with a border and rounded corners, showing its text centered, monospace and uppercase.
 
@@ -18,7 +18,7 @@ Every kbd MUST render as a `kbd` as wide as its content, with a border and round
 - **AND** it has a border and rounded corners (`rounded-md border`)
 - **AND** its text is monospace, medium weight and uppercase (`font-mono font-medium uppercase`)
 
-### Requirement: Shortcut
+### Requirement: Prop shortcut
 
 The kbd MUST show `shortcut` with `mod` as the modifier key of the platform, isolated so it reads left to right on right-to-left pages. An empty or missing `shortcut` MUST render an empty kbd.
 
@@ -37,7 +37,7 @@ The kbd MUST show `shortcut` with `mod` as the modifier key of the platform, iso
 - **WHEN** `shortcut` is empty or not given
 - **THEN** it is an empty kbd, with no text
 
-### Requirement: Variant
+### Requirement: Prop variant
 
 The kbd MUST style its border, background and text after `variant`: `solid`, `outline`, `soft` or `subtle`, subtle by default. An unknown variant MUST fall back to subtle.
 
@@ -70,7 +70,7 @@ The kbd MUST style its border, background and text after `variant`: `solid`, `ou
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like subtle
 
-### Requirement: Color
+### Requirement: Prop color
 
 The kbd MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--kbd-color` (the fill `--<color>`), `--kbd-color-foreground` (`--<color>-foreground`) and `--kbd-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to neutral.
 
@@ -115,7 +115,7 @@ The kbd MUST take its color from the token named by `color`, neutral by default,
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it is neutral
 
-### Requirement: Size
+### Requirement: Prop size
 
 The kbd MUST set its height, minimum width, side padding and text size after `size`: `sm`, `md` or `lg`, md by default. An unknown size MUST fall back to md.
 
@@ -139,18 +139,14 @@ The kbd MUST set its height, minimum width, side padding and text size after `si
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Slots
+### Requirement: Slot default
 
-The `default` slot MUST render in place of the shortcut text.
+The `default` slot MUST render in place of the shortcut text. The kbd MUST pass it the shortcut as it would show it, `text`.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `shortcut`
 - **THEN** the slot content shows in place of the shortcut text
-
-### Requirement: Slot props
-
-The kbd MUST pass the `default` slot the shortcut as it would show it, `text`.
 
 #### Scenario: default slot receives the text
 

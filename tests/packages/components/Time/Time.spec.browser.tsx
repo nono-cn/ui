@@ -25,19 +25,19 @@ const LocaleProvider = defineComponent({
 describe('Time', () => {
   describe('showcases', () => {
     snapshotShowcases(Time, [
-      // Default
+      // Base
       ['every time', { props: { datetime } }],
-      // Datetime
+      // Prop datetime
       ['with datetime', { props: { datetime } }],
       ['with datetime invalid', { props: { datetime: 'not a date' } }],
-      // Options
+      // Prop options
       [
         'with options dateStyle and timeStyle',
         { props: { datetime, options: { dateStyle: 'long', timeStyle: 'short' } } },
       ],
       ['with options locale', { props: { datetime, options: { locale: 'es-ES' } } }],
       ['with options locale invalid', { props: { datetime, options: { locale: 'not a locale' } } }],
-      // Slots
+      // Slot default
       ['with default slot', { props: { datetime }, slots: { default: slot('default') } }],
     ])
   })
@@ -50,6 +50,7 @@ describe('Time', () => {
       changes: { datetime: [datetime, '2027-01-05T10:00:00Z'], options: [{}, { locale: 'es-ES' }] },
     })
 
+    // Slot default
     it('passes the formatted text to the default slot', async () => {
       const fallback = await render(() => <Time datetime={datetime} />)
       const text = fallback.container.querySelector(ROOT)!.textContent
@@ -67,6 +68,7 @@ describe('Time', () => {
       expect(container.querySelector(FORMATTED)!.textContent).toBe(text)
     })
 
+    // Behavior localization
     it('formats in the locale of the app, region included', async () => {
       const { container } = await render(() => (
         <LocaleProvider locale="en-GB">

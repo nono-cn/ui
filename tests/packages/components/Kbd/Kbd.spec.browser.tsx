@@ -16,29 +16,29 @@ const viewKbd = (props: Record<string, unknown> = {}) => <Kbd shortcut="k" {...p
 describe('Kbd', () => {
   describe('showcases', () => {
     snapshotShowcases(Kbd, [
-      // Default
+      // Base
       ['every kbd', { props: { shortcut } }],
-      // Shortcut
+      // Prop shortcut
       ['with shortcut', { props: { shortcut } }],
       ['with shortcut mod+k', { props: { shortcut: 'mod+k' } }],
       ['with shortcut empty', { props: { shortcut: '' } }],
-      // Variant
+      // Prop variant
       ...kbdVariantNames.map((variant): Showcase => [
         `with variant ${variant}`,
         { props: { shortcut, variant } },
       ]),
       ['with variant unknown', { props: { shortcut, variant: 'ghost' } }],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [
         `with color ${color}`,
         { props: { shortcut, color } },
       ]),
       ['with color custom token', { props: { shortcut, color: 'custom' } }],
       ['with color not a token', { props: { shortcut, color: '#db2777' } }],
-      // Size
+      // Prop size
       ...kbdSizes.map((size): Showcase => [`with size ${size}`, { props: { shortcut, size } }]),
       ['with size unknown', { props: { shortcut, size: 'xxl' } }],
-      // Slots
+      // Slot default
       ['with default slot', { slots: { default: () => 'Fn' } }],
     ])
   })
@@ -48,6 +48,7 @@ describe('Kbd', () => {
     attrsTests({ name: 'kbd', render: viewKbd })
     reactivityTests({ render: viewKbd, changes: { shortcut: ['k', 'j'] } })
 
+    // Slot default
     it('passes KbdState to the default slot', async () => {
       const fallback = await render(() => <Kbd shortcut="mod+k" />)
       const text = fallback.container.querySelector(ROOT)!.textContent

@@ -6,7 +6,7 @@ A date or time formatted for the locale, inside a native `time` element that giv
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every time MUST render as a native `time` with no styles of its own, so it takes the text style around it.
 
@@ -16,7 +16,7 @@ Every time MUST render as a native `time` with no styles of its own, so it takes
 - **THEN** it is a `time`
 - **AND** it has no classes of its own
 
-### Requirement: Datetime
+### Requirement: Prop datetime
 
 The time MUST show `datetime`, a Date, a timestamp in milliseconds or a date string, formatted for the locale, and set its `datetime` attribute to that moment in ISO 8601, in UTC. Without `options`, it MUST show the numeric date of the locale. A value that is not a valid date MUST render an empty time without a `datetime` attribute.
 
@@ -32,7 +32,7 @@ The time MUST show `datetime`, a Date, a timestamp in milliseconds or a date str
 - **THEN** it is an empty time, with no text
 - **AND** it has no `datetime` attribute
 
-### Requirement: Options
+### Requirement: Prop options
 
 The time MUST format its text with `options`, which takes any `Intl.DateTimeFormat` option and `locale`, a BCP 47 tag that overrides the locale of the app. A `locale` that is not a valid tag MUST fall back to the locale of the app. `options` MUST NOT change the `datetime` attribute.
 
@@ -52,9 +52,9 @@ The time MUST format its text with `options`, which takes any `Intl.DateTimeForm
 - **WHEN** `options.locale` is not a valid tag, like `not a locale`
 - **THEN** it shows 4/22/2026, as in the locale of the app
 
-### Requirement: Slots
+### Requirement: Slot default
 
-The `default` slot MUST render in place of the formatted text, inside the same `time` with its `datetime` attribute.
+The `default` slot MUST render in place of the formatted text, inside the same `time` with its `datetime` attribute. It MUST receive the text the time would show, `formatted`.
 
 #### Scenario: with default slot
 
@@ -62,16 +62,12 @@ The `default` slot MUST render in place of the formatted text, inside the same `
 - **THEN** the slot content shows in place of the formatted text
 - **AND** the `time` keeps its `datetime`
 
-### Requirement: Slot props
-
-The time MUST pass the `default` slot the text it would show, `formatted`.
-
 #### Scenario: default slot receives the formatted text
 
 - **WHEN** the default slot is given and `datetime` is `2026-04-22T08:30:00Z`
 - **THEN** the slot receives `formatted`, the same text the time shows without the slot
 
-### Requirement: Localization
+### Requirement: Behavior localization
 
 The time MUST format in the locale given to `provideLocale`, region included, and in `en` when none is given.
 

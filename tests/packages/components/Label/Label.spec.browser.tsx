@@ -11,12 +11,12 @@ const viewLabel = (props: Record<string, unknown> = {}) => <Label label={label} 
 describe('Label', () => {
   describe('showcases', () => {
     snapshotShowcases(Label, [
-      // Default
+      // Base
       ['every label', { props: { label } }],
-      // Label
+      // Prop label
       ['with label', { props: { label } }],
       ['with label empty', { props: { label: '' } }],
-      // Slots
+      // Slot default
       ['with default slot', { props: { label }, slots: { default: slot('default') } }],
     ])
   })

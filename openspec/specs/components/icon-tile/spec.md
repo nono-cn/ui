@@ -6,7 +6,7 @@ An icon centered in a square tile with rounded corners, in the variants, colors 
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every icon tile MUST render as a square `span` with rounded corners that centers its content, and size any icon inside to the tile's icon size, whatever the icon's own size.
 
@@ -16,7 +16,7 @@ Every icon tile MUST render as a square `span` with rounded corners that centers
 - **THEN** it is a `span` that centers its content and does not shrink, aligned with the text around it, with rounded corners (`relative isolate inline-flex shrink-0 items-center justify-center rounded-md align-middle select-none`)
 - **AND** any icon inside takes the tile's icon size, whatever its own size (`[&_svg]:size-(--icon-tile-icon-size)`)
 
-### Requirement: Icon
+### Requirement: Prop icon
 
 The icon tile MUST render `icon` in its center. An empty or missing `icon` MUST leave the tile empty.
 
@@ -30,7 +30,7 @@ The icon tile MUST render `icon` in its center. An empty or missing `icon` MUST 
 - **WHEN** `icon` is empty or not given
 - **THEN** the tile is empty
 
-### Requirement: Variant
+### Requirement: Prop variant
 
 The icon tile MUST style its border, background and icon after `variant`: `solid`, `outline`, `soft`, `subtle`, `frame` or `elevated`, outline by default. An unknown variant MUST fall back to outline.
 
@@ -77,7 +77,7 @@ The icon tile MUST style its border, background and icon after `variant`: `solid
 - **WHEN** `variant` is not a variant, like `ghost`
 - **THEN** it looks like outline
 
-### Requirement: Color
+### Requirement: Prop color
 
 The icon tile MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--icon-tile-color` (the fill `--<color>`), `--icon-tile-color-foreground` (`--<color>-foreground`) and `--icon-tile-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to neutral. An elevated tile MUST be filled with any color but neutral, and muted with neutral or a value that falls back to it.
 
@@ -132,7 +132,7 @@ The icon tile MUST take its color from the token named by `color`, neutral by de
 - **WHEN** `variant` is `elevated` and `color` is a CSS color, like `#db2777`, or empty
 - **THEN** it is neutral: its background is muted (`bg-muted text-accent-foreground`)
 
-### Requirement: Size
+### Requirement: Prop size
 
 The icon tile MUST set its size, its icon's size (`--icon-tile-icon-size`) and the inset of its frame (`--icon-tile-inset`) after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
@@ -166,7 +166,7 @@ The icon tile MUST set its size, its icon's size (`--icon-tile-icon-size`) and t
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Slots
+### Requirement: Slot default
 
 The `default` slot MUST render in place of the icon.
 

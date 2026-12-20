@@ -22,23 +22,28 @@ const viewCard = (props: Record<string, unknown> = {}) => (
 describe('Card', () => {
   describe('showcases', () => {
     snapshotShowcases(Card, [
-      // Default
+      // Base
       ['every card', { props: complete, slots: { default: slot('default') } }],
-      // Label
+      // Prop label
       ['with label', { props: { label } }],
-      // Description
+      // Prop description
       ['with description', { props: { description } }],
-      // Label and description
+      // Prop label and description
       ['with label and description', { props: complete }],
       ['with label and description empty', { props: { label: '', description: '' } }],
-      // As
+      // Prop as
       ['with as a', { props: { ...complete, as: 'a', href: '#team-plan' } }],
-      // Slots
+      // Slot default
       ['with default slot', { props: complete, slots: { default: slot('default') } }],
+      // Slot media
       ['with media slot', { props: complete, slots: { media: slot('media') } }],
+      // Slot header
       ['with header slot', { slots: { header: slot('header') } }],
+      // Slot label
       ['with label slot', { props: { description }, slots: { label: slot('label') } }],
+      // Slot description
       ['with description slot', { props: { label }, slots: { description: slot('description') } }],
+      // Slot footer
       ['with footer slot', { props: complete, slots: { footer: slot('footer') } }],
     ])
   })

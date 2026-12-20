@@ -15,20 +15,20 @@ const viewChip = (props: Record<string, unknown> = {}) => (
 describe('Chip', () => {
   describe('showcases', () => {
     snapshotShowcases(Chip, [
-      // Default
+      // Base
       ['every chip', { slots: content }],
-      // Text
+      // Prop text
       ['with text', { props: { text: '99+' }, slots: content }],
       ['with text zero', { props: { text: 0 }, slots: content }],
       ['with text empty', { props: { text: '' }, slots: content }],
-      // Color
+      // Prop color
       ...themeColors.map((color): Showcase => [
         `with color ${color}`,
         { props: { color }, slots: content },
       ]),
       ['with color custom token', { props: { color: 'custom' }, slots: content }],
       ['with color not a token', { props: { color: '#db2777' }, slots: content }],
-      // Size
+      // Prop size
       ...chipSizes.map((size): Showcase => [
         `with size ${size}`,
         { props: { size }, slots: content },
@@ -38,23 +38,24 @@ describe('Chip', () => {
         `with size ${size} and text`,
         { props: { size, text: 3 }, slots: content },
       ]),
-      // Position
+      // Prop position
       ...chipPositions.map((position): Showcase => [
         `with position ${position}`,
         { props: { position }, slots: content },
       ]),
       ['with position unknown', { props: { position: 'center' }, slots: content }],
-      // Show
+      // Prop show
       ['with show', { props: { show: true }, slots: content }],
       ['without show', { props: { show: false }, slots: content }],
-      // Inset
+      // Prop inset
       ...chipPositions.map((position): Showcase => [
         `with inset and position ${position}`,
         { props: { position, inset: true }, slots: content },
       ]),
-      // Slots
+      // Slot default
       ['with default slot', { slots: content }],
       ['without default slot', {}],
+      // Slot indicator
       ['with indicator slot', { slots: { ...content, indicator: slotDot('!') } }],
     ])
   })

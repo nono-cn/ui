@@ -19,20 +19,20 @@ const renderRoot = async (props: Record<string, unknown>) => {
 describe('Icon', () => {
   describe('showcases', () => {
     snapshotShowcases(Icon, [
-      // Default
+      // Base
       ['every icon', { props: { name } }],
-      // Name
+      // Prop name
       ['with name check', { props: { name } }],
       ['with name unknown', { props: { name: 'unknown' } }],
-      // Size
+      // Prop size
       ...iconSizes.map((size): Showcase => [`with size ${size}`, { props: { name, size } }]),
       ['with size unknown', { props: { name, size: 'xxl' } }],
-      // Color
+      // Prop color
       ['with color empty', { props: { name, color: '  ' } }],
       ...themeColors.map((color): Showcase => [`with color ${color}`, { props: { name, color } }]),
       ['with color custom token', { props: { name, color: 'custom' } }],
       ['with color not a token', { props: { name, color: '#db2777' } }],
-      // Stroke
+      // Prop stroke
       ['with stroke 2', { props: { name, stroke: 2 } }],
       ['with stroke 1.5', { props: { name, stroke: 1.5 } }],
       ['with stroke numeric string', { props: { name, stroke: '3' } }],
@@ -46,6 +46,7 @@ describe('Icon', () => {
     uiTests({ name: 'icon', nodes: ['root'], render: viewIcon, kept: { root: iconAttrsExclude } })
     attrsTests({ name: 'icon', render: viewIcon, kept: iconAttrsExclude })
 
+    // Behavior announcements
     it('is hidden from screen readers without a name', async () => {
       const root = await renderRoot({})
 

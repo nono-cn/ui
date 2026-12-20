@@ -26,18 +26,18 @@ const viewInvalidFormField = (props: Record<string, unknown> = {}) =>
 describe('FormField', () => {
   describe('showcases', () => {
     snapshotShowcases(FormField, [
-      // Default
+      // Base
       ['every form field', { slots: control }],
-      // Label
+      // Prop label
       ['with label', { props: { label }, slots: control }],
       ['with label empty', { props: { label: '' }, slots: control }],
-      // Description
+      // Prop description
       ['with description', { props: { label, description }, slots: control }],
       ['with description empty', { props: { label, description: '' }, slots: control }],
-      // Hint
+      // Prop hint
       ['with hint', { props: { label, hint: 'Optional' }, slots: control }],
       ['with hint without label', { props: { hint: 'Optional' }, slots: control }],
-      // Error
+      // Prop error
       ['with error', { props: { label, error: 'Enter a valid email.' }, slots: control }],
       ['with error true', { props: { label, error: true }, slots: control }],
       ['with error empty', { props: { label, error: '' }, slots: control }],
@@ -45,7 +45,7 @@ describe('FormField', () => {
         'with error and description',
         { props: { label, description, error: 'Enter a valid email.' }, slots: control },
       ],
-      // Name
+      // Prop name
       ['with name', { props: { label, name: 'email' }, slots: control }],
       [
         'with name and own name',
@@ -54,21 +54,23 @@ describe('FormField', () => {
           slots: { default: () => <input placeholder="you@example.com" name="contact" /> },
         },
       ],
-      // Size
+      // Prop size
       ...formFieldSizes.map((size): Showcase => [
         `with size ${size}`,
         { props: { ...complete, size }, slots: control },
       ]),
       ['with size unknown', { props: { ...complete, size: 'xxl' }, slots: control }],
-      // Slots
+      // Slot label
       [
         'with label slot',
         { props: { hint: 'Optional', description }, slots: { ...control, label: slot('label') } },
       ],
+      // Slot hint
       [
         'with hint slot',
         { props: { label, description }, slots: { ...control, hint: slot('hint') } },
       ],
+      // Slot description
       [
         'with description slot',
         {
@@ -76,6 +78,7 @@ describe('FormField', () => {
           slots: { ...control, description: slot('description') },
         },
       ],
+      // Slot error
       [
         'with error slot',
         {
@@ -96,6 +99,7 @@ describe('FormField', () => {
     attrsTests({ name: 'form-field', render: viewFormField })
     reactivityTests({ render: viewFormField, changes: { size: ['sm', 'xl'] } })
 
+    // Slot error
     it('passes the error message to the error slot', async () => {
       const { container } = await render(() => (
         <FormField label={label} error="Enter a valid email.">

@@ -6,7 +6,7 @@ An outlined drawing from the icon set, sized after the theme and colored like th
 
 ## Requirements
 
-### Requirement: Common
+### Requirement: Base
 
 Every icon MUST render as an outlined svg in a 24 by 24 box that does not shrink, its lines in the current text color with round ends.
 
@@ -16,7 +16,7 @@ Every icon MUST render as an outlined svg in a 24 by 24 box that does not shrink
 - **THEN** it is an svg in a 24 by 24 box (`viewBox="0 0 24 24"`) that does not shrink (`shrink-0`)
 - **AND** it is outlined, not filled (`fill="none"`), its lines in the current text color (`stroke="currentColor"`) with round ends and joins (`stroke-linecap="round"`, `stroke-linejoin="round"`)
 
-### Requirement: Name
+### Requirement: Prop name
 
 The icon MUST draw the drawing of the icon set named by `name`. A name that is not in the set MUST draw nothing.
 
@@ -30,7 +30,7 @@ The icon MUST draw the drawing of the icon set named by `name`. A name that is n
 - **WHEN** `name` is not an icon, like `unknown`
 - **THEN** it is an empty svg, with nothing drawn
 
-### Requirement: Size
+### Requirement: Prop size
 
 The icon MUST set its width and height after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
@@ -64,7 +64,7 @@ The icon MUST set its width and height after `size`: `xs`, `sm`, `md`, `lg` or `
 - **WHEN** `size` is not a size, like `xxl`
 - **THEN** it looks like md
 
-### Requirement: Color
+### Requirement: Prop color
 
 The icon MUST take the color of the text around it by default. When `color` names a token, it MUST set it on its root as `--icon-color` (the fill `--<color>`), `--icon-color-foreground` (`--<color>-foreground`) and `--icon-color-text` (`--<color>-text`), and draw in the text tone. A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it. An empty or blank `color`, or a value that is not a token name, like a CSS color, MUST leave the text color.
 
@@ -115,7 +115,7 @@ The icon MUST take the color of the text around it by default. When `color` name
 - **WHEN** `color` is a CSS color, like `#db2777`
 - **THEN** it looks like empty
 
-### Requirement: Stroke
+### Requirement: Prop stroke
 
 The icon MUST draw its lines with the width in `stroke`, read as a number, 2 by default. A value that is not a positive number MUST fall back to 2.
 
@@ -149,7 +149,7 @@ The icon MUST draw its lines with the width in `stroke`, read as a number, 2 by 
 - **WHEN** `stroke` is not a number, like `thick`
 - **THEN** it looks like 2
 
-### Requirement: Announcements
+### Requirement: Behavior announcements
 
 With an `aria-label` or `aria-labelledby`, the icon MUST be announced as one image named by it. Without either it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
 
