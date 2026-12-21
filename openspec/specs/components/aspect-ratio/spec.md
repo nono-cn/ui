@@ -8,7 +8,7 @@ A box that keeps a ratio of width to height, taking its width from the layout an
 
 ### Requirement: Base
 
-Every aspect ratio MUST render as a div that takes its height from its ratio, holds its content and is a positioning context for it. It MUST keep its ratio when its content is taller, letting the content overflow.
+Every aspect ratio MUST render as a div that takes its height from its ratio and is a positioning context for its content. It MUST keep its ratio when its content is taller, letting the content overflow.
 
 #### Scenario: every aspect ratio
 
@@ -16,11 +16,10 @@ Every aspect ratio MUST render as a div that takes its height from its ratio, ho
 - **THEN** it is a div whose height follows its ratio, set as `--aspect-ratio` (`aspect-(--aspect-ratio)`)
 - **AND** it keeps its ratio when its content is taller, letting it overflow (`min-h-0`)
 - **AND** it is a positioning context for its content (`relative`)
-- **AND** the slot content shows inside
 
 ### Requirement: Prop ratio
 
-The aspect ratio MUST take its height from `ratio`, its width divided by its height, 1 by default, and set it as `--aspect-ratio`. A ratio that is not a positive number MUST fall back to 1.
+The aspect ratio MUST take its height from `ratio`, its width divided by its height, 1 by default, and set it as `--aspect-ratio`. A ratio that is not a finite positive number MUST fall back to 1.
 
 #### Scenario: with ratio 1
 
@@ -32,12 +31,21 @@ The aspect ratio MUST take its height from `ratio`, its width divided by its hei
 - **WHEN** `ratio` is `16 / 9`
 - **THEN** its height is 9/16 of its width (`--aspect-ratio: 1.7777777777777777`)
 
-#### Scenario: with ratio 0
+#### Scenario: with ratio not positive
 
-- **WHEN** `ratio` is `0`
+- **WHEN** `ratio` is `0` or negative, like `-1`
 - **THEN** it looks like 1
 
-#### Scenario: with ratio not a number
+#### Scenario: with ratio not finite
 
-- **WHEN** `ratio` is not a number, like the string `'16 / 9'`
+- **WHEN** `ratio` is not a finite number, like `Infinity`, `NaN` or the string `'16 / 9'`
 - **THEN** it looks like 1
+
+### Requirement: Slot default
+
+The `default` slot MUST render inside the box.
+
+#### Scenario: with default slot
+
+- **WHEN** the default slot is given
+- **THEN** the slot content shows inside the box
