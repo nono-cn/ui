@@ -253,7 +253,11 @@ defineExpose<AlertDialogExpose>({
               <Icon v-if="icon" data-ui="alert-dialog-icon" v-bind="iconProps(state)" />
             </slot>
           </div>
-          <AlertDialogTitle v-if="hasLabel()" data-ui="alert-dialog-label" v-bind="labelProps(state)">
+          <AlertDialogTitle
+            v-if="hasLabel()"
+            data-ui="alert-dialog-label"
+            v-bind="labelProps(state)"
+          >
             <slot name="label" v-bind="dialogContext(state)">{{ label }}</slot>
           </AlertDialogTitle>
           <AlertDialogDescription

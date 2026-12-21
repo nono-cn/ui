@@ -2,13 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-vue'
 import { defineComponent, h, ref } from 'vue'
-import {
-  AlertDialog,
-  Button,
-  iconAttrsExclude,
-  provideLocale,
-  type IconName,
-} from '@nono/ui'
+import { AlertDialog, Button, iconAttrsExclude, provideLocale, type IconName } from '@nono/ui'
 import { all, announced, focused, one } from '@test/shared/dom'
 import { buttonLook, iconMarkup, kbdText, look } from '@test/shared/looks'
 import { uiTests } from '@test/shared/ui'
@@ -46,7 +40,17 @@ describe('AlertDialog', () => {
   describe('Ui', () => {
     uiTests({
       name: 'alert-dialog',
-      nodes: ['backdrop', 'content', 'header', 'media', 'icon', 'label', 'description', 'body', 'footer'],
+      nodes: [
+        'backdrop',
+        'content',
+        'header',
+        'media',
+        'icon',
+        'label',
+        'description',
+        'body',
+        'footer',
+      ],
       render: viewAlertDialog,
       kept: {
         backdrop: ['role', 'hidden'],
@@ -467,11 +471,7 @@ describe('AlertDialog', () => {
       beforeEach(async () => {
         pending.length = 0
         await render(() => (
-          <AlertDialog
-            defaultOpen
-            confirmButton={{ icon }}
-            onConfirm={() => new Promise(() => {})}
-          >
+          <AlertDialog defaultOpen confirmButton={{ icon }} onConfirm={() => new Promise(() => {})}>
             {{
               content: (state: { pending: boolean }) => {
                 pending.push(state.pending)
@@ -845,7 +845,9 @@ describe('AlertDialog', () => {
       })
 
       it('the trigger announces it', () => {
-        expect(one(TRIGGER)!.getAttribute('aria-keyshortcuts')).toMatch(/^(Control|Meta)\+Shift\+D$/i)
+        expect(one(TRIGGER)!.getAttribute('aria-keyshortcuts')).toMatch(
+          /^(Control|Meta)\+Shift\+D$/i,
+        )
       })
     })
 
