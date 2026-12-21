@@ -27,8 +27,8 @@ The status MUST take its color from the token named by `color`, neutral by defau
 
 #### Scenario: with color neutral
 
-- **WHEN** `color` is `neutral` or not given
-- **THEN** `--status-color`, `--status-color-foreground` and `--status-color-text` are `--neutral`, `--neutral-foreground` and `--neutral-text`
+- **WHEN** `color` is `neutral`
+- **THEN** it uses the `--neutral` tokens
 
 #### Scenario: with color info
 
@@ -58,7 +58,7 @@ The status MUST take its color from the token named by `color`, neutral by defau
 
 #### Scenario: with color not a token
 
-- **WHEN** `color` is a CSS color, like `#db2777`
+- **WHEN** `color` is not given, or a CSS color, like `#db2777`
 - **THEN** it is neutral
 
 ### Requirement: Prop size
@@ -77,7 +77,7 @@ The status MUST set the size of its dot after `size`: `xs`, `sm`, `md`, `lg` or 
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md` or not given
+- **WHEN** `size` is `md`
 - **THEN** the dot is medium (`size-2.5`)
 
 #### Scenario: with size lg
@@ -92,7 +92,7 @@ The status MUST set the size of its dot after `size`: `xs`, `sm`, `md`, `lg` or 
 
 #### Scenario: with size unknown
 
-- **WHEN** `size` is not a size, like `xxl`
+- **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
 
 ### Requirement: Prop pulse

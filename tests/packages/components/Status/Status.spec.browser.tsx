@@ -5,11 +5,12 @@ import {
   Status,
   statusAttrsExclude,
   type IconName,
+  type StatusProps,
   type StatusSize,
 } from '@nono/ui'
 import { expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
-import { iconMarkup, look } from '@test/shared/looks'
+import { iconMarkup } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
@@ -62,29 +63,15 @@ describe('Status', () => {
   })
 
   describe('Prop color', () => {
-    describe('with color primary', () => {
-      it('it uses the --primary tokens', async () => {
-        await render(Status, { props: { color: 'primary' } })
-        expectTokens(one(ROOT)!, 'status', 'primary')
-      })
-    })
-
-    describe('with color neutral', () => {
-      it.each(['neutral', undefined])(
-        '--status-color, --status-color-foreground and --status-color-text are --neutral, --neutral-foreground and --neutral-text with %s',
-        async (color) => {
+    describe.each(['primary', 'neutral', 'info', 'success', 'warning', 'error'])(
+      'with color %s',
+      (color) => {
+        it(`it uses the --${color} tokens`, async () => {
           await render(Status, { props: { color } })
-          expectTokens(one(ROOT)!, 'status', 'neutral')
-        },
-      )
-    })
-
-    describe.each(['info', 'success', 'warning', 'error'])('with color %s', (color) => {
-      it(`it uses the --${color} tokens`, async () => {
-        await render(Status, { props: { color } })
-        expectTokens(one(ROOT)!, 'status', color)
-      })
-    })
+          expectTokens(one(ROOT)!, 'status', color)
+        })
+      },
+    )
 
     describe('with color custom token', () => {
       it('it uses --custom, --custom-foreground and --custom-text', async () => {
@@ -103,43 +90,32 @@ describe('Status', () => {
     })
 
     describe('with color not a token', () => {
-      it('it is neutral', async () => {
-        await render(Status, { props: { color: '#db2777' } })
+      it.each(['#db2777', undefined])('it is neutral with %s', async (color) => {
+        await render(Status, { props: { color } })
         expectTokens(one(ROOT)!, 'status', 'neutral')
       })
     })
   })
 
   describe('Prop size', () => {
-    describe.each<[StatusSize, string, string]>([
-      ['xs', 'the smallest', 'size-1.5'],
-      ['sm', 'small', 'size-2'],
-      ['lg', 'large', 'size-3'],
-      ['xl', 'the largest', 'size-3.5'],
-    ])('with size %s', (size, words, utility) => {
-      it(`the dot is ${words} (\`${utility}\`)`, async () => {
+    describe.each<{ size: StatusSize; looks: string; root: string }>([
+      { size: 'xs', looks: 'the smallest', root: 'size-1.5' },
+      { size: 'sm', looks: 'small', root: 'size-2' },
+      { size: 'md', looks: 'medium', root: 'size-2.5' },
+      { size: 'lg', looks: 'large', root: 'size-3' },
+      { size: 'xl', looks: 'the largest', root: 'size-3.5' },
+    ])('with size $size', ({ size, looks, root }) => {
+      it(`the dot is ${looks}`, async () => {
         await render(Status, { props: { size } })
-        expect(one(ROOT)).toHaveClass(utility)
+        expect(one(ROOT)).toHaveClass(root)
       })
     })
 
-    describe('with size md', () => {
-      it.each<StatusSize | undefined>(['md', undefined])(
-        'the dot is medium (`size-2.5`) with %s',
-        async (size) => {
-          await render(Status, { props: { size } })
-          expect(one(ROOT)).toHaveClass('size-2.5')
-        },
-      )
-    })
-
     describe('with size unknown', () => {
-      it('it looks like md', async () => {
-        const unknown = await render(Status, { props: { size: 'xxl' as StatusSize } })
-        const md = await render(Status, { props: { size: 'md' } })
-        expect(look(unknown.container.querySelector(ROOT)!)).toEqual(
-          look(md.container.querySelector(ROOT)!),
-        )
+      it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
+        const unknown = (await render(viewStatus({ size }))).container
+        const md = (await render(viewStatus({ size: 'md' }))).container
+        expect(unknown.innerHTML).toBe(md.innerHTML)
       })
     })
   })
@@ -206,12 +182,10 @@ describe('Status', () => {
 
   describe('Slot default', () => {
     describe('with default slot', () => {
-      it.each(['check', undefined])(
-        'the slot content shows inside the dot, in place of the icon, with icon %s',
-        async (icon) => {
-          await render(() => (
-            <Status icon={icon as IconName | undefined}>{{ default: () => <b>3</b> }}</Status>
-          ))
+      it.each<StatusProps>([{ icon: 'check' }, { icon: undefined }])(
+        'the slot content shows inside the dot, in place of the icon, with icon $icon',
+        async (props) => {
+          await render(() => <Status {...props}>{{ default: () => <b>3</b> }}</Status>)
           expect(one(ROOT)!.querySelector('b')).toHaveTextContent('3')
           expect(one(ICON)).toBeNull()
         },
