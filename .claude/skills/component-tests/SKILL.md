@@ -31,6 +31,7 @@ One spec per component: `tests/packages/components/<Component>/<Component>.spec.
   - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`, `reactivityTests` from `@test/shared/reactivity`.
   - DOM helpers from `@test/shared/dom`: `one` and `all` query the whole document (a node may render outside the container), `focused(selector)` tells whether that node has focus, `announced()` reads the polite live regions.
+  - Colors from `@test/shared/colors`: `expectTokens(root, prefix, token)` checks that `--<prefix>-color`, its `-foreground` and its `-text` give the same colors as the token's, `expectFill(root, prefix, token)` only the fill. Both compare resolved colors, never a value of the theme.
   - Comparisons from `@test/shared/looks`: `look(element)` (its `class` and `style`), `buttonLook(props)`, `iconMarkup(name)` and `kbdText(shortcut)` render the inner component alone, to compare with the one the component renders.
 - A helper two specs need goes in `tests/shared/`, one file per topic, never copied.
 
