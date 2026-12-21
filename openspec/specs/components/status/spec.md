@@ -115,8 +115,13 @@ The status MUST show `icon` inside its dot, above the ping ring, at 80% of its s
 
 #### Scenario: with icon
 
-- **WHEN** `icon` is `check` and `size` is `xl`
-- **THEN** the check icon shows inside the dot, above the ping ring, at 80% of its size (`relative size-4/5`)
+- **WHEN** `icon` is `check`
+- **THEN** the check icon shows inside the dot, at 80% of its size (`size-4/5`)
+
+#### Scenario: with icon and pulse
+
+- **WHEN** `icon` is `check` and `pulse` is true
+- **THEN** the icon shows after the ping ring and above it (`relative`)
 
 #### Scenario: with icon empty
 

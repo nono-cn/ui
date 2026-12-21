@@ -9,6 +9,16 @@ interface ReactivityTestsOptions {
   changes: Record<string, readonly [from: unknown, to: unknown]>
 }
 
+const markup = (container: HTMLElement) => {
+  const clone = container.cloneNode(true) as HTMLElement
+  for (const element of clone.querySelectorAll('*')) {
+    const attributes = [...element.attributes].sort((a, b) => a.name.localeCompare(b.name))
+    for (const { name } of attributes) element.removeAttribute(name)
+    for (const { name, value } of attributes) element.setAttribute(name, value)
+  }
+  return clone.innerHTML
+}
+
 export function reactivityTests({ render: view, changes }: ReactivityTestsOptions) {
   it.each(Object.entries(changes))(
     'follows %s when it changes after mounting',
@@ -17,11 +27,11 @@ export function reactivityTests({ render: view, changes }: ReactivityTestsOption
       const props = shallowRef<Record<string, unknown>>({ [prop]: from })
       const actual = (await render(() => view(props.value))).container
 
-      expect(actual.innerHTML).not.toBe(expected.innerHTML)
+      expect(markup(actual)).not.toBe(markup(expected))
 
       props.value = { [prop]: to }
 
-      await expect.poll(() => actual.innerHTML).toBe(expected.innerHTML)
+      await expect.poll(() => markup(actual)).toBe(markup(expected))
     },
   )
 }
