@@ -20,17 +20,12 @@ Every kbd MUST render as a `kbd` as wide as its content, with a border and round
 
 ### Requirement: Prop shortcut
 
-The kbd MUST show `shortcut` with `mod` as the modifier key of the platform, isolated so it reads left to right on right-to-left pages. An empty or missing `shortcut` MUST render an empty kbd.
+The kbd MUST show `shortcut` as `useShortcut` writes it in `text`. An empty or missing `shortcut` MUST render an empty kbd.
 
 #### Scenario: with shortcut
 
-- **WHEN** `shortcut` is `k`
-- **THEN** it shows K, isolated so it reads left to right on right-to-left pages (U+2066…U+2069)
-
-#### Scenario: with shortcut mod+k
-
-- **WHEN** `shortcut` is `mod+k`
-- **THEN** mod shows as the platform's modifier: Ctrl+K in the test browser
+- **WHEN** `shortcut` is given, like `mod+k`
+- **THEN** it shows the `text` that `useShortcut` gives for it
 
 #### Scenario: with shortcut empty
 
@@ -61,13 +56,13 @@ The kbd MUST style its border, background and text after `variant`: `solid`, `ou
 
 #### Scenario: with variant subtle
 
-- **WHEN** `variant` is `subtle` or not given
+- **WHEN** `variant` is `subtle`
 - **THEN** it has a border in the text tone at 20% (`border-(--kbd-color-text)/20`)
 - **AND** its background is the color at 10%, with its text in the text tone (`bg-(--kbd-color)/10 text-(--kbd-color-text)`)
 
 #### Scenario: with variant unknown
 
-- **WHEN** `variant` is not a variant, like `ghost`
+- **WHEN** `variant` is not given, or not a variant, like `ghost`
 - **THEN** it looks like subtle
 
 ### Requirement: Prop color
@@ -81,8 +76,8 @@ The kbd MUST take its color from the token named by `color`, neutral by default,
 
 #### Scenario: with color neutral
 
-- **WHEN** `color` is `neutral` or not given
-- **THEN** `--kbd-color`, `--kbd-color-foreground` and `--kbd-color-text` are `--neutral`, `--neutral-foreground` and `--neutral-text`
+- **WHEN** `color` is `neutral`
+- **THEN** it uses the `--neutral` tokens
 
 #### Scenario: with color info
 
@@ -112,7 +107,7 @@ The kbd MUST take its color from the token named by `color`, neutral by default,
 
 #### Scenario: with color not a token
 
-- **WHEN** `color` is a CSS color, like `#db2777`
+- **WHEN** `color` is not given, or a CSS color, like `#db2777`
 - **THEN** it is neutral
 
 ### Requirement: Prop size
@@ -126,7 +121,7 @@ The kbd MUST set its height, minimum width, side padding and text size after `si
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md` or not given
+- **WHEN** `size` is `md`
 - **THEN** it is medium, with tiny text (`h-5 min-w-5 px-1 text-[11px]`)
 
 #### Scenario: with size lg
@@ -136,7 +131,7 @@ The kbd MUST set its height, minimum width, side padding and text size after `si
 
 #### Scenario: with size unknown
 
-- **WHEN** `size` is not a size, like `xxl`
+- **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
 
 ### Requirement: Slot default
@@ -147,8 +142,4 @@ The `default` slot MUST render in place of the shortcut text. The kbd MUST pass 
 
 - **WHEN** the default slot is given, with or without `shortcut`
 - **THEN** the slot content shows in place of the shortcut text
-
-#### Scenario: default slot receives the text
-
-- **WHEN** the default slot is given and `shortcut` is `mod+k`
-- **THEN** the slot receives `text`, the same text the kbd shows without the slot
+- **AND** it receives `text`, the shortcut as the kbd shows it without the slot
