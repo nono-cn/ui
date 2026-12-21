@@ -1093,7 +1093,6 @@ describe('AlertDialog', () => {
   })
 
   describe('Prop inline', () => {
-
     describe('with inline', () => {
       beforeEach(async () => {
         await render(() => (
