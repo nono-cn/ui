@@ -226,14 +226,18 @@ describe('Button', () => {
     it('announces nothing when the promise settles within a second', async () => {
       const action = deferred()
       await render(Button, {
-        props: { label, onClick: () => action.promise, pendingAnnouncement: 'pending-message' },
+        props: {
+          label,
+          onClick: () => action.promise,
+          pendingAnnouncement: 'short-pending-message',
+        },
       })
 
       press(page.getByRole('button', { name: label }).element())
       action.resolve()
       await new Promise((resolve) => setTimeout(resolve, 1500))
 
-      expect(announced()).not.toContain('pending-message')
+      expect(announced()).not.toContain('short-pending-message')
     })
 
     it('announces Loading after a second pending without pendingAnnouncement', async () => {

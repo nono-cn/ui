@@ -256,7 +256,7 @@ function setOpenTwice() {
           >
             <Button label="Open" variant="outline" />
             <template #cancel>
-              <Button label="Keep project" variant="ghost" />
+              <Button label="Keep project" variant="plain" />
             </template>
             <template #confirm>
               <Button label="Delete" color="error" />
@@ -404,7 +404,7 @@ function setOpenTwice() {
         </AlertDialog>
         <Button
           size="sm"
-          variant="ghost"
+          variant="plain"
           label="focus(): moves to Trigger"
           @click="withTrigger!.focus()"
         />

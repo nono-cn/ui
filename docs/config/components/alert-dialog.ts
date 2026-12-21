@@ -157,7 +157,7 @@ const alertDialog: ComponentDocConfig = {
           slot: 'cancel',
           name: 'Button',
           component: Button,
-          props: { label: 'Not now', variant: 'ghost', color: 'neutral' },
+          props: { label: 'Not now', variant: 'plain', color: 'neutral' },
         },
         {
           slot: 'confirm',
@@ -506,13 +506,13 @@ const alertDialog: ComponentDocConfig = {
             name: 'backdrop',
             type: '(state: AlertDialogBackdropContext) => HTMLAttributes',
             typeLink: '#alert-dialog-backdrop-context',
-            kept: 'role, hidden',
+            kept: '—',
           },
           {
             name: 'content',
             type: '(state: AlertDialogContext) => HTMLAttributes',
             typeLink: '#alert-dialog-context',
-            kept: 'id, role, tabindex, style',
+            kept: 'role',
           },
           {
             name: 'header',

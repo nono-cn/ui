@@ -53,8 +53,7 @@ describe('AlertDialog', () => {
       ],
       render: viewAlertDialog,
       kept: {
-        backdrop: ['role', 'hidden'],
-        content: ['id', 'role', 'tabindex', 'style'],
+        content: ['role'],
         icon: iconAttrsExclude,
         label: ['id'],
         description: ['id'],
@@ -1103,9 +1102,9 @@ describe('AlertDialog', () => {
         async (_, inline) => {
           await render(AlertDialog, { props: { defaultOpen: true, inline } })
           await expect.poll(() => one(DIALOG)).not.toBeNull()
-          for (const node of [one(BACKDROP)!, one(DIALOG)!]) {
-            expect(node).toHaveClass('fixed')
-            expect(node.matches(':popover-open')).toBe(true)
+          for (const selector of [BACKDROP, DIALOG]) {
+            expect(one(selector)).toHaveClass('fixed')
+            await expect.poll(() => one(selector)!.closest(':popover-open')).not.toBeNull()
           }
         },
       )
@@ -1130,7 +1129,7 @@ describe('AlertDialog', () => {
         const dialog = one(DIALOG)!.getBoundingClientRect()
         for (const node of [one(BACKDROP)!, one(DIALOG)!]) {
           expect(node).toHaveClass('absolute')
-          expect(node.matches(':popover-open')).toBe(false)
+          expect(node.closest(':popover-open')).toBeNull()
         }
         expect(backdrop.toJSON()).toEqual(box.toJSON())
         expect(dialog.left + dialog.width / 2).toBeCloseTo(box.left + box.width / 2, 0)
@@ -1139,7 +1138,7 @@ describe('AlertDialog', () => {
 
       it('focus is on the cancel button, and the rest of the page is inert', async () => {
         await expect.poll(() => focused(CANCEL)).toBe(true)
-        expect(one('[data-testid="outside"]')!.closest('[inert]')).not.toBeNull()
+        await expect.poll(() => one('[data-testid="outside"]')!.closest('[inert]')).not.toBeNull()
       })
     })
   })
