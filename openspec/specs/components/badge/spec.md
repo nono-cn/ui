@@ -24,12 +24,12 @@ The badge MUST render `label` after its leading icon. An empty or missing `label
 #### Scenario: with label
 
 - **WHEN** `label` is `Badge`
-- **THEN** the label shows Badge
+- **THEN** the label is a span that shows Badge
 
 #### Scenario: with label empty
 
 - **WHEN** `label` is empty or not given
-- **THEN** there is no label, and the badge is empty
+- **THEN** there is no label
 
 ### Requirement: Prop variant
 
@@ -37,7 +37,7 @@ The badge MUST style its border, background and text after `variant`: `solid`, `
 
 #### Scenario: with variant solid
 
-- **WHEN** `variant` is `solid` or not given
+- **WHEN** `variant` is `solid`
 - **THEN** it has no visible border (`border-transparent`)
 - **AND** it is filled with the color, with its text in the color's foreground (`bg-(--badge-color) text-(--badge-color-foreground)`)
 
@@ -67,7 +67,7 @@ The badge MUST style its border, background and text after `variant`: `solid`, `
 
 #### Scenario: with variant unknown
 
-- **WHEN** `variant` is not a variant, like `ghost`
+- **WHEN** `variant` is not given, or not a variant, like `ghost`
 - **THEN** it looks like solid
 
 ### Requirement: Prop color
@@ -76,8 +76,8 @@ The badge MUST take its color from the token named by `color`, primary by defaul
 
 #### Scenario: with color primary
 
-- **WHEN** `color` is `primary` or not given
-- **THEN** `--badge-color`, `--badge-color-foreground` and `--badge-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
+- **WHEN** `color` is `primary`
+- **THEN** it uses the `--primary` tokens
 
 #### Scenario: with color neutral
 
@@ -112,7 +112,7 @@ The badge MUST take its color from the token named by `color`, primary by defaul
 
 #### Scenario: with color not a token
 
-- **WHEN** `color` is a CSS color, like `#db2777`
+- **WHEN** `color` is not given, or a CSS color, like `#db2777`
 - **THEN** it is primary
 
 ### Requirement: Prop size
@@ -133,7 +133,7 @@ The badge MUST set its text size, side padding and gap, and the box of its icons
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md` or not given
+- **WHEN** `size` is `md`
 - **THEN** it has base text, a small padding and gap (`gap-1 px-1 text-base`)
 - **AND** its icon boxes are medium (`size-5`)
 
@@ -151,7 +151,7 @@ The badge MUST set its text size, side padding and gap, and the box of its icons
 
 #### Scenario: with size unknown
 
-- **WHEN** `size` is not a size, like `xxl`
+- **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
 
 ### Requirement: Prop icon
@@ -161,7 +161,7 @@ The badge MUST render `icon` before the label, in a box of its size that it fill
 #### Scenario: with icon
 
 - **WHEN** `icon` is `heart`
-- **THEN** the heart icon shows before the label, in a centered box that does not shrink (`inline-flex shrink-0 items-center justify-center`), filling it (`size-full`)
+- **THEN** the heart icon shows before the label, in a span, a centered box that does not shrink (`inline-flex shrink-0 items-center justify-center`), filling it (`size-full`)
 
 #### Scenario: with icon empty
 
@@ -175,7 +175,7 @@ The badge MUST render `trailingIcon` after the label, in a box of its size that 
 #### Scenario: with trailingIcon
 
 - **WHEN** `trailingIcon` is `chevronDown`
-- **THEN** the chevron icon shows after the label, in a centered box that does not shrink (`inline-flex shrink-0 items-center justify-center`), filling it (`size-full`)
+- **THEN** the chevronDown icon shows after the label, in a span, a centered box that does not shrink (`inline-flex shrink-0 items-center justify-center`), filling it (`size-full`)
 
 #### Scenario: with trailingIcon empty
 
