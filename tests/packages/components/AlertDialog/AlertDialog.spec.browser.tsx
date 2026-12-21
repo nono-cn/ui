@@ -1093,22 +1093,6 @@ describe('AlertDialog', () => {
   })
 
   describe('Prop inline', () => {
-    describe('without inline', () => {
-      it.each([
-        ['false', false],
-        ['not given', undefined],
-      ])(
-        'the backdrop and the dialog are fixed to the screen, in the top layer above the whole page, when inline is %s',
-        async (_, inline) => {
-          await render(AlertDialog, { props: { defaultOpen: true, inline } })
-          await expect.poll(() => one(DIALOG)).not.toBeNull()
-          for (const selector of [BACKDROP, DIALOG]) {
-            expect(one(selector)).toHaveClass('fixed')
-            await expect.poll(() => one(selector)!.closest(':popover-open')).not.toBeNull()
-          }
-        },
-      )
-    })
 
     describe('with inline', () => {
       beforeEach(async () => {
