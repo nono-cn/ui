@@ -47,6 +47,7 @@ function browserProject({
             timezoneId: 'UTC',
             colorScheme: 'light',
           },
+          actionTimeout: 5000,
         }),
       },
     },

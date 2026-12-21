@@ -35,6 +35,7 @@ import {
   alertDialogFooterVariants,
   alertDialogHeaderVariants,
   alertDialogLabelVariants,
+  alertDialogLoadingIconVariants,
   alertDialogMediaVariants,
 } from '@/components/AlertDialog/variants'
 import Button from '@/components/Button/Button.vue'
@@ -52,8 +53,10 @@ const props = withDefaults(defineProps<AlertDialogProps>(), {
   disabled: false,
   container: undefined,
   keepMounted: false,
+  inline: alertDialogDefaults.inline,
   pendingAnnouncement: undefined,
-  onAction: undefined,
+  onConfirm: undefined,
+  loadingIcon: alertDialogDefaults.loadingIcon,
 })
 
 const emit = defineEmits<AlertDialogEmits>()
@@ -62,11 +65,23 @@ const { t } = useLocale()
 
 const controller = createAlertDialogController()
 
-const hasMedia = computed(() => Boolean(props.icon || slots.icon))
-const hasLabel = computed(() => Boolean(props.label || slots.label))
-const hasDescription = computed(() => Boolean(props.description || slots.description))
-const hasHeader = computed(() => hasMedia.value || hasLabel.value || hasDescription.value)
+const hasMedia = () => Boolean(props.icon || slots.icon)
+const hasLabel = () => Boolean(props.label || slots.label)
+const hasDescription = () => Boolean(props.description || slots.description)
+const hasHeader = () => hasMedia() || hasLabel() || hasDescription()
 const { text: shortcutText } = useShortcutHint(() => props.shortcut)
+
+function triggerContext(state: { open: boolean; disabled: boolean }): AlertDialogTriggerContext {
+  return { open: state.open, disabled: state.disabled, shortcut: shortcutText.value }
+}
+
+function backdropContext(state: AlertDialogBackdropContext): AlertDialogBackdropContext {
+  return { open: state.open, nested: state.nested, nestedOpen: state.nestedOpen }
+}
+
+function dialogContext(state: Omit<AlertDialogContext, 'close'>): AlertDialogContext {
+  return { ...backdropContext(state), pending: state.pending, close: () => controller.close() }
+}
 
 const rootProps = computed(() => ({
   open: props.open,
@@ -76,12 +91,8 @@ const rootProps = computed(() => ({
   pendingAnnouncement: props.pendingAnnouncement,
   controller,
   'onUpdate:open': (open: boolean) => emit('update:open', open),
-  onOpenChange: (open: boolean, details: AlertDialogRootOpenChangeDetails) => {
-    emit('openChange', open, details as AlertDialogOpenChangeDetails)
-    if (open || details.canceled) return
-    if (details.returnValue === 'confirm') emit('confirm')
-    else emit('cancel')
-  },
+  onOpenChange: (open: boolean, details: AlertDialogRootOpenChangeDetails) =>
+    emit('openChange', open, details as AlertDialogOpenChangeDetails),
   onOpenChangeComplete: (open: boolean) => emit('openChangeComplete', open),
   onDismissAttempt: (details: AlertDialogDismissAttemptDetails) => emit('dismissAttempt', details),
 }))
@@ -95,22 +106,11 @@ function triggerProps(attrs: Record<string, unknown>) {
   return { ...attrs, type: undefined }
 }
 
-function triggerContext(state: { open: boolean; disabled: boolean }): AlertDialogTriggerContext {
-  return { open: state.open, disabled: state.disabled, shortcut: shortcutText.value }
-}
-
-function backdropContext(state: AlertDialogBackdropContext): AlertDialogBackdropContext {
-  return { open: state.open, nested: state.nested, nestedOpen: state.nestedOpen }
-}
-
-function dialogContext(state: Omit<AlertDialogContext, 'close'>): AlertDialogContext {
-  return { ...backdropContext(state), pending: state.pending, close }
-}
-
 const contentPartProps = computed(() => ({
-  initialFocus: props.initialFocus,
+  initialFocus: props.initialFocus === 'none' ? 'auto' : props.initialFocus,
   finalFocus: props.finalFocus,
   keepMounted: props.keepMounted,
+  inline: props.inline,
 }))
 
 const cancelButton = computed<ButtonProps>(() => ({
@@ -127,7 +127,7 @@ const confirmButton = computed<ButtonProps>(() => ({
 
 function backdropProps(attrs: Record<string, unknown>, state: AlertDialogBackdropContext) {
   return useUi({
-    base: [{ class: alertDialogBackdropVariants() }, attrs],
+    base: [{ class: alertDialogBackdropVariants({ inline: props.inline }) }, attrs],
     ui: props.ui?.backdrop?.(backdropContext(state)),
     exclude: alertDialogUiExclude.backdrop,
   })
@@ -135,7 +135,7 @@ function backdropProps(attrs: Record<string, unknown>, state: AlertDialogBackdro
 
 function contentProps(attrs: Record<string, unknown>, state: Omit<AlertDialogContext, 'close'>) {
   return useUi({
-    base: [{ class: alertDialogContentVariants() }, attrs],
+    base: [{ class: alertDialogContentVariants({ inline: props.inline }) }, attrs],
     ui: props.ui?.content?.(dialogContext(state)),
     exclude: alertDialogUiExclude.content,
   })
@@ -143,7 +143,7 @@ function contentProps(attrs: Record<string, unknown>, state: Omit<AlertDialogCon
 
 function headerProps(state: Omit<AlertDialogContext, 'close'>) {
   return useUi({
-    base: { class: alertDialogHeaderVariants({ media: hasMedia.value }) },
+    base: { class: alertDialogHeaderVariants({ media: hasMedia() }) },
     ui: props.ui?.header?.(dialogContext(state)),
     exclude: alertDialogUiExclude.header,
   })
@@ -168,9 +168,20 @@ function iconProps(state: Omit<AlertDialogContext, 'close'>) {
   }
 }
 
+function loadingIconProps(state: Omit<AlertDialogContext, 'close'>) {
+  return {
+    ...useUi({
+      base: { class: alertDialogLoadingIconVariants() },
+      ui: props.ui?.loadingIcon?.(dialogContext(state)),
+      exclude: alertDialogUiExclude.loadingIcon,
+    }),
+    name: props.loadingIcon,
+  }
+}
+
 function labelProps(state: Omit<AlertDialogContext, 'close'>) {
   return useUi({
-    base: { class: alertDialogLabelVariants({ media: hasMedia.value }) },
+    base: { class: alertDialogLabelVariants({ media: hasMedia() }) },
     ui: props.ui?.label?.(dialogContext(state)),
     exclude: alertDialogUiExclude.label,
   })
@@ -178,7 +189,7 @@ function labelProps(state: Omit<AlertDialogContext, 'close'>) {
 
 function descriptionProps(state: Omit<AlertDialogContext, 'close'>) {
   return useUi({
-    base: { class: alertDialogDescriptionVariants({ media: hasMedia.value }) },
+    base: { class: alertDialogDescriptionVariants({ media: hasMedia() }) },
     ui: props.ui?.description?.(dialogContext(state)),
     exclude: alertDialogUiExclude.description,
   })
@@ -201,11 +212,8 @@ function footerProps(state: Omit<AlertDialogContext, 'close'>) {
 }
 
 function buttonProps(button: ButtonProps, pending: boolean): ButtonProps {
-  return { ...button, pending }
-}
-
-function close(value?: string) {
-  controller.close({ returnValue: value })
+  if (!pending) return button
+  return { ...button, disabled: true, focusableWhenDisabled: true }
 }
 
 defineExpose<AlertDialogExpose>({
@@ -239,17 +247,21 @@ defineExpose<AlertDialogExpose>({
         </div>
       </template>
       <template #default="{ state }">
-        <div v-if="hasHeader" data-ui="alert-dialog-header" v-bind="headerProps(state)">
-          <div v-if="hasMedia" data-ui="alert-dialog-media" v-bind="mediaProps(state)">
+        <div v-if="hasHeader()" data-ui="alert-dialog-header" v-bind="headerProps(state)">
+          <div v-if="hasMedia()" data-ui="alert-dialog-media" v-bind="mediaProps(state)">
             <slot name="icon" v-bind="dialogContext(state)">
               <Icon v-if="icon" data-ui="alert-dialog-icon" v-bind="iconProps(state)" />
             </slot>
           </div>
-          <AlertDialogTitle v-if="hasLabel" data-ui="alert-dialog-label" v-bind="labelProps(state)">
+          <AlertDialogTitle
+            v-if="hasLabel()"
+            data-ui="alert-dialog-label"
+            v-bind="labelProps(state)"
+          >
             <slot name="label" v-bind="dialogContext(state)">{{ label }}</slot>
           </AlertDialogTitle>
           <AlertDialogDescription
-            v-if="hasDescription"
+            v-if="hasDescription()"
             data-ui="alert-dialog-description"
             v-bind="descriptionProps(state)"
           >
@@ -265,19 +277,23 @@ defineExpose<AlertDialogExpose>({
             data-ui="alert-dialog-cancel"
             value="cancel"
           >
-            <template #render="{ props: attrs, state: buttonState }">
+            <template #render="{ props: attrs }">
               <Children as-child v-bind="attrs">
                 <slot name="cancel" v-bind="dialogContext(state)">
-                  <Button v-bind="buttonProps(cancelButton, buttonState.pending)" />
+                  <Button v-bind="buttonProps(cancelButton, state.pending)" />
                 </slot>
               </Children>
             </template>
           </AlertDialogClose>
-          <AlertDialogClose data-ui="alert-dialog-confirm" value="confirm" :action="onAction">
-            <template #render="{ props: attrs, state: buttonState }">
+          <AlertDialogClose data-ui="alert-dialog-confirm" value="confirm" :action="onConfirm">
+            <template #render="{ props: attrs, state: confirmState }">
               <Children as-child v-bind="attrs">
                 <slot name="confirm" v-bind="dialogContext(state)">
-                  <Button v-bind="buttonProps(confirmButton, buttonState.pending)" />
+                  <Button v-bind="buttonProps(confirmButton, state.pending)">
+                    <template v-if="confirmState.pending" #leading>
+                      <Icon data-ui="alert-dialog-loading-icon" v-bind="loadingIconProps(state)" />
+                    </template>
+                  </Button>
                 </slot>
               </Children>
             </template>

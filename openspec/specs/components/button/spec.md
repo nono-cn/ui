@@ -280,51 +280,57 @@ The button MUST take its type from `type`, `button` by default, so it submits or
 - **WHEN** `type` is `submit`
 - **THEN** it submits its form (`type="submit"`)
 
-### Requirement: Prop pending
+### Requirement: Prop onClick
 
-While `pending` is true, the button MUST show a spinning loading icon in its leading box, in place of its icon, and MUST be marked busy. It MUST NOT be pressed, but MUST stay focusable, and MUST look faded with a wait cursor. When `pending` stays true for a second, the button MUST announce `pendingAnnouncement` politely, once. It MUST announce nothing without `pendingAnnouncement`, or when `pending` turns false before that second.
+A press MUST call `onClick` with its event and details, and not while the button is disabled or pending. While a promise `onClick` returns is running, the button MUST be pending: it MUST show a spinning loading icon in its leading box, in place of its icon, MUST be marked busy, MUST NOT be pressed but MUST stay focusable, and MUST look faded with a wait cursor. Once the promise settles, resolved or rejected, it MUST stop being pending. When it stays pending for a second, it MUST announce `pendingAnnouncement` politely, once, Loading by default; an empty `pendingAnnouncement` MUST announce nothing.
 
-#### Scenario: with pending
+#### Scenario: a press calls onClick
 
-- **WHEN** `pending` is true
+- **WHEN** the user presses the button
+- **THEN** `onClick` is called once, with the click event and how it was pressed (`source`)
+
+#### Scenario: a disabled button ignores presses
+
+- **WHEN** the user presses a button that is disabled
+- **THEN** `onClick` is not called
+
+#### Scenario: with onClick returning a promise
+
+- **WHEN** `onClick` returns a promise that has not settled
 - **THEN** it is marked busy (`aria-busy="true"`, `data-pending`)
-- **AND** it stays focusable, announced as disabled and marked so (`aria-disabled="true"`, `data-disabled`)
+- **AND** it stays focusable and is announced as disabled (`aria-disabled="true"`)
 - **AND** it is faded, with a wait cursor (`data-pending:opacity-50 data-pending:cursor-wait`)
 - **AND** a leading box shows a spinner icon that spins and fills it (`animate-spin size-full`)
 
-#### Scenario: with pending and icon
+#### Scenario: with onClick returning a promise and icon
 
-- **WHEN** `pending` is true and `icon` is `heart`
+- **WHEN** `onClick` returns a promise that has not settled and `icon` is `heart`
 - **THEN** the spinner icon shows in the leading box, in place of the heart icon
+
+#### Scenario: a pending button ignores presses
+
+- **WHEN** the user presses the button while the promise `onClick` returned is running
+- **THEN** `onClick` is not called again
+
+#### Scenario: the promise settles
+
+- **WHEN** the promise `onClick` returned resolves or rejects
+- **THEN** the button is no longer marked busy, and can be pressed again
 
 #### Scenario: a long pending is announced
 
-- **WHEN** `pending` turns true with `pendingAnnouncement` `Saving`, and stays true for a second
+- **WHEN** `onClick` returns a promise with `pendingAnnouncement` `Saving`, and it runs for a second
 - **THEN** screen readers hear Saving, politely
 
 #### Scenario: a short pending is not announced
 
-- **WHEN** `pending` turns true with `pendingAnnouncement` `Saving`, and false before a second
+- **WHEN** `onClick` returns a promise with `pendingAnnouncement` `Saving`, and it settles before a second
 - **THEN** nothing is announced
 
-### Requirement: Emit click
+#### Scenario: without pendingAnnouncement
 
-A press MUST call every `click` listener of the button with its event, and none while it is disabled or pending. A promise a listener returns MUST NOT make the button pending: only `pending` does.
-
-#### Scenario: a press calls the click listeners
-
-- **WHEN** the user presses a button with two `click` listeners
-- **THEN** each is called once, with the click event
-
-#### Scenario: a disabled or pending button ignores presses
-
-- **WHEN** the user presses a button that is disabled, or pending
-- **THEN** no `click` listener is called
-
-#### Scenario: a returned promise does not make it pending
-
-- **WHEN** a `click` listener returns a promise that has not settled
-- **THEN** the button is not marked busy, and can be pressed again
+- **WHEN** `onClick` returns a promise that runs for a second, without `pendingAnnouncement`
+- **THEN** screen readers hear Loading, politely
 
 ### Requirement: Slot default
 
@@ -346,11 +352,11 @@ The `leading` slot MUST render in place of the icon, and its node MUST render wh
 
 ### Requirement: Slot loading
 
-While pending, the `loading` slot MUST render in the leading box in place of the spinner icon.
+While the button is pending, the `loading` slot MUST render in the leading box in place of the spinner icon.
 
 #### Scenario: with loading slot
 
-- **WHEN** the loading slot is given and `pending` is true
+- **WHEN** the loading slot is given and the promise `onClick` returned is running
 - **THEN** the slot content shows in the leading box, in place of the spinner icon
 
 ### Requirement: Slot trailing

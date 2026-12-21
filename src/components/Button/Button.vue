@@ -3,7 +3,6 @@ import { Button as ButtonRoot } from '@ui-sdk/vue/button'
 import { computed, useAttrs } from 'vue'
 import { cn } from '@/composables/cn'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
-import { usePending } from '@/composables/usePending'
 import { useUi } from '@/composables/useUi'
 import { buttonDefaults, buttonSizes, buttonVariantNames } from '@/components/Button/constants'
 import { buttonUiExclude } from '@/components/Button/exclude'
@@ -25,28 +24,22 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   size: undefined,
   square: undefined,
   type: undefined,
+  onClick: undefined,
   pendingAnnouncement: undefined,
 })
 
 const slots = defineSlots<ButtonSlots>()
 const attrs = useAttrs()
 
-const pendingAttrs = usePending(
-  () => props.pending,
-  () => props.pendingAnnouncement,
-)
-
 const buttonGroup = useButtonGroup()
 
 const size = computed(() =>
   buttonGroup ? buttonGroup.size() : oneOf(props.size, buttonSizes, buttonDefaults.size),
 )
-const hasLeading = computed(() => Boolean(props.icon || slots.leading))
-const hasTrailing = computed(() => Boolean(props.trailingIcon || slots.trailing))
-const hasLabel = computed(() => Boolean(props.label || slots.default))
-const square = computed(
-  () => props.square ?? (!hasLabel.value && (hasLeading.value || hasTrailing.value)),
-)
+const hasLeading = () => Boolean(props.icon || slots.leading)
+const hasTrailing = () => Boolean(props.trailingIcon || slots.trailing)
+const hasLabel = () => Boolean(props.label || slots.default)
+const square = () => props.square ?? (!hasLabel() && (hasLeading() || hasTrailing()))
 
 const leadingProps = computed(() =>
   useUi({
@@ -99,15 +92,7 @@ const trailingIconProps = computed(() => ({
   name: props.trailingIcon!,
 }))
 
-type ClickListener = (event: MouseEvent) => unknown
-
-/* ui-sdk treats onClick as an action and would track a returned promise as its own pending state. */
-function onClick(event: MouseEvent) {
-  const listeners = attrs.onClick as ClickListener | ClickListener[] | undefined
-  for (const listener of [listeners ?? []].flat()) listener(event)
-}
-
-const rootProps = computed(() => ({
+const rootProps = () => ({
   ...useUi({
     base: [
       {
@@ -115,37 +100,37 @@ const rootProps = computed(() => ({
           size: size.value,
           variant: oneOf(props.variant, buttonVariantNames, buttonDefaults.variant),
           block: props.block,
-          square: square.value,
+          square: square(),
         }),
         style: getColorVariables(props.color, 'button', buttonDefaults.color),
-        ...pendingAttrs.value,
       },
       attrs,
     ],
     ui: props.ui?.root?.(),
     exclude: buttonUiExclude.root,
   }),
-  disabled: props.pending || props.disabled,
-  focusableWhenDisabled: props.pending || props.focusableWhenDisabled,
+  disabled: props.disabled,
+  focusableWhenDisabled: props.focusableWhenDisabled,
   type: props.type,
-  onClick,
-}))
+  pendingAnnouncement: props.pendingAnnouncement,
+  onClick: props.onClick,
+})
 </script>
 
 <template>
-  <ButtonRoot data-ui="button-root" v-bind="rootProps">
-    <span v-if="hasLeading || pending" data-ui="button-leading" v-bind="leadingProps">
-      <slot v-if="pending" name="loading">
+  <ButtonRoot v-slot="{ state }" data-ui="button-root" v-bind="rootProps()">
+    <span v-if="hasLeading() || state.pending" data-ui="button-leading" v-bind="leadingProps">
+      <slot v-if="state.pending" name="loading">
         <Icon data-ui="button-loading-icon" v-bind="loadingIconProps" />
       </slot>
       <slot v-else name="leading">
         <Icon v-if="icon" data-ui="button-icon" v-bind="iconProps" />
       </slot>
     </span>
-    <span v-if="hasLabel" data-ui="button-label" v-bind="labelProps">
+    <span v-if="hasLabel()" data-ui="button-label" v-bind="labelProps">
       <slot>{{ label }}</slot>
     </span>
-    <span v-if="hasTrailing" data-ui="button-trailing" v-bind="trailingProps">
+    <span v-if="hasTrailing()" data-ui="button-trailing" v-bind="trailingProps">
       <slot name="trailing">
         <Icon v-if="trailingIcon" data-ui="button-trailing-icon" v-bind="trailingIconProps" />
       </slot>

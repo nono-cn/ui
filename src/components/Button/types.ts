@@ -1,3 +1,4 @@
+import type { ButtonActionDetails } from '@ui-sdk/core/button'
 import type { buttonSizes, buttonVariantNames } from '@/components/Button/constants'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
@@ -5,6 +6,10 @@ import type { IconName } from '@/icons'
 export type ButtonSize = (typeof buttonSizes)[number]
 
 export type ButtonVariant = (typeof buttonVariantNames)[number]
+
+export type ButtonClickDetails = ButtonActionDetails
+
+export type ButtonClick = (event: MouseEvent, details: ButtonClickDetails) => unknown
 
 export interface ButtonUi {
   root?: UiResolver
@@ -28,7 +33,7 @@ export interface ButtonProps {
   disabled?: boolean
   focusableWhenDisabled?: boolean
   type?: 'button' | 'submit' | 'reset'
-  pending?: boolean
+  onClick?: ButtonClick
   pendingAnnouncement?: string
   ui?: ButtonUi
 }

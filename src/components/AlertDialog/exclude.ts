@@ -5,12 +5,13 @@ import Icon from '@/components/Icon/Icon.vue'
 
 export const alertDialogUiExclude = {
   backdrop: [],
-  content: [],
+  content: ['role'],
   header: [],
   media: [],
   icon: propsOf(Icon),
-  label: propsOf(AlertDialogTitle),
-  description: propsOf(AlertDialogDescription),
+  label: [...propsOf(AlertDialogTitle), 'id'],
+  description: [...propsOf(AlertDialogDescription), 'id'],
   body: [],
   footer: [],
+  loadingIcon: propsOf(Icon),
 } satisfies Record<keyof AlertDialogUi, readonly string[]>

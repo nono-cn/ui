@@ -94,6 +94,7 @@ snapshotShowcases(Input, [
 
 - **`config`:** `props`, `slots`, and `wrap`, a function that receives the rendered component and places it in TSX inside a parent it reads, like a `FormField` (`(input) => <FormField label="Website">{input}</FormField>`).
 - **`until`:** a condition on the rendered element that the snapshot waits for, when the state comes later than `flushPromises` (Avatar's image loaded or broken: `until: status('loaded')`).
+- **`act`:** an action on the rendered element after mounting, for a state only an interaction reaches (Button pending from the promise its `onClick` returns: `act: press`). The snapshots page runs it too once the case mounts.
 - **`snapshotShowcases`** mounts each case attached to `document.body` and waits with `flushPromises`, because ui-sdk sets some state after mounting (Input's clear button only shows once the group knows it has text). Then it compares `html()` with the snapshot.
 - **Sections:** a `// Section` comment above each group, named and ordered like the spec requirement it shows: `// Base`, then `// Prop value`, `// Prop variant`, `// Prop color`, `// Prop size`…, `// Slot label`…, `// Context FormField`.
 - **Combinations get their own section**, after the prop's unknown value: `// Prop size and variant card`, then `// Prop size and variant table`. The snapshots page starts a new titled group at each section; in the spec they stay in the prop's requirement.
