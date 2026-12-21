@@ -39,7 +39,6 @@ export default defineConfig({
         find: /^vitest(\/browser)?$|^vitest-browser-vue$/,
         replacement: path.join(docs, 'snapshots/vitest.ts'),
       },
-      { find: '@test/shared/snapshots', replacement: path.join(docs, 'snapshots/snapshots.ts') },
       ...Object.entries(aliases).map(([find, replacement]) => ({ find, replacement })),
     ],
   },
