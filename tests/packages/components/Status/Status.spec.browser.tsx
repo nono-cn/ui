@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { iconAttrsExclude, Status, statusAttrsExclude, type IconName } from '@nono/ui'
+import {
+  iconAttrsExclude,
+  Status,
+  statusAttrsExclude,
+  type IconName,
+  type StatusSize,
+} from '@nono/ui'
 import { expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { iconMarkup, look } from '@test/shared/looks'
@@ -105,7 +111,7 @@ describe('Status', () => {
   })
 
   describe('Prop size', () => {
-    describe.each([
+    describe.each<[StatusSize, string, string]>([
       ['xs', 'the smallest', 'size-1.5'],
       ['sm', 'small', 'size-2'],
       ['lg', 'large', 'size-3'],
@@ -118,15 +124,18 @@ describe('Status', () => {
     })
 
     describe('with size md', () => {
-      it.each(['md', undefined])('the dot is medium (`size-2.5`) with %s', async (size) => {
-        await render(Status, { props: { size } })
-        expect(one(ROOT)).toHaveClass('size-2.5')
-      })
+      it.each<StatusSize | undefined>(['md', undefined])(
+        'the dot is medium (`size-2.5`) with %s',
+        async (size) => {
+          await render(Status, { props: { size } })
+          expect(one(ROOT)).toHaveClass('size-2.5')
+        },
+      )
     })
 
     describe('with size unknown', () => {
       it('it looks like md', async () => {
-        const unknown = await render(Status, { props: { size: 'xxl' } })
+        const unknown = await render(Status, { props: { size: 'xxl' as StatusSize } })
         const md = await render(Status, { props: { size: 'md' } })
         expect(look(unknown.container.querySelector(ROOT)!)).toEqual(
           look(md.container.querySelector(ROOT)!),
