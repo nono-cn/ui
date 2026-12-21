@@ -8,7 +8,7 @@ const ROOT = '[data-ui="aspect-ratio-root"]'
 
 const viewAspectRatio = (props: Record<string, unknown> = {}) => <AspectRatio {...props} />
 
-const ratioOf = () => one(ROOT)!.style.getPropertyValue('--aspect-ratio')
+const ratioOf = () => (one(ROOT) as HTMLElement).style.getPropertyValue('--aspect-ratio')
 
 describe('AspectRatio', () => {
   describe('Ui', () => {
