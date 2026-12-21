@@ -32,51 +32,80 @@ const alertDialog: ComponentDocConfig = {
   description: 'A modal dialog that interrupts with an important question and waits for an answer.',
   component: AlertDialog,
   slot: trigger('Delete project'),
+  snapshots: {
+    cases: 'grid gap-x-8 gap-y-6 sm:grid-cols-2',
+    preview: 'relative h-96 w-full',
+    live: false,
+  },
   usage: [
     {
       title: 'Basic usage',
       description:
-        'Put the trigger in the default slot, or leave it out and open it with v-model:open or the exposed open(). label asks the question and description says what agreeing does. Cancel and Confirm close it, and emit cancel or confirm.',
+        'Put the trigger in the default slot, or leave it out and open it with v-model:open or the exposed open(). label asks the question and description says what agreeing does. Cancel closes it, and Confirm runs onConfirm and closes it.',
       props: () => header,
     },
   ],
   examples: [
     {
-      title: 'Destructive',
-      description: 'Give the confirm button the error color and name it after what it does.',
-      controls: [],
-      props: () => destructive,
-    },
-    {
       title: 'Icon',
       description:
-        'Show an icon above the question, or beside it on wide screens. The icon slot replaces it with any media.',
+        'icon shows above the question on small screens and beside it on wide ones. The icon slot replaces it with any media.',
       controls: [
         {
           key: 'icon',
           label: 'Icon',
           type: 'select',
-          options: ['warning', 'info', 'success', 'error', 'trash2'],
-          default: 'warning',
+          options: ['trash2', 'warning', 'info', 'success', 'error'],
+          default: 'trash2',
+        },
+      ],
+      props: (state) => ({ ...header, icon: state.icon! }),
+    },
+    {
+      title: 'Confirm button',
+      description:
+        'confirmButton takes Button props over the solid primary Confirm. For a destructive answer, name it after what it does and give it the error color.',
+      controls: [
+        {
+          key: 'color',
+          label: 'Color',
+          type: 'select',
+          options: ['error', 'primary', 'warning'],
+          default: 'error',
         },
       ],
       props: (state) => ({
-        label: 'Leave without saving?',
-        description: 'Your changes to this page will be lost.',
-        icon: state.icon!,
-        confirmButton: { label: 'Leave' },
+        ...header,
+        confirmButton: { label: 'Delete project', color: state.color! },
       }),
-      slot: trigger('Leave page'),
     },
     {
-      title: 'Async action',
+      title: 'Cancel button',
       description:
-        'Give @action a function that returns a Promise. The dialog stays open and the button shows a spinner until it settles. If it rejects, the dialog stays open.',
+        'cancelButton takes Button props over the outline neutral Cancel. false leaves a single answer, for a notice.',
+      controls: [
+        {
+          key: 'cancel',
+          label: 'Cancel button',
+          type: 'select',
+          options: ['label', 'false'],
+          default: 'label',
+        },
+      ],
+      props: (state) => ({
+        ...header,
+        cancelButton: state.cancel === 'false' ? false : { label: 'Keep project' },
+      }),
+    },
+    {
+      title: 'Async confirm',
+      description:
+        'When onConfirm returns a Promise, the dialog stays open while it runs: the confirm button shows a spinner, both buttons are disabled but keep focus, and Escape does nothing. It closes once the Promise resolves. pendingAnnouncement is read out after a second.',
       controls: [],
       props: () => ({ ...destructive, pendingAnnouncement: 'Deleting project' }),
       handlers: [
         {
-          event: 'action',
+          event: 'onConfirm',
           name: 'deleteProject',
           source: 'const deleteProject = () => new Promise((resolve) => setTimeout(resolve, 2000))',
           handler: () => wait(2000),
@@ -84,9 +113,24 @@ const alertDialog: ComponentDocConfig = {
       ],
     },
     {
-      title: 'Content',
+      title: 'Failed confirm',
       description:
-        'The content slot goes between the question and the buttons, for details about what changes.',
+        'When the Promise rejects, the dialog stays open and the buttons work again, so the user can retry or cancel.',
+      controls: [],
+      props: () => destructive,
+      handlers: [
+        {
+          event: 'onConfirm',
+          name: 'deleteProject',
+          source:
+            "const deleteProject = () =>\n  new Promise((_, reject) => setTimeout(() => reject(new Error('Offline')), 1500))",
+          handler: () => wait(1500).then(() => Promise.reject(new Error('Offline'))),
+        },
+      ],
+    },
+    {
+      title: 'Content',
+      description: 'The content slot goes between the question and the buttons.',
       controls: [],
       props: () => ({
         label: 'Sign out of all devices?',
@@ -102,38 +146,77 @@ const alertDialog: ComponentDocConfig = {
       ],
     },
     {
-      title: 'Buttons',
+      title: 'Custom buttons',
       description:
-        'confirmButton and cancelButton take Button props. cancelButton false leaves a single answer, for a notice.',
+        'The cancel and confirm slots replace the buttons. Their first element still closes the dialog with cancel or confirm, and the confirm one still runs onConfirm.',
       controls: [],
-      props: () => ({
-        label: 'Your trial has ended',
-        description: 'Choose a plan to keep using your projects.',
-        icon: 'info',
-        cancelButton: false,
-        confirmButton: { label: 'Choose a plan', trailingIcon: 'plus' },
-      }),
-      slot: trigger('Show notice'),
+      props: () => header,
+      slot: [
+        trigger('Delete project'),
+        {
+          slot: 'cancel',
+          name: 'Button',
+          component: Button,
+          props: { label: 'Not now', variant: 'ghost', color: 'neutral' },
+        },
+        {
+          slot: 'confirm',
+          name: 'Button',
+          component: Button,
+          props: { label: 'Delete forever', color: 'error', icon: 'trash2' },
+        },
+      ],
     },
     {
       title: 'Not dismissible',
       description:
-        'Keep it open on Escape, for unsaved work. Escape emits dismissAttempt instead. The buttons and the exposed methods still close it.',
+        'dismissible false keeps it open on Escape, for unsaved work, and emits dismissAttempt instead. The buttons still close it.',
       controls: [],
       props: () => ({ ...header, dismissible: false }),
+      handlers: [
+        {
+          event: 'dismissAttempt',
+          name: 'warn',
+          source: "const warn = () => console.log('Answer the question to close it')",
+          handler: () => console.log('Answer the question to close it'),
+        },
+      ],
+    },
+    {
+      title: 'Initial focus',
+      description:
+        'Opening it focuses the first button, Cancel, the least destructive answer. initialFocus content focuses the dialog itself.',
+      controls: [
+        {
+          key: 'initialFocus',
+          label: 'initialFocus',
+          type: 'select',
+          options: ['auto', 'content'],
+          default: 'content',
+        },
+      ],
+      props: (state) => ({ ...header, initialFocus: state.initialFocus! }),
     },
     {
       title: 'Shortcut',
       description:
-        'Open it from the keyboard, formatted for the platform: mod+shift+d is ⌘⇧D on Apple and Ctrl+Shift+D elsewhere.',
+        'shortcut presses the trigger from anywhere on the page, formatted for the platform: mod+shift+d is ⌘⇧D on Apple and Ctrl+Shift+D elsewhere.',
       controls: [],
       props: () => ({ ...header, shortcut: 'mod+shift+d' }),
     },
     {
       title: 'Disabled',
-      description: 'Stop the trigger from opening it.',
+      description: 'disabled stops the trigger and the shortcut from opening it.',
       controls: [],
       props: () => ({ ...header, disabled: true }),
+    },
+    {
+      title: 'Inline',
+      description:
+        'inline renders the backdrop and the dialog inside the nearest positioned box instead of above the page, for previews and frames. Focus still stays inside, and the rest of the page is still inert.',
+      controls: [],
+      props: () => ({ ...destructive, inline: true }),
+      previewClass: 'min-h-96 sm:min-h-96',
     },
   ],
   accessibility: [
@@ -150,12 +233,12 @@ const alertDialog: ComponentDocConfig = {
     {
       title: 'Keyboard',
       description:
-        'Escape answers Cancel unless dismissible is false. Pressing outside never closes it.',
+        'Escape closes it like Cancel unless dismissible is false. Pressing outside never closes it.',
     },
     {
       title: 'Pending actions',
       description:
-        'While @action runs, its button has aria-busy and aria-disabled, and Cancel and Escape do nothing. pendingAnnouncement is read out after a second.',
+        'While onConfirm runs, its button shows a spinner and has aria-busy and aria-disabled, and Cancel and Escape do nothing. pendingAnnouncement is read out after a second.',
     },
   ],
   api: {
@@ -179,13 +262,29 @@ const alertDialog: ComponentDocConfig = {
       {
         name: 'confirmButton',
         type: 'ButtonProps',
-        description: 'Props of the confirm button, which closes with returnValue confirm.',
+        typeLink: '/components/button#props',
+        description:
+          'Props of the confirm button, which runs onConfirm and closes with returnValue confirm.',
       },
       {
         name: 'cancelButton',
         type: 'ButtonProps | false',
+        typeLink: '/components/button#props',
         description:
           'Props of the cancel button, which closes with returnValue cancel. false hides it.',
+      },
+      {
+        name: 'onConfirm',
+        type: '(event: Event | undefined, details: AlertDialogConfirmDetails) => unknown',
+        typeLink: '#alert-dialog-confirm-details',
+        description:
+          'Runs when the confirm button is pressed, before it closes. A returned Promise keeps it open and pending until it settles, and a rejected one keeps it open.',
+      },
+      {
+        name: 'loadingIcon',
+        type: 'IconName',
+        default: `'${alertDialogDefaults.loadingIcon}'`,
+        description: 'Icon the confirm button shows, spinning, while onConfirm runs.',
       },
       { name: 'open', type: 'boolean', description: 'Whether it is open, for v-model:open.' },
       {
@@ -221,14 +320,16 @@ const alertDialog: ComponentDocConfig = {
       },
       {
         name: 'initialFocus',
-        type: "'auto' | 'content' | 'none' | string | HTMLElement | (() => HTMLElement | null | undefined)",
+        type: 'AlertDialogInitialFocus',
+        typeLink: '#alert-dialog-initial-focus',
         default: "'auto'",
         description:
-          'Where focus goes when it opens: the first button, the dialog, nowhere, or a selector or element.',
+          'Where focus goes when it opens: the first button, the dialog, or a selector or element.',
       },
       {
         name: 'finalFocus',
-        type: "'trigger' | 'none' | string | HTMLElement | (() => HTMLElement | null | undefined)",
+        type: 'AlertDialogFinalFocus',
+        typeLink: '#alert-dialog-final-focus',
         default: "'trigger'",
         description: 'Where focus goes when it closes while focus is inside.',
       },
@@ -239,9 +340,16 @@ const alertDialog: ComponentDocConfig = {
         description: 'Keeps the closed dialog in the page, hidden.',
       },
       {
+        name: 'inline',
+        type: 'boolean',
+        default: `${alertDialogDefaults.inline}`,
+        description:
+          'Renders the backdrop and the dialog where the component is, inside the nearest positioned ancestor, instead of above the page. For previews and frames.',
+      },
+      {
         name: 'pendingAnnouncement',
         type: 'string',
-        description: 'What screen readers hear once @action has run for a second.',
+        description: 'What screen readers hear once onConfirm has run for a second.',
       },
       {
         name: 'ui',
@@ -252,22 +360,6 @@ const alertDialog: ComponentDocConfig = {
     ],
     emits: [
       {
-        name: 'action',
-        type: '(event: Event | undefined, details: ActionDetails) => unknown',
-        description:
-          'Runs when the confirm button is pressed, before it closes. A returned Promise keeps it open and pending until it settles, and a rejected one keeps it open.',
-      },
-      {
-        name: 'confirm',
-        type: '() => void',
-        description: 'Runs when it closes with returnValue confirm.',
-      },
-      {
-        name: 'cancel',
-        type: '() => void',
-        description: 'Runs when it closes any other way: Cancel, Escape or the exposed methods.',
-      },
-      {
         name: 'update:open',
         type: '(open: boolean) => void',
         description: 'Runs when it opens or closes. Not when the change is canceled.',
@@ -275,6 +367,7 @@ const alertDialog: ComponentDocConfig = {
       {
         name: 'openChange',
         type: '(open: boolean, details: AlertDialogOpenChangeDetails) => void',
+        typeLink: '#alert-dialog-open-change-details',
         description:
           'Runs before it opens or closes. details.reason says why, details.returnValue which button closed it, and details.cancel() stops it.',
       },
@@ -286,6 +379,7 @@ const alertDialog: ComponentDocConfig = {
       {
         name: 'dismissAttempt',
         type: '(details: AlertDialogDismissAttemptDetails) => void',
+        typeLink: '#alert-dialog-dismiss-attempt-details',
         description:
           'Runs when dismissible is false and Escape tried to close it, or an action is pending.',
       },
@@ -316,26 +410,36 @@ const alertDialog: ComponentDocConfig = {
         name: 'confirm',
         ...contextSlot,
         description:
-          'Replaces the confirm button. Its first element gets the close attributes and listeners, runs @action and closes with returnValue confirm.',
+          'Replaces the confirm button. Its first element gets the close attributes and listeners, runs onConfirm and closes with returnValue confirm.',
       },
     ],
     expose: [
       {
         name: 'open',
-        type: '(options?) => Promise<{ reason, returnValue? }>',
-        description: 'Opens it and resolves once it closes, with why and which button closed it.',
+        type: '(options?: AlertDialogOpenOptions) => Promise<AlertDialogResult>',
+        typeLink: ['#alert-dialog-open-options', '#alert-dialog-result'],
+        description:
+          'Opens it and resolves once it closes, with why, how and which button closed it. An aborted signal closes it, or never opens it.',
       },
       {
         name: 'setOpen',
-        type: '(open: boolean, options?) => boolean',
-        description: 'Opens or closes it. Returns false when the change is canceled or unchanged.',
+        type: '(open: boolean, options?: AlertDialogChangeOptions) => boolean',
+        typeLink: '#alert-dialog-change-options',
+        description:
+          'Opens or closes it, with the reason and event openChange receives. Returns false when the change is canceled or unchanged.',
       },
       {
         name: 'close',
-        type: '(options?) => boolean',
-        description: 'Closes it, with options.returnValue.',
+        type: '(options?: AlertDialogCloseOptions) => boolean',
+        typeLink: '#alert-dialog-close-options',
+        description: 'Closes it with that returnValue, given to openChange and to open().',
       },
-      { name: 'toggle', type: '(options?) => boolean', description: 'Opens or closes it.' },
+      {
+        name: 'toggle',
+        type: '(options?: AlertDialogChangeOptions) => boolean',
+        typeLink: '#alert-dialog-change-options',
+        description: 'Opens it when closed and closes it when open.',
+      },
       { name: 'isOpen', type: '() => boolean', description: 'Whether it is open.' },
       { name: 'focus', type: '() => void', description: 'Moves focus to the trigger.' },
     ],
@@ -385,11 +489,12 @@ const alertDialog: ComponentDocConfig = {
             type: 'boolean',
             description: 'Whether a dialog opened inside it is open.',
           },
-          { name: 'pending', type: 'boolean', description: 'Whether @action is running.' },
+          { name: 'pending', type: 'boolean', description: 'Whether onConfirm is running.' },
           {
             name: 'close',
             type: '(value?: string) => void',
-            description: 'Closes it with that returnValue, so close("confirm") emits confirm.',
+            description:
+              'Closes it with that returnValue, given to openChange and to the exposed open().',
           },
         ],
       },
@@ -450,6 +555,158 @@ const alertDialog: ComponentDocConfig = {
             type: '(state: AlertDialogContext) => HTMLAttributes',
             typeLink: '#alert-dialog-context',
             kept: '—',
+          },
+          {
+            name: 'loadingIcon',
+            type: '(state: AlertDialogContext) => HTMLAttributes',
+            typeLink: '#alert-dialog-context',
+            kept: iconAttrsExclude.join(', '),
+          },
+        ],
+      },
+      {
+        name: 'AlertDialogInitialFocus',
+        type: "'auto' | 'content' | string | HTMLElement | (() => HTMLElement | null | undefined)",
+      },
+      {
+        name: 'AlertDialogFinalFocus',
+        type: "'trigger' | 'none' | string | HTMLElement | (() => HTMLElement | null | undefined)",
+      },
+      {
+        name: 'AlertDialogOpenChangeReason',
+        type: "'trigger-press' | 'close-press' | 'escape-key' | 'parent-close' | 'back' | 'action' | 'shortcut' | 'imperative'",
+      },
+      {
+        name: 'AlertDialogOpenChangeDetails',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: 'AlertDialogOpenChangeReason',
+            typeLink: '#alert-dialog-open-change-reason',
+            description: 'Why it opens or closes, like close-press from a button.',
+          },
+          {
+            name: 'returnValue',
+            type: 'string',
+            description: 'confirm or cancel when a button closes it, or what close() passed.',
+          },
+          { name: 'event', type: 'Event', description: 'The DOM event behind it, if any.' },
+          {
+            name: 'source',
+            type: 'ChangeSource',
+            description:
+              'How the user caused it: mouse, touch, pen, keyboard, virtual, agent or programmatic.',
+          },
+          { name: 'cancel', type: '() => void', description: 'Stops the change.' },
+          { name: 'canceled', type: 'boolean', description: 'Whether cancel() was called.' },
+        ],
+      },
+      {
+        name: 'AlertDialogDismissAttemptDetails',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: "'escape-key' | 'back'",
+            description: 'How the user tried to close it.',
+          },
+          { name: 'event', type: 'Event', description: 'The DOM event behind it, if any.' },
+        ],
+      },
+      {
+        name: 'AlertDialogConfirmDetails',
+        type: 'interface',
+        fields: [
+          {
+            name: 'source',
+            type: 'ChangeSource',
+            description:
+              'How the confirm button was pressed: mouse, touch, pen, keyboard, virtual, agent or programmatic. After an await, a press by an agent reports programmatic.',
+          },
+        ],
+      },
+      {
+        name: 'AlertDialogChangeOptions',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: 'AlertDialogOpenChangeReason',
+            typeLink: '#alert-dialog-open-change-reason',
+            description: 'The reason openChange receives. imperative by default.',
+          },
+          {
+            name: 'event',
+            type: 'Event',
+            description: 'The DOM event behind it, given to openChange.',
+          },
+        ],
+      },
+      {
+        name: 'AlertDialogOpenOptions',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: "'trigger-press' | 'shortcut' | 'imperative'",
+            description: 'The reason openChange receives. imperative by default.',
+          },
+          {
+            name: 'event',
+            type: 'Event',
+            description: 'The DOM event behind it, given to openChange.',
+          },
+          {
+            name: 'signal',
+            type: 'AbortSignal',
+            description:
+              'Closes it with reason imperative when it aborts. An already aborted signal never opens it.',
+          },
+        ],
+      },
+      {
+        name: 'AlertDialogCloseOptions',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: 'AlertDialogOpenChangeReason',
+            typeLink: '#alert-dialog-open-change-reason',
+            description: 'The reason openChange receives. imperative by default.',
+          },
+          {
+            name: 'event',
+            type: 'Event',
+            description: 'The DOM event behind it, given to openChange.',
+          },
+          {
+            name: 'returnValue',
+            type: 'string',
+            description: 'The value it closes with, given to openChange and to open().',
+          },
+        ],
+      },
+      {
+        name: 'AlertDialogResult',
+        type: 'interface',
+        fields: [
+          {
+            name: 'reason',
+            type: "AlertDialogOpenChangeReason | 'unmount'",
+            typeLink: '#alert-dialog-open-change-reason',
+            description: 'Why it closed. unmount when it left the page while open.',
+          },
+          {
+            name: 'source',
+            type: 'ChangeSource',
+            description:
+              'How the user closed it: mouse, touch, pen, keyboard, virtual or programmatic.',
+          },
+          {
+            name: 'returnValue',
+            type: 'string',
+            description: 'The value it closed with, like confirm or cancel from the buttons.',
           },
         ],
       },

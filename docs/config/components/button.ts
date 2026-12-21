@@ -149,9 +149,8 @@ const button: ComponentDocConfig = {
     {
       title: 'Pending',
       description:
-        'Set pending while the work runs. The button shows a loading icon, ignores presses and keeps focus until you set it back.',
+        'When onClick returns a Promise, the button is pending until it settles: it shows a loading icon, ignores presses and keeps focus.',
       controls: [
-        { key: 'pending', label: 'Pending', type: 'select', options: booleans, default: 'true' },
         {
           key: 'icon',
           label: 'Icon',
@@ -172,8 +171,15 @@ const button: ComponentDocConfig = {
         pendingAnnouncement: 'Saving',
         variant: state.variant!,
         ...icon(state, 'icon'),
-        ...flag(state, 'pending'),
       }),
+      handlers: [
+        {
+          event: 'onClick',
+          name: 'save',
+          source: 'const save = () => new Promise((resolve) => setTimeout(resolve, 2000))',
+          handler: () => new Promise((resolve) => setTimeout(resolve, 2000)),
+        },
+      ],
     },
     {
       title: 'Disabled',
@@ -207,7 +213,7 @@ const button: ComponentDocConfig = {
           [
             'aria-busy="true"',
             'Root',
-            'Set while pending. The button also sets aria-disabled and keeps focus.',
+            'Set while the Promise onClick returned runs. The button also sets aria-disabled and keeps focus.',
           ],
           [
             'aria-disabled="true"',
@@ -225,7 +231,7 @@ const button: ComponentDocConfig = {
     {
       title: 'Pending buttons',
       description:
-        'After one second pending, the button announces pendingAnnouncement, when set, through a polite live region. Keep the label while it waits: the loading icon shows progress and the announcement tells assistive technology.',
+        'After one second pending, the button announces pendingAnnouncement, Loading by default, through a polite live region. Keep the label while it waits: the loading icon shows progress and the announcement tells assistive technology.',
     },
   ],
   api: {
@@ -285,17 +291,18 @@ const button: ComponentDocConfig = {
         description: 'What the button does in a form.',
       },
       {
-        name: 'pending',
-        type: 'boolean',
-        default: 'false',
+        name: 'onClick',
+        type: '(event: MouseEvent, details: ButtonClickDetails) => unknown',
+        typeLink: '#button-click-details',
         description:
-          'Shows the loading icon, ignores presses and keeps focus, with aria-busy and aria-disabled.',
+          'Runs when the button is pressed. A returned Promise makes it pending until it settles: it shows the loading icon, ignores presses and keeps focus, with aria-busy and aria-disabled.',
       },
       {
         name: 'pendingAnnouncement',
         type: 'string',
+        default: "'Loading'",
         description:
-          'What screen readers hear once the button has been pending for a second. Without it, nothing is announced.',
+          'What screen readers hear once the button has been pending for a second. An empty string says nothing.',
       },
       {
         name: 'ui',
@@ -320,7 +327,7 @@ const button: ComponentDocConfig = {
         name: 'loading',
         type: '-',
         description:
-          'Content displayed before the label while pending, in place of the leading content; overrides the loading icon.',
+          'Content displayed before the label while the Promise onClick returned runs, in place of the leading content; overrides the loading icon.',
       },
       {
         name: 'trailing',
@@ -349,6 +356,18 @@ const button: ComponentDocConfig = {
           { name: 'trailing', type: '() => HTMLAttributes', kept: '—' },
           { name: 'trailingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'loadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
+        ],
+      },
+      {
+        name: 'ButtonClickDetails',
+        type: 'interface',
+        fields: [
+          {
+            name: 'source',
+            type: 'ChangeSource',
+            description:
+              'How the button was pressed: mouse, touch, pen, keyboard, virtual, agent or programmatic.',
+          },
         ],
       },
     ],

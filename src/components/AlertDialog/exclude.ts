@@ -13,4 +13,5 @@ export const alertDialogUiExclude = {
   description: propsOf(AlertDialogDescription),
   body: [],
   footer: [],
+  loadingIcon: propsOf(Icon),
 } satisfies Record<keyof AlertDialogUi, readonly string[]>

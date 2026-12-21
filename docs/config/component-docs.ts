@@ -3,7 +3,7 @@ import type { Component } from 'vue'
 export interface ApiTableRow {
   name: string
   type: string
-  typeLink?: string
+  typeLink?: string | string[]
   typePre?: boolean
   default?: string
   description: string
@@ -13,14 +13,14 @@ export interface ApiTableRow {
 export interface ApiUiRow {
   name: string
   type: string
-  typeLink?: string
+  typeLink?: string | string[]
   kept: string
 }
 
 export interface ApiTypeRow {
   name: string
   type: string
-  typeLink?: string
+  typeLink?: string | string[]
   typePre?: boolean
   fields?: ApiTableRow[]
   ui?: ApiUiRow[]
@@ -103,6 +103,7 @@ export interface ComponentExampleConfig {
   props: (state: ExampleState) => ExampleProps
   handlers?: ExampleHandler[]
   slot?: ExampleSlotContent | ExampleSlotContent[]
+  previewClass?: string
 }
 
 interface ExampleSlotTarget {
@@ -139,6 +140,7 @@ export interface ComponentAccessibilityConfig {
 export interface ComponentSnapshotsConfig {
   cases?: string
   preview?: string
+  live?: boolean
 }
 
 export interface ComponentDocConfig {

@@ -1,5 +1,16 @@
 <script setup lang="ts">
-import { computed, h, shallowRef, watchEffect, type Component, type FunctionalComponent } from 'vue'
+import {
+  computed,
+  defineComponent,
+  h,
+  onMounted,
+  ref,
+  shallowRef,
+  watchEffect,
+  type Component,
+  type FunctionalComponent,
+  type PropType,
+} from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import * as ui from '@nono/ui'
 import type { ComponentSnapshotsConfig } from '@docs/config/component-docs'
@@ -123,6 +134,7 @@ const current = computed(() =>
 const defaultLayout: Required<ComponentSnapshotsConfig> = {
   cases: 'flex flex-wrap items-end gap-x-8 gap-y-6',
   preview: 'flex items-center has-[>.w-full]:w-40 has-[>.h-full]:h-10',
+  live: true,
 }
 const layout = computed(() => ({
   ...defaultLayout,
@@ -142,7 +154,7 @@ watchEffect(async () => {
   const file = current.value
   snapshots.value = []
   if (!file) return
-  const showcases = await file.loadShowcases?.()
+  const showcases = layout.value.live ? await file.loadShowcases?.() : undefined
   if (current.value !== file) return
   if (showcases) {
     const { component, cases } = showcases
@@ -166,9 +178,23 @@ const Rendered: FunctionalComponent<{ html: string }> = (props) =>
   h('div', { class: 'docs-preview', innerHTML: props.html })
 Rendered.props = ['html']
 
-const Live: FunctionalComponent<{ component: Component; config: ShowcaseConfig }> = (props) =>
-  h('div', { class: 'docs-preview' }, [renderShowcase(props.component, props.config)])
-Live.props = ['component', 'config']
+const Live = defineComponent({
+  props: {
+    component: { type: Object as PropType<Component>, required: true },
+    config: { type: Object as PropType<ShowcaseConfig>, required: true },
+  },
+  setup(props) {
+    const root = ref<HTMLElement>()
+    onMounted(() => {
+      const element = root.value?.firstElementChild
+      if (element) void props.config.act?.(element)
+    })
+    return () =>
+      h('div', { ref: root, class: 'docs-preview' }, [
+        renderShowcase(props.component, props.config),
+      ])
+  },
+})
 </script>
 
 <template>

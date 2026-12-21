@@ -5,6 +5,7 @@ export interface ShowcaseConfig {
   slots?: Record<string, () => VNodeChild>
   wrap?: (child: VNodeChild) => VNodeChild
   until?: (element: Element) => boolean
+  act?: (element: Element) => void | Promise<void>
 }
 
 export type Showcase = [title: string, config: ShowcaseConfig]

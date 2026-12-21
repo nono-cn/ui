@@ -27,14 +27,23 @@ function initialState(): ExampleState {
 const state = reactive<ExampleState>(initialState())
 const exampleProps = computed(() => props.example.props(state))
 const handlers = computed(() => props.example.handlers ?? [])
+
+function isCallbackProp(event: string) {
+  return /^on[A-Z]/.test(event)
+}
+
+function listenerKey(event: string) {
+  return isCallbackProp(event) ? event : `on${event[0]!.toUpperCase()}${event.slice(1)}`
+}
+
+function listenerAttribute(event: string) {
+  if (!isCallbackProp(event)) return `@${event}`
+  return `:${event.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`
+}
+
 const exampleBindings = computed(() => ({
   ...(runtimeValue(exampleProps.value) as ExampleProps),
-  ...Object.fromEntries(
-    handlers.value.map(({ event, handler }) => [
-      `on${event[0]!.toUpperCase()}${event.slice(1)}`,
-      handler,
-    ]),
-  ),
+  ...Object.fromEntries(handlers.value.map(({ event, handler }) => [listenerKey(event), handler])),
 }))
 const slots = computed<ExampleSlotContent[]>(() => {
   const slot = props.example.slot ?? props.component.slot
@@ -109,7 +118,7 @@ const code = computed(() => {
   const name = props.component.title
   const attributes = attributesOf(exampleProps.value)
   const listeners = handlers.value
-    .map(({ event, name: handler }) => ` @${event}="${handler}"`)
+    .map(({ event, name: handler }) => ` ${listenerAttribute(event)}="${handler}"`)
     .join('')
   const sources = handlers.value.map(({ source }) => `\n${source}\n`).join('')
   const namesOf = (contents: ExampleSlotContent[]): string[] =>
@@ -215,7 +224,8 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
     </div>
 
     <div
-      class="docs-preview grid min-h-36 w-full max-w-full min-w-0 place-items-center p-8 sm:min-h-44"
+      class="docs-preview relative grid min-h-36 w-full max-w-full min-w-0 place-items-center p-8 sm:min-h-44"
+      :class="example.previewClass"
     >
       <ExamplePreview :key="renderKey" />
     </div>
