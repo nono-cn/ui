@@ -43,6 +43,9 @@ One `describe` per requirement of the spec, named after it and in its order, the
 describe('<Component>', () => {
   describe('Ui', () => {
     uiTests({ ... })
+  })
+
+  describe('Attrs', () => {
     attrsTests({ ... })
   })
 
