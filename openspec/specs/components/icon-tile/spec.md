@@ -8,12 +8,12 @@ An icon centered in a square tile with rounded corners, in the variants, colors 
 
 ### Requirement: Base
 
-Every icon tile MUST render as a square `span` with rounded corners that centers its content, and size any icon inside to the tile's icon size, whatever the icon's own size.
+Every icon tile MUST render as a square `span` with a border and rounded corners that centers its content, and size any icon inside to the tile's icon size, whatever the icon's own size.
 
 #### Scenario: every icon tile
 
 - **WHEN** the icon tile renders, whatever its props
-- **THEN** it is a `span` that centers its content and does not shrink, aligned with the text around it, with rounded corners (`relative isolate inline-flex shrink-0 items-center justify-center rounded-md align-middle select-none`)
+- **THEN** it is a `span` that centers its content and does not shrink, aligned with the text around it, with a thin border and rounded corners (`relative isolate inline-flex shrink-0 items-center justify-center rounded-md border align-middle select-none`)
 - **AND** any icon inside takes the tile's icon size, whatever its own size (`[&_svg]:size-(--icon-tile-icon-size)`)
 
 ### Requirement: Prop icon
@@ -37,31 +37,31 @@ The icon tile MUST style its border, background and icon after `variant`: `solid
 #### Scenario: with variant solid
 
 - **WHEN** `variant` is `solid`
-- **THEN** it has a thin border that is not visible (`border border-transparent`)
+- **THEN** it has no visible border (`border-transparent`)
 - **AND** it is filled with the color, with its icon in the color's foreground (`bg-(--icon-tile-color) text-(--icon-tile-color-foreground)`)
 
 #### Scenario: with variant outline
 
-- **WHEN** `variant` is `outline` or not given
-- **THEN** it has a thin border in the text tone at 40% (`border border-(--icon-tile-color-text)/40`)
+- **WHEN** `variant` is `outline`
+- **THEN** it has a border in the text tone at 40% (`border-(--icon-tile-color-text)/40`)
 - **AND** it has no background, with its icon in the text tone (`bg-transparent text-(--icon-tile-color-text)`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
-- **THEN** it has a thin border that is not visible (`border border-transparent`)
+- **THEN** it has no visible border (`border-transparent`)
 - **AND** its background is the color at 10%, with its icon in the text tone (`bg-(--icon-tile-color)/10 text-(--icon-tile-color-text)`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
-- **THEN** it has a thin border in the text tone at 20% (`border border-(--icon-tile-color-text)/20`)
+- **THEN** it has a border in the text tone at 20% (`border-(--icon-tile-color-text)/20`)
 - **AND** its background is the color at 10%, with its icon in the text tone (`bg-(--icon-tile-color)/10 text-(--icon-tile-color-text)`)
 
 #### Scenario: with variant frame
 
 - **WHEN** `variant` is `frame`
-- **THEN** it has a thin border in the border color and a background muted at 50%, padded by its inset (`border border-border bg-muted/50 p-(--icon-tile-inset)`)
+- **THEN** it has a border in the border color and a background muted at 50%, padded by its inset (`border-border bg-muted/50 p-(--icon-tile-inset)`)
 - **AND** an inner tile in the card color sits inset from its edge, behind the icon, with its own border, corners following the outer ones and a light shadow (`after:absolute after:inset-(--icon-tile-inset) after:-z-10 after:rounded-[calc(--theme(--radius-md)-var(--icon-tile-inset))] after:border after:border-border after:bg-card after:shadow-xs`)
 - **AND** its icon keeps the color of the text around it, not the tile's color
 
@@ -70,11 +70,10 @@ The icon tile MUST style its border, background and icon after `variant`: `solid
 - **WHEN** `variant` is `elevated`
 - **THEN** it has a thick border in the page background, thin in dark mode (`border-2 border-background dark:border`)
 - **AND** it has a drop shadow (`shadow-[0_1px_3px_0_rgb(0_0_0/0.14)]`)
-- **AND** with neutral, its background is muted, with its icon in the accent foreground (`bg-muted text-accent-foreground`)
 
 #### Scenario: with variant unknown
 
-- **WHEN** `variant` is not a variant, like `ghost`
+- **WHEN** `variant` is not given, or not a variant, like `ghost`
 - **THEN** it looks like outline
 
 ### Requirement: Prop color
@@ -88,8 +87,8 @@ The icon tile MUST take its color from the token named by `color`, neutral by de
 
 #### Scenario: with color neutral
 
-- **WHEN** `color` is `neutral` or not given
-- **THEN** `--icon-tile-color`, `--icon-tile-color-foreground` and `--icon-tile-color-text` are `--neutral`, `--neutral-foreground` and `--neutral-text`
+- **WHEN** `color` is `neutral`
+- **THEN** it uses the `--neutral` tokens
 
 #### Scenario: with color info
 
@@ -119,8 +118,13 @@ The icon tile MUST take its color from the token named by `color`, neutral by de
 
 #### Scenario: with color not a token
 
-- **WHEN** `color` is a CSS color, like `#db2777`
+- **WHEN** `color` is not given, empty, or a CSS color, like `#db2777`
 - **THEN** it is neutral
+
+#### Scenario: with color neutral and variant elevated
+
+- **WHEN** `variant` is `elevated` and `color` is `neutral`
+- **THEN** its background is muted, with its icon in the accent foreground (`bg-muted text-accent-foreground`)
 
 #### Scenario: with color primary and variant elevated
 
@@ -129,8 +133,8 @@ The icon tile MUST take its color from the token named by `color`, neutral by de
 
 #### Scenario: with color not a token and variant elevated
 
-- **WHEN** `variant` is `elevated` and `color` is a CSS color, like `#db2777`, or empty
-- **THEN** it is neutral: its background is muted (`bg-muted text-accent-foreground`)
+- **WHEN** `variant` is `elevated` and `color` is not given, empty, or a CSS color, like `#db2777`
+- **THEN** it looks like neutral
 
 ### Requirement: Prop size
 
@@ -148,7 +152,7 @@ The icon tile MUST set its size, its icon's size (`--icon-tile-icon-size`) and t
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md` or not given
+- **WHEN** `size` is `md`
 - **THEN** the tile is medium (`size-10`), with a medium icon and inset (`[--icon-tile-icon-size:calc(var(--spacing)*4.5)] [--icon-tile-inset:calc(var(--spacing)*0.75)]`)
 
 #### Scenario: with size lg
@@ -163,7 +167,7 @@ The icon tile MUST set its size, its icon's size (`--icon-tile-icon-size`) and t
 
 #### Scenario: with size unknown
 
-- **WHEN** `size` is not a size, like `xxl`
+- **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
 
 ### Requirement: Slot default
