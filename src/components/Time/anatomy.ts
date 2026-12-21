@@ -1,33 +1,20 @@
 import { definePrimitive, type PrimitiveOptions } from '@ui-sdk/core'
 import { createParts } from '@ui-sdk/vue/primitive'
-import type { DateInput } from '@/composables/useDates'
 
 export type TimeOptions = {
-  datetime?: DateInput
-  locale?: string
-  formatOptions?: Intl.DateTimeFormatOptions
+  iso?: string
+  formatted?: string
 } & PrimitiveOptions
 
-function toDate(value: DateInput | undefined) {
-  if (value === undefined) return undefined
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? undefined : date
-}
-
-function resolve({ datetime, locale, formatOptions }: TimeOptions) {
-  const date = toDate(datetime)
-  return {
-    iso: date?.toISOString(),
-    formatted: date ? new Intl.DateTimeFormat(locale, formatOptions).format(date) : '',
-  }
+function resolve({ iso, formatted = '' }: TimeOptions) {
+  return { iso, formatted }
 }
 
 export const time = definePrimitive({
   name: 'time',
   options: {
-    datetime: 'value',
-    locale: 'string',
-    formatOptions: 'value',
+    iso: 'string',
+    formatted: 'string',
   },
   state: (options: TimeOptions) => resolve(options),
   sync: (options) => resolve(options),
