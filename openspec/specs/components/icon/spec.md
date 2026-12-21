@@ -46,7 +46,7 @@ The icon MUST set its width and height after `size`: `xs`, `sm`, `md`, `lg` or `
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md` or not given
+- **WHEN** `size` is `md`
 - **THEN** it is medium (`size-5`)
 
 #### Scenario: with size lg
@@ -61,48 +61,42 @@ The icon MUST set its width and height after `size`: `xs`, `sm`, `md`, `lg` or `
 
 #### Scenario: with size unknown
 
-- **WHEN** `size` is not a size, like `xxl`
+- **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
 
 ### Requirement: Prop color
 
 The icon MUST take the color of the text around it by default. When `color` names a token, it MUST set it on its root as `--icon-color` (the fill `--<color>`), `--icon-color-foreground` (`--<color>-foreground`) and `--icon-color-text` (`--<color>-text`), and draw in the text tone. A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it. An empty or blank `color`, or a value that is not a token name, like a CSS color, MUST leave the text color.
 
-#### Scenario: with color empty
-
-- **WHEN** `color` is not given, or blank like `'  '`
-- **THEN** it takes the color of the text around it, with no color variables
-
 #### Scenario: with color primary
 
 - **WHEN** `color` is `primary`
-- **THEN** `--icon-color`, `--icon-color-foreground` and `--icon-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
-- **AND** it draws in the text tone (`text-(--icon-color-text)`)
+- **THEN** it uses the `--primary` tokens, drawing in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color neutral
 
 - **WHEN** `color` is `neutral`
-- **THEN** it draws in the `--neutral` tokens' text tone
+- **THEN** it uses the `--neutral` tokens, drawing in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** it draws in the `--info` tokens' text tone
+- **THEN** it uses the `--info` tokens, drawing in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** it draws in the `--success` tokens' text tone
+- **THEN** it uses the `--success` tokens, drawing in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** it draws in the `--warning` tokens' text tone
+- **THEN** it uses the `--warning` tokens, drawing in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** it draws in the `--error` tokens' text tone
+- **THEN** it uses the `--error` tokens, drawing in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color custom token
 
@@ -112,16 +106,16 @@ The icon MUST take the color of the text around it by default. When `color` name
 
 #### Scenario: with color not a token
 
-- **WHEN** `color` is a CSS color, like `#db2777`
-- **THEN** it looks like empty
+- **WHEN** `color` is not given, blank like `'  '`, or a CSS color, like `#db2777`
+- **THEN** it takes the color of the text around it, with no color variables
 
 ### Requirement: Prop stroke
 
-The icon MUST draw its lines with the width in `stroke`, read as a number, 2 by default. A value that is not a positive number MUST fall back to 2.
+The icon MUST draw its lines with the width in `stroke`, read as a number, 2 by default. A value that is not a finite positive number MUST fall back to 2.
 
 #### Scenario: with stroke 2
 
-- **WHEN** `stroke` is `2` or not given
+- **WHEN** `stroke` is `2`
 - **THEN** its lines are 2 wide (`stroke-width="2"`)
 
 #### Scenario: with stroke 1.5
@@ -134,19 +128,14 @@ The icon MUST draw its lines with the width in `stroke`, read as a number, 2 by 
 - **WHEN** `stroke` is the string `'3'`
 - **THEN** it is read as a number: its lines are thicker (`stroke-width="3"`)
 
-#### Scenario: with stroke 0
+#### Scenario: with stroke not positive
 
-- **WHEN** `stroke` is `0`
+- **WHEN** `stroke` is `0` or negative, like `-1`
 - **THEN** it looks like 2
 
-#### Scenario: with stroke negative
+#### Scenario: with stroke not finite
 
-- **WHEN** `stroke` is `-1`
-- **THEN** it looks like 2
-
-#### Scenario: with stroke not a number
-
-- **WHEN** `stroke` is not a number, like `thick`
+- **WHEN** `stroke` is not given, or not a finite number, like `thick` or `Infinity`
 - **THEN** it looks like 2
 
 ### Requirement: Behavior announcements
