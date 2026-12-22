@@ -28,7 +28,7 @@ const slots = defineSlots<ChipSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, chipSizes, chipDefaults.size))
-const filled = computed(() => Boolean(props.text || props.text === 0 || slots.indicator))
+const filled = () => Boolean(props.text || props.text === 0 || slots.indicator)
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -53,7 +53,7 @@ const contentProps = computed(() =>
   }),
 )
 
-const indicatorProps = computed(() =>
+const indicatorProps = () =>
   useUi({
     base: {
       class: [
@@ -62,13 +62,12 @@ const indicatorProps = computed(() =>
           position: oneOf(props.position, chipPositions, chipDefaults.position),
           inset: props.inset,
         }),
-        filled.value ? chipFilledVariants({ size: size.value }) : chipDotVariants(),
+        filled() ? chipFilledVariants({ size: size.value }) : chipDotVariants(),
       ],
     },
     ui: props.ui?.indicator?.(),
     exclude: chipUiExclude.indicator,
-  }),
-)
+  })
 </script>
 
 <template>
@@ -76,7 +75,7 @@ const indicatorProps = computed(() =>
     <ChipContent v-if="slots.default" data-ui="chip-content" v-bind="contentProps">
       <slot />
     </ChipContent>
-    <ChipIndicator data-ui="chip-indicator" v-bind="indicatorProps">
+    <ChipIndicator data-ui="chip-indicator" v-bind="indicatorProps()">
       <slot name="indicator">{{ text }}</slot>
     </ChipIndicator>
   </ChipRoot>

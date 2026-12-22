@@ -8,14 +8,12 @@ A dot or a small badge over a corner of its content, to flag it or count somethi
 
 ### Requirement: Base
 
-Every chip MUST render its content in a box that is the positioning context of its indicator, a round dot in its color, set off from the content by a ring in the page background.
+Every chip MUST render as a box that centers what it holds, as the positioning context of its indicator.
 
 #### Scenario: every chip
 
-- **WHEN** the chip renders with its content, whatever its props
+- **WHEN** the chip renders, whatever its props
 - **THEN** it is a `div` that centers its content and does not shrink, a positioning context for the indicator (`relative inline-flex shrink-0 items-center justify-center`)
-- **AND** the indicator is a `span`, round, placed over the content, filled with the color and surrounded by a ring in the page background (`absolute rounded-full bg-(--chip-color) ring-2 ring-background`)
-- **AND** it overlaps the content by half a dot, so a badge with a long text grows outwards (`[--chip-offset:calc(100%-var(--chip-dot-size)/2)]`)
 
 ### Requirement: Prop text
 
@@ -43,8 +41,8 @@ The chip MUST take its color from the token named by `color`, primary by default
 
 #### Scenario: with color primary
 
-- **WHEN** `color` is `primary` or not given
-- **THEN** `--chip-color`, `--chip-color-foreground` and `--chip-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
+- **WHEN** `color` is `primary`
+- **THEN** it uses the `--primary` tokens
 
 #### Scenario: with color neutral
 
@@ -79,7 +77,7 @@ The chip MUST take its color from the token named by `color`, primary by default
 
 #### Scenario: with color not a token
 
-- **WHEN** `color` is a CSS color, like `#db2777`
+- **WHEN** `color` is not given, or a CSS color, like `#db2777`
 - **THEN** it is primary
 
 ### Requirement: Prop size
@@ -108,7 +106,7 @@ The chip MUST set the size of its dot after `size`, from `3xs` to `3xl`, md by d
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md` or not given
+- **WHEN** `size` is `md`
 - **THEN** the dot is medium (`[--chip-dot-size:--spacing(2)]`)
 
 #### Scenario: with size lg
@@ -133,7 +131,7 @@ The chip MUST set the size of its dot after `size`, from `3xs` to `3xl`, md by d
 
 #### Scenario: with size unknown
 
-- **WHEN** `size` is not a size, like `xxl`
+- **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
 
 #### Scenario: with size 3xs and text
@@ -189,6 +187,7 @@ The chip MUST place its indicator on the corner of the content given by `positio
 
 - **WHEN** `position` is `top-right` or not given
 - **THEN** the indicator sits on the top-right corner, half outside the content (`bottom-(--chip-offset) left-(--chip-offset)`)
+- **AND** it overlaps the content by half a dot, so a badge with a long text grows outwards (`[--chip-offset:calc(100%-var(--chip-dot-size)/2)]`)
 
 #### Scenario: with position bottom-right
 
@@ -212,12 +211,12 @@ The chip MUST place its indicator on the corner of the content given by `positio
 
 ### Requirement: Prop show
 
-The chip MUST render its indicator only while `show` is true, true by default.
+The chip MUST render its indicator, a round dot in its color set off from the content by a ring in the page background, only while `show` is true, true by default.
 
 #### Scenario: with show
 
 - **WHEN** `show` is true or not given
-- **THEN** the indicator shows
+- **THEN** the indicator is a `span`, round, placed over the content, filled with the color and surrounded by a ring in the page background (`absolute rounded-full bg-(--chip-color) ring-2 ring-background`)
 
 #### Scenario: without show
 
