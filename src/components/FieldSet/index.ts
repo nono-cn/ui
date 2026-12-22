@@ -1,5 +1,5 @@
 export { default as FieldSet } from '@/components/FieldSet/FieldSet.vue'
-export { fieldSetUiExclude } from '@/components/FieldSet/exclude'
+export { fieldSetAttrsExclude, fieldSetUiExclude } from '@/components/FieldSet/exclude'
 export type { FieldSetProps, FieldSetSlots, FieldSetUi } from '@/components/FieldSet/types'
 export {
   fieldSetDescriptionVariants,
