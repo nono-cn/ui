@@ -13,8 +13,11 @@ Every badge MUST render as a span as wide as its content, with a border and roun
 #### Scenario: every badge
 
 - **WHEN** the badge renders, whatever its props
-- **THEN** it is a span as wide as its content that does not shrink, with a border and rounded corners (`inline-flex w-fit shrink-0 overflow-hidden rounded-md border`)
-- **AND** its icons and label sit in a centered row (`items-center justify-center`)
+- **THEN** it is a `span`
+- **AND** it does not shrink (`shrink-0`)
+- **AND** it is as wide as its content (`inline-flex w-fit`)
+- **AND** it has a border and rounded corners (`rounded-md border`)
+- **AND** its icons and label sit in a row, centered vertically (`items-center`)
 - **AND** its text is medium weight and on one line (`font-medium whitespace-nowrap`)
 
 ### Requirement: Prop label
@@ -106,14 +109,13 @@ The badge MUST take its color from the token named by `color`, primary by defaul
 
 #### Scenario: with color custom token
 
-- **WHEN** `color` names a token of the user's own, like `custom`
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** where the theme does not define `--custom`, it is primary
 
-#### Scenario: with color not a token
+#### Scenario: with color unknown
 
-- **WHEN** `color` is not given, or a CSS color, like `#db2777`
-- **THEN** it is primary
+- **WHEN** `color` is not given, or not a token of the theme, like `missing` or `#db2777`
+- **THEN** it looks like primary
 
 ### Requirement: Prop size
 
@@ -161,7 +163,9 @@ The badge MUST render `icon` before the label, in a box of its size that it fill
 #### Scenario: with icon
 
 - **WHEN** `icon` is `heart`
-- **THEN** the heart icon shows before the label, in a span, a centered box that does not shrink (`inline-flex shrink-0 items-center justify-center`), filling it (`size-full`)
+- **THEN** the heart icon shows before the label, in a `span`
+- **AND** the box centers the icon (`inline-flex items-center justify-center`)
+- **AND** the icon fills its box (`size-full`)
 
 #### Scenario: with icon empty
 
@@ -175,7 +179,9 @@ The badge MUST render `trailingIcon` after the label, in a box of its size that 
 #### Scenario: with trailingIcon
 
 - **WHEN** `trailingIcon` is `chevronDown`
-- **THEN** the chevronDown icon shows after the label, in a span, a centered box that does not shrink (`inline-flex shrink-0 items-center justify-center`), filling it (`size-full`)
+- **THEN** the chevronDown icon shows after the label, in a `span`
+- **AND** the box centers the icon (`inline-flex items-center justify-center`)
+- **AND** the icon fills its box (`size-full`)
 
 #### Scenario: with trailingIcon empty
 

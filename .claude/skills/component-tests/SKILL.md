@@ -124,12 +124,14 @@ Following a prop that changes after mounting is what every component does, so th
 
 **What a screenshot shows goes to the visual test, not to the spec test:** colors, borders, spacing, sizes, typography, shadows, positions, layout, and the hover, focus and press styles of the gallery. Those scenarios, and their lines, are covered by the gallery and have no `it`.
 
-- **One gallery per component** with every case: variants, colors with a custom token column, sizes, positions and states, each with a title. `itLooksLikeItsReference(name, Gallery)` from `@test/shared/gallery` takes its light and dark screenshots; `Gallery`, `Row`, `Cell` and `ColorHeader` come from there too.
+- **One gallery per component** with every case: variants, colors with a custom token column, sizes, positions and states, each with a title. Not the slots: the spec test checks that their content replaces the node. `itLooksLikeItsReference(name, Gallery)` from `@test/shared/gallery` takes its light and dark screenshots; `Gallery`, `Row`, `Cell` and `ColorHeader` come from there too.
+- **A class that only acts when space is short** (`shrink-0`, `min-w-0`, `overflow-hidden`) gets a case that needs it, a narrow flex box or a label that doesn't fit, so the image changes without it. Only in situations the component is meant for: never force a size its spec rules out (a `w-40` on a badge as wide as its content). It has no `toHaveClass` in the spec test.
 - **States:** mark the element with `data-force="hover"`, `focus` or `active` and pass `forced`, which forces them and checks that a style changed.
 - **Screenshots** only compare on Linux: `npm run test:docker`; a new reference with `npm run test:docker -- --update=new`. Look at every new image before keeping it.
 
-**The spec test keeps** elements, roles, `aria-*`, `data-*`, what renders and where, events, keyboard, focus, fallbacks of unknown values, reactivity, `ui` and attrs, and the CSS a still photo can't show (cursor, transitions, `select-none`, `shrink-0`, `min-w-0`, animations):
+**The spec test keeps** elements, roles, `aria-*`, `data-*`, what renders and where, events, keyboard, focus, fallbacks of unknown values, reactivity, `ui` and attrs, and the CSS a still photo can't show (cursor, transitions, `select-none`, animations):
 
+- **An unknown value** looks like the default: compare the `innerHTML` of both renders.
 - **Classes:** `toHaveClass` with the utilities the scenario names, on the node by `data-ui`.
 - **Attributes:** `toHaveAttribute`, and `toHaveAccessibleName` or `toHaveAccessibleDescription` for what names the node.
 - **An inner component** looks like it does alone: `expect(look(node)).toEqual(await buttonLook(props))`, `expect(icon.innerHTML).toBe(await iconMarkup('trash2'))`.
