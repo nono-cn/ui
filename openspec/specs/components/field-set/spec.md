@@ -8,13 +8,14 @@ A group of related form fields under a legend and a description, which name and 
 
 ### Requirement: Base
 
-Every field set MUST render as a full-width `fieldset` column, and MUST render its default slot in a full-width column below its legend and description.
+Every field set MUST render as a full-width `fieldset` column, with a full-width column for its fields.
 
 #### Scenario: every field set
 
 - **WHEN** the field set renders, whatever its props
 - **THEN** it is a full-width `fieldset`, a column with its parts apart (`flex w-full min-w-0 flex-col gap-6`)
-- **AND** its fields, the default slot, show in a full-width `div` column, well apart (`flex w-full flex-col gap-7`)
+- **AND** its fields sit in a full-width `div` column, well apart (`flex w-full flex-col gap-7`)
+- **AND** it is never disabled, even when given `disabled`
 
 ### Requirement: Prop legend
 
@@ -35,11 +36,12 @@ The field set MUST show `legend` as a `legend` at its top, naming the group. An 
 #### Scenario: with legend and description
 
 - **WHEN** `legend` and `description` are set
-- **THEN** the description pulls up toward the legend that comes right before it (`[[data-ui=field-set-legend]+&]:-mt-1.5`)
+- **THEN** the description shows right under the legend
+- **AND** it pulls up toward the legend that comes right before it (`[[data-ui=field-set-legend]+&]:-mt-1.5`)
 
 ### Requirement: Prop description
 
-The field set MUST show `description` as a paragraph under the legend, describing the group. An empty or missing `description` MUST render no description.
+The field set MUST show `description` as a paragraph, describing the group. An empty or missing `description` MUST render no description.
 
 #### Scenario: with description
 
@@ -52,6 +54,15 @@ The field set MUST show `description` as a paragraph under the legend, describin
 - **WHEN** `description` is empty or not given
 - **THEN** there is no description and the group is not described
 
+### Requirement: Slot default
+
+The `default` slot MUST render as the fields of the group, below its legend and description.
+
+#### Scenario: with default slot
+
+- **WHEN** the default slot is given, with a legend and a description
+- **THEN** the slot content shows in the column for the fields, below the legend and the description
+
 ### Requirement: Slot legend
 
 The `legend` slot MUST render in place of the text of `legend`, in the same node, which keeps naming the group, and that node MUST render when either the slot or the prop is given.
@@ -59,7 +70,7 @@ The `legend` slot MUST render in place of the text of `legend`, in the same node
 #### Scenario: with legend slot
 
 - **WHEN** the legend slot is given, with or without `legend`
-- **THEN** the slot content shows in the legend, which still names the group
+- **THEN** the slot content shows in the legend, which still names the group (`aria-labelledby`)
 
 ### Requirement: Slot description
 
@@ -68,4 +79,4 @@ The `description` slot MUST render in place of the text of `description`, in the
 #### Scenario: with description slot
 
 - **WHEN** the description slot is given, with or without `description`
-- **THEN** the slot content shows in the description, which still describes the group
+- **THEN** the slot content shows in the description, which still describes the group (`aria-describedby`)

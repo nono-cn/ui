@@ -28,8 +28,8 @@ const props = withDefaults(defineProps<MarkerProps>(), {
 const slots = defineSlots<MarkerSlots>()
 const attrs = useAttrs()
 
-const hasLeading = computed(() => Boolean(props.loading || props.icon || slots.icon))
-const hasLabel = computed(() => Boolean(props.label || slots.label))
+const hasLeading = () => Boolean(props.loading || props.icon || slots.icon)
+const hasLabel = () => Boolean(props.label || slots.label)
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -87,7 +87,7 @@ const labelProps = computed(() =>
     <template #render="{ props: partAttrs, children }">
       <Children :as="as" :children="children" data-ui="marker-root" v-bind="partAttrs" />
     </template>
-    <MarkerIcon v-if="hasLeading" data-ui="marker-leading" v-bind="leadingProps">
+    <MarkerIcon v-if="hasLeading()" data-ui="marker-leading" v-bind="leadingProps">
       <slot v-if="loading" name="loading">
         <Icon data-ui="marker-loading-icon" v-bind="loadingIconProps" />
       </slot>
@@ -95,7 +95,7 @@ const labelProps = computed(() =>
         <Icon v-if="icon" data-ui="marker-icon" v-bind="iconProps" />
       </slot>
     </MarkerIcon>
-    <MarkerLabel v-if="hasLabel" data-ui="marker-label" v-bind="labelProps">
+    <MarkerLabel v-if="hasLabel()" data-ui="marker-label" v-bind="labelProps">
       <slot name="label">{{ label }}</slot>
     </MarkerLabel>
   </MarkerRoot>

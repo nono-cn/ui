@@ -1,5 +1,5 @@
 import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
-import { FieldSet, FormField, Input, Switch, Textarea } from '@nono/ui'
+import { FieldSet, fieldSetAttrsExclude, FormField, Input, Switch, Textarea } from '@nono/ui'
 
 const legend = 'Shipping address'
 const description = 'Where we send your order.'
@@ -160,7 +160,7 @@ const fieldSet: ComponentDocConfig = {
         name: 'FieldSetUi',
         type: 'interface',
         ui: [
-          { name: 'root', type: '() => HTMLAttributes', kept: '—' },
+          { name: 'root', type: '() => HTMLAttributes', kept: fieldSetAttrsExclude.join(', ') },
           { name: 'legend', type: '() => HTMLAttributes', kept: '—' },
           { name: 'description', type: '() => HTMLAttributes', kept: '—' },
           { name: 'group', type: '() => HTMLAttributes', kept: '—' },

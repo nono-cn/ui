@@ -2,6 +2,8 @@ import { FieldDescription, FieldGroup, FieldLegend, FieldSet } from '@ui-sdk/vue
 import { propsOf } from '@/composables/useUi'
 import type { FieldSetUi } from '@/components/FieldSet/types'
 
+export const fieldSetAttrsExclude: readonly string[] = ['disabled']
+
 export const fieldSetUiExclude = {
   root: propsOf(FieldSet),
   legend: propsOf(FieldLegend),

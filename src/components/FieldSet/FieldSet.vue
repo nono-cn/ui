@@ -18,16 +18,17 @@ const props = defineProps<FieldSetProps>()
 const slots = defineSlots<FieldSetSlots>()
 const attrs = useAttrs()
 
-const hasLegend = computed(() => Boolean(props.legend || slots.legend))
-const hasDescription = computed(() => Boolean(props.description || slots.description))
+const hasLegend = () => Boolean(props.legend || slots.legend)
+const hasDescription = () => Boolean(props.description || slots.description)
 
-const rootProps = computed(() =>
-  useUi({
+const rootProps = computed(() => ({
+  ...useUi({
     base: [{ class: fieldSetVariants() }, attrs],
     ui: props.ui?.root?.(),
     exclude: fieldSetUiExclude.root,
   }),
-)
+  disabled: false,
+}))
 
 const legendProps = computed(() =>
   useUi({
@@ -56,11 +57,11 @@ const groupProps = computed(() =>
 
 <template>
   <FieldSet data-ui="field-set-root" v-bind="rootProps">
-    <FieldLegend v-if="hasLegend" data-ui="field-set-legend" v-bind="legendProps">
+    <FieldLegend v-if="hasLegend()" data-ui="field-set-legend" v-bind="legendProps">
       <slot name="legend">{{ legend }}</slot>
     </FieldLegend>
     <FieldDescription
-      v-if="hasDescription"
+      v-if="hasDescription()"
       data-ui="field-set-description"
       v-bind="descriptionProps"
     >

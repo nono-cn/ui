@@ -30,7 +30,7 @@ const attrs = useAttrs()
 const orientation = computed(() =>
   oneOf(props.orientation, separatorOrientations, separatorDefaults.orientation),
 )
-const hasLabel = computed(() => Boolean(props.label || slots.default))
+const hasLabel = () => Boolean(props.label || slots.default)
 
 const color = computed(() => getColorToken(props.color, ''))
 
@@ -67,7 +67,7 @@ const rootProps = computed(() => ({
 
 <template>
   <SeparatorRoot data-ui="separator-root" v-bind="rootProps">
-    <span v-if="hasLabel" data-ui="separator-label" v-bind="labelProps">
+    <span v-if="hasLabel()" data-ui="separator-label" v-bind="labelProps">
       <slot>{{ label }}</slot>
     </span>
   </SeparatorRoot>
