@@ -13,8 +13,12 @@ Every icon MUST render as an outlined svg in a 24 by 24 box that does not shrink
 #### Scenario: every icon
 
 - **WHEN** the icon renders, whatever its props
-- **THEN** it is an svg in a 24 by 24 box (`viewBox="0 0 24 24"`) that does not shrink (`shrink-0`)
-- **AND** it is outlined, not filled (`fill="none"`), its lines in the current text color (`stroke="currentColor"`) with round ends and joins (`stroke-linecap="round"`, `stroke-linejoin="round"`)
+- **THEN** it is an svg
+- **AND** it is in a 24 by 24 box (`viewBox="0 0 24 24"`)
+- **AND** it is outlined, not filled (`fill="none"`)
+- **AND** its lines are in the current text color (`stroke="currentColor"`)
+- **AND** its lines have round ends and joins (`stroke-linecap="round"`, `stroke-linejoin="round"`)
+- **AND** it does not shrink (`shrink-0`)
 
 ### Requirement: Prop name
 
@@ -100,14 +104,19 @@ The icon MUST take the color of the text around it by default. When `color` name
 
 #### Scenario: with color custom token
 
-- **WHEN** `color` names a token of the user's own, like `custom`
-- **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** where the theme does not define `--custom`, it is primary
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
+- **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`, drawing in their text tone (`text-(--icon-color-text)`)
+
+#### Scenario: with color missing token
+
+- **WHEN** `color` is a token the theme does not define, like `missing`
+- **THEN** it falls back to primary for its fill
 
 #### Scenario: with color not a token
 
 - **WHEN** `color` is not given, blank like `'  '`, or a CSS color, like `#db2777`
-- **THEN** it takes the color of the text around it, with no color variables
+- **THEN** it takes the color of the text around it
+- **AND** it has no color variables
 
 ### Requirement: Prop stroke
 

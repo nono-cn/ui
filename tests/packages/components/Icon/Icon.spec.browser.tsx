@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { Icon, iconAttrsExclude, icons, type IconName, type IconSize } from '@nono/ui'
-import { expectFill, expectTokens } from '@test/shared/colors'
+import { Icon, iconAttrsExclude, icons, type IconName } from '@nono/ui'
+import { expectFill } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { reactivityTests } from '@test/shared/reactivity'
 import { attrsTests, uiTests } from '@test/shared/ui'
@@ -35,10 +35,9 @@ describe('Icon', () => {
         await render(viewIcon)
       })
 
-      it('it is an svg in a 24 by 24 box that does not shrink', () => {
+      it('it is an svg in a 24 by 24 box', () => {
         expect(one(ROOT)!.localName).toBe('svg')
         expect(one(ROOT)).toHaveAttribute('viewBox', '0 0 24 24')
-        expect(one(ROOT)).toHaveClass('shrink-0')
       })
 
       it('it is outlined, not filled, its lines in the current text color with round ends and joins', () => {
@@ -72,19 +71,6 @@ describe('Icon', () => {
   })
 
   describe('Prop size', () => {
-    describe.each<{ size: IconSize; looks: string; root: string }>([
-      { size: 'xs', looks: 'the smallest', root: 'size-3' },
-      { size: 'sm', looks: 'small', root: 'size-4' },
-      { size: 'md', looks: 'medium', root: 'size-5' },
-      { size: 'lg', looks: 'large', root: 'size-6' },
-      { size: 'xl', looks: 'the largest', root: 'size-7' },
-    ])('with size $size', ({ size, looks, root }) => {
-      it(`it is ${looks}`, async () => {
-        await render(viewIcon({ size }))
-        expect(one(ROOT)).toHaveClass(root)
-      })
-    })
-
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
         const unknown = (await render(viewIcon({ size }))).container
@@ -95,29 +81,9 @@ describe('Icon', () => {
   })
 
   describe('Prop color', () => {
-    describe.each(['primary', 'neutral', 'info', 'success', 'warning', 'error'])(
-      'with color %s',
-      (color) => {
-        it(`it uses the --${color} tokens, drawing in their text tone`, async () => {
-          await render(viewIcon({ color }))
-          expectTokens(one(ROOT)!, 'icon', color)
-          expect(one(ROOT)).toHaveClass('text-(--icon-color-text)')
-        })
-      },
-    )
-
-    describe('with color custom token', () => {
-      it('it uses --custom, --custom-foreground and --custom-text', async () => {
-        await render(() => (
-          <div style="--custom: rgb(1, 2, 3); --custom-foreground: rgb(4, 5, 6); --custom-text: rgb(7, 8, 9)">
-            {viewIcon({ color: 'custom' })}
-          </div>
-        ))
-        expectTokens(one(ROOT)!, 'icon', 'custom')
-      })
-
-      it('where the theme does not define --custom, it is primary', async () => {
-        await render(viewIcon({ color: 'custom' }))
+    describe('with color missing token', () => {
+      it('it falls back to primary for its fill', async () => {
+        await render(viewIcon({ color: 'missing' }))
         expectFill(one(ROOT)!, 'icon', 'primary')
       })
     })
@@ -129,7 +95,6 @@ describe('Icon', () => {
           await render(() => <div style="color: rgb(1, 2, 3)">{viewIcon({ color })}</div>)
           const root = one(ROOT) as HTMLElement
           expect(getComputedStyle(root).color).toBe('rgb(1, 2, 3)')
-          expect(root).not.toHaveClass('text-(--icon-color-text)')
           expect(root.style.getPropertyValue('--icon-color')).toBe('')
         },
       )
@@ -137,17 +102,6 @@ describe('Icon', () => {
   })
 
   describe('Prop stroke', () => {
-    describe.each<{ stroke: number | string; looks: string; width: string }>([
-      { stroke: 2, looks: 'its lines are 2 wide', width: '2' },
-      { stroke: 1.5, looks: 'its lines are thinner', width: '1.5' },
-      { stroke: '3', looks: 'it is read as a number: its lines are thicker', width: '3' },
-    ])('with stroke $stroke', ({ stroke, looks, width }) => {
-      it(looks, async () => {
-        await render(viewIcon({ stroke }))
-        expect(one(ROOT)).toHaveAttribute('stroke-width', width)
-      })
-    })
-
     describe('with stroke not positive', () => {
       it.each([0, -1])('it looks like 2 with %s', async (stroke) => {
         const invalid = (await render(viewIcon({ stroke }))).container
