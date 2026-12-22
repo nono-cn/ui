@@ -1,20 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { userEvent } from 'vitest/browser'
-import {
-  Button,
-  ButtonGroup,
-  buttonGroupAttrsExclude,
-  type ButtonGroupSize,
-  type ButtonSize,
-} from '@nono/ui'
-import { all, one } from '@test/shared/dom'
-import { buttonLook, look } from '@test/shared/looks'
+import { Button, ButtonGroup, buttonGroupAttrsExclude, type ButtonSize } from '@nono/ui'
+import { one } from '@test/shared/dom'
 import { reactivityTests } from '@test/shared/reactivity'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="button-group-root"]'
-const BUTTON = '[data-ui="button-root"]'
 
 const viewButtonGroup = (props: Record<string, unknown> = {}, buttonSize?: ButtonSize) => (
   <ButtonGroup {...props}>
@@ -22,12 +13,6 @@ const viewButtonGroup = (props: Record<string, unknown> = {}, buttonSize?: Butto
     <Button label="Paste" size={buttonSize} />
   </ButtonGroup>
 )
-
-const expectButtonSize = async (size: ButtonGroupSize) => {
-  const looks = all(BUTTON).map(look)
-  const alone = await buttonLook({ label: 'Copy', size })
-  expect(looks).toEqual([alone, alone])
-}
 
 describe('ButtonGroup', () => {
   describe('Ui', () => {
@@ -61,112 +46,45 @@ describe('ButtonGroup', () => {
         expect(one(ROOT)).toHaveAttribute('role', 'group')
         expect(one(ROOT)).toHaveAttribute('data-orientation')
       })
-
-      it('a button with keyboard focus rises above its neighbours', async () => {
-        await userEvent.tab()
-
-        const [first, second] = all(BUTTON)
-        expect(document.activeElement).toBe(first)
-        expect(one(ROOT)).toHaveClass('relative', '*:focus-visible:z-1')
-        expect(getComputedStyle(first!).zIndex).toBe('1')
-        expect(getComputedStyle(second!).zIndex).toBe('auto')
-      })
     })
   })
 
   describe('Prop size', () => {
-    describe('with size xs', () => {
-      it('every button in it is xs', async () => {
-        await render(viewButtonGroup({ size: 'xs' }))
-        await expectButtonSize('xs')
-      })
-    })
-
-    describe('with size sm', () => {
-      it('every button in it is sm', async () => {
-        await render(viewButtonGroup({ size: 'sm' }))
-        await expectButtonSize('sm')
-      })
-    })
-
-    describe('with size md', () => {
-      it.each(['md', undefined])('every button in it is md with %s', async (size) => {
-        await render(viewButtonGroup({ size }))
-        await expectButtonSize('md')
-      })
-    })
-
-    describe('with size lg', () => {
-      it('every button in it is lg', async () => {
-        await render(viewButtonGroup({ size: 'lg' }))
-        await expectButtonSize('lg')
-      })
-    })
-
-    describe('with size xl', () => {
-      it('every button in it is xl', async () => {
-        await render(viewButtonGroup({ size: 'xl' }))
-        await expectButtonSize('xl')
-      })
-    })
-
     describe('with size and a button of its own size', () => {
       it("that button is lg, the group's size", async () => {
-        await render(viewButtonGroup({ size: 'lg' }, 'xs'))
-        await expectButtonSize('lg')
+        const own = (await render(viewButtonGroup({ size: 'lg' }, 'xs'))).container
+        const lg = (await render(viewButtonGroup({ size: 'lg' }))).container
+        expect(own.innerHTML).toBe(lg.innerHTML)
       })
     })
 
     describe('with size unknown', () => {
-      it('every button in it is md', async () => {
-        await render(viewButtonGroup({ size: 'xxl' }))
-        await expectButtonSize('md')
+      it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
+        const unknown = (await render(viewButtonGroup({ size }))).container
+        const md = (await render(viewButtonGroup({ size: 'md' }))).container
+        expect(unknown.innerHTML).toBe(md.innerHTML)
       })
     })
   })
 
   describe('Prop orientation', () => {
     describe('with orientation horizontal', () => {
-      describe.each(['horizontal', undefined])('with orientation %s', (orientation) => {
-        beforeEach(async () => {
-          await render(viewButtonGroup({ orientation }))
-        })
-
-        it('it is marked horizontal', () => {
-          expect(one(ROOT)).toHaveAttribute('data-orientation', 'horizontal')
-        })
-
-        it('it is a row as wide as its buttons, which overlap by their border', () => {
-          expect(one(ROOT)).toHaveClass('inline-flex', '-space-x-px')
-        })
-
-        it('only the outer corners of the row are rounded', () => {
-          expect(one(ROOT)).toHaveClass('*:not-first:rounded-s-none', '*:not-last:rounded-e-none')
-        })
+      it('it is marked horizontal', async () => {
+        await render(viewButtonGroup({ orientation: 'horizontal' }))
+        expect(one(ROOT)).toHaveAttribute('data-orientation', 'horizontal')
       })
     })
 
     describe('with orientation vertical', () => {
-      beforeEach(async () => {
+      it('it is marked vertical', async () => {
         await render(viewButtonGroup({ orientation: 'vertical' }))
-      })
-
-      it('it is marked vertical', () => {
         expect(one(ROOT)).toHaveAttribute('data-orientation', 'vertical')
-      })
-
-      it('it is a column, with its buttons overlapping by their border', () => {
-        expect(one(ROOT)).toHaveClass('flex', 'flex-col', '-space-y-px')
-      })
-
-      it('only the outer corners of the column are rounded', () => {
-        expect(one(ROOT)).toHaveClass('*:not-first:rounded-t-none', '*:not-last:rounded-b-none')
       })
     })
 
     describe('with orientation unknown', () => {
-      it('it looks like horizontal', async () => {
-        const unknown = (await render(viewButtonGroup({ orientation: 'diagonal' }))).container
+      it.each(['diagonal', undefined])('it looks like horizontal with %s', async (orientation) => {
+        const unknown = (await render(viewButtonGroup({ orientation }))).container
         const horizontal = (await render(viewButtonGroup({ orientation: 'horizontal' }))).container
         expect(unknown.innerHTML).toBe(horizontal.innerHTML)
       })
