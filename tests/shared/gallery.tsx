@@ -82,6 +82,9 @@ export function itLooksLikeItsReference(
     expect(bounds.right).toBeLessThanOrEqual(width)
     expect(bounds.bottom).toBeLessThanOrEqual(height)
 
-    await expect.element(page.getByTestId('gallery')).toMatchScreenshot(reference)
+    // The default threshold (0.1) lets subtle tones, like a muted background, disappear.
+    await expect
+      .element(page.getByTestId('gallery'))
+      .toMatchScreenshot(reference, { comparatorOptions: { threshold: 0 } })
   })
 }

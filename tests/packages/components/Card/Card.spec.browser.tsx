@@ -37,61 +37,20 @@ describe('Card', () => {
     attrsTests({ name: 'card', render: viewCard })
   })
 
-  describe('Base', () => {
-    describe('every card', () => {
-      beforeEach(async () => {
-        await render(Card)
-      })
-
-      it('it is a full-width column that clips its content', () => {
-        expect(one(ROOT)).toHaveClass('flex', 'w-full', 'min-w-0', 'flex-col', 'overflow-hidden')
-      })
-
-      it('it has rounded corners, a border, the card background and text, and a light shadow', () => {
-        expect(one(ROOT)).toHaveClass(
-          'rounded-xl',
-          'border',
-          'border-border',
-          'bg-card',
-          'text-card-foreground',
-          'shadow-xs',
-        )
-      })
-
-      it('its parts are apart, and away from its top and bottom edges, by the card spacing', () => {
-        expect(one(ROOT)).toHaveClass(
-          '[--card-spacing:--spacing(6)]',
-          'gap-(--card-spacing)',
-          'py-(--card-spacing)',
-        )
-      })
-    })
-  })
-
   describe('Prop label', () => {
     describe('with label', () => {
       beforeEach(async () => {
         await render(Card, { props: { label } })
       })
 
-      it('a header shows, a div column inset on the sides by the card spacing', () => {
+      it('a header shows, in a div', () => {
         expect(one(HEADER)!.tagName).toBe('DIV')
-        expect(one(HEADER)).toHaveClass('flex', 'flex-col', 'px-(--card-spacing)')
       })
 
       it('it holds Team plan as a heading', () => {
         expect(one(LABEL)!.tagName).toBe('H3')
         expect(one(LABEL)!.parentElement).toBe(one(HEADER))
         expect(one(LABEL)).toHaveTextContent(/^Team plan$/)
-      })
-
-      it('the heading is semibold, in the heading font and its text transform', () => {
-        expect(one(LABEL)).toHaveClass(
-          'text-base/snug',
-          'font-semibold',
-          'font-(family-name:--font-heading)',
-          '[text-transform:var(--heading-transform)]',
-        )
       })
     })
 
@@ -100,9 +59,8 @@ describe('Card', () => {
         await render(Card, { props: { label, description } })
       })
 
-      it('the label shows above the description, a small gap apart', () => {
+      it('the label shows above the description', () => {
         expect(one(LABEL)!.nextElementSibling).toBe(one(DESCRIPTION))
-        expect(one(HEADER)).toHaveClass('gap-1.5')
       })
     })
 
@@ -127,11 +85,10 @@ describe('Card', () => {
         await render(Card, { props: { description } })
       })
 
-      it('the header shows it in a div, in small muted text', () => {
+      it('the header shows it in a div', () => {
         expect(one(DESCRIPTION)!.tagName).toBe('DIV')
         expect(one(DESCRIPTION)!.parentElement).toBe(one(HEADER))
         expect(one(DESCRIPTION)).toHaveTextContent(/^Billed monthly, cancel at any time\.$/)
-        expect(one(DESCRIPTION)).toHaveClass('text-sm', 'text-muted-foreground')
       })
     })
 
@@ -174,21 +131,12 @@ describe('Card', () => {
           await render(viewCard(props))
         })
 
-        it('it shows a pointer and a muted background on hover, changing smoothly', () => {
-          expect(one(ROOT)).toHaveClass(
-            'pressable:cursor-pointer',
-            'pressable:hover:bg-muted/50',
-            'transition-[background-color,box-shadow]',
-          )
+        it('it shows a pointer', () => {
           expect(getComputedStyle(one(ROOT)!).cursor).toBe('pointer')
         })
 
-        it('focused from the keyboard, it shows a neutral ring at 30%', () => {
-          expect(one(ROOT)).toHaveClass(
-            'outline-none',
-            'focus-visible:ring-[3px]',
-            'focus-visible:ring-neutral/30',
-          )
+        it('its background and ring change smoothly', () => {
+          expect(one(ROOT)).toHaveClass('transition-[background-color,box-shadow]')
         })
       })
     })
@@ -210,11 +158,10 @@ describe('Card', () => {
         await render(() => <Card label={label}>{{ default: () => <b>Slot</b> }}</Card>)
       })
 
-      it('the slot content shows under the header, in a div inset on the sides by the card spacing', () => {
+      it('the slot content shows under the header, in a div', () => {
         expect(one(CONTENT)!.tagName).toBe('DIV')
         expect(one(HEADER)!.nextElementSibling).toBe(one(CONTENT))
         expect(one(CONTENT)!.innerHTML).toBe('<b>Slot</b>')
-        expect(one(CONTENT)).toHaveClass('min-w-0', 'px-(--card-spacing)')
       })
     })
 
@@ -232,21 +179,10 @@ describe('Card', () => {
         await render(() => <Card label={label}>{{ media: () => <b>Slot</b> }}</Card>)
       })
 
-      it('the slot content shows above the header, in a div edge to edge, where an img fills the width', () => {
+      it('the slot content shows above the header, in a div', () => {
         expect(one(MEDIA)!.tagName).toBe('DIV')
         expect(one(MEDIA)!.nextElementSibling).toBe(one(HEADER))
         expect(one(MEDIA)!.innerHTML).toBe('<b>Slot</b>')
-        expect(one(MEDIA)).toHaveClass(
-          'min-w-0',
-          '[&>img]:block',
-          '[&>img]:w-full',
-          '[&>img]:object-cover',
-        )
-        expect(one(MEDIA)!.getBoundingClientRect().width).toBe(one(ROOT)!.clientWidth)
-      })
-
-      it('the card has no top padding', () => {
-        expect(one(ROOT)).toHaveClass('pt-0')
       })
     })
 
@@ -257,10 +193,6 @@ describe('Card', () => {
 
       it('there is no media', () => {
         expect(one(MEDIA)).toBeNull()
-      })
-
-      it('the card keeps its top padding', () => {
-        expect(one(ROOT)).not.toHaveClass('pt-0')
       })
     })
   })
@@ -312,23 +244,10 @@ describe('Card', () => {
         await render(() => <Card label={label}>{{ footer: () => <b>Slot</b> }}</Card>)
       })
 
-      it('the slot content shows at the bottom, in a div row on a muted band with a top border, padded by the card spacing', () => {
+      it('the slot content shows at the bottom, in a div', () => {
         expect(one(FOOTER)!.tagName).toBe('DIV')
         expect(one(ROOT)!.lastElementChild).toBe(one(FOOTER))
         expect(one(FOOTER)!.innerHTML).toBe('<b>Slot</b>')
-        expect(one(FOOTER)).toHaveClass(
-          'flex',
-          'items-center',
-          'gap-2',
-          'border-t',
-          'border-border',
-          'bg-muted/50',
-          'p-(--card-spacing)',
-        )
-      })
-
-      it('the card has no bottom padding', () => {
-        expect(one(ROOT)).toHaveClass('pb-0')
       })
     })
 
@@ -339,10 +258,6 @@ describe('Card', () => {
 
       it('there is no footer', () => {
         expect(one(FOOTER)).toBeNull()
-      })
-
-      it('the card keeps its bottom padding', () => {
-        expect(one(ROOT)).not.toHaveClass('pb-0')
       })
     })
   })
