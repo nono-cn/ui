@@ -1,60 +1,96 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Checkbox, FieldSet, FormField, Input, Switch } from '@nono/ui'
+import { Badge, Button, Card, FormField, Input } from '@nono/ui'
 
 const showSlots = ref(true)
+
+const cover =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120"><rect width="320" height="120" fill="#8b5cf6"/><circle cx="250" cy="35" r="55" fill="#c4b5fd"/></svg>',
+  )
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">FieldSet</h1>
+    <h1 class="text-2xl font-semibold">Card</h1>
 
     <section>
-      <h2>Legend and description</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2">
+      <h2>Label and description</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
         <div class="flex flex-col gap-2">
-          <h3>Both</h3>
-          <FieldSet legend="Address" description="Where we send your orders.">
-            <FormField label="Street"><Input /></FormField>
-            <FormField label="City"><Input /></FormField>
-          </FieldSet>
+          <h3>Both, with content</h3>
+          <Card label="Project" description="Updated 2 hours ago.">
+            Twelve files changed since your last visit.
+          </Card>
         </div>
         <div class="flex flex-col gap-2">
-          <h3>Only legend</h3>
-          <FieldSet legend="Address">
-            <FormField label="Street"><Input /></FormField>
-          </FieldSet>
+          <h3>Only label</h3>
+          <Card label="Project">Twelve files changed.</Card>
         </div>
         <div class="flex flex-col gap-2">
           <h3>Only description</h3>
-          <FieldSet description="Where we send your orders.">
-            <FormField label="Street"><Input /></FormField>
-          </FieldSet>
+          <Card description="Updated 2 hours ago.">Twelve files changed.</Card>
         </div>
         <div class="flex flex-col gap-2">
-          <h3>No props: only the fields</h3>
-          <FieldSet>
-            <FormField label="Street"><Input /></FormField>
-          </FieldSet>
+          <h3>Only content: no header</h3>
+          <Card>Twelve files changed.</Card>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>Only header: no content</h3>
+          <Card label="Project" description="Updated 2 hours ago." />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>Empty card</h3>
+          <Card />
         </div>
       </div>
     </section>
 
     <section>
       <h2>Slots</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2">
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
         <div class="flex flex-col gap-2">
-          <h3>legend and description slots win over the props</h3>
-          <FieldSet legend="From the prop" description="From the prop">
-            <template #legend>Billing <em>address</em></template>
-            <template #description>Read the <a href="#" class="underline">terms</a>.</template>
-            <FormField label="Street"><Input /></FormField>
-          </FieldSet>
+          <h3>media: no top padding</h3>
+          <Card label="Cover" description="The image reaches the edges.">
+            <template #media><img :src="cover" alt="" /></template>
+            Content under the header.
+          </Card>
         </div>
         <div class="flex flex-col gap-2">
-          <h3>Slots added and removed after mounting, without props</h3>
+          <h3>footer: no bottom padding</h3>
+          <Card label="Invite your team" description="They get access right away.">
+            <FormField label="Email"><Input /></FormField>
+            <template #footer>
+              <Button label="Send invite" />
+              <Button label="Cancel" variant="outline" />
+            </template>
+          </Card>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>header: replaces label and description</h3>
+          <Card label="Not shown">
+            <template #header>
+              <div class="flex items-center justify-between">
+                <strong>Custom header</strong>
+                <Badge label="New" />
+              </div>
+            </template>
+            Content under a custom header.
+          </Card>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>label and description slots</h3>
+          <Card>
+            <template #label>Deploy <em>production</em></template>
+            <template #description>Read the <a href="#" class="underline">changelog</a>.</template>
+            Content.
+          </Card>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>Slots added and removed after mounting</h3>
           <Button
             size="sm"
             variant="outline"
@@ -62,47 +98,71 @@ const showSlots = ref(true)
             :label="showSlots ? 'Remove the slots' : 'Add the slots'"
             @click="showSlots = !showSlots"
           />
-          <FieldSet>
-            <template v-if="showSlots" #legend>Toggled legend</template>
-            <template v-if="showSlots" #description>Toggled description</template>
-            <FormField label="Street"><Input /></FormField>
-          </FieldSet>
+          <Card>
+            <template v-if="showSlots" #media><img :src="cover" alt="" /></template>
+            <template v-if="showSlots" #label>Toggled label</template>
+            <template v-if="showSlots" #footer><Button label="Toggled footer" /></template>
+            Content that stays.
+          </Card>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Controls</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2">
-        <FieldSet legend="Notifications" description="Choose what we send you.">
-          <label class="flex items-center gap-2 text-sm"><Checkbox /> Product news</label>
-          <label class="flex items-center gap-2 text-sm"><Checkbox /> Security alerts</label>
-          <label class="flex items-center gap-2 text-sm"><Switch /> Weekly summary</label>
-        </FieldSet>
-        <FieldSet legend="Shipping" description="A field set inside another one.">
-          <FormField label="Name"><Input /></FormField>
-          <FieldSet legend="Address">
-            <FormField label="Street"><Input /></FormField>
-            <FormField label="City"><Input /></FormField>
-          </FieldSet>
-        </FieldSet>
+      <h2>as</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div class="flex flex-col gap-2">
+          <h3>a with href: pressable</h3>
+          <Card as="a" href="#" label="Documentation" description="Read the guides." />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>button: pressable</h3>
+          <Card
+            as="button"
+            type="button"
+            label="Create project"
+            description="Start from scratch."
+            class="text-start"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>disabled button: not pressable</h3>
+          <Card as="button" type="button" disabled label="Archived" class="text-start" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>a without href: not pressable</h3>
+          <Card as="a" label="No link" description="No pointer or hover." />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>article</h3>
+          <Card as="article" label="Release notes">Version 2.0 is out.</Card>
+        </div>
       </div>
     </section>
 
     <section>
       <h2>ui and class</h2>
-      <FieldSet
-        legend="Styled"
-        description="ui.legend and ui.group, with a class on the root."
-        class="max-w-md rounded-lg border p-4"
-        :ui="{
-          legend: () => ({ class: 'text-primary' }),
-          group: () => ({ class: 'flex-row' }),
-        }"
-      >
-        <FormField label="First name"><Input /></FormField>
-        <FormField label="Last name"><Input /></FormField>
-      </FieldSet>
+      <div class="grid items-start gap-8 md:grid-cols-2">
+        <Card
+          label="Styled"
+          description="ui.header and ui.label, with a class on the root."
+          class="border-primary"
+          :ui="{
+            header: () => ({ class: 'items-center text-center' }),
+            label: () => ({ class: 'text-primary' }),
+          }"
+        >
+          Content.
+        </Card>
+        <Card
+          label="Tighter spacing"
+          description="--card-spacing set on the root."
+          class="[--card-spacing:--spacing(3)]"
+        >
+          Content.
+          <template #footer><Button label="Save" size="sm" /></template>
+        </Card>
+      </div>
     </section>
   </main>
 </template>
