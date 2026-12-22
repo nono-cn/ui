@@ -83,6 +83,14 @@ export default defineConfig({
         plugins: [vue(), vueJsx({ include: jsx })],
         optimizeDeps: ['@ui-sdk/core/testing', '@ui-sdk/vue', 'vitest-browser-vue', 'vue'],
       }),
+      browserProject({
+        name: 'visual',
+        // Screenshots only compare on Linux: run them in Docker (npm run test:docker).
+        include: process.platform === 'linux' ? ['tests/packages/**/*.visual.browser.tsx'] : [],
+        setupFiles: ['./tests/setup/vue.ts'],
+        plugins: [vue(), vueJsx({ include: jsx })],
+        optimizeDeps: ['@ui-sdk/core/testing', '@ui-sdk/vue', 'vitest-browser-vue', 'vue'],
+      }),
     ],
   },
 })
