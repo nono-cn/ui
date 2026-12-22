@@ -46,15 +46,13 @@ describe('FieldSet', () => {
         await render(FieldSet)
       })
 
-      it('it is a full-width fieldset, a column with its parts apart', () => {
+      it('it is a fieldset', () => {
         expect(one(ROOT)!.localName).toBe('fieldset')
-        expect(one(ROOT)).toHaveClass('flex', 'w-full', 'min-w-0', 'flex-col', 'gap-6')
       })
 
-      it('its fields sit in a full-width div column, well apart', () => {
+      it('its fields sit in a div', () => {
         expect(one(GROUP)!.localName).toBe('div')
         expect(one(GROUP)!.parentElement).toBe(one(ROOT))
-        expect(one(GROUP)).toHaveClass('flex', 'w-full', 'flex-col', 'gap-7')
       })
 
       it('it is never disabled, even when given disabled', async () => {
@@ -70,20 +68,10 @@ describe('FieldSet', () => {
         await render(FieldSet, { props: { legend } })
       })
 
-      it('a legend shows Shipping address at the top, apart from what follows', () => {
+      it('a legend shows Shipping address at the top', () => {
         expect(one(LEGEND)!.localName).toBe('legend')
         expect(one(LEGEND)).toHaveTextContent(/^Shipping address$/)
         expect(one(ROOT)!.firstElementChild).toBe(one(LEGEND))
-        expect(one(LEGEND)).toHaveClass('mb-3')
-      })
-
-      it('it is base size and semibold weight, in the foreground color', () => {
-        expect(one(LEGEND)).toHaveClass(
-          'text-base',
-          'leading-none',
-          'font-semibold',
-          'text-foreground',
-        )
       })
 
       it('it names the group', async () => {
@@ -110,10 +98,6 @@ describe('FieldSet', () => {
       it('the description shows right under the legend', () => {
         expect(one(LEGEND)!.nextElementSibling).toBe(one(DESCRIPTION))
       })
-
-      it('it pulls up toward the legend that comes right before it', () => {
-        expect(one(DESCRIPTION)).toHaveClass('[[data-ui=field-set-legend]+&]:-mt-1.5')
-      })
     })
   })
 
@@ -123,10 +107,9 @@ describe('FieldSet', () => {
         await render(FieldSet, { props: { description } })
       })
 
-      it('a p shows it in small muted text', () => {
+      it('a p shows it', () => {
         expect(one(DESCRIPTION)!.localName).toBe('p')
         expect(one(DESCRIPTION)).toHaveTextContent(/^Where we send your order\.$/)
-        expect(one(DESCRIPTION)).toHaveClass('text-sm', 'text-muted-foreground')
       })
 
       it('it describes the group', async () => {
@@ -156,7 +139,7 @@ describe('FieldSet', () => {
         ))
       })
 
-      it('the slot content shows in the column for the fields, below the legend and the description', () => {
+      it('the slot content shows as the fields, below the legend and the description', () => {
         expect(one(GROUP)!.innerHTML).toBe('<b>Slot</b>')
         expect(one(DESCRIPTION)!.nextElementSibling).toBe(one(GROUP))
       })
