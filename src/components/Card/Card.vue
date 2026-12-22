@@ -33,11 +33,11 @@ const props = withDefaults(defineProps<CardProps>(), {
 const slots = defineSlots<CardSlots>()
 const attrs = useAttrs()
 
-const hasLabel = computed(() => Boolean(props.label || slots.label))
-const hasDescription = computed(() => Boolean(props.description || slots.description))
-const hasHeader = computed(() => Boolean(slots.header || hasLabel.value || hasDescription.value))
+const hasLabel = () => Boolean(props.label || slots.label)
+const hasDescription = () => Boolean(props.description || slots.description)
+const hasHeader = () => Boolean(slots.header || hasLabel() || hasDescription())
 
-const rootProps = computed(() =>
+const rootProps = () =>
   useUi({
     base: [
       {
@@ -47,8 +47,7 @@ const rootProps = computed(() =>
     ],
     ui: props.ui?.root?.(),
     exclude: cardUiExclude.root,
-  }),
-)
+  })
 
 const mediaProps = computed(() =>
   useUi({
@@ -100,7 +99,7 @@ const footerProps = computed(() =>
 </script>
 
 <template>
-  <CardRoot data-ui="card-root" v-bind="rootProps">
+  <CardRoot data-ui="card-root" v-bind="rootProps()">
     <template #render="{ props: rootAttrs, children }">
       <Children :as="as" :children="children" v-bind="rootAttrs" />
     </template>
@@ -108,13 +107,13 @@ const footerProps = computed(() =>
       <CardMedia v-if="slots.media" data-ui="card-media" v-bind="mediaProps">
         <slot name="media" />
       </CardMedia>
-      <CardHeader v-if="hasHeader" data-ui="card-header" v-bind="headerProps">
+      <CardHeader v-if="hasHeader()" data-ui="card-header" v-bind="headerProps">
         <slot name="header">
-          <CardTitle v-if="hasLabel" data-ui="card-label" v-bind="labelProps">
+          <CardTitle v-if="hasLabel()" data-ui="card-label" v-bind="labelProps">
             <slot name="label">{{ label }}</slot>
           </CardTitle>
           <CardDescription
-            v-if="hasDescription"
+            v-if="hasDescription()"
             data-ui="card-description"
             v-bind="descriptionProps"
           >

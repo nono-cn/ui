@@ -8,7 +8,7 @@ A bordered surface that groups related content: an optional media on top, a head
 
 ### Requirement: Base
 
-Every card MUST render as a full-width column with rounded corners, a border, the card background and a light shadow, its parts spaced by one shared spacing, `--card-spacing`. Every node it renders other than the label MUST be a `div`. It MUST show a pointer cursor and a muted background on hover only when it can be pressed, like a link.
+Every card MUST render as a full-width column with rounded corners, a border, the card background and a light shadow, its parts spaced by one shared spacing, `--card-spacing`.
 
 #### Scenario: every card
 
@@ -16,9 +16,6 @@ Every card MUST render as a full-width column with rounded corners, a border, th
 - **THEN** it is a full-width column that clips its content (`flex w-full min-w-0 flex-col overflow-hidden`)
 - **AND** it has rounded corners, a border, the card background and text, and a light shadow (`rounded-xl border border-border bg-card text-card-foreground shadow-xs`)
 - **AND** its parts are apart, and away from its top and bottom edges, by the card spacing (`[--card-spacing:--spacing(6)] gap-(--card-spacing) py-(--card-spacing)`)
-- **AND** keyboard focus shows a ring in neutral (`outline-none focus-visible:ring-[3px] focus-visible:ring-neutral/30`)
-- **AND** when it can be pressed, it has a pointer cursor and a muted background on hover (`pressable:cursor-pointer pressable:hover:bg-muted/50`), changing smoothly (`transition-[background-color,box-shadow]`)
-- **AND** the media, the header, the description, the body and the footer are `div`s
 
 ### Requirement: Prop label
 
@@ -27,15 +24,19 @@ The card MUST show `label` as a heading in its header, inset on the sides by the
 #### Scenario: with label
 
 - **WHEN** `label` is `Team plan`
-- **THEN** a header shows, a column inset on the sides by the card spacing (`flex flex-col px-(--card-spacing)`)
+- **THEN** a header shows, a `div` column inset on the sides by the card spacing (`flex flex-col px-(--card-spacing)`)
 - **AND** it holds Team plan as a heading (`h3`)
 - **AND** the heading is semibold, in the heading font and its text transform (`text-base/snug font-semibold font-(family-name:--font-heading) [text-transform:var(--heading-transform)]`)
-- **AND** there is no description
 
 #### Scenario: with label and description
 
 - **WHEN** `label` and `description` are set
 - **THEN** the label shows above the description, a small gap apart (`gap-1.5`)
+
+#### Scenario: with label empty
+
+- **WHEN** `label` is empty or not given
+- **THEN** there is no heading
 
 #### Scenario: with label and description empty
 
@@ -49,37 +50,67 @@ The card MUST show `description` in its header. An empty or missing `description
 #### Scenario: with description
 
 - **WHEN** `description` is `Billed monthly, cancel at any time.`
-- **THEN** the header shows it in small muted text (`text-sm text-muted-foreground`)
-- **AND** there is no heading
+- **THEN** the header shows it in a `div`, in small muted text (`text-sm text-muted-foreground`)
+
+#### Scenario: with description empty
+
+- **WHEN** `description` is empty or not given
+- **THEN** there is no description
 
 ### Requirement: Prop as
 
-The card MUST render its root as the element given by `as`, a `div` by default, with the attrs reaching it.
+The card MUST render its root as the element or component named by `as`, native or your own, a `div` by default. Where the root can be pressed, a link with an `href` or an enabled button, it MUST show it.
 
-#### Scenario: with as a
+#### Scenario: with as
 
-- **WHEN** `as` is `a` and `href` is `#team-plan`
-- **THEN** the root is a link, and `href` reaches it (`href="#team-plan"`)
-- **AND** it can be pressed, so it shows its pointer cursor and hover background
+- **WHEN** `as` names an element, like `div`, `article`, `section`, `li` or `button`, or a component
+- **THEN** the root is that element or component, with the card's parts inside it
+
+#### Scenario: without as
+
+- **WHEN** `as` is not given
+- **THEN** the root is a `div`
+
+#### Scenario: with a pressable root
+
+- **WHEN** `as` is `button`, or `a` with an `href`
+- **THEN** it shows a pointer and a muted background on hover (`pressable:cursor-pointer pressable:hover:bg-muted/50`), changing smoothly (`transition-[background-color,box-shadow]`)
+- **AND** focused from the keyboard, it shows a neutral ring at 30% (`outline-none focus-visible:ring-[3px] focus-visible:ring-neutral/30`)
+
+#### Scenario: with a root that cannot be pressed
+
+- **WHEN** `as` is `li`, `a` without an `href`, or a disabled `button`
+- **THEN** it shows no pointer
 
 ### Requirement: Slot default
 
-The `default` slot MUST render as the card's body.
+The `default` slot MUST render as the card's body, which MUST render only when the slot is given.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given
-- **THEN** the slot content shows under the header, inset on the sides by the card spacing (`min-w-0 px-(--card-spacing)`)
+- **THEN** the slot content shows under the header, in a `div` inset on the sides by the card spacing (`min-w-0 px-(--card-spacing)`)
+
+#### Scenario: without default slot
+
+- **WHEN** the default slot is not given
+- **THEN** there is no body
 
 ### Requirement: Slot media
 
-The `media` slot MUST render above the header, and MUST remove the card's top padding.
+The `media` slot MUST render above the header, and MUST remove the card's top padding. Without it, there MUST be no media.
 
 #### Scenario: with media slot
 
 - **WHEN** the media slot is given
-- **THEN** the slot content shows above the header, edge to edge, and an `img` in it fills the width (`min-w-0 [&>img]:block [&>img]:w-full [&>img]:object-cover`)
+- **THEN** the slot content shows above the header, in a `div` edge to edge, and an `img` in it fills the width (`min-w-0 [&>img]:block [&>img]:w-full [&>img]:object-cover`)
 - **AND** the card has no top padding (`pt-0`)
+
+#### Scenario: without media slot
+
+- **WHEN** the media slot is not given
+- **THEN** there is no media
+- **AND** the card keeps its top padding
 
 ### Requirement: Slot header
 
@@ -88,11 +119,11 @@ The `header` slot MUST render in place of the label and description. The header 
 #### Scenario: with header slot
 
 - **WHEN** the header slot is given, with or without `label` and `description`
-- **THEN** the slot content shows in the header, in place of the label and the description
+- **THEN** the slot content shows in the header, with no label or description
 
 ### Requirement: Slot label
 
-The `label` slot MUST render in place of the `label` prop.
+The `label` slot MUST render in place of the `label` prop, and the heading MUST render when either the slot or `label` is given.
 
 #### Scenario: with label slot
 
@@ -101,7 +132,7 @@ The `label` slot MUST render in place of the `label` prop.
 
 ### Requirement: Slot description
 
-The `description` slot MUST render in place of the `description` prop.
+The `description` slot MUST render in place of the `description` prop, and its node MUST render when either the slot or `description` is given.
 
 #### Scenario: with description slot
 
@@ -110,10 +141,16 @@ The `description` slot MUST render in place of the `description` prop.
 
 ### Requirement: Slot footer
 
-The `footer` slot MUST render at the bottom, and MUST remove the card's bottom padding.
+The `footer` slot MUST render at the bottom, and MUST remove the card's bottom padding. Without it, there MUST be no footer.
 
 #### Scenario: with footer slot
 
 - **WHEN** the footer slot is given
-- **THEN** the slot content shows at the bottom, in a row on a muted band with a top border, padded by the card spacing (`flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)`)
+- **THEN** the slot content shows at the bottom, in a `div` row on a muted band with a top border, padded by the card spacing (`flex items-center gap-2 border-t border-border bg-muted/50 p-(--card-spacing)`)
 - **AND** the card has no bottom padding (`pb-0`)
+
+#### Scenario: without footer slot
+
+- **WHEN** the footer slot is not given
+- **THEN** there is no footer
+- **AND** the card keeps its bottom padding
