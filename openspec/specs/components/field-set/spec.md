@@ -13,9 +13,12 @@ Every field set MUST render as a full-width `fieldset` column, with a full-width
 #### Scenario: every field set
 
 - **WHEN** the field set renders, whatever its props
-- **THEN** it is a full-width `fieldset`, a column with its parts apart (`flex w-full min-w-0 flex-col gap-6`)
-- **AND** its fields sit in a full-width `div` column, well apart (`flex w-full flex-col gap-7`)
+- **THEN** it is a `fieldset`
+- **AND** its fields sit in a `div`
 - **AND** it is never disabled, even when given `disabled`
+- **AND** it is a full-width column with its parts apart (`flex w-full flex-col gap-6`)
+- **AND** it never grows wider than its container, however long its content (`min-w-0`)
+- **AND** its fields are a full-width column, well apart (`flex w-full flex-col gap-7`)
 
 ### Requirement: Prop legend
 
@@ -24,9 +27,10 @@ The field set MUST show `legend` as a `legend` at its top, naming the group. An 
 #### Scenario: with legend
 
 - **WHEN** `legend` is `Shipping address`
-- **THEN** a `legend` shows Shipping address at the top, apart from what follows (`mb-3`)
-- **AND** it is base size and semibold weight, in the foreground color (`text-base leading-none font-semibold text-foreground`)
+- **THEN** a `legend` shows Shipping address at the top
 - **AND** it names the group (`aria-labelledby`)
+- **AND** it is apart from what follows (`mb-3`)
+- **AND** it is base size and semibold weight, in the foreground color (`text-base leading-tight font-semibold text-foreground`)
 
 #### Scenario: with legend empty
 
@@ -46,8 +50,9 @@ The field set MUST show `description` as a paragraph, describing the group. An e
 #### Scenario: with description
 
 - **WHEN** `description` is `Where we send your order.`
-- **THEN** a `p` shows it in small muted text (`text-sm text-muted-foreground`)
+- **THEN** a `p` shows it
 - **AND** it describes the group (`aria-describedby`)
+- **AND** it is small muted text (`text-sm text-muted-foreground`)
 
 #### Scenario: with description empty
 
@@ -61,7 +66,7 @@ The `default` slot MUST render as the fields of the group, below its legend and 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with a legend and a description
-- **THEN** the slot content shows in the column for the fields, below the legend and the description
+- **THEN** the slot content shows as the fields, below the legend and the description
 
 ### Requirement: Slot legend
 

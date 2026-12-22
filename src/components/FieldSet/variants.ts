@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 export const fieldSetVariants = cva('flex w-full min-w-0 flex-col gap-6')
 
 export const fieldSetLegendVariants = cva(
-  'mb-3 text-base leading-none font-semibold text-foreground',
+  'mb-3 text-base leading-tight font-semibold text-foreground',
 )
 
 export const fieldSetDescriptionVariants = cva(
