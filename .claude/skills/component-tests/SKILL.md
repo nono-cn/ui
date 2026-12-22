@@ -24,7 +24,7 @@ Before writing a test, say which scenario of the spec it covers. If none, the sc
 
 ## 2. Files and imports
 
-One spec per component: `tests/packages/components/<Component>/<Component>.spec.browser.tsx`. AlertDialog is the reference. What a screenshot shows is checked apart, in `<Component>.visual.browser.tsx` next to it (see **How it looks**).
+One spec per component: `tests/packages/components/<Component>/<Component>.spec.browser.tsx`. Card is the reference. What a screenshot shows is checked apart, in `<Component>.visual.browser.tsx` next to it (see **How it looks**).
 
 - **Imports:**
   - The component, its constants and types from `@nono/ui`, like an external consumer.
@@ -104,7 +104,7 @@ The `THEN` and `AND` lines are short facts the test checks.
 
 Every component has both. They are contracts checked with probes.
 
-- **`view<Component>`** (`viewAlertDialog`) returns the component with the props it receives and whatever else makes all its nodes render.
+- **`view<Component>`** (`viewCard`) returns the component with the props it receives and whatever else makes all its nodes render.
 - **What the helpers check:** each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `aria-labelledby`, `class`, `style` and `data-*`. A kept attribute reaches no node at all.
 - **`kept`:** what `ui` cannot override, matching `kept` in the docs. Our `useUi` puts ui-sdk's attributes in the base layer, so `ui` overrides them unless the node's `exclude` lists them: AlertDialog keeps the dialog's `role` and the label and description `id` there, so it stays an `alertdialog` named and described by them. An inner `Icon` keeps `iconAttrsExclude`.
   - `uiTests({ kept: { content: ['role'], icon: iconAttrsExclude } })`
@@ -200,4 +200,4 @@ Experiments (break runs, probes) leave nothing in the repo.
 
 ## 10. Components without tests
 
-- **Only AlertDialog has a spec file** since the other component tests were removed (2026-12-21). Don't write, recover or propose tests for the others, nor flag them as missing, until the user asks.
+- Some components have no tests on purpose, AlertDialog among them. Don't write, recover or propose tests for them, nor flag them as missing, until the user asks.
