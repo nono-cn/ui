@@ -8,13 +8,12 @@ A line that divides content, horizontal or vertical, with an optional label over
 
 ### Requirement: Base
 
-Every separator MUST render as a line drawn by its border, that does not shrink and centers its label across it.
+Every separator MUST render as a div, a line drawn by its border, that does not shrink and centers its label across it.
 
 #### Scenario: every separator
 
 - **WHEN** the separator renders, whatever its props
-- **THEN** it is a flex line that does not shrink, centering its label across it (`flex shrink-0 items-center`)
-- **AND** it is marked with its orientation (`data-orientation`)
+- **THEN** it is a div, a flex line that does not shrink, centering its label across it (`flex shrink-0 items-center`)
 
 ### Requirement: Prop label
 
@@ -23,7 +22,7 @@ The separator MUST show `label` over its line, on the page background. An empty 
 #### Scenario: with label
 
 - **WHEN** `label` is `or`
-- **THEN** the label shows or over the line, on the page background, with some side padding (`relative bg-background px-2`)
+- **THEN** the label is a span that shows or over the line, on the page background, with some side padding (`relative bg-background px-2`)
 - **AND** it is small muted text on one line (`text-sm text-muted-foreground whitespace-nowrap`)
 
 #### Scenario: with label empty
@@ -37,7 +36,7 @@ The separator MUST run its line after `orientation`, `horizontal` or `vertical`,
 
 #### Scenario: with orientation horizontal
 
-- **WHEN** `orientation` is `horizontal` or not given
+- **WHEN** `orientation` is `horizontal`
 - **THEN** it is as wide as its container, laid out as a row (`w-full flex-row`), with its line on its top border
 - **AND** it is marked horizontal (`data-orientation="horizontal"`)
 
@@ -74,7 +73,7 @@ The separator MUST run its line after `orientation`, `horizontal` or `vertical`,
 
 #### Scenario: with orientation unknown
 
-- **WHEN** `orientation` is not an orientation, like `diagonal`
+- **WHEN** `orientation` is not given, or not an orientation, like `diagonal`
 - **THEN** it looks like horizontal
 
 ### Requirement: Prop decorative
@@ -97,7 +96,7 @@ The separator MUST draw its line after `type`: `solid`, `dashed` or `dotted`, so
 
 #### Scenario: with type solid
 
-- **WHEN** `type` is `solid` or not given
+- **WHEN** `type` is `solid`
 - **THEN** its line is solid (`border-solid`)
 
 #### Scenario: with type dashed
@@ -112,7 +111,7 @@ The separator MUST draw its line after `type`: `solid`, `dashed` or `dotted`, so
 
 #### Scenario: with type unknown
 
-- **WHEN** `type` is not a type, like `double`
+- **WHEN** `type` is not given, or not a type, like `double`
 - **THEN** it looks like solid
 
 ### Requirement: Prop size
@@ -126,7 +125,7 @@ The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`,
 
 #### Scenario: with size sm
 
-- **WHEN** `size` is `sm` or not given
+- **WHEN** `size` is `sm`
 - **THEN** its line is thin (`h-[2px] border-t-[2px]`)
 
 #### Scenario: with size md
@@ -146,48 +145,42 @@ The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`,
 
 #### Scenario: with size unknown
 
-- **WHEN** `size` is not a size, like `xxl`
+- **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like sm
 
 ### Requirement: Prop color
 
-Without `color`, the separator MUST draw its line in the border color. With `color` naming a token, it MUST set `--separator-color` (the fill `--<color>`), `--separator-color-foreground` (`--<color>-foreground`) and `--separator-color-text` (`--<color>-text`) on its root and draw its line in the text tone. A token the theme does not define MUST fall back to neutral for the fill, with its text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to the border color.
-
-#### Scenario: with color empty
-
-- **WHEN** `color` is empty or not given
-- **THEN** its line is in the border color (`border-border`), with no color variables
+Without `color`, the separator MUST draw its line in the border color. With `color` naming a token, it MUST set `--separator-color` (the fill `--<color>`), `--separator-color-foreground` (`--<color>-foreground`) and `--separator-color-text` (`--<color>-text`) on its root and draw its line in the text tone. A token the theme does not define MUST fall back to neutral for the fill, with its text tone derived from it. An empty or blank `color`, or a value that is not a token name, like a CSS color, MUST leave the border color.
 
 #### Scenario: with color primary
 
 - **WHEN** `color` is `primary`
-- **THEN** its line is in the text tone (`border-(--separator-color-text)`)
-- **AND** `--separator-color`, `--separator-color-foreground` and `--separator-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
+- **THEN** its line uses the `--primary` tokens, in their text tone (`border-(--separator-color-text)`)
 
 #### Scenario: with color neutral
 
 - **WHEN** `color` is `neutral`
-- **THEN** its line uses the `--neutral` tokens
+- **THEN** its line uses the `--neutral` tokens, in their text tone (`border-(--separator-color-text)`)
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** its line uses the `--info` tokens
+- **THEN** its line uses the `--info` tokens, in their text tone (`border-(--separator-color-text)`)
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** its line uses the `--success` tokens
+- **THEN** its line uses the `--success` tokens, in their text tone (`border-(--separator-color-text)`)
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** its line uses the `--warning` tokens
+- **THEN** its line uses the `--warning` tokens, in their text tone (`border-(--separator-color-text)`)
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** its line uses the `--error` tokens
+- **THEN** its line uses the `--error` tokens, in their text tone (`border-(--separator-color-text)`)
 
 #### Scenario: with color custom token
 
@@ -197,8 +190,8 @@ Without `color`, the separator MUST draw its line in the border color. With `col
 
 #### Scenario: with color not a token
 
-- **WHEN** `color` is a CSS color, like `#db2777`
-- **THEN** it looks like color empty
+- **WHEN** `color` is not given, empty or blank like `'  '`, or a CSS color, like `#db2777`
+- **THEN** its line is in the border color (`border-border`), with no color variables
 
 ### Requirement: Prop position
 
@@ -211,7 +204,7 @@ The separator MUST place its label along the line after `position`: `left`, `cen
 
 #### Scenario: with position center
 
-- **WHEN** `position` is `center` or not given, with a label
+- **WHEN** `position` is `center`, with a label
 - **THEN** the label sits in the middle of the line (`justify-center`)
 
 #### Scenario: with position right
@@ -221,7 +214,7 @@ The separator MUST place its label along the line after `position`: `left`, `cen
 
 #### Scenario: with position unknown
 
-- **WHEN** `position` is not a position, like `top`, with a label
+- **WHEN** `position` is not given, or not a position, like `top`, with a label
 - **THEN** it looks like center
 
 ### Requirement: Slot default
