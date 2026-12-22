@@ -13,7 +13,8 @@ Every aspect ratio MUST render as a div that takes its height from its ratio and
 #### Scenario: every aspect ratio
 
 - **WHEN** the aspect ratio renders, whatever its props
-- **THEN** it is a div whose height follows its ratio, set as `--aspect-ratio` (`aspect-(--aspect-ratio)`)
+- **THEN** it is a `div`
+- **AND** its height follows its ratio, set as `--aspect-ratio` (`aspect-(--aspect-ratio)`)
 - **AND** it keeps its ratio when its content is taller, letting it overflow (`min-h-0`)
 - **AND** it is a positioning context for its content (`relative`)
 

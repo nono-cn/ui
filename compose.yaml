@@ -1,0 +1,11 @@
+services:
+  test:
+    build: .
+    init: true
+    ipc: host
+    environment:
+      - CI
+    volumes:
+      - .:/work
+      # Keeps the Linux node_modules of the image instead of the ones of the host.
+      - /work/node_modules
