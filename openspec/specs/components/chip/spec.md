@@ -13,7 +13,10 @@ Every chip MUST render as a box that centers what it holds, as the positioning c
 #### Scenario: every chip
 
 - **WHEN** the chip renders, whatever its props
-- **THEN** it is a `div` that centers its content and does not shrink, a positioning context for the indicator (`relative inline-flex shrink-0 items-center justify-center`)
+- **THEN** it is a `div`
+- **AND** it does not shrink (`shrink-0`)
+- **AND** it is an inline box that centers its content (`inline-flex items-center justify-center`)
+- **AND** it is a positioning context for the indicator (`relative`)
 
 ### Requirement: Prop text
 
@@ -22,18 +25,21 @@ The chip MUST grow its dot into a badge that shows `text`, growing away from the
 #### Scenario: with text
 
 - **WHEN** `text` is `99+`
-- **THEN** the indicator is a badge with 99+, taller and at least as wide as the dot is tall plus a little room (`inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center`)
+- **THEN** the indicator shows 99+
+- **AND** it is a badge, taller and at least as wide as the dot is tall plus a little room (`inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center`)
 - **AND** its text is in the color's foreground, medium weight, on one line, with figures of the same width (`text-(--chip-color-foreground) font-medium whitespace-nowrap tabular-nums`)
 
 #### Scenario: with text zero
 
 - **WHEN** `text` is `0`
-- **THEN** the indicator is a badge with 0
+- **THEN** the indicator shows 0
+- **AND** it is a badge, taller and at least as wide as the dot is tall plus a little room (`inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center`)
 
 #### Scenario: with text empty
 
 - **WHEN** `text` is empty or not given
-- **THEN** the indicator is a plain dot, as big as the dot size (`size-(--chip-dot-size)`)
+- **THEN** the indicator is a plain dot
+- **AND** it is as big as the dot size (`size-(--chip-dot-size)`)
 
 ### Requirement: Prop color
 
@@ -71,14 +77,13 @@ The chip MUST take its color from the token named by `color`, primary by default
 
 #### Scenario: with color custom token
 
-- **WHEN** `color` names a token of the user's own, like `custom`
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** where the theme does not define `--custom`, it is primary
 
-#### Scenario: with color not a token
+#### Scenario: with color unknown
 
-- **WHEN** `color` is not given, or a CSS color, like `#db2777`
-- **THEN** it is primary
+- **WHEN** `color` is not given, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **THEN** it looks like primary
 
 ### Requirement: Prop size
 
@@ -187,7 +192,8 @@ The chip MUST place its indicator on the corner of the content given by `positio
 
 - **WHEN** `position` is `top-right` or not given
 - **THEN** the indicator sits on the top-right corner, half outside the content (`bottom-(--chip-offset) left-(--chip-offset)`)
-- **AND** it overlaps the content by half a dot, so a badge with a long text grows outwards (`[--chip-offset:calc(100%-var(--chip-dot-size)/2)]`)
+- **AND** it overlaps the content by half a dot (`[--chip-offset:calc(100%-var(--chip-dot-size)/2)]`)
+- **AND** a badge with a long text grows outwards
 
 #### Scenario: with position bottom-right
 
@@ -216,7 +222,9 @@ The chip MUST render its indicator, a round dot in its color set off from the co
 #### Scenario: with show
 
 - **WHEN** `show` is true or not given
-- **THEN** the indicator is a `span`, round, placed over the content, filled with the color and surrounded by a ring in the page background (`absolute rounded-full bg-(--chip-color) ring-2 ring-background`)
+- **THEN** the indicator is a `span`
+- **AND** it is round, placed over the content (`absolute rounded-full`)
+- **AND** it is filled with the color and surrounded by a ring in the page background (`bg-(--chip-color) ring-2 ring-background`)
 
 #### Scenario: without show
 
@@ -254,7 +262,8 @@ The `default` slot MUST render as the content, with no content node without it.
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given
-- **THEN** the slot content shows in a centered `div` (`inline-flex items-center justify-center`)
+- **THEN** the slot content shows in a `div`
+- **AND** it is centered (`inline-flex items-center justify-center`)
 
 #### Scenario: without default slot
 
@@ -268,4 +277,4 @@ The `indicator` slot MUST render in the indicator, in place of `text`, and grow 
 #### Scenario: with indicator slot
 
 - **WHEN** the indicator slot is given, with or without `text`
-- **THEN** the slot content shows in the indicator, a badge, in place of the text
+- **THEN** the slot content shows in the indicator, in place of the text
