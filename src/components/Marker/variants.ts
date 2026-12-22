@@ -6,8 +6,7 @@ export const markerVariants = cva(
   [
     'flex min-w-0 items-start gap-2 rounded-sm text-start text-sm text-muted-foreground outline-none transition-[color,box-shadow]',
     'focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-neutral/30',
-    '[&:is(a,button)]:cursor-pointer [&:is(a,button)]:hover:text-foreground [&:is(a,button)]:active:text-foreground',
-    '[a&]:underline-offset-4 [a&]:hover:underline',
+    'pressable:cursor-pointer pressable:hover:text-foreground pressable:active:text-foreground',
   ],
   {
     variants: {

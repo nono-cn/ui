@@ -3,7 +3,16 @@ import {
   type ExampleProps,
   type ExampleState,
 } from '@docs/config/component-docs'
-import { iconAttrsExclude, iconNames, Marker, markerDefaults, markerVariantNames } from '@nono/ui'
+import {
+  Icon,
+  iconAttrsExclude,
+  iconNames,
+  Marker,
+  markerDefaults,
+  markerLeadingAttrsExclude,
+  markerVariantNames,
+  Status,
+} from '@nono/ui'
 
 const booleans = ['false', 'true']
 const icons = ['none', ...iconNames]
@@ -29,8 +38,8 @@ const marker: ComponentDocConfig = {
   usage: [
     {
       title: 'Basic usage',
-      description: 'Pass the text with the label prop, or put it in the label slot.',
-      props: () => ({ label: 'A marker for inline notes.' }),
+      description: 'Pass the text with the label prop and, optionally, an icon.',
+      props: () => ({ label: 'Reviewed 8 related files', icon: 'search' }),
     },
   ],
   examples: [
@@ -55,14 +64,14 @@ const marker: ComponentDocConfig = {
     },
     {
       title: 'Icon',
-      description: 'Place a decorative icon before the label. The icon slot replaces it.',
-      controls: [{ key: 'icon', label: 'Icon', type: 'select', options: icons, default: 'search' }],
-      props: (state) => ({ label: 'Reviewed 8 related files', ...icon(state) }),
+      description: 'A decorative icon before the label.',
+      controls: [{ key: 'icon', label: 'Icon', type: 'select', options: icons, default: 'check' }],
+      props: (state) => ({ label: 'Tests passed', ...icon(state) }),
     },
     {
       title: 'Loading',
       description:
-        'Show a spinner in place of the icon while a step runs; loadingIcon picks another icon. While loading the root has role="status", so updates to the text are announced.',
+        'While a step runs, a spinner takes the place of the icon, the label shimmers and the root gets role="status". loadingIcon picks another icon.',
       controls: [
         { key: 'loading', label: 'Loading', type: 'select', options: booleans, default: 'true' },
         {
@@ -72,53 +81,72 @@ const marker: ComponentDocConfig = {
           options: iconNames,
           default: markerDefaults.loadingIcon,
         },
-        {
-          key: 'variant',
-          label: 'Variant',
-          type: 'select',
-          options: markerVariantNames,
-          default: markerDefaults.variant,
-        },
       ],
       props: (state) => ({
         label: state.loading === 'true' ? 'Running tests' : 'Tests passed',
         icon: 'check',
         loading: state.loading === 'true',
         loadingIcon: state.loadingIcon,
-        variant: state.variant!,
-        class: width,
       }),
     },
     {
-      title: 'Shimmer',
-      description:
-        'While loading, the label gets the shimmer class, which sweeps a highlight across the text. Add the class yourself through ui or inside the label slot to use it without the spinner. It stays still when the user prefers reduced motion.',
-      props: () => ({
-        label: 'Thinking...',
-        role: 'status',
-        ui: { label: () => ({ class: 'shimmer' }) },
-      }),
+      title: 'Label slot',
+      description: 'Use the label slot for text with markup.',
+      props: () => ({}),
+      slot: [
+        { slot: 'label', text: 'Edited ' },
+        {
+          slot: 'label',
+          name: 'strong',
+          component: 'strong',
+          props: { class: 'font-medium text-foreground' },
+          children: [{ text: 'Marker.vue' }],
+        },
+      ],
+    },
+    {
+      title: 'Icon slot',
+      description: 'The icon slot puts any decorative content before the label.',
+      props: () => ({ label: 'Agent connected' }),
+      slot: {
+        slot: 'icon',
+        name: 'Status',
+        component: Status,
+        props: { color: 'success' },
+      },
+    },
+    {
+      title: 'Loading slot',
+      description: 'The loading slot replaces the spinner while loading is true.',
+      props: () => ({ label: 'Indexing the repository', loading: true }),
+      slot: {
+        slot: 'loading',
+        name: 'Icon',
+        component: Icon,
+        props: { name: 'search', class: 'size-4 animate-pulse' },
+      },
     },
     {
       title: 'Element',
       description:
-        'Render the root as a link or a button with as. Attributes such as href or type reach that element. Links underline on hover.',
-      controls: [
-        { key: 'as', label: 'As', type: 'select', options: elements, default: 'a' },
-        {
-          key: 'variant',
-          label: 'Variant',
-          type: 'select',
-          options: markerVariantNames,
-          default: markerDefaults.variant,
-        },
-      ],
+        'Render the root as a link or a button with as. Attributes such as href or type reach that element.',
+      controls: [{ key: 'as', label: 'As', type: 'select', options: elements, default: 'a' }],
       props: (state) => ({
         label: 'View the pull request',
         icon: 'fileText',
-        variant: state.variant!,
-        class: width,
         ...element(state),
+      }),
+    },
+    {
+      title: 'Customize nodes',
+      description: 'Pass attributes to each node with ui.',
+      props: () => ({
+        label: 'Deploy failed',
+        icon: 'warning',
+        ui: {
+          root: () => ({ class: 'text-error' }),
+          label: () => ({ class: 'font-medium' }),
+        },
       }),
     },
   ],
@@ -236,7 +264,11 @@ const marker: ComponentDocConfig = {
         type: 'interface',
         ui: [
           { name: 'root', type: '() => HTMLAttributes', kept: 'role (while loading)' },
-          { name: 'leading', type: '() => HTMLAttributes', kept: 'aria-hidden' },
+          {
+            name: 'leading',
+            type: '() => HTMLAttributes',
+            kept: markerLeadingAttrsExclude.join(', '),
+          },
           { name: 'icon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'loadingIcon', type: '() => HTMLAttributes', kept: iconAttrsExclude.join(', ') },
           { name: 'label', type: '() => HTMLAttributes', kept: '—' },
