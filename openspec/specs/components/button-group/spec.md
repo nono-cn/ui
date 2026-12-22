@@ -8,13 +8,12 @@ A row or column of buttons joined into one control: their borders overlap, only 
 
 ### Requirement: Base
 
-Every button group MUST render as a `div` announced as a group, holding its buttons, with a focused button above its neighbours.
+Every button group MUST render as a `div` announced as a group, with a focused button above its neighbours.
 
 #### Scenario: every button group
 
 - **WHEN** the button group renders, whatever its props
 - **THEN** it is a `div` announced as a group (`role="group"`), marked with its orientation (`data-orientation`)
-- **AND** its buttons, the default slot, show inside it
 - **AND** a button with keyboard focus rises above its neighbours, so its ring is not covered (`relative *:focus-visible:z-1`)
 
 ### Requirement: Prop size
@@ -46,6 +45,11 @@ The button group MUST set the size of every button inside it after `size`: `xs`,
 - **WHEN** `size` is `xl`
 - **THEN** every button in it is xl
 
+#### Scenario: with size and a button of its own size
+
+- **WHEN** `size` is `lg` and a button in it sets `size` `xs`
+- **THEN** that button is lg, the group's size
+
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not a size, like `xxl`
@@ -73,3 +77,12 @@ The button group MUST lay out its buttons after `orientation`: in a row when `ho
 
 - **WHEN** `orientation` is not an orientation, like `diagonal`
 - **THEN** it looks like horizontal
+
+### Requirement: Slot default
+
+The button group MUST show the default slot, its buttons, inside it.
+
+#### Scenario: with default slot
+
+- **WHEN** the default slot is given
+- **THEN** its content shows in the button group, with nothing around it
