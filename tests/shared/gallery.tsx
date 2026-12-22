@@ -1,0 +1,87 @@
+import { afterEach, expect, it } from 'vitest'
+import { render } from 'vitest-browser-vue'
+import { page, userEvent } from 'vitest/browser'
+import type { Component, FunctionalComponent } from 'vue'
+import { customColors } from '@docs/config/colors'
+import { one } from '@test/shared/dom'
+import { forceStates } from '@test/shared/states'
+
+export const galleryColors = [
+  'primary',
+  'neutral',
+  'info',
+  'success',
+  'warning',
+  'error',
+  'custom',
+] as const
+
+export const Gallery: FunctionalComponent = (_, { slots }) => (
+  <div
+    data-testid="gallery"
+    style={{ '--custom': customColors.custom }}
+    class="flex w-fit flex-col gap-4 bg-background p-4 text-foreground"
+  >
+    {slots.default?.()}
+  </div>
+)
+
+export const Row: FunctionalComponent<{ title?: string }> = (props, { slots }) => (
+  <div class="flex items-center gap-3">
+    <span class="w-24 shrink-0 text-xs text-muted-foreground">{props.title}</span>
+    {slots.default?.()}
+  </div>
+)
+
+export const Cell: FunctionalComponent = (_, { slots }) => (
+  <div class="w-24 shrink-0">{slots.default?.()}</div>
+)
+
+export const ColorHeader: FunctionalComponent = () => (
+  <Row>
+    {galleryColors.map((color) => (
+      <span class="w-24 shrink-0 text-xs text-muted-foreground">{color}</span>
+    ))}
+  </Row>
+)
+
+interface ReferenceOptions {
+  width?: number
+  height?: number
+  // A forced element and the style that must change once its state is forced.
+  forced?: { selector: string; property: 'backgroundColor' | 'boxShadow' | 'color' }
+}
+
+export function itLooksLikeItsReference(
+  name: string,
+  gallery: Component,
+  { width = 1000, height = 1000, forced }: ReferenceOptions = {},
+) {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-color-scheme')
+  })
+
+  it.each([
+    { scheme: 'light', reference: name },
+    { scheme: 'dark', reference: `${name}-dark` },
+  ])('looks like its reference in $scheme mode', async ({ scheme, reference }) => {
+    document.documentElement.setAttribute('data-color-scheme', scheme)
+    await page.viewport(width, height)
+    await render(gallery)
+
+    await userEvent.hover(one('[data-testid="gallery"]')!, { position: { x: 1, y: 1 } })
+
+    if (forced) {
+      const value = () => getComputedStyle(one(forced.selector)!)[forced.property]
+      const atRest = value()
+      await forceStates()
+      expect(value()).not.toBe(atRest)
+    }
+
+    const bounds = one('[data-testid="gallery"]')!.getBoundingClientRect()
+    expect(bounds.right).toBeLessThanOrEqual(width)
+    expect(bounds.bottom).toBeLessThanOrEqual(height)
+
+    await expect.element(page.getByTestId('gallery')).toMatchScreenshot(reference)
+  })
+}

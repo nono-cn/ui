@@ -24,7 +24,7 @@ Before writing a test, say which scenario of the spec it covers. If none, the sc
 
 ## 2. Files and imports
 
-One spec per component: `tests/packages/components/<Component>/<Component>.spec.browser.tsx`. AlertDialog is the reference.
+One spec per component: `tests/packages/components/<Component>/<Component>.spec.browser.tsx`. AlertDialog is the reference. What a screenshot shows is checked apart, in `<Component>.visual.browser.tsx` next to it (see **How it looks**).
 
 - **Imports:**
   - The component, its constants and types from `@nono/ui`, like an external consumer.
@@ -88,6 +88,8 @@ Every component with tests has a spec, `openspec/specs/components/<component>/sp
 
 The `THEN` and `AND` lines are short facts the test checks.
 
+- **One concept per `THEN` or `AND` line.** Never mix what the component is (element, attributes, role, behavior) with how it looks. Lines the spec test checks come first, then the ones the screenshot shows.
+- **A role only when the component writes it**, not the implicit one of its element.
 - **Plain words followed by the Tailwind utilities that give it**, never px, as `openspec/config.yaml` says: ``it has a light shadow (`shadow-xs`)``, `there is no clear button`.
 - **Attributes with meaning in parentheses**: ``it is marked as filled (`data-filled`)``, ``it shows as invalid (`aria-invalid="true"`)``. Theme tokens too (`--input-color-text`).
 - **Same axes for the values of a prop**, so they compare: each variant says its border, background and shadow.
@@ -119,6 +121,14 @@ Following a prop that changes after mounting is what every component does, so th
 - A value the component reads from a provider of another module (the locale) is tested once where that provider lives, not in each component.
 
 ### How it looks
+
+**What a screenshot shows goes to the visual test, not to the spec test:** colors, borders, spacing, sizes, typography, shadows, positions, layout, and the hover, focus and press styles of the gallery. Those scenarios, and their lines, are covered by the gallery and have no `it`.
+
+- **One gallery per component** with every case: variants, colors with a custom token column, sizes, positions and states, each with a title. `itLooksLikeItsReference(name, Gallery)` from `@test/shared/gallery` takes its light and dark screenshots; `Gallery`, `Row`, `Cell` and `ColorHeader` come from there too.
+- **States:** mark the element with `data-force="hover"`, `focus` or `active` and pass `forced`, which forces them and checks that a style changed.
+- **Screenshots** only compare on Linux: `npm run test:docker`; a new reference with `npm run test:docker -- --update=new`. Look at every new image before keeping it.
+
+**The spec test keeps** elements, roles, `aria-*`, `data-*`, what renders and where, events, keyboard, focus, fallbacks of unknown values, reactivity, `ui` and attrs, and the CSS a still photo can't show (cursor, transitions, `select-none`, `shrink-0`, `min-w-0`, animations):
 
 - **Classes:** `toHaveClass` with the utilities the scenario names, on the node by `data-ui`.
 - **Attributes:** `toHaveAttribute`, and `toHaveAccessibleName` or `toHaveAccessibleDescription` for what names the node.
