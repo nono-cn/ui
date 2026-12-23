@@ -47,7 +47,6 @@ const rootProps = computed(() => ({
   ...useUi({
     base: {
       class: bubbleVariants({
-        variant: variant.value,
         align: align.value,
         reactions: hasReactions.value ? reactionsSide.value : 'none',
       }),
