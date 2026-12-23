@@ -3,6 +3,7 @@ import { render } from 'vitest-browser-vue'
 import { page, userEvent } from 'vitest/browser'
 import type { Component, FunctionalComponent } from 'vue'
 import { customColors } from '@docs/config/colors'
+import { browserWindow } from '@test/setup/viewports'
 import { one } from '@test/shared/dom'
 import { forceStates } from '@test/shared/states'
 
@@ -33,9 +34,32 @@ export const Row: FunctionalComponent<{ title?: string }> = (props, { slots }) =
   </div>
 )
 
-export const Cell: FunctionalComponent = (_, { slots }) => (
-  <div class="w-24 shrink-0">{slots.default?.()}</div>
+export const Section: FunctionalComponent<{ title: string }> = ({ title }, { slots }) => (
+  <div class="flex flex-col gap-4">
+    <span class="border-b pb-1 text-sm font-medium">{title}</span>
+    {slots.default?.()}
+  </div>
 )
+Section.props = ['title']
+
+export const Cell: FunctionalComponent<{ wide?: boolean }> = ({ wide }, { slots }) => (
+  <div class={[wide ? 'w-36' : 'w-24', 'shrink-0']}>{slots.default?.()}</div>
+)
+Cell.props = { wide: Boolean }
+
+export const Header: FunctionalComponent<{ titles: readonly string[]; wide?: boolean }> = ({
+  titles,
+  wide,
+}) => (
+  <Row>
+    {titles.map((title) => (
+      <Cell wide={wide}>
+        <span class="text-xs text-muted-foreground">{title}</span>
+      </Cell>
+    ))}
+  </Row>
+)
+Header.props = { titles: Array, wide: Boolean }
 
 export const ColorHeader: FunctionalComponent = () => (
   <Row>
@@ -66,6 +90,9 @@ export function itLooksLikeItsReference(
     { scheme: 'dark', reference: `${name}-dark` },
   ])('looks like its reference in $scheme mode', async ({ scheme, reference }) => {
     document.documentElement.setAttribute('data-color-scheme', scheme)
+    // Vitest scales down a viewport larger than the window, and the screenshot with it.
+    expect(width).toBeLessThanOrEqual(browserWindow.width)
+    expect(height).toBeLessThanOrEqual(browserWindow.height)
     await page.viewport(width, height)
     await render(gallery)
 

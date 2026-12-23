@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   square: undefined,
   type: undefined,
   onClick: undefined,
-  pendingAnnouncement: undefined,
+  pendingAnnouncement: '',
 })
 
 const slots = defineSlots<ButtonSlots>()

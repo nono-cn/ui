@@ -6,8 +6,10 @@ import {
   ColorHeader,
   Gallery,
   galleryColors,
+  Header,
   itLooksLikeItsReference,
   Row,
+  Section,
 } from '@test/shared/gallery'
 
 const WIDE_IMAGE = `data:image/svg+xml,${encodeURIComponent(
@@ -15,25 +17,6 @@ const WIDE_IMAGE = `data:image/svg+xml,${encodeURIComponent(
 )}`
 
 const disabled = { disabled: true }
-
-const Section: FunctionalComponent<{ title: string }> = ({ title }, { slots }) => (
-  <div class="flex flex-col gap-4">
-    <span class="border-b pb-1 text-sm font-medium">{title}</span>
-    {slots.default?.()}
-  </div>
-)
-Section.props = ['title']
-
-const Header: FunctionalComponent<{ titles: readonly string[] }> = ({ titles }) => (
-  <Row>
-    {titles.map((title) => (
-      <Cell>
-        <span class="text-xs text-muted-foreground">{title}</span>
-      </Cell>
-    ))}
-  </Row>
-)
-Header.props = ['titles']
 
 const ColorRow: FunctionalComponent<{ title: string; variant: AvatarVariant; force?: string }> = ({
   title,

@@ -231,7 +231,7 @@ const button: ComponentDocConfig = {
     {
       title: 'Pending buttons',
       description:
-        'After one second pending, the button announces pendingAnnouncement, Loading by default, through a polite live region. Keep the label while it waits: the loading icon shows progress and the announcement tells assistive technology.',
+        'After one second pending, the button announces pendingAnnouncement, when given, through a polite live region. Keep the label while it waits: the loading icon shows progress and the announcement tells assistive technology.',
     },
   ],
   api: {
@@ -300,9 +300,9 @@ const button: ComponentDocConfig = {
       {
         name: 'pendingAnnouncement',
         type: 'string',
-        default: "'Loading'",
+        default: "''",
         description:
-          'What screen readers hear once the button has been pending for a second. An empty string says nothing.',
+          'What screen readers hear once the button has been pending for a second. Empty, they hear nothing.',
       },
       {
         name: 'ui',
