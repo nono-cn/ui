@@ -6,9 +6,8 @@ import {
   statusAttrsExclude,
   type IconName,
   type StatusProps,
-  type StatusSize,
 } from '@nono/ui'
-import { expectFill, expectTokens } from '@test/shared/colors'
+import { expectFill } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { iconMarkup } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
@@ -44,73 +43,32 @@ describe('Status', () => {
         await render(Status)
       })
 
-      it('it is a span, a round dot that centers its content and does not shrink', () => {
+      it('it is a span', () => {
         expect(one(ROOT)!.tagName).toBe('SPAN')
-        expect(one(ROOT)).toHaveClass(
-          'relative',
-          'inline-flex',
-          'shrink-0',
-          'items-center',
-          'justify-center',
-          'rounded-full',
-        )
       })
 
-      it("it is filled with the color, with its content in the color's foreground", () => {
-        expect(one(ROOT)).toHaveClass('bg-(--status-color)', 'text-(--status-color-foreground)')
+      it('it is a positioning context for the ping ring', () => {
+        expect(one(ROOT)).toHaveClass('relative')
       })
     })
   })
 
   describe('Prop color', () => {
-    describe.each(['primary', 'neutral', 'info', 'success', 'warning', 'error'])(
-      'with color %s',
-      (color) => {
-        it(`it uses the --${color} tokens`, async () => {
-          await render(Status, { props: { color } })
-          expectTokens(one(ROOT)!, 'status', color)
-        })
-      },
-    )
-
-    describe('with color custom token', () => {
-      it('it uses --custom, --custom-foreground and --custom-text', async () => {
-        await render(() => (
-          <div style="--custom: rgb(1, 2, 3); --custom-foreground: rgb(4, 5, 6); --custom-text: rgb(7, 8, 9)">
-            <Status color="custom" />
-          </div>
-        ))
-        expectTokens(one(ROOT)!, 'status', 'custom')
+    describe('with color unknown', () => {
+      it.each([undefined, '#db2777'])('it looks like neutral with %s', async (color) => {
+        const unknown = (await render(viewStatus({ color }))).container
+        const neutral = (await render(viewStatus({ color: 'neutral' }))).container
+        expect(unknown.innerHTML).toBe(neutral.innerHTML)
       })
 
-      it('where the theme does not define --custom, it is neutral', async () => {
-        await render(Status, { props: { color: 'custom' } })
+      it('where the theme does not define --missing, its fill is neutral', async () => {
+        await render(Status, { props: { color: 'missing' } })
         expectFill(one(ROOT)!, 'status', 'neutral')
-      })
-    })
-
-    describe('with color not a token', () => {
-      it.each(['#db2777', undefined])('it is neutral with %s', async (color) => {
-        await render(Status, { props: { color } })
-        expectTokens(one(ROOT)!, 'status', 'neutral')
       })
     })
   })
 
   describe('Prop size', () => {
-    describe.each<{ size: StatusSize; looks: string; root: string }>([
-      { size: 'xs', looks: 'the smallest', root: 'size-1.5' },
-      { size: 'sm', looks: 'small', root: 'size-2' },
-      { size: 'md', looks: 'medium', root: 'size-2.5' },
-      { size: 'lg', looks: 'large', root: 'size-3' },
-      { size: 'xl', looks: 'the largest', root: 'size-3.5' },
-    ])('with size $size', ({ size, looks, root }) => {
-      it(`the dot is ${looks}`, async () => {
-        await render(Status, { props: { size } })
-        expect(one(ROOT)).toHaveClass(root)
-      })
-    })
-
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
         const unknown = (await render(viewStatus({ size }))).container
@@ -126,17 +84,22 @@ describe('Status', () => {
         await render(Status, { props: { pulse: true } })
       })
 
-      it('a round span in the color at 75% covers the dot as a ring that grows and fades', () => {
+      it('there is a ping ring inside the dot, a span', () => {
         expect(one(PING)!.tagName).toBe('SPAN')
         expect(one(ROOT)).toContainElement(one(PING) as HTMLElement)
-        expect(one(PING)).toHaveClass(
-          'absolute',
-          'inset-0',
-          'animate-ping',
-          'rounded-full',
-          'bg-(--status-color)',
-          'opacity-75',
-        )
+      })
+
+      it('it grows and fades', () => {
+        expect(one(PING)).toHaveClass('animate-ping')
+      })
+
+      // Without its animation the ring blends into the dot, so no screenshot shows it.
+      it('it covers the dot', () => {
+        expect(one(PING)).toHaveClass('absolute', 'inset-0')
+      })
+
+      it('it is round, in the color at 75%', () => {
+        expect(one(PING)).toHaveClass('rounded-full', 'bg-(--status-color)', 'opacity-75')
       })
     })
 
@@ -154,10 +117,9 @@ describe('Status', () => {
         await render(Status, { props: { icon: 'check' } })
       })
 
-      it('the check icon shows inside the dot, at 80% of its size', async () => {
+      it('the check icon shows inside the dot', async () => {
         expect(one(ROOT)).toContainElement(one(ICON) as HTMLElement)
         expect(one(ICON)!.innerHTML).toBe(await iconMarkup('check'))
-        expect(one(ICON)).toHaveClass('size-4/5')
       })
     })
 
@@ -166,8 +128,11 @@ describe('Status', () => {
         await render(Status, { props: { icon: 'check', pulse: true } })
       })
 
-      it('the icon shows after the ping ring and above it', () => {
+      it('the icon comes after the ping ring', () => {
         expect(one(ICON)!.previousElementSibling).toBe(one(PING))
+      })
+
+      it('it shows above the ring', () => {
         expect(one(ICON)).toHaveClass('relative')
       })
     })

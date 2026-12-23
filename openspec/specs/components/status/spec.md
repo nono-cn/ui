@@ -13,8 +13,13 @@ Every status MUST render as a span, a round dot filled with its color that cente
 #### Scenario: every status
 
 - **WHEN** the status renders, whatever its props
-- **THEN** it is a span, a round dot that centers its content and does not shrink (`relative inline-flex shrink-0 items-center justify-center rounded-full`)
-- **AND** it is filled with the color, with its content in the color's foreground (`bg-(--status-color) text-(--status-color-foreground)`)
+- **THEN** it is a `span`
+- **AND** it is a positioning context for the ping ring (`relative`)
+- **AND** it does not shrink (`shrink-0`)
+- **AND** it is round (`rounded-full`)
+- **AND** it is an inline box that centers its content (`inline-flex items-center justify-center`)
+- **AND** it is filled with the color (`bg-(--status-color)`)
+- **AND** its content is in the color's foreground (`text-(--status-color-foreground)`)
 
 ### Requirement: Prop color
 
@@ -52,14 +57,13 @@ The status MUST take its color from the token named by `color`, neutral by defau
 
 #### Scenario: with color custom token
 
-- **WHEN** `color` names a token of the user's own, like `custom`
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** where the theme does not define `--custom`, it is neutral
 
-#### Scenario: with color not a token
+#### Scenario: with color unknown
 
-- **WHEN** `color` is not given, or a CSS color, like `#db2777`
-- **THEN** it is neutral
+- **WHEN** `color` is not given, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **THEN** it looks like neutral
 
 ### Requirement: Prop size
 
@@ -102,7 +106,10 @@ The status MUST show a ping ring over its dot, in its color, when `pulse` is tru
 #### Scenario: with pulse
 
 - **WHEN** `pulse` is true
-- **THEN** a round span in the color at 75% covers the dot as a ring that grows and fades (`absolute inset-0 animate-ping rounded-full bg-(--status-color) opacity-75`)
+- **THEN** there is a ping ring inside the dot, a `span`
+- **AND** it grows and fades (`animate-ping`)
+- **AND** it covers the dot (`absolute inset-0`)
+- **AND** it is round, in the color at 75% (`rounded-full bg-(--status-color) opacity-75`)
 
 #### Scenario: without pulse
 
@@ -116,12 +123,14 @@ The status MUST show `icon` inside its dot, above the ping ring, at 80% of its s
 #### Scenario: with icon
 
 - **WHEN** `icon` is `check`
-- **THEN** the check icon shows inside the dot, at 80% of its size (`size-4/5`)
+- **THEN** the check icon shows inside the dot
+- **AND** it is 80% of the size of the dot (`size-4/5`)
 
 #### Scenario: with icon and pulse
 
 - **WHEN** `icon` is `check` and `pulse` is true
-- **THEN** the icon shows after the ping ring and above it (`relative`)
+- **THEN** the icon comes after the ping ring
+- **AND** it shows above the ring (`relative`)
 
 #### Scenario: with icon empty
 
