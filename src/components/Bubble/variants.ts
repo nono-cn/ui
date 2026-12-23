@@ -7,15 +7,8 @@ import type {
   BubbleVariant,
 } from '@/components/Bubble/types'
 
-export const bubbleVariants = cva('relative flex w-fit min-w-0 flex-col', {
+export const bubbleVariants = cva('relative flex w-fit max-w-[80%] flex-col', {
   variants: {
-    variant: {
-      solid: 'max-w-[80%]',
-      outline: 'max-w-[80%]',
-      subtle: 'max-w-[80%]',
-      soft: 'max-w-[80%]',
-      plain: 'max-w-full',
-    } satisfies Record<BubbleVariant, string>,
     align: {
       start: 'me-auto',
       end: 'ms-auto',
@@ -27,7 +20,6 @@ export const bubbleVariants = cva('relative flex w-fit min-w-0 flex-col', {
     } satisfies Record<BubbleReactionsSide | 'none', string>,
   },
   defaultVariants: {
-    variant: bubbleDefaults.variant,
     align: bubbleDefaults.align,
     reactions: 'none',
   },
@@ -37,7 +29,7 @@ export const bubbleContentVariants = cva(
   [
     'rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none',
     'focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30',
-    'disabled:cursor-not-allowed disabled:opacity-50',
+    'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     'pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow]',
   ],
   {

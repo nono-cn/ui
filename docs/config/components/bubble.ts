@@ -1,4 +1,8 @@
-import { type ComponentDocConfig } from '@docs/config/component-docs'
+import {
+  type ComponentDocConfig,
+  type ExampleProps,
+  type ExampleState,
+} from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
 import {
   Bubble,
@@ -13,7 +17,14 @@ import {
   Link,
 } from '@nono/ui'
 
-const text = 'Can you send me the report before Friday?'
+const elements = ['div', 'blockquote', 'a', 'button']
+const states = ['enabled', 'disabled', 'aria-disabled']
+
+function element(state: ExampleState): ExampleProps {
+  if (state.as === 'a') return { as: 'a', href: '#' }
+  if (state.as === 'button') return { as: 'button', type: 'button' }
+  return { as: state.as! }
+}
 
 const bubble: ComponentDocConfig = {
   slug: 'bubble',
@@ -25,89 +36,46 @@ const bubble: ComponentDocConfig = {
     {
       title: 'Basic usage',
       description: 'Pass the message with the text prop.',
-      props: () => ({ text }),
-    },
-    {
-      title: 'Any content',
-      description:
-        'Put anything in the default slot, such as formatted text or a link. It renders inside the bubble and keeps its own look.',
-      props: () => ({ variant: 'soft', color: 'neutral' }),
-      slot: [
-        { text: 'The report is ready. ' },
-        {
-          name: 'Link',
-          component: Link,
-          props: { href: '#bubble', label: 'Open it' },
-        },
-      ],
-    },
-    {
-      title: 'Button or link',
-      description:
-        'Set as to make the whole bubble a button, such as a suggested reply, or a link. It receives the attributes and listeners passed to Bubble, and takes hover, press and focus styles from the variant.',
-      props: () => ({
-        text: 'Yes, schedule it',
-        as: 'button',
-        type: 'button',
-        variant: 'outline',
-        align: 'end',
-      }),
-      handlers: [
-        {
-          event: 'click',
-          name: 'reply',
-          source: "const reply = () => console.log('Replied')",
-          handler: () => console.log('Replied'),
-        },
-      ],
+      props: () => ({ text: 'The build is green, we can merge.' }),
     },
   ],
   examples: [
     {
       title: 'Variant',
       description:
-        'Choose how much visual weight the bubble has. Plain drops the frame and spans the full row, for assistant replies or rich content.',
+        'Choose how much visual weight the bubble has. Plain drops the frame, for long answers or rich content.',
       controls: [
         {
           key: 'variant',
           label: 'Variant',
           type: 'select',
           options: bubbleVariantNames,
-          default: bubbleDefaults.variant,
+          default: 'solid',
         },
       ],
-      props: (state) => ({ text, variant: state.variant! }),
+      props: (state) => ({
+        text: 'I moved the review to Thursday at 10:00.',
+        variant: state.variant!,
+      }),
     },
     {
       title: 'Color',
       description:
-        'Choose a palette token or a custom one. neutral with soft reads as the other side of the conversation, error as a failed message.',
+        'Use a theme token or your own. A color per side tells the two people apart, and error suits a message that was not sent.',
       controls: [
         {
           key: 'color',
           label: 'Color',
           type: 'select',
           options: exampleColors,
-          default: bubbleDefaults.color,
-        },
-        {
-          key: 'variant',
-          label: 'Variant',
-          type: 'select',
-          options: bubbleVariantNames,
-          default: bubbleDefaults.variant,
+          default: 'neutral',
         },
       ],
-      props: (state) => ({
-        text,
-        color: state.color!,
-        variant: state.variant!,
-      }),
+      props: (state) => ({ text: 'Thanks, I will take a look.', color: state.color! }),
     },
     {
       title: 'Align',
-      description:
-        'Put the bubble at the start or the end of the row. It pushes itself with an auto margin, so it aligns in block, flex and grid parents.',
+      description: 'Put received messages at the start of the row and sent ones at the end.',
       controls: [
         {
           key: 'align',
@@ -117,31 +85,21 @@ const bubble: ComponentDocConfig = {
           default: 'end',
         },
       ],
-      props: (state) => ({ text, align: state.align! }),
+      props: (state) => ({ text: 'On my way!', align: state.align! }),
     },
     {
-      title: 'As',
-      description:
-        'Render the content of the bubble as another element, such as blockquote for a quoted message. Attributes and listeners passed to Bubble reach it, so a button takes type, disabled and @click, and a link takes href.',
-      controls: [
-        {
-          key: 'as',
-          label: 'As',
-          type: 'select',
-          options: ['div', 'p', 'blockquote', 'button'],
-          default: 'blockquote',
-        },
+      title: 'Rich content',
+      description: 'The default slot replaces the text with any content, such as a link.',
+      props: () => ({ color: 'neutral' }),
+      slot: [
+        { text: 'The invoice is ready. ' },
+        { name: 'Link', component: Link, props: { href: '#', label: 'Download it' } },
       ],
-      props: (state) => ({
-        text,
-        as: state.as!,
-        ...(state.as === 'button' && { type: 'button' }),
-      }),
     },
     {
       title: 'Reactions',
       description:
-        'Pin reactions to the top or bottom edge of the bubble. The bubble keeps room for them, so they do not cover the next message. Give static emoji role="img" and a label through ui.reactions.',
+        'The reactions slot sits over the top or bottom edge, and the bubble leaves room for it. Name static emoji as one image through ui.reactions.',
       controls: [
         {
           key: 'reactionsSide',
@@ -159,35 +117,78 @@ const bubble: ComponentDocConfig = {
         },
       ],
       props: (state) => ({
-        text,
-        variant: 'soft',
-        color: 'neutral',
+        text: 'We reached a thousand users today.',
         reactionsSide: state.reactionsSide!,
         reactionsAlign: state.reactionsAlign!,
-        ui: { reactions: () => ({ role: 'img', 'aria-label': 'Reactions: thumbs up, fire' }) },
+        ui: { reactions: () => ({ role: 'img', 'aria-label': 'Reactions: party, heart' }) },
       }),
-      slot: { slot: 'reactions', text: '👍 🔥' },
+      slot: { slot: 'reactions', text: '🎉 ❤️' },
     },
     {
-      title: 'Reaction action',
+      title: 'Reaction button',
+      description: 'With a button in the reactions slot, the reactions drop their padding.',
+      props: () => ({ text: 'This message was not sent.', color: 'error' }),
+      slot: {
+        slot: 'reactions',
+        name: 'Button',
+        component: Button,
+        props: {
+          label: 'Send again',
+          size: 'xs',
+          variant: 'plain',
+          color: 'error',
+          class: 'rounded-full',
+        },
+      },
+    },
+    {
+      title: 'Element',
       description:
-        'Put one control in the reactions slot, such as a Button. The reactions drop their padding around it.',
-      props: () => ({ color: 'error', variant: 'soft' }),
-      slot: [
-        { text: 'The deploy failed on step 3.' },
+        'Render the content as another element with as. Attributes such as href or type reach it, and a link or a button gets hover, press and focus styles.',
+      controls: [{ key: 'as', label: 'As', type: 'select', options: elements, default: 'a' }],
+      props: (state) => ({ text: 'See the release notes', ...element(state) }),
+    },
+    {
+      title: 'Suggested reply',
+      description:
+        'A button that sends a reply. Both disabled and aria-disabled fade it, but aria-disabled keeps it focusable and does not stop the click, so ignore it in the listener.',
+      controls: [
+        { key: 'state', label: 'State', type: 'select', options: states, default: 'enabled' },
+      ],
+      props: (state) => ({
+        text: 'Yes, that works for me',
+        as: 'button',
+        type: 'button',
+        variant: 'outline',
+        align: 'end',
+        ...(state.state === 'disabled' && { disabled: true }),
+        ...(state.state === 'aria-disabled' && { 'aria-disabled': 'true' }),
+      }),
+      handlers: [
         {
-          slot: 'reactions',
-          name: 'Button',
-          component: Button,
-          props: {
-            label: 'Retry',
-            size: 'xs',
-            variant: 'plain',
-            color: 'error',
-            class: 'rounded-full',
+          event: 'click',
+          name: 'reply',
+          source: `const reply = (event: MouseEvent) => {
+  const button = event.currentTarget as HTMLButtonElement
+  if (button.ariaDisabled !== 'true') console.log('Replied')
+}`,
+          handler: (event: MouseEvent) => {
+            const button = event.currentTarget as HTMLButtonElement
+            if (button.ariaDisabled !== 'true') console.log('Replied')
           },
         },
       ],
+    },
+    {
+      title: 'Customize nodes',
+      description: 'Pass attributes to each node with ui.',
+      props: () => ({
+        text: 'Lunch at one?',
+        ui: {
+          root: () => ({ class: 'max-w-xs' }),
+          content: () => ({ class: 'rounded-es-none' }),
+        },
+      }),
     },
   ],
   accessibility: [
@@ -224,7 +225,7 @@ const bubble: ComponentDocConfig = {
         type: 'BubbleVariant',
         typeLink: '#bubble-variant',
         default: `'${bubbleDefaults.variant}'`,
-        description: 'Visual weight of the bubble. plain has no frame and spans the full row.',
+        description: 'Visual weight of the bubble. plain has no frame.',
       },
       {
         name: 'color',

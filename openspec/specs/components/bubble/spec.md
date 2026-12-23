@@ -8,14 +8,18 @@ A chat message: a text in a rounded bubble, aligned to either side of its row, w
 
 ### Requirement: Base
 
-Every bubble MUST render as a `div` as wide as its content, holding its content in a column, with small text that wraps long words.
+Every bubble MUST render as a `div` as wide as its content, up to 80% of its row, holding its content in a column, with small text that wraps long words. It MUST mark its align.
 
 #### Scenario: every bubble
 
 - **WHEN** the bubble renders, whatever its props
-- **THEN** it is a `div`, a column as wide as its content that can shrink in its row (`relative flex w-fit min-w-0 flex-col`)
-- **AND** its content has a border and small text, aligned to the start, that wraps long words (`border text-start text-sm break-words`)
+- **THEN** it is a `div`
 - **AND** it is marked with its align (`data-align`)
+- **AND** it is a column as wide as its content (`flex w-fit flex-col`)
+- **AND** it is up to 80% of its row wide (`max-w-[80%]`)
+- **AND** its content has a border (`border`)
+- **AND** its text is small and aligned to the start (`text-sm text-start`)
+- **AND** its long words wrap (`break-words`)
 
 ### Requirement: Prop text
 
@@ -33,65 +37,71 @@ The bubble MUST render `text` in its content. An empty or missing `text` MUST le
 
 ### Requirement: Prop variant
 
-The bubble MUST style its content's shape, border, background and text, and its width, after `variant`: `solid`, `outline`, `subtle`, `soft` or `plain`, soft by default. When it is pressable, a button or a link, its background MUST change on hover and press. An unknown variant MUST fall back to soft.
+The bubble MUST style its content's shape, border, background and text after `variant`: `solid`, `outline`, `subtle`, `soft` or `plain`, soft by default. Where its content can be pressed, its background MUST change on hover and press. An unknown variant MUST fall back to soft.
 
 #### Scenario: with variant solid
 
 - **WHEN** `variant` is `solid`
 - **THEN** its content has rounded corners and padding (`rounded-2xl px-3 py-2`)
 - **AND** it has no visible border (`border-transparent`)
-- **AND** it is filled with the color, with its text in the color's foreground (`bg-(--bubble-color) text-(--bubble-color-foreground)`)
-- **AND** it is up to 80% of its row wide (`max-w-[80%]`)
-- **AND** when pressable, its background is the color at 90% on hover and at 80% on press (`pressable:hover:bg-(--bubble-color)/90 pressable:active:bg-(--bubble-color)/80`)
+- **AND** its background is the color (`bg-(--bubble-color)`)
+- **AND** its text is in the color's foreground (`text-(--bubble-color-foreground)`)
+- **AND** when pressable, its background is the color at 90% on hover (`pressable:hover:bg-(--bubble-color)/90`)
+- **AND** when pressable, its background is the color at 80% on press (`pressable:active:bg-(--bubble-color)/80`)
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline`
 - **THEN** its content has rounded corners and padding (`rounded-2xl px-3 py-2`)
 - **AND** it has a border in the text tone at 40% (`border-(--bubble-color-text)/40`)
-- **AND** it has no background, with its text in the text tone (`bg-transparent text-(--bubble-color-text)`)
-- **AND** it is up to 80% of its row wide (`max-w-[80%]`)
-- **AND** when pressable, its background is the color at 10% on hover and at 20% on press (`pressable:hover:bg-(--bubble-color)/10 pressable:active:bg-(--bubble-color)/20`)
+- **AND** it has no background (`bg-transparent`)
+- **AND** its text is in the text tone (`text-(--bubble-color-text)`)
+- **AND** when pressable, its background is the color at 10% on hover (`pressable:hover:bg-(--bubble-color)/10`)
+- **AND** when pressable, its background is the color at 20% on press (`pressable:active:bg-(--bubble-color)/20`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
 - **THEN** its content has rounded corners and padding (`rounded-2xl px-3 py-2`)
 - **AND** it has a border in the text tone at 20% (`border-(--bubble-color-text)/20`)
-- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--bubble-color)/10 text-(--bubble-color-text)`)
-- **AND** it is up to 80% of its row wide (`max-w-[80%]`)
-- **AND** when pressable, its background is the color at 15% on hover and at 25% on press (`pressable:hover:bg-(--bubble-color)/15 pressable:active:bg-(--bubble-color)/25`)
+- **AND** its background is the color at 10% (`bg-(--bubble-color)/10`)
+- **AND** its text is in the text tone (`text-(--bubble-color-text)`)
+- **AND** when pressable, its background is the color at 15% on hover (`pressable:hover:bg-(--bubble-color)/15`)
+- **AND** when pressable, its background is the color at 25% on press (`pressable:active:bg-(--bubble-color)/25`)
 
 #### Scenario: with variant soft
 
-- **WHEN** `variant` is `soft` or not given
+- **WHEN** `variant` is `soft`
 - **THEN** its content has rounded corners and padding (`rounded-2xl px-3 py-2`)
 - **AND** it has no visible border (`border-transparent`)
-- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--bubble-color)/10 text-(--bubble-color-text)`)
-- **AND** it is up to 80% of its row wide (`max-w-[80%]`)
-- **AND** when pressable, its background is the color at 20% on hover and at 30% on press (`pressable:hover:bg-(--bubble-color)/20 pressable:active:bg-(--bubble-color)/30`)
+- **AND** its background is the color at 10% (`bg-(--bubble-color)/10`)
+- **AND** its text is in the text tone (`text-(--bubble-color-text)`)
+- **AND** when pressable, its background is the color at 20% on hover (`pressable:hover:bg-(--bubble-color)/20`)
+- **AND** when pressable, its background is the color at 30% on press (`pressable:active:bg-(--bubble-color)/30`)
 
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
 - **THEN** its content has square corners and no padding (`rounded-none p-0`)
-- **AND** it has no visible border and no background, with its text in the text tone (`border-transparent bg-transparent text-(--bubble-color-text)`)
-- **AND** it can be as wide as its row (`max-w-full`)
-- **AND** when pressable, its background is the color at 10% on hover and at 20% on press (`pressable:hover:bg-(--bubble-color)/10 pressable:active:bg-(--bubble-color)/20`)
+- **AND** it has no visible border (`border-transparent`)
+- **AND** it has no background (`bg-transparent`)
+- **AND** its text is in the text tone (`text-(--bubble-color-text)`)
+- **AND** when pressable, its background is the color at 10% on hover (`pressable:hover:bg-(--bubble-color)/10`)
+- **AND** when pressable, its background is the color at 20% on press (`pressable:active:bg-(--bubble-color)/20`)
 
 #### Scenario: with variant unknown
 
-- **WHEN** `variant` is not a variant, like `ghost`
+- **WHEN** `variant` is not given, or not a variant, like `ghost`
 - **THEN** it looks like soft
 
 ### Requirement: Prop color
 
-The bubble MUST take its color from the token named by `color`, primary by default, and set it on its root as `--bubble-color` (the fill `--<color>`), `--bubble-color-foreground` (`--<color>-foreground`) and `--bubble-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
+The bubble MUST take its color from the token named by `color`, primary by default, and set it on its root as `--bubble-color` (the fill `--<color>`), `--bubble-color-foreground` (`--<color>-foreground`) and `--bubble-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to primary.
 
 #### Scenario: with color primary
 
-- **WHEN** `color` is `primary` or not given
-- **THEN** `--bubble-color`, `--bubble-color-foreground` and `--bubble-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
+- **WHEN** `color` is `primary`
+- **THEN** it uses the `--primary` tokens
 
 #### Scenario: with color neutral
 
@@ -120,14 +130,13 @@ The bubble MUST take its color from the token named by `color`, primary by defau
 
 #### Scenario: with color custom token
 
-- **WHEN** `color` names a token of the user's own, like `custom`
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** where the theme does not define `--custom`, it is primary
 
-#### Scenario: with color not a token
+#### Scenario: with color unknown
 
-- **WHEN** `color` is a CSS color, like `#db2777`
-- **THEN** it is primary
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **THEN** it looks like primary
 
 ### Requirement: Prop align
 
@@ -135,80 +144,103 @@ The bubble MUST sit at the side of its row given by `align`, `start` or `end`, s
 
 #### Scenario: with align start
 
-- **WHEN** `align` is `start` or not given
-- **THEN** it sits at the start of its row (`me-auto`)
-- **AND** it is marked as start (`data-align="start"`)
+- **WHEN** `align` is `start`
+- **THEN** it is marked as start (`data-align="start"`)
+- **AND** it sits at the start of its row (`me-auto`)
 
 #### Scenario: with align end
 
 - **WHEN** `align` is `end`
-- **THEN** it sits at the end of its row (`ms-auto`)
-- **AND** it is marked as end (`data-align="end"`)
+- **THEN** it is marked as end (`data-align="end"`)
+- **AND** it sits at the end of its row (`ms-auto`)
 
 #### Scenario: with align unknown
 
-- **WHEN** `align` is not an align, like `center`
+- **WHEN** `align` is not given, or not an align, like `center`
 - **THEN** it looks like start
 
 ### Requirement: Prop reactionsSide
 
-With the reactions slot, the bubble MUST place its reactions over the edge given by `reactionsSide`, `top` or `bottom`, bottom by default, leave room for them outside the content, and mark the side in `data-side`. An unknown side MUST fall back to bottom.
+With the reactions slot, the bubble MUST place its reactions over the edge of its content given by `reactionsSide`, `top` or `bottom`, bottom by default, leave room for them outside the content, and mark the side in their `data-side`. An unknown side MUST fall back to bottom.
 
 #### Scenario: with reactionsSide top
 
 - **WHEN** `reactionsSide` is `top` and the reactions slot is given
-- **THEN** it leaves room above the content (`pt-4`)
-- **AND** the reactions overlap the top edge of the content (`bottom-[calc(100%-1.5rem)]`)
-- **AND** they are marked as top (`data-side="top"`)
+- **THEN** the reactions are marked as top (`data-side="top"`)
+- **AND** they overlap the top edge of the content (`bottom-[calc(100%-1.5rem)]`)
+- **AND** the bubble leaves room for them above the content (`pt-4`)
 
 #### Scenario: with reactionsSide bottom
 
-- **WHEN** `reactionsSide` is `bottom` or not given, and the reactions slot is given
-- **THEN** it leaves room below the content (`pb-4`)
-- **AND** the reactions overlap the bottom edge of the content (`top-[calc(100%-1.5rem)]`)
-- **AND** they are marked as bottom (`data-side="bottom"`)
+- **WHEN** `reactionsSide` is `bottom` and the reactions slot is given
+- **THEN** the reactions are marked as bottom (`data-side="bottom"`)
+- **AND** they overlap the bottom edge of the content (`top-[calc(100%-1.5rem)]`)
+- **AND** the bubble leaves room for them below the content (`pb-4`)
 
 #### Scenario: with reactionsSide unknown
 
-- **WHEN** `reactionsSide` is not a side, like `left`, and the reactions slot is given
+- **WHEN** `reactionsSide` is not given, or not a side, like `left`, and the reactions slot is given
 - **THEN** it looks like bottom
 
 ### Requirement: Prop reactionsAlign
 
-With the reactions slot, the bubble MUST place its reactions near the corner given by `reactionsAlign`, `start` or `end`, end by default, and mark it in `data-align`. An unknown value MUST fall back to end.
+With the reactions slot, the bubble MUST place its reactions near the end of that edge given by `reactionsAlign`, `start` or `end`, end by default, and mark it in their `data-align`. An unknown value MUST fall back to end.
 
 #### Scenario: with reactionsAlign start
 
 - **WHEN** `reactionsAlign` is `start` and the reactions slot is given
-- **THEN** the reactions sit near the start edge (`start-3`)
-- **AND** they are marked as start (`data-align="start"`)
+- **THEN** the reactions are marked as start (`data-align="start"`)
+- **AND** they sit near the start of the edge (`start-3`)
 
 #### Scenario: with reactionsAlign end
 
-- **WHEN** `reactionsAlign` is `end` or not given, and the reactions slot is given
-- **THEN** the reactions sit near the end edge (`end-3`)
-- **AND** they are marked as end (`data-align="end"`)
+- **WHEN** `reactionsAlign` is `end` and the reactions slot is given
+- **THEN** the reactions are marked as end (`data-align="end"`)
+- **AND** they sit near the end of the edge (`end-3`)
 
 #### Scenario: with reactionsAlign unknown
 
-- **WHEN** `reactionsAlign` is not an align, like `center`, and the reactions slot is given
+- **WHEN** `reactionsAlign` is not given, or not an align, like `center`, and the reactions slot is given
 - **THEN** it looks like end
 
 ### Requirement: Prop as
 
-The bubble MUST render its content as the element given by `as`, a `div` by default. A button or a link MUST be pressable, with its keyboard focus shown in its color, and a disabled one MUST look disabled.
+The bubble MUST render its content as the element or component named by `as`, native or your own, a `div` by default. Where the content can be pressed, a link with an `href` or an enabled button, it MUST show it. Content that is `disabled` or `aria-disabled` MUST look disabled and MUST NOT look pressable.
 
-#### Scenario: with as button
+#### Scenario: with as
 
-- **WHEN** `as` is `button` and `type` is `button`
-- **THEN** the content is a button, and attrs reach it (`type="button"`)
-- **AND** it has a pointer cursor and its colors change smoothly (`pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow]`), with the hover and press background of its variant
-- **AND** keyboard focus shows a border and a ring in the text tone (`focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30`)
-- **AND** when disabled, it is faded with a not-allowed cursor (`disabled:cursor-not-allowed disabled:opacity-50`)
+- **WHEN** `as` names an element, like `p`, `blockquote` or `button`, or a component
+- **THEN** the content is that element or component, with the message inside it
+
+#### Scenario: without as
+
+- **WHEN** `as` is not given
+- **THEN** the content is a `div`
+
+#### Scenario: with pressable content
+
+- **WHEN** `as` is `button`, or `a` with an `href`
+- **THEN** it shows a pointer (`pressable:cursor-pointer`)
+- **AND** its colors and its ring change smoothly (`pressable:transition-[color,background-color,border-color,box-shadow]`)
+- **AND** focused from the keyboard, it has a border in the text tone (`focus-visible:border-(--bubble-color-text)`)
+- **AND** focused from the keyboard, it has a ring in the text tone at 30% (`outline-none focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30`)
+
+#### Scenario: with content that cannot be pressed
+
+- **WHEN** `as` is `p`, or `a` without an `href`
+- **THEN** it shows no pointer
+- **AND** its background does not change on hover
+
+#### Scenario: with disabled content
+
+- **WHEN** `as` is `button` and it is `disabled`, or it is `button` or `a` with an `href` and `aria-disabled="true"`
+- **THEN** it shows a not-allowed cursor (`disabled:cursor-not-allowed aria-disabled:cursor-not-allowed`)
+- **AND** its background does not change on hover
+- **AND** it is faded (`disabled:opacity-50 aria-disabled:opacity-50`)
 
 ### Requirement: Slot default
 
-The `default` slot MUST render in place of `text`.
+The `default` slot MUST render in the content, in place of `text`.
 
 #### Scenario: with default slot
 
@@ -217,12 +249,26 @@ The `default` slot MUST render in place of `text`.
 
 ### Requirement: Slot reactions
 
-The `reactions` slot MUST render in a `div`, a pill on an edge of the content, and the reactions node MUST render only when it is given.
+The `reactions` slot MUST render in a pill over an edge of the content, which MUST render only when the slot is given.
 
 #### Scenario: with reactions slot
 
 - **WHEN** the reactions slot is given
-- **THEN** the slot content shows in a `div`, a rounded pill over an edge of the content, above it (`absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full px-2`)
-- **AND** the pill has a border, the card background and text, and a light shadow, set off by a ring in the card color (`border border-border bg-card text-card-foreground shadow-xs ring-2 ring-card`)
+- **THEN** the slot content shows in a `div`, after the content and not inside it
+- **AND** it is a row with a small gap, centered vertically (`inline-flex items-center gap-1`)
+- **AND** it is a pill over the content (`absolute z-10 min-h-6 rounded-full px-2`)
+- **AND** it has a border and a light shadow (`border border-border shadow-xs`)
+- **AND** it has the card background and text (`bg-card text-card-foreground`)
+- **AND** a ring in the card color sets it off (`ring-2 ring-card`)
 - **AND** its text is extra small and on one line (`text-xs whitespace-nowrap`)
-- **AND** it has no padding when it holds a button (`has-[button]:p-0`)
+
+#### Scenario: with reactions slot and a button
+
+- **WHEN** the reactions slot has a button
+- **THEN** the pill has no padding around it (`has-[button]:p-0`)
+
+#### Scenario: without reactions slot
+
+- **WHEN** the reactions slot is not given
+- **THEN** there are no reactions
+- **AND** the bubble leaves no room for them
