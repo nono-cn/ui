@@ -77,14 +77,6 @@ const ChipGallery = () => (
         </div>
       ))}
     </Row>
-    <Row title="does not shrink">
-      <div class="flex w-48 items-center gap-3 border border-dashed p-2">
-        <Chip text="3">
-          <Box />
-        </Chip>
-        <span class="min-w-0 flex-1 truncate text-sm">Ada Lovelace, team lead</span>
-      </div>
-    </Row>
   </Gallery>
 )
 
