@@ -1,3 +1,4 @@
+import type { Component } from 'vue'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { AvatarLoadingStatus, AvatarLoadingStatusChangeReason } from '@ui-sdk/vue/avatar'
 import type { avatarSizes, avatarVariantNames } from '@/components/Avatar/constants'
@@ -28,6 +29,7 @@ export interface AvatarProps {
   color?: string
   size?: AvatarSize
   delay?: number
+  as?: string | Component
   ui?: AvatarUi
 }
 
