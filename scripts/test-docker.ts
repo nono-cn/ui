@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const gitDir = execFileSync('git', ['rev-parse', '--git-common-dir'], { encoding: 'utf8' }).trim()
 const checkout = path.dirname(path.resolve(gitDir))
-const folder = path.relative(checkout, process.cwd()).replaceAll('\\', '/')
+const folder = path.relative(checkout, process.cwd()).split(path.sep).join('/')
 
 if (folder.startsWith('..') || path.isAbsolute(folder)) {
   console.error(`The test container only sees ${checkout}: this worktree is outside it.`)
