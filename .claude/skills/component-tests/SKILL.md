@@ -168,6 +168,8 @@ Following a prop that changes after mounting is what every component does, so th
 
 - Browser tests run in Playwright's Chromium: install it once with `npx playwright install chromium`.
 - One file: `npx vitest run <path>`; one test: add `-t "<title>"`.
+- **Docker:** `npm run test:docker -- <args>` runs vitest on Linux, from the main checkout or from any worktree inside it. One container serves them all: the first run starts it, the next ones reuse it, and `npm run test:docker:stop` stops it. Never build an image or start a container per component.
+- **Dependencies in Docker** are the ones of the main checkout: when its `package.json` or `package-lock.json` changes, the next run rebuilds the image and replaces the container, cutting any run in progress. A worktree with other dependencies is tested once its branch is in the main checkout.
 - **Uppercase drive:** run from `C:\APPS\ui` in PowerShell. From `c:\APPS\ui` (lowercase, the Bash tool's default) vitest loads twice and every spec fails. These are not real regressions.
 - **A run that hangs** with a count like 59/60 stops at the next test: number the tests in order to find it.
 

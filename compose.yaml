@@ -1,11 +1,23 @@
+name: nono-ui
+
 services:
   test:
-    build: .
+    image: nono-ui-test
+    build:
+      context: .
+      # The playwright tag must match its version in package.json. The dependencies go above
+      # /work, where the main checkout and its worktrees all find them.
+      dockerfile_inline: |
+        FROM mcr.microsoft.com/playwright:v1.65.0-noble
+        COPY package.json package-lock.json /
+        RUN cd / && npm ci
+        ENV PATH="/node_modules/.bin:$$PATH"
+        WORKDIR /work
     init: true
     ipc: host
-    environment:
-      - CI
+    # Stays up: npm run test:docker runs vitest inside it.
+    command: sleep infinity
     volumes:
       - .:/work
-      # Keeps the Linux node_modules of the image instead of the ones of the host.
-      - /work/node_modules
+    # Hides the node_modules of the host, installed for another system.
+    tmpfs: /work/node_modules
