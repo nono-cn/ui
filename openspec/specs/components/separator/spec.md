@@ -8,12 +8,13 @@ A line that divides content, horizontal or vertical, with an optional label over
 
 ### Requirement: Base
 
-Every separator MUST render as a div, a line drawn by its border, that does not shrink and centers its label across it.
+Every separator MUST render as a div, a line drawn by its border that centers its label across it.
 
 #### Scenario: every separator
 
 - **WHEN** the separator renders, whatever its props
-- **THEN** it is a div, a flex line that does not shrink, centering its label across it (`flex shrink-0 items-center`)
+- **THEN** it is a `div`
+- **AND** it centers its label across its line (`flex items-center`)
 
 ### Requirement: Prop label
 
@@ -22,8 +23,11 @@ The separator MUST show `label` over its line, on the page background. An empty 
 #### Scenario: with label
 
 - **WHEN** `label` is `or`
-- **THEN** the label is a span that shows or over the line, on the page background, with some side padding (`relative bg-background px-2`)
-- **AND** it is small muted text on one line (`text-sm text-muted-foreground whitespace-nowrap`)
+- **THEN** the label is a `span` that shows or
+- **AND** it sits over the line, on the page background (`relative bg-background`)
+- **AND** it has some side padding (`px-2`)
+- **AND** it is small muted text (`text-sm text-muted-foreground`)
+- **AND** it is on one line (`whitespace-nowrap`)
 
 #### Scenario: with label empty
 
@@ -37,14 +41,18 @@ The separator MUST run its line after `orientation`, `horizontal` or `vertical`,
 #### Scenario: with orientation horizontal
 
 - **WHEN** `orientation` is `horizontal`
-- **THEN** it is as wide as its container, laid out as a row (`w-full flex-row`), with its line on its top border
-- **AND** it is marked horizontal (`data-orientation="horizontal"`)
+- **THEN** it is marked horizontal (`data-orientation="horizontal"`)
+- **AND** it is as wide as its container (`w-full`)
+- **AND** it is laid out as a row (`flex-row`)
+- **AND** its line is its top border
 
 #### Scenario: with orientation vertical
 
 - **WHEN** `orientation` is `vertical`
-- **THEN** it takes the full height of its row, laid out as a column (`h-full flex-col self-stretch`), with its line on its start border
-- **AND** it is marked vertical (`data-orientation="vertical"`)
+- **THEN** it is marked vertical (`data-orientation="vertical"`)
+- **AND** it takes the full height of its container or its row (`min-h-full self-stretch`)
+- **AND** it is laid out as a column (`flex-col`)
+- **AND** its line is its left border
 
 #### Scenario: with orientation vertical and size xs
 
@@ -88,7 +96,8 @@ The separator MUST be skipped by screen readers while `decorative` is true, true
 #### Scenario: without decorative
 
 - **WHEN** `decorative` is false
-- **THEN** it is announced as a separator (`role="separator"`), with its orientation (`aria-orientation="horizontal"`)
+- **THEN** it is announced as a separator (`role="separator"`)
+- **AND** it is announced with its orientation (`aria-orientation="horizontal"`)
 
 ### Requirement: Prop type
 
@@ -184,14 +193,19 @@ Without `color`, the separator MUST draw its line in the border color. With `col
 
 #### Scenario: with color custom token
 
-- **WHEN** `color` names a token of the user's own, like `custom`
-- **THEN** its line uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** where the theme does not define `--custom`, it is neutral
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
+- **THEN** its line uses `--custom`, `--custom-foreground` and `--custom-text`, in their text tone (`border-(--separator-color-text)`)
+
+#### Scenario: with color missing token
+
+- **WHEN** `color` is a token the theme does not define, like `missing`
+- **THEN** it falls back to neutral for its fill
 
 #### Scenario: with color not a token
 
 - **WHEN** `color` is not given, empty or blank like `'  '`, or a CSS color, like `#db2777`
-- **THEN** its line is in the border color (`border-border`), with no color variables
+- **THEN** it has no color variables
+- **AND** its line is in the border color (`border-border`)
 
 ### Requirement: Prop position
 
