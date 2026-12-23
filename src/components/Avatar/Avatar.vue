@@ -19,6 +19,7 @@ import {
   avatarVariants,
 } from '@/components/Avatar/variants'
 import { useAvatarGroup } from '@/components/AvatarGroup/context'
+import Children from '@/components/Children/Children'
 import Icon from '@/components/Icon/Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -29,6 +30,7 @@ const props = withDefaults(defineProps<AvatarProps>(), {
   size: avatarDefaults.size,
   icon: avatarDefaults.icon,
   delay: avatarDefaults.delay,
+  as: avatarDefaults.as,
 })
 
 const emit = defineEmits<AvatarEmits>()
@@ -94,15 +96,19 @@ const rootAttrs = computed(() =>
   }),
 )
 
-const accessibility = computed((): Record<string, unknown> => {
-  const { role, 'aria-label': label, 'aria-labelledby': labelledby } = rootAttrs.value
-  if (role) return {}
-  return label || labelledby ? { role: 'img' } : { 'aria-hidden': 'true' }
-})
+const hasOwnRole = computed(
+  () => typeof props.as !== 'string' || ['a', 'button'].includes(props.as),
+)
+
+const isNamed = computed(() =>
+  Boolean(rootAttrs.value['aria-label'] || rootAttrs.value['aria-labelledby']),
+)
 
 const rootProps = computed(() => ({
-  ...accessibility.value,
   ...rootAttrs.value,
+  role:
+    (rootAttrs.value.role as string | undefined) ??
+    (isNamed.value && !hasOwnRole.value ? 'img' : undefined),
   onLoadingStatusChange: (status: AvatarLoadingStatus, details: AvatarLoadingStatusChangeDetails) =>
     emit('loadingStatusChange', status, details),
 }))
@@ -110,6 +116,9 @@ const rootProps = computed(() => ({
 
 <template>
   <AvatarRoot data-ui="avatar-root" v-bind="rootProps">
+    <template #render="{ props: partAttrs, children }">
+      <Children :as="as" :children="children" v-bind="partAttrs" />
+    </template>
     <AvatarImage v-if="image" data-ui="avatar-image" v-bind="imageProps" />
     <AvatarFallback data-ui="avatar-fallback" v-bind="fallbackProps">
       <slot>

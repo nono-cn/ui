@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Badge, Button, Card, FormField, Input } from '@nono/ui'
+import { Avatar, Badge, Button, Card, FormField, Input } from '@nono/ui'
 
 const showSlots = ref(true)
 
@@ -15,6 +15,118 @@ const cover =
   <main
     class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
+    <h1 class="text-2xl font-semibold">Avatar</h1>
+
+    <section>
+      <h2>as</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div class="flex flex-col gap-2">
+          <h3>a with href: pressable</h3>
+          <div class="flex items-center gap-3">
+            <Avatar as="a" href="#" aria-label="Open Ada" text="AL" color="primary" />
+            <Avatar as="a" href="#" aria-label="Open Ada" color="primary" variant="solid" />
+            <Avatar as="a" href="#" aria-label="Open Ada" :image="cover" color="primary" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>button: pressable</h3>
+          <div class="flex items-center gap-3">
+            <Avatar as="button" type="button" aria-label="Open Ada" text="AL" color="primary" />
+            <Avatar
+              as="button"
+              type="button"
+              aria-label="Open Ada"
+              color="primary"
+              variant="solid"
+            />
+            <Avatar
+              as="button"
+              type="button"
+              aria-label="Open Ada"
+              :image="cover"
+              color="primary"
+            />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>Avatar inside Button</h3>
+          <div class="flex items-center gap-3">
+            <Button
+              square
+              variant="plain"
+              color="primary"
+              aria-label="Open Ada"
+              class="size-auto rounded-full border-0"
+            >
+              <Avatar text="AL" color="primary" />
+            </Button>
+            <Button
+              square
+              variant="plain"
+              color="primary"
+              aria-label="Open Ada"
+              class="size-auto rounded-full border-0"
+            >
+              <Avatar variant="solid" color="primary" />
+            </Button>
+            <Button
+              square
+              variant="plain"
+              color="primary"
+              aria-label="Open Ada"
+              class="size-auto rounded-full border-0"
+            >
+              <Avatar :image="cover" color="primary" />
+            </Button>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>:as="Button": does not fit, Button adds its own box and background</h3>
+          <div class="flex items-center gap-3">
+            <Avatar :as="Button" aria-label="Open Ada" text="AL" color="primary" />
+            <Avatar :as="Button" aria-label="Open Ada" color="primary" variant="solid" />
+            <Avatar :as="Button" aria-label="Open Ada" :image="cover" color="primary" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>a without href: not pressable</h3>
+          <Avatar as="a" text="AL" color="primary" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>disabled button: not pressable</h3>
+          <Avatar
+            as="button"
+            type="button"
+            disabled
+            aria-label="Open Ada"
+            text="AL"
+            color="primary"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>aria-disabled button and a: focusable, not pressable</h3>
+          <div class="flex items-center gap-3">
+            <Avatar
+              as="button"
+              type="button"
+              aria-disabled="true"
+              aria-label="Open Ada"
+              text="AL"
+              color="primary"
+            />
+            <Avatar
+              as="a"
+              href="#"
+              aria-disabled="true"
+              aria-label="Open Ada"
+              text="AL"
+              color="primary"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
     <h1 class="text-2xl font-semibold">Card</h1>
 
     <section>

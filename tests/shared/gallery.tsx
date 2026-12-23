@@ -76,6 +76,12 @@ export function itLooksLikeItsReference(
       const atRest = value()
       await forceStates()
       expect(value()).not.toBe(atRest)
+
+      // Repainting only what changed gives curved edges slightly different pixels between runs.
+      const gallery = one('[data-testid="gallery"]') as HTMLElement
+      gallery.style.display = 'none'
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      gallery.style.display = ''
     }
 
     const bounds = one('[data-testid="gallery"]')!.getBoundingClientRect()

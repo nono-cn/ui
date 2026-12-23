@@ -16,10 +16,24 @@ import {
 } from '@nono/ui'
 
 const sources = ['image', 'broken', 'none']
+const elements = ['span', 'a', 'button']
+const disabledStates = ['none', 'disabled', 'aria-disabled']
 
 function source(state: ExampleState): ExampleProps {
   if (state.source === 'image') return { image: avatarImage }
   if (state.source === 'broken') return { image: '/missing-avatar.png' }
+  return {}
+}
+
+function element(state: ExampleState): ExampleProps {
+  if (state.as === 'a') return { as: 'a', href: '#' }
+  if (state.as === 'button') return { as: 'button', type: 'button' }
+  return {}
+}
+
+function disabled(state: ExampleState): ExampleProps {
+  if (state.disabled === 'disabled') return { disabled: true }
+  if (state.disabled === 'aria-disabled') return { 'aria-disabled': 'true' }
   return {}
 }
 
@@ -137,12 +151,43 @@ const avatar: ComponentDocConfig = {
         size: state.size!,
       }),
     },
+    {
+      title: 'Element',
+      description:
+        'Render the root as another element with as. A link or a button gets hover, press and focus styles in its color, and looks disabled with disabled or aria-disabled.',
+      controls: [
+        { key: 'as', label: 'As', type: 'select', options: elements, default: 'button' },
+        { key: 'source', label: 'Image', type: 'select', options: sources, default: 'none' },
+        {
+          key: 'color',
+          label: 'Color',
+          type: 'select',
+          options: exampleColors,
+          default: 'primary',
+        },
+        {
+          key: 'disabled',
+          label: 'Disabled',
+          type: 'select',
+          options: disabledStates,
+          default: 'none',
+        },
+      ],
+      props: (state) => ({
+        ...element(state),
+        ...disabled(state),
+        ...source(state),
+        'aria-label': 'Open the profile of Ada Lovelace',
+        text: 'AL',
+        color: state.color!,
+      }),
+    },
   ],
   accessibility: [
     {
       title: 'Roles and attributes',
       description:
-        'Avatar renders a span with a native img inside, hidden until it loads. Attributes passed to Avatar reach the root span.',
+        'Avatar renders a span, or the element given with as, with a native img inside, hidden until it loads. Attributes passed to Avatar reach the root. As a button, a link or a component, the root keeps its own role: Avatar adds no role to it.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
@@ -151,18 +196,17 @@ const avatar: ComponentDocConfig = {
             'Root',
             'With aria-label or aria-labelledby, the avatar is announced as one image named by it. A role passed to Avatar wins.',
           ],
-          [
-            'aria-hidden="true"',
-            'Root',
-            'Without a name or a role, the avatar is hidden from screen readers.',
-          ],
           ['alt=""', 'Image', 'The name is on the root.'],
           [
             'aria-hidden="true"',
             'Image',
             'Until the image loads, so the hidden img is not announced.',
           ],
-          ['aria-hidden="true"', 'Text and icon', 'The root label carries the meaning.'],
+          [
+            'aria-hidden="true"',
+            'Text and icon',
+            'The name on the root carries the meaning. Without a name, the avatar is silent.',
+          ],
         ],
       },
     },
@@ -170,6 +214,16 @@ const avatar: ComponentDocConfig = {
       title: 'Alternative text',
       description:
         'Pass aria-label with the name of the person. Leave it out only when the name is already next to the avatar, so screen readers skip the avatar instead of hearing the name twice.',
+    },
+    {
+      title: 'Interactive avatars',
+      description:
+        'With as="button", or as="a" with an href, always pass aria-label with what it does, such as Open the profile of Ada Lovelace. The text and the icon are hidden from screen readers, so without it the control has no name.',
+    },
+    {
+      title: 'Disabled avatars',
+      description:
+        'disabled only works on a button, which then takes no focus. aria-disabled="true" also works on a link and keeps the focus, so screen readers can find it, but it only changes the look: ignore the press yourself.',
     },
   ],
   api: {
@@ -218,6 +272,13 @@ const avatar: ComponentDocConfig = {
         default: String(avatarDefaults.delay),
         description:
           'Milliseconds to wait before showing the fallback, so a fast image does not flash it first.',
+      },
+      {
+        name: 'as',
+        type: 'string | Component',
+        default: `'${avatarDefaults.as}'`,
+        description:
+          'Element or component of the root, such as a, button or RouterLink. Links and buttons get hover, press and focus styles.',
       },
       {
         name: 'ui',
