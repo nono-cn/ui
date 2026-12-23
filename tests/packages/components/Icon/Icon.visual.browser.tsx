@@ -54,7 +54,7 @@ const IconGallery = () => (
     <Row title="does not shrink">
       <div class="flex w-48 items-center gap-3 border border-dashed p-2">
         <Icon name="check" size="lg" />
-        <span class="min-w-0 flex-1 truncate text-sm">Ada Lovelace, team lead</span>
+        <span class="min-w-0 truncate text-sm">Ada Lovelace, team lead of the design system</span>
       </div>
     </Row>
   </Gallery>

@@ -14,7 +14,6 @@ Every chip MUST render as a box that centers what it holds, as the positioning c
 
 - **WHEN** the chip renders, whatever its props
 - **THEN** it is a `div`
-- **AND** it does not shrink (`shrink-0`)
 - **AND** it is an inline box that centers its content (`inline-flex items-center justify-center`)
 - **AND** it is a positioning context for the indicator (`relative`)
 
