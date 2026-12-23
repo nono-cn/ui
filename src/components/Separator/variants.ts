@@ -20,7 +20,7 @@ export const separatorVariants = cva('flex shrink-0 items-center', {
     } satisfies Record<SeparatorType, string>,
     orientation: {
       horizontal: 'w-full flex-row',
-      vertical: 'h-full flex-col self-stretch',
+      vertical: 'min-h-full flex-col self-stretch',
     } satisfies Record<SeparatorOrientation, string>,
     position: {
       left: 'justify-start',
