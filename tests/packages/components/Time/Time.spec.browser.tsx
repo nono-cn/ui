@@ -83,8 +83,11 @@ describe('Time', () => {
         await render(viewTime({ datetime: 'not a date' }))
       })
 
-      it('it is an empty time, with no text', () => {
+      it('it is still a time', () => {
         expect(one(ROOT)!.localName).toBe('time')
+      })
+
+      it('it has no text', () => {
         expect(one(ROOT)!.textContent).toBe('')
       })
 

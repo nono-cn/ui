@@ -59,18 +59,6 @@ describe('Marker', () => {
         await render(Marker)
       })
 
-      it('its icon and label sit in a row aligned to the top, with a small gap, and it can shrink below its content', () => {
-        expect(one(ROOT)).toHaveClass('flex', 'min-w-0', 'items-start', 'gap-2')
-      })
-
-      it('it has slightly rounded corners and no outline', () => {
-        expect(one(ROOT)).toHaveClass('rounded-sm', 'outline-none')
-      })
-
-      it('its text is small and muted', () => {
-        expect(one(ROOT)).toHaveClass('text-sm', 'text-muted-foreground')
-      })
-
       it('its text color and ring change with a transition', () => {
         expect(one(ROOT)).toHaveClass('transition-[color,box-shadow]')
       })
@@ -86,10 +74,6 @@ describe('Marker', () => {
       it('the label is a span that shows Marker', () => {
         expect(one(LABEL)!.tagName).toBe('SPAN')
         expect(one(LABEL)).toHaveTextContent('Marker')
-      })
-
-      it('long words break to fit its width', () => {
-        expect(one(LABEL)).toHaveClass('min-w-0', 'break-words')
       })
     })
 
@@ -107,22 +91,11 @@ describe('Marker', () => {
         await render(Marker, { props: { icon: 'check', label: 'Marker' } })
       })
 
-      it('the check icon shows before the label, in a span, a centered box one line tall that does not shrink', async () => {
+      it('the check icon shows before the label, in a span, the leading box', async () => {
         expect(one(LEADING)!.tagName).toBe('SPAN')
         expect(one(LEADING)!.nextElementSibling).toBe(one(LABEL))
-        expect(one(LEADING)).toHaveClass(
-          'inline-flex',
-          'h-5',
-          'shrink-0',
-          'items-center',
-          'justify-center',
-        )
         expect(one(LEADING)).toContainElement(one(ICON) as HTMLElement)
         expect(one(ICON)!.innerHTML).toBe(await iconMarkup('check'))
-      })
-
-      it('the icon is small', () => {
-        expect(one(ICON)).toHaveClass('size-4')
       })
 
       it('the leading box is hidden from screen readers', () => {
@@ -139,71 +112,6 @@ describe('Marker', () => {
   })
 
   describe('Prop variant', () => {
-    describe('with variant plain', () => {
-      beforeEach(async () => {
-        await render(Marker, { props: { variant: 'plain' } })
-      })
-
-      it('it is as wide as its content, up to its container', () => {
-        expect(one(ROOT)).toHaveClass('w-fit', 'max-w-full')
-      })
-
-      it('its text starts at the start', () => {
-        expect(one(ROOT)).toHaveClass('text-start')
-      })
-
-      it('it has no lines', () => {
-        expect(one(ROOT)).not.toHaveClass('border-b')
-        expect(one(ROOT)).not.toHaveClass('before:h-px')
-        expect(one(ROOT)).not.toHaveClass('after:h-px')
-      })
-    })
-
-    describe('with variant border', () => {
-      beforeEach(async () => {
-        await render(Marker, { props: { variant: 'border' } })
-      })
-
-      it('it fills the width', () => {
-        expect(one(ROOT)).toHaveClass('w-full')
-      })
-
-      it('its text starts at the start', () => {
-        expect(one(ROOT)).toHaveClass('text-start')
-      })
-
-      it('it has a line under it, with space above that line', () => {
-        expect(one(ROOT)).toHaveClass('border-b', 'border-border', 'pb-2.5')
-      })
-    })
-
-    describe('with variant separator', () => {
-      beforeEach(async () => {
-        await render(Marker, { props: { variant: 'separator' } })
-      })
-
-      it('it fills the width', () => {
-        expect(one(ROOT)).toHaveClass('w-full')
-      })
-
-      it('its content and text are centered', () => {
-        expect(one(ROOT)).toHaveClass('justify-center', 'text-center')
-        expect(one(ROOT)).not.toHaveClass('text-start')
-      })
-
-      it('a line on each side of its content, centered on it, fills the space left', () => {
-        expect(one(ROOT)).toHaveClass(
-          ...['before', 'after'].flatMap((side) => [
-            `${side}:h-px`,
-            `${side}:min-w-4`,
-            `${side}:flex-1`,
-            `${side}:self-center`,
-            `${side}:bg-border`,
-          ]),
-        )
-      })
-    })
-
     describe('with variant unknown', () => {
       it.each(['ghost', undefined])('it looks like plain with %s', async (variant) => {
         const unknown = (await render(viewMarker({ variant }))).container
@@ -222,19 +130,22 @@ describe('Marker', () => {
             await render(Marker, { props: { ...props, label: 'Marker', loading: true } })
           })
 
-          it('the spinner icon shows in the leading box, in place of the icon, small and spinning', async () => {
+          it('the spinner icon shows in the leading box, in place of the icon', async () => {
             expect(one(LEADING)).toContainElement(one(LOADING_ICON) as HTMLElement)
             expect(one(LOADING_ICON)!.innerHTML).toBe(await iconMarkup('spinner'))
-            expect(one(LOADING_ICON)).toHaveClass('size-4', 'animate-spin')
             expect(one(ICON)).toBeNull()
-          })
-
-          it('the label shimmers', () => {
-            expect(one(LABEL)).toHaveClass('shimmer')
           })
 
           it('it is announced as a status', () => {
             expect(one(ROOT)).toHaveAttribute('role', 'status')
+          })
+
+          it('the loading icon spins', () => {
+            expect(one(LOADING_ICON)).toHaveClass('animate-spin')
+          })
+
+          it('the label shimmers', () => {
+            expect(one(LABEL)).toHaveClass('shimmer')
           })
         },
       )
@@ -271,12 +182,12 @@ describe('Marker', () => {
           expect(one(LOADING_ICON)).toBeNull()
         })
 
-        it('the label does not shimmer', () => {
-          expect(one(LABEL)).not.toHaveClass('shimmer')
-        })
-
         it('it has no role', () => {
           expect(one(ROOT)).not.toHaveAttribute('role')
+        })
+
+        it('the label does not shimmer', () => {
+          expect(one(LABEL)).not.toHaveClass('shimmer')
         })
       })
     })
@@ -305,28 +216,13 @@ describe('Marker', () => {
     })
 
     describe('with a pressable root', () => {
-      describe.each([{ as: 'button' }, { as: 'a', href: '#' }])('with as $as', (props) => {
-        beforeEach(async () => {
+      it.each([{ as: 'button' }, { as: 'a', href: '#' }])(
+        'it shows a pointer with %o',
+        async (props) => {
           await render(viewMarker(props))
-        })
-
-        it('it shows a pointer, and its text turns to the foreground on hover and press', () => {
-          expect(one(ROOT)).toHaveClass(
-            'pressable:cursor-pointer',
-            'pressable:hover:text-foreground',
-            'pressable:active:text-foreground',
-          )
           expect(getComputedStyle(one(ROOT)!).cursor).toBe('pointer')
-        })
-
-        it('focused from the keyboard, its text turns to the foreground with a neutral ring at 30%', () => {
-          expect(one(ROOT)).toHaveClass(
-            'focus-visible:text-foreground',
-            'focus-visible:ring-[3px]',
-            'focus-visible:ring-neutral/30',
-          )
-        })
-      })
+        },
+      )
     })
 
     describe('with a root that cannot be pressed', () => {

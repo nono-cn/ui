@@ -13,10 +13,12 @@ Every marker MUST render as a row of its icon and label aligned to the top, with
 #### Scenario: every marker
 
 - **WHEN** the marker renders, whatever its props
-- **THEN** its icon and label sit in a row aligned to the top, with a small gap, and it can shrink below its content (`flex min-w-0 items-start gap-2`)
-- **AND** it has slightly rounded corners and no outline (`rounded-sm outline-none`)
+- **THEN** its text color and ring change with a transition (`transition-[color,box-shadow]`)
+- **AND** its icon and label sit in a row aligned to the top, with a small gap (`flex items-start gap-2`)
+- **AND** it can shrink below its content (`min-w-0`)
+- **AND** it has slightly rounded corners (`rounded-sm`)
+- **AND** it has no outline (`outline-none`)
 - **AND** its text is small and muted (`text-sm text-muted-foreground`)
-- **AND** its text color and ring change with a transition (`transition-[color,box-shadow]`)
 
 ### Requirement: Prop label
 
@@ -25,7 +27,7 @@ The marker MUST render `label` after its leading box. An empty or missing `label
 #### Scenario: with label
 
 - **WHEN** `label` is `Marker`
-- **THEN** the label is a span that shows Marker
+- **THEN** the label is a `span` that shows Marker
 - **AND** long words break to fit its width (`min-w-0 break-words`)
 
 #### Scenario: with label empty
@@ -40,9 +42,10 @@ The marker MUST render `icon` before the label, in a leading box hidden from scr
 #### Scenario: with icon
 
 - **WHEN** `icon` is `check`
-- **THEN** the check icon shows before the label, in a span, a centered box one line tall that does not shrink (`inline-flex h-5 shrink-0 items-center justify-center`)
-- **AND** the icon is small (`size-4`)
+- **THEN** the check icon shows before the label, in a `span`, the leading box
 - **AND** the leading box is hidden from screen readers (`aria-hidden="true"`)
+- **AND** the leading box is one line tall and centers the icon (`inline-flex h-5 items-center justify-center`)
+- **AND** the icon is small (`size-4`)
 
 #### Scenario: with icon empty
 
@@ -86,9 +89,11 @@ While `loading` is true, the marker MUST show `loadingIcon`, spinner by default,
 #### Scenario: with loading
 
 - **WHEN** `loading` is true, with or without `icon`
-- **THEN** the spinner icon shows in the leading box, in place of the icon, small and spinning (`size-4 animate-spin`)
-- **AND** the label shimmers (`shimmer`)
+- **THEN** the spinner icon shows in the leading box, in place of the icon
 - **AND** it is announced as a status (`role="status"`)
+- **AND** the loading icon spins (`animate-spin`)
+- **AND** the label shimmers (`shimmer`)
+- **AND** the loading icon is small (`size-4`)
 
 #### Scenario: with loading and loadingIcon
 
@@ -104,8 +109,8 @@ While `loading` is true, the marker MUST show `loadingIcon`, spinner by default,
 
 - **WHEN** `loading` is false or not given
 - **THEN** there is no loading icon
-- **AND** the label does not shimmer
 - **AND** it has no role
+- **AND** the label does not shimmer
 
 ### Requirement: Prop as
 
@@ -119,13 +124,16 @@ The marker MUST render its root as the element or component named by `as`, nativ
 #### Scenario: without as
 
 - **WHEN** `as` is not given
-- **THEN** the root is a div
+- **THEN** the root is a `div`
 
 #### Scenario: with a pressable root
 
 - **WHEN** `as` is `button`, or `a` with an `href`
-- **THEN** it shows a pointer, and its text turns to the foreground on hover and press (`pressable:cursor-pointer pressable:hover:text-foreground pressable:active:text-foreground`)
-- **AND** focused from the keyboard, its text turns to the foreground with a neutral ring at 30% (`focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-neutral/30`)
+- **THEN** it shows a pointer (`pressable:cursor-pointer`)
+- **AND** its text turns to the foreground on press (`pressable:active:text-foreground`)
+- **AND** its text turns to the foreground on hover (`pressable:hover:text-foreground`)
+- **AND** focused from the keyboard, its text turns to the foreground (`focus-visible:text-foreground`)
+- **AND** focused from the keyboard, it has a neutral ring at 30% (`focus-visible:ring-[3px] focus-visible:ring-neutral/30`)
 
 #### Scenario: with a root that cannot be pressed
 

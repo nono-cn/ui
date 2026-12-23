@@ -29,7 +29,8 @@ The time MUST show `datetime`, a Date, a timestamp in milliseconds or a date str
 #### Scenario: with datetime invalid
 
 - **WHEN** `datetime` is not a valid date, like `not a date`
-- **THEN** it is an empty time, with no text
+- **THEN** it is still a `time`
+- **AND** it has no text
 - **AND** it has no `datetime` attribute
 
 ### Requirement: Prop options
