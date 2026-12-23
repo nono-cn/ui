@@ -7,4 +7,4 @@ export type ViewportName = keyof typeof viewports
 
 export const defaultViewport: ViewportName = 'desktop'
 
-export const browserWindow = { width: 1920, height: 1080 } as const
+export const browserWindow = { width: 1920, height: 2400 } as const
