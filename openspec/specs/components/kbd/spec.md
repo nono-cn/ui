@@ -14,9 +14,12 @@ Every kbd MUST render as a `kbd` as wide as its content, with a border and round
 
 - **WHEN** the kbd renders, whatever its props
 - **THEN** it is a `kbd`
-- **AND** it is as wide as its content, with its text centered (`inline-flex w-fit items-center justify-center gap-1`)
+- **AND** its text is monospace and medium weight (`font-mono font-medium`)
+- **AND** its text is uppercase (`uppercase`)
+- **AND** it is as wide as its content (`inline-flex w-fit`)
+- **AND** it centers its content (`items-center justify-center`)
+- **AND** it sets the nodes it holds a little apart (`gap-1`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
-- **AND** its text is monospace, medium weight and uppercase (`font-mono font-medium uppercase`)
 
 ### Requirement: Prop shortcut
 
@@ -40,25 +43,29 @@ The kbd MUST style its border, background and text after `variant`: `solid`, `ou
 
 - **WHEN** `variant` is `solid`
 - **THEN** it has no visible border (`border-transparent`)
-- **AND** it is filled with the color, with its text in the color's foreground (`bg-(--kbd-color) text-(--kbd-color-foreground)`)
+- **AND** it is filled with the color (`bg-(--kbd-color)`)
+- **AND** its text is in the color's foreground (`text-(--kbd-color-foreground)`)
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline`
 - **THEN** it has a border in the text tone at 40% (`border-(--kbd-color-text)/40`)
-- **AND** it has no background, with its text in the text tone (`bg-transparent text-(--kbd-color-text)`)
+- **AND** it has no background (`bg-transparent`)
+- **AND** its text is in the text tone (`text-(--kbd-color-text)`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
 - **THEN** it has no visible border (`border-transparent`)
-- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--kbd-color)/10 text-(--kbd-color-text)`)
+- **AND** its background is the color at 10% (`bg-(--kbd-color)/10`)
+- **AND** its text is in the text tone (`text-(--kbd-color-text)`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
 - **THEN** it has a border in the text tone at 20% (`border-(--kbd-color-text)/20`)
-- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--kbd-color)/10 text-(--kbd-color-text)`)
+- **AND** its background is the color at 10% (`bg-(--kbd-color)/10`)
+- **AND** its text is in the text tone (`text-(--kbd-color-text)`)
 
 #### Scenario: with variant unknown
 
@@ -101,14 +108,13 @@ The kbd MUST take its color from the token named by `color`, neutral by default,
 
 #### Scenario: with color custom token
 
-- **WHEN** `color` names a token of the user's own, like `custom`
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** where the theme does not define `--custom`, it is neutral
 
-#### Scenario: with color not a token
+#### Scenario: with color unknown
 
-- **WHEN** `color` is not given, or a CSS color, like `#db2777`
-- **THEN** it is neutral
+- **WHEN** `color` is not given, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **THEN** it looks like neutral
 
 ### Requirement: Prop size
 
@@ -117,17 +123,23 @@ The kbd MUST set its height, minimum width, side padding and text size after `si
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** it is the smallest, with tiny text (`h-4 min-w-4 px-1 text-[10px]`)
+- **THEN** it is the smallest, at least as wide as it is tall (`h-4 min-w-4`)
+- **AND** it has a small side padding (`px-1`)
+- **AND** it has tiny text (`text-[10px]`)
 
 #### Scenario: with size md
 
 - **WHEN** `size` is `md`
-- **THEN** it is medium, with tiny text (`h-5 min-w-5 px-1 text-[11px]`)
+- **THEN** it is medium, at least as wide as it is tall (`h-5 min-w-5`)
+- **AND** it has a small side padding (`px-1`)
+- **AND** it has tiny text (`text-[11px]`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** it is the largest, with extra small text (`h-6 min-w-6 px-1 text-xs`)
+- **THEN** it is the largest, at least as wide as it is tall (`h-6 min-w-6`)
+- **AND** it has a small side padding (`px-1`)
+- **AND** it has extra small text (`text-xs`)
 
 #### Scenario: with size unknown
 
