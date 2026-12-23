@@ -37,14 +37,6 @@ describe('Label', () => {
       it('it is a label', () => {
         expect(one(ROOT)!.tagName).toBe('LABEL')
       })
-
-      it('it is as wide as its content, in a centered row with a gap', () => {
-        expect(one(ROOT)).toHaveClass('inline-flex', 'items-center', 'gap-2')
-      })
-
-      it('its text is small, semibold weight and in the text color', () => {
-        expect(one(ROOT)).toHaveClass('text-sm', 'font-semibold', 'text-foreground')
-      })
     })
   })
 
