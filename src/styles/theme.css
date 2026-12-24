@@ -84,13 +84,6 @@
   }
 }
 
-/* Registered so the value inside the bar can transition its color split along with the fill. */
-@property --progress-fill {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-
 @theme static {
   --animate-progress-carousel-inline: progress-carousel-inline 2s linear infinite;
   --animate-progress-carousel-block: progress-carousel-block 2s linear infinite;

@@ -20,7 +20,6 @@ import {
   progressDefaults,
   progressOrientations,
   progressSizes,
-  progressValuePositions,
 } from '@/components/Progress/constants'
 import { progressUiExclude } from '@/components/Progress/exclude'
 import type {
@@ -47,7 +46,6 @@ const props = withDefaults(defineProps<ProgressProps>(), {
   size: progressDefaults.size,
   orientation: progressDefaults.orientation,
   animation: progressDefaults.animation,
-  valuePosition: progressDefaults.valuePosition,
 })
 
 const slots = defineSlots<ProgressSlots>()
@@ -58,14 +56,8 @@ const size = computed(() => oneOf(props.size, progressSizes, progressDefaults.si
 const orientation = computed(() =>
   oneOf(props.orientation, progressOrientations, progressDefaults.orientation),
 )
-const hasLabel = computed(() => Boolean(props.label || slots.label))
-const hasValue = computed(() => Boolean(props.showValue || slots.value))
-const valuePosition = computed(() =>
-  orientation.value === 'vertical'
-    ? 'outside'
-    : oneOf(props.valuePosition, progressValuePositions, progressDefaults.valuePosition),
-)
-const inside = computed(() => hasValue.value && valuePosition.value === 'inside')
+const hasLabel = () => Boolean(props.label || slots.label)
+const hasValue = () => Boolean(props.showValue || slots.value)
 
 function toState(state: SdkState) {
   return toProgressState(state, props.min, props.max)
@@ -79,7 +71,6 @@ const rootProps = computed(() => ({
   ...useUi({
     base: [
       {
-        'data-orientation': orientation.value,
         class: progressVariants({ orientation: orientation.value }),
         style: getColorVariables(props.color, 'progress', progressDefaults.color),
       },
@@ -88,6 +79,7 @@ const rootProps = computed(() => ({
     ui: props.ui?.root?.(),
     exclude: progressUiExclude.root,
   }),
+  'data-orientation': orientation.value,
   value: props.value,
   min: props.min,
   max: props.max,
@@ -108,12 +100,7 @@ function valueProps(partAttrs: Record<string, unknown>, state: ProgressValueStat
   return useUi({
     base: [
       {
-        class: progressValueVariants({
-          size: size.value,
-          orientation: orientation.value,
-          position: valuePosition.value,
-          inverted: props.inverted,
-        }),
+        class: progressValueVariants({ size: size.value, orientation: orientation.value }),
       },
       partAttrs,
     ],
@@ -125,11 +112,7 @@ function valueProps(partAttrs: Record<string, unknown>, state: ProgressValueStat
 function trackProps(state: ProgressState) {
   return useUi({
     base: {
-      class: progressTrackVariants({
-        size: size.value,
-        orientation: orientation.value,
-        inside: inside.value,
-      }),
+      class: progressTrackVariants({ size: size.value, orientation: orientation.value }),
     },
     ui: props.ui?.track?.(state),
     exclude: progressUiExclude.track,
@@ -155,13 +138,13 @@ function indicatorProps(state: ProgressState) {
   <ProgressRoot data-ui="progress-root" v-bind="rootProps">
     <template #default="{ state: sdkState }">
       <ProgressLabel
-        v-if="hasLabel"
+        v-if="hasLabel()"
         data-ui="progress-label"
         v-bind="labelProps(toState(sdkState))"
       >
         <slot name="label" v-bind="toState(sdkState)">{{ label }}</slot>
       </ProgressLabel>
-      <ProgressValue v-if="hasValue && !inside">
+      <ProgressValue v-if="hasValue()">
         <template #render="{ props: partAttrs, state: valueState, children }">
           <span data-ui="progress-value" v-bind="valueProps(partAttrs, toValueState(valueState))">
             <component :is="children" />
@@ -176,16 +159,6 @@ function indicatorProps(state: ProgressState) {
           data-ui="progress-indicator"
           v-bind="indicatorProps(toState(sdkState))"
         />
-        <ProgressValue v-if="inside">
-          <template #render="{ props: partAttrs, state: valueState, children }">
-            <span data-ui="progress-value" v-bind="valueProps(partAttrs, toValueState(valueState))">
-              <component :is="children" />
-            </span>
-          </template>
-          <template #default="{ state: valueState }">
-            <slot name="value" v-bind="toValueState(valueState)">{{ valueState.text }}</slot>
-          </template>
-        </ProgressValue>
       </ProgressTrack>
     </template>
   </ProgressRoot>

@@ -4,17 +4,16 @@ import type {
   progressOrientations,
   progressSizes,
   progressStatuses,
-  progressValuePositions,
 } from '@/components/Progress/constants'
 import type { UiResolver } from '@/composables/useUi'
+
+export type { GaugeLabelDetails, NumberFormat } from '@ui-sdk/core/progress'
 
 export type ProgressSize = (typeof progressSizes)[number]
 
 export type ProgressOrientation = (typeof progressOrientations)[number]
 
 export type ProgressAnimation = (typeof progressAnimations)[number]
-
-export type ProgressValuePosition = (typeof progressValuePositions)[number]
 
 export type ProgressStatus = (typeof progressStatuses)[number]
 
@@ -47,7 +46,6 @@ export interface ProgressProps {
   getValueLabel?: (value: number | null, details: GaugeLabelDetails<number | null>) => string
   label?: string
   showValue?: boolean
-  valuePosition?: ProgressValuePosition
   color?: string
   size?: ProgressSize
   orientation?: ProgressOrientation

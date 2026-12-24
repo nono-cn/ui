@@ -1,23 +1,32 @@
-import { type ComponentDocConfig } from '@docs/config/component-docs'
+import { type ComponentDocConfig, type ExampleValue, withSource } from '@docs/config/component-docs'
 import { exampleColors } from '@docs/config/colors'
 import {
+  type GaugeLabelDetails,
+  Icon,
   Progress,
   progressAnimations,
   progressDefaults,
   progressOrientations,
+  progressRootAttrsExclude,
   progressSizes,
+  type ProgressState,
   progressStatuses,
-  progressValuePositions,
+  progressValueAttrsExclude,
 } from '@nono/ui'
 
 const booleans = ['false', 'true']
 
-const statusType = progressStatuses.map((status) => `'${status}'`).join(' | ')
-
 const state = `{
   value: number | null
   percent: number | null
-  status: ${statusType}
+  status: ProgressStatus
+  min: number
+  max: number
+}`
+
+const labelDetails = `{
+  formatted: string
+  percent: number | null
   min: number
   max: number
 }`
@@ -25,11 +34,17 @@ const state = `{
 const valueState = `{
   value: number | null
   percent: number | null
-  status: ${statusType}
+  status: ProgressStatus
   min: number
   max: number
   text: string
 }`
+
+const formats: Record<string, ExampleValue> = {
+  percent: { style: 'percent', maximumFractionDigits: 1 },
+  gigabytes: { style: 'unit', unit: 'gigabyte' },
+  function: withSource('(value) => `${value} of 8 GB`', (value: number) => `${value} of 8 GB`),
+}
 
 const progress: ComponentDocConfig = {
   slug: 'progress',
@@ -47,91 +62,145 @@ const progress: ComponentDocConfig = {
   ],
   examples: [
     {
-      title: 'Indeterminate',
+      title: 'Value',
       description:
-        'Leave out value, or set it to null, while how far the task has come is unknown. The bar moves instead of filling.',
-      controls: [
-        {
-          key: 'animation',
-          label: 'Animation',
-          type: 'select',
-          options: progressAnimations,
-          default: progressDefaults.animation,
-        },
-      ],
-      props: (state) => ({ label: 'Loading', animation: state.animation! }),
-    },
-    {
-      title: 'Max',
-      description:
-        'Set min and max to count in your own units, like files. The fill and the percentage follow where the value sits between them.',
+        'How far the task has come. With null, the default, that is unknown: the bar is indeterminate and moves instead of filling.',
       controls: [
         {
           key: 'value',
           label: 'Value',
           type: 'select',
-          options: ['0', '1', '2', '3', '4', '5'],
-          default: '3',
+          options: ['null', '0', '25', '50', '75', '100'],
+          default: '50',
         },
       ],
       props: (state) => ({
-        value: Number(state.value),
-        max: 5,
-        label: 'Uploading files',
+        ...(state.value === 'null' ? {} : { value: Number(state.value) }),
+        label: 'Uploading',
+        showValue: true,
+      }),
+    },
+    {
+      title: 'Min and max',
+      description:
+        'Set the bounds of value to count in your own units. The bar and the percentage follow where value sits between them.',
+      controls: [
+        {
+          key: 'min',
+          label: 'Min',
+          type: 'select',
+          options: ['0', '50'],
+          default: '50',
+        },
+        {
+          key: 'max',
+          label: 'Max',
+          type: 'select',
+          options: ['100', '200'],
+          default: '100',
+        },
+      ],
+      props: (state) => ({
+        value: 75,
+        min: Number(state.min),
+        max: Number(state.max),
+        label: 'Uploading',
         showValue: true,
       }),
     },
     {
       title: 'Format',
       description:
-        'Pass Intl.NumberFormat options to read the value in other units, or a function for custom text. It sets both the visible value and what screen readers hear.',
-      controls: [],
-      props: () => ({
-        value: 2.4,
+        'Pass Intl.NumberFormat options, or a function for custom text. A percent style, the default, writes where value sits between min and max; any other writes the value itself. Screen readers hear the same text.',
+      controls: [
+        {
+          key: 'format',
+          label: 'Format',
+          type: 'select',
+          options: Object.keys(formats),
+          default: 'gigabytes',
+        },
+      ],
+      props: (state) => ({
+        value: 2.5,
         max: 8,
-        format: { style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 },
+        format: formats[state.format!]!,
         label: 'Downloading',
         showValue: true,
       }),
     },
     {
-      title: 'Value position',
+      title: 'Locale',
       description:
-        'Put the value inside the bar with inside. The bar grows to fit it, and the text takes the contrast color over the fill. A vertical bar always shows it outside.',
+        'The value is written in the locale of the app, from provideLocale. Set locale to use another one in a single bar.',
       controls: [
         {
-          key: 'valuePosition',
-          label: 'Position',
+          key: 'locale',
+          label: 'Locale',
           type: 'select',
-          options: progressValuePositions,
-          default: 'inside',
-        },
-        {
-          key: 'size',
-          label: 'Size',
-          type: 'select',
-          options: progressSizes,
-          default: progressDefaults.size,
-        },
-        {
-          key: 'value',
-          label: 'Value',
-          type: 'select',
-          options: ['0', '5', '25', '50', '75', '95', '100'],
-          default: '50',
+          options: ['en', 'de', 'fr', 'ar-EG'],
+          default: 'de',
         },
       ],
       props: (state) => ({
-        value: Number(state.value),
+        value: 45.5,
+        format: { style: 'percent', maximumFractionDigits: 1 },
+        locale: state.locale!,
         label: 'Uploading',
         showValue: true,
-        valuePosition: state.valuePosition!,
-        size: state.size!,
+      }),
+    },
+    {
+      title: 'Text for screen readers',
+      description:
+        'Write what screen readers hear with getValueLabel, when the formatted value says too little. The text on screen does not change.',
+      props: () => ({
+        value: 3,
+        max: 12,
+        label: 'Uploading photos',
+        showValue: true,
+        getValueLabel: withSource(
+          '(value, { max }) => `${value} of ${max} photos`',
+          (value: number | null, { max }: GaugeLabelDetails) => `${value} of ${max} photos`,
+        ),
+      }),
+    },
+    {
+      title: 'Label',
+      description:
+        'Shows above the bar and names it. A long one is cut with an ellipsis. Without a visible label, name the bar with an aria-label.',
+      controls: [
+        {
+          key: 'name',
+          label: 'Name',
+          type: 'select',
+          options: ['label', 'aria-label'],
+          default: 'label',
+        },
+      ],
+      props: (state) => ({ value: 60, [state.name!]: 'Exporting video' }),
+    },
+    {
+      title: 'Show value',
+      description: 'Shows the formatted value above the bar, at the end of the row of the label.',
+      controls: [
+        {
+          key: 'showValue',
+          label: 'Show value',
+          type: 'select',
+          options: booleans,
+          default: 'true',
+        },
+      ],
+      props: (state) => ({
+        value: 60,
+        label: 'Exporting video',
+        showValue: state.showValue === 'true',
       }),
     },
     {
       title: 'Color',
-      description: 'Choose a palette token or a custom one for the fill.',
+      description: 'Choose a palette token or a custom one for the indicator.',
       controls: [
         {
           key: 'color',
@@ -143,13 +212,14 @@ const progress: ComponentDocConfig = {
       ],
       props: (state) => ({
         value: 60,
-        'aria-label': 'Progress',
+        label: 'Exporting video',
+        showValue: true,
         color: state.color!,
       }),
     },
     {
       title: 'Size',
-      description: 'Adjust the thickness of the bar and the size of its text.',
+      description: 'Sets the thickness of the bar and the size of its text.',
       controls: [
         {
           key: 'size',
@@ -159,12 +229,17 @@ const progress: ComponentDocConfig = {
           default: 'lg',
         },
       ],
-      props: (state) => ({ value: 60, label: 'Syncing', showValue: true, size: state.size! }),
+      props: (state) => ({
+        value: 60,
+        label: 'Exporting video',
+        showValue: true,
+        size: state.size!,
+      }),
     },
     {
       title: 'Orientation',
       description:
-        'A vertical bar fills from the bottom and takes the height of its container, so give it one.',
+        'A vertical bar fills from the bottom and is as tall as its container, so give it a height.',
       controls: [
         {
           key: 'orientation',
@@ -176,8 +251,8 @@ const progress: ComponentDocConfig = {
       ],
       props: (state) => ({
         value: 60,
+        label: 'Battery',
         showValue: true,
-        'aria-label': 'Battery',
         orientation: state.orientation!,
         class: state.orientation === 'vertical' ? 'h-48' : '',
       }),
@@ -185,7 +260,7 @@ const progress: ComponentDocConfig = {
     {
       title: 'Inverted',
       description:
-        'Fill from the other end: the right, or the left in right-to-left text, and the top when vertical. The indeterminate animation follows it: carousel always runs the way the bar fills, carousel-inverse the opposite way.',
+        'Fills from the other end: the right, or the left in right-to-left text, and the top when vertical.',
       controls: [
         {
           key: 'inverted',
@@ -194,11 +269,110 @@ const progress: ComponentDocConfig = {
           options: booleans,
           default: 'true',
         },
+        {
+          key: 'orientation',
+          label: 'Orientation',
+          type: 'select',
+          options: progressOrientations,
+          default: progressDefaults.orientation,
+        },
       ],
       props: (state) => ({
         value: 40,
-        'aria-label': 'Progress',
+        label: 'Time left',
+        showValue: true,
         inverted: state.inverted === 'true',
+        orientation: state.orientation!,
+        class: state.orientation === 'vertical' ? 'h-48' : '',
+      }),
+    },
+    {
+      title: 'Animation',
+      description:
+        'How the bar moves while indeterminate. Carousel runs the way the bar fills and carousel-inverse the opposite way, so inverted turns them around.',
+      controls: [
+        {
+          key: 'animation',
+          label: 'Animation',
+          type: 'select',
+          options: progressAnimations,
+          default: progressDefaults.animation,
+        },
+        {
+          key: 'inverted',
+          label: 'Inverted',
+          type: 'select',
+          options: booleans,
+          default: 'false',
+        },
+        {
+          key: 'orientation',
+          label: 'Orientation',
+          type: 'select',
+          options: progressOrientations,
+          default: progressDefaults.orientation,
+        },
+      ],
+      props: (state) => ({
+        label: 'Loading',
+        animation: state.animation!,
+        inverted: state.inverted === 'true',
+        orientation: state.orientation!,
+        class: state.orientation === 'vertical' ? 'h-48' : '',
+      }),
+    },
+    {
+      title: 'Label slot',
+      description:
+        'Put more than text in the label, such as an icon. It still names the bar, and receives its state.',
+      props: () => ({ value: 60, showValue: true }),
+      slot: {
+        slot: 'label',
+        name: 'span',
+        component: 'span',
+        props: { class: 'flex items-center gap-1.5' },
+        children: [
+          { name: 'Icon', component: Icon, props: { name: 'fileText', size: 'sm' } },
+          { text: 'report.pdf' },
+        ],
+      },
+    },
+    {
+      title: 'Value slot',
+      description:
+        'Replaces the formatted value on screen, with no need for showValue. It receives the state of the bar and the formatted value as text. Screen readers still hear the formatted value.',
+      props: () => ({ value: 3, max: 5, label: 'Uploading files' }),
+      slot: { slot: 'value', text: '3 of 5 files' },
+    },
+    {
+      title: 'Customize nodes',
+      description:
+        'Pass attributes to each node with ui, a function that receives the state of the bar. Here the indicator slides to each new value, and turns green with the value once complete. Nodes are also marked with data-indeterminate, data-progressing or data-complete.',
+      controls: [
+        {
+          key: 'value',
+          label: 'Value',
+          type: 'select',
+          options: ['0', '25', '50', '75', '100'],
+          default: '75',
+        },
+      ],
+      props: (state) => ({
+        value: Number(state.value),
+        label: 'Backup',
+        showValue: true,
+        ui: {
+          value: withSource(
+            "({ status }) => ({ class: status === 'complete' ? 'text-(--success-text)' : '' })",
+            ({ status }: ProgressState) => ({
+              class: status === 'complete' ? 'text-(--success-text)' : '',
+            }),
+          ),
+          indicator: () => ({
+            class:
+              'transition-[width] duration-300 ease-out motion-reduce:transition-none data-complete:bg-(--success)',
+          }),
+        },
       }),
     },
   ],
@@ -206,7 +380,7 @@ const progress: ComponentDocConfig = {
     {
       title: 'Roles and attributes',
       description:
-        'Progress renders the ui-sdk progress. Every attribute, such as id or aria-label, reaches the root.',
+        'Progress is a native div announced as a progress bar. Attributes passed to Progress, such as id or aria-label, reach the root.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
@@ -218,7 +392,12 @@ const progress: ComponentDocConfig = {
             'The value, kept between min and max. Left out while indeterminate.',
           ],
           ['aria-valuetext', 'Root', 'The formatted value, or getValueLabel when set.'],
-          ['aria-labelledby', 'Root', 'Points to the label when there is one.'],
+          [
+            'aria-labelledby',
+            'Root',
+            'Points to the label when there is one, unless you pass an aria-label.',
+          ],
+          ['aria-hidden="true"', 'Value', 'The bar already reads the value.'],
         ],
       },
     },
@@ -230,7 +409,7 @@ const progress: ComponentDocConfig = {
     {
       title: 'Reduced motion',
       description:
-        'With reduced motion, an indeterminate bar fills the track and pulses instead of moving, and the fill does not animate as the value changes.',
+        'With reduced motion, the indicator of an indeterminate bar covers the track and pulses instead of moving.',
     },
   ],
   api: {
@@ -256,7 +435,8 @@ const progress: ComponentDocConfig = {
       },
       {
         name: 'format',
-        type: 'Intl.NumberFormatOptions | ((value: number) => string)',
+        type: 'NumberFormat',
+        typeLink: '#number-format',
         default: "{ style: 'percent' }",
         description:
           'How the value reads, on screen and for screen readers. A percent style shows where the value sits between min and max; any other style shows the value itself.',
@@ -269,6 +449,7 @@ const progress: ComponentDocConfig = {
       {
         name: 'getValueLabel',
         type: '(value: number | null, details: GaugeLabelDetails) => string',
+        typeLink: '#gauge-label-details',
         description:
           'What screen readers hear for the value, when the formatted one says too little, like "3 of 12 files". details holds formatted, percent, min and max.',
       },
@@ -277,22 +458,14 @@ const progress: ComponentDocConfig = {
         name: 'showValue',
         type: 'boolean',
         default: 'false',
-        description: 'Shows the formatted value, where valuePosition says.',
-      },
-      {
-        name: 'valuePosition',
-        type: 'ProgressValuePosition',
-        typeLink: '#progress-value-position',
-        default: `'${progressDefaults.valuePosition}'`,
-        description:
-          'outside shows the value next to the label; inside shows it in the bar, which grows to fit it. Vertical bars always use outside.',
+        description: 'Shows the formatted value next to the label.',
       },
       {
         name: 'color',
         type: 'string',
         default: `'${progressDefaults.color}'`,
         description:
-          'Theme token such as primary or success, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). Colors the fill.',
+          'Theme token such as primary or success, or your own token (custom reads --custom, and --custom-foreground and --custom-text, for text and borders, when set; otherwise they derive from --custom). Colors the indicator.',
       },
       {
         name: 'size',
@@ -334,23 +507,19 @@ const progress: ComponentDocConfig = {
     slots: [
       {
         name: 'label',
-        type: state,
-        typePre: true,
+        type: 'ProgressState',
+        typeLink: '#progress-state',
         description: 'Content of the label; overrides label.',
       },
       {
         name: 'value',
-        type: valueState,
-        typePre: true,
+        type: 'ProgressValueState',
+        typeLink: '#progress-value-state',
         description: 'Content of the value; overrides the formatted text, which comes as text.',
       },
     ],
     expose: [],
     types: [
-      {
-        name: 'ProgressValuePosition',
-        type: progressValuePositions.map((value) => `'${value}'`).join(' | '),
-      },
       {
         name: 'ProgressSize',
         type: progressSizes.map((value) => `'${value}'`).join(' | '),
@@ -364,21 +533,30 @@ const progress: ComponentDocConfig = {
         type: progressAnimations.map((value) => `'${value}'`).join(' | '),
       },
       {
+        name: 'ProgressStatus',
+        type: progressStatuses.map((value) => `'${value}'`).join(' | '),
+      },
+      {
+        name: 'NumberFormat',
+        type: 'Intl.NumberFormatOptions | ((value: number) => string)',
+      },
+      { name: 'GaugeLabelDetails', type: labelDetails, typePre: true },
+      {
         name: 'ProgressUi',
         type: 'interface',
         ui: [
-          { name: 'root', type: '() => HTMLAttributes', kept: 'role' },
+          { name: 'root', type: '() => HTMLAttributes', kept: progressRootAttrsExclude.join(', ') },
           {
             name: 'label',
             type: '(state: ProgressState) => HTMLAttributes',
             typeLink: '#progress-state',
-            kept: 'id',
+            kept: '—',
           },
           {
             name: 'value',
             type: '(state: ProgressValueState) => HTMLAttributes',
             typeLink: '#progress-value-state',
-            kept: '—',
+            kept: progressValueAttrsExclude.join(', '),
           },
           {
             name: 'track',
