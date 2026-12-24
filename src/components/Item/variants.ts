@@ -4,8 +4,9 @@ import type { ItemSize, ItemVariant } from '@/components/Item/types'
 
 export const itemVariants = cva(
   [
-    'relative flex w-full min-w-0 items-center rounded-md border border-transparent text-foreground outline-none transition-[background-color,box-shadow]',
+    'relative flex w-full min-w-0 items-center rounded-md border border-transparent text-start break-words text-foreground outline-none transition-[background-color,box-shadow]',
     'focus-visible:ring-[3px] focus-visible:ring-neutral/30',
+    'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     'pressable:cursor-pointer',
   ],
   {
@@ -55,14 +56,27 @@ export const itemMediaVariants = cva('flex shrink-0 items-center justify-center'
   },
   compoundVariants: (
     [
-      ['xs', 'size-6 [&_svg]:size-3.5'],
-      ['sm', 'size-7 [&_svg]:size-4'],
-      ['md', 'size-8 [&_svg]:size-4'],
-      ['lg', 'size-10 [&_svg]:size-5'],
-      ['xl', 'size-12 [&_svg]:size-6'],
+      ['xs', 'size-6'],
+      ['sm', 'size-7'],
+      ['md', 'size-8'],
+      ['lg', 'size-10'],
+      ['xl', 'size-12'],
     ] satisfies [ItemSize, string][]
   ).map(([size, sizeClass]) => ({ icon: true, size, class: sizeClass })),
   defaultVariants: { icon: false, size: itemDefaults.size, top: false },
+})
+
+export const itemIconVariants = cva('', {
+  variants: {
+    size: {
+      xs: 'size-3.5',
+      sm: 'size-4',
+      md: 'size-4',
+      lg: 'size-5',
+      xl: 'size-6',
+    } satisfies Record<ItemSize, string>,
+  },
+  defaultVariants: { size: itemDefaults.size },
 })
 
 export const itemContentVariants = cva('flex min-w-0 flex-1 flex-col gap-0.5')
