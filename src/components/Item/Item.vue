@@ -18,6 +18,7 @@ import {
   itemActionsVariants,
   itemContentVariants,
   itemDescriptionVariants,
+  itemIconVariants,
   itemLabelVariants,
   itemMediaVariants,
   itemVariants,
@@ -30,19 +31,18 @@ const props = withDefaults(defineProps<ItemProps>(), {
   variant: itemDefaults.variant,
   size: itemDefaults.size,
   as: itemDefaults.as,
-  asChild: false,
 })
 
 const slots = defineSlots<ItemSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, itemSizes, itemDefaults.size))
-const hasIcon = computed(() => !slots.media && Boolean(props.icon))
-const hasMedia = computed(() => Boolean(slots.media) || hasIcon.value)
-const hasLabel = computed(() => Boolean(props.label || slots.label))
-const hasDescription = computed(() => Boolean(props.description || slots.description))
-const hasDefault = computed(() => !props.asChild && Boolean(slots.default))
-const hasContent = computed(() => hasLabel.value || hasDescription.value || hasDefault.value)
+const hasIcon = () => Boolean(props.icon && !slots.media)
+const hasMedia = () => Boolean(props.icon || slots.media)
+const hasLabel = () => Boolean(props.label || slots.label)
+const hasDescription = () => Boolean(props.description || slots.description)
+const hasDefault = () => Boolean(slots.default)
+const hasContent = () => hasLabel() || hasDescription() || hasDefault()
 
 const rootProps = computed(() =>
   useUi({
@@ -60,22 +60,21 @@ const rootProps = computed(() =>
   }),
 )
 
-const mediaProps = computed(() =>
+const mediaProps = () =>
   useUi({
     base: {
-      class: itemMediaVariants({
-        icon: hasIcon.value,
-        size: size.value,
-        top: hasDescription.value,
-      }),
+      class: itemMediaVariants({ icon: hasIcon(), size: size.value, top: hasDescription() }),
     },
     ui: props.ui?.media?.(),
     exclude: itemUiExclude.media,
-  }),
-)
+  })
 
 const iconProps = computed(() => ({
-  ...useUi({ base: {}, ui: props.ui?.icon?.(), exclude: itemUiExclude.icon }),
+  ...useUi({
+    base: { class: itemIconVariants({ size: size.value }) },
+    ui: props.ui?.icon?.(),
+    exclude: itemUiExclude.icon,
+  }),
   name: props.icon!,
 }))
 
@@ -115,24 +114,28 @@ const actionsProps = computed(() =>
 <template>
   <ItemRoot data-ui="item-root" v-bind="rootProps">
     <template #render="{ props: rootAttrs, children }">
-      <Children :as="as" :as-child="asChild" :children="children" v-bind="rootAttrs">
+      <Children :as="as" :children="children" v-bind="rootAttrs">
         <slot />
       </Children>
     </template>
     <template #default>
-      <ItemMedia v-if="hasMedia" data-ui="item-media" v-bind="mediaProps">
+      <ItemMedia v-if="hasMedia()" data-ui="item-media" v-bind="mediaProps()">
         <slot name="media">
-          <Icon v-if="hasIcon" data-ui="item-icon" v-bind="iconProps" />
+          <Icon v-if="hasIcon()" data-ui="item-icon" v-bind="iconProps" />
         </slot>
       </ItemMedia>
-      <ItemContent v-if="hasContent" data-ui="item-content" v-bind="contentProps">
-        <ItemTitle v-if="hasLabel" data-ui="item-label" v-bind="labelProps">
+      <ItemContent v-if="hasContent()" data-ui="item-content" v-bind="contentProps">
+        <ItemTitle v-if="hasLabel()" data-ui="item-label" v-bind="labelProps">
           <slot name="label">{{ label }}</slot>
         </ItemTitle>
-        <ItemDescription v-if="hasDescription" data-ui="item-description" v-bind="descriptionProps">
+        <ItemDescription
+          v-if="hasDescription()"
+          data-ui="item-description"
+          v-bind="descriptionProps"
+        >
           <slot name="description">{{ description }}</slot>
         </ItemDescription>
-        <slot v-if="hasDefault" />
+        <slot v-if="hasDefault()" />
       </ItemContent>
       <ItemActions v-if="slots.actions" data-ui="item-actions" v-bind="actionsProps">
         <slot name="actions" />

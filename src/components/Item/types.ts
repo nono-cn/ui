@@ -24,7 +24,6 @@ export interface ItemProps {
   variant?: ItemVariant
   size?: ItemSize
   as?: string | Component
-  asChild?: boolean
   ui?: ItemUi
 }
 

@@ -1,7 +1,13 @@
-import { type ComponentDocConfig, type ExampleSlotContent } from '@docs/config/component-docs'
+import {
+  type ComponentDocConfig,
+  type ExampleProps,
+  type ExampleSlotContent,
+  type ExampleState,
+} from '@docs/config/component-docs'
 import avatarImage from '@docs/assets/avatar.svg'
 import {
   Avatar,
+  Badge,
   Button,
   Icon,
   iconAttrsExclude,
@@ -11,9 +17,25 @@ import {
   itemVariantNames,
 } from '@nono/ui'
 
+const elements = ['div', 'li', 'a', 'button']
+const states = ['enabled', 'disabled', 'aria-disabled']
+
+function element(state: ExampleState): ExampleProps {
+  if (state.as === 'a') return { as: 'a', href: '#security' }
+  if (state.as === 'button') return { as: 'button', type: 'button' }
+  return { as: state.as! }
+}
+
 const text = {
   label: 'Quarterly report',
   description: 'Updated two hours ago by the finance team.',
+} as const
+
+const security = {
+  label: 'Security',
+  description: 'Passwords, two-step verification and active sessions.',
+  icon: 'lock',
+  variant: 'outline',
 } as const
 
 const actions: ExampleSlotContent[] = [
@@ -101,46 +123,66 @@ const item: ComponentDocConfig = {
       slot: avatar,
     },
     {
-      title: 'As',
+      title: 'Content',
+      description: 'The default slot goes under the description, for details such as a status.',
+      props: () => ({ ...text, icon: 'fileText', variant: 'outline' }),
+      slot: [
+        {
+          name: 'Badge',
+          component: Badge,
+          props: { label: 'In review', size: 'sm', class: 'mt-1 w-fit' },
+        },
+        ...actions,
+      ],
+    },
+    {
+      title: 'Element',
       description:
-        'Render the root as another element or component, such as li inside a list, or a and RouterLink to make the whole row a link. Attributes such as href or to reach the root.',
+        'Render the root as another element or component with as, such as li inside a list, or a and RouterLink to make the whole row a link. Attributes such as href or to reach it, and a link or a button gets hover and focus styles.',
+      controls: [{ key: 'as', label: 'As', type: 'select', options: elements, default: 'a' }],
+      props: (state) => ({ ...security, ...element(state) }),
+      slot: chevron,
+    },
+    {
+      title: 'Disabled',
+      description:
+        'Both disabled and aria-disabled fade a row that is a button, but aria-disabled keeps it focusable and does not stop the click, so ignore it in the listener.',
       controls: [
-        { key: 'as', label: 'As', type: 'select', options: ['div', 'a', 'button'], default: 'a' },
+        { key: 'state', label: 'State', type: 'select', options: states, default: 'disabled' },
       ],
       props: (state) => ({
-        label: 'Security',
-        description: 'Passwords, two-step verification and active sessions.',
-        icon: 'lock',
-        variant: 'outline',
-        as: state.as!,
-        ...(state.as === 'a' && { href: '#security' }),
-        ...(state.as === 'button' && { type: 'button' }),
+        ...security,
+        as: 'button',
+        type: 'button',
+        ...(state.state === 'disabled' && { disabled: true }),
+        ...(state.state === 'aria-disabled' && { 'aria-disabled': 'true' }),
       }),
       slot: chevron,
     },
     {
-      title: 'As child',
-      description:
-        'With asChild, the first element of the default slot becomes the root: it keeps its own attributes, takes the classes and attributes of Item, and Item renders its media, label, description and actions inside it.',
+      title: 'Customize nodes',
+      description: 'Pass attributes to each node with ui.',
       props: () => ({
-        label: 'Security',
-        description: 'Passwords, two-step verification and active sessions.',
-        icon: 'lock',
+        ...text,
+        icon: 'fileText',
         variant: 'outline',
-        asChild: true,
+        ui: {
+          media: () => ({ class: 'rounded-full' }),
+          description: () => ({ class: 'line-clamp-1' }),
+        },
       }),
-      slot: [{ name: 'a', component: 'a', props: { href: '#security' } }, ...chevron],
+      slot: actions,
     },
   ],
   accessibility: [
     {
       title: 'Roles and attributes',
       description:
-        'Item renders native divs, and the root as the element given with as or asChild. Attributes passed to Item reach the root.',
+        'Item renders native divs, and the root as the element given with as. Attributes passed to Item reach the root.',
       table: {
         columns: ['Attribute', 'Element', 'Value'],
         rows: [
-          ['div', 'Root', 'Block element with no role, or the element given with as or asChild.'],
+          ['div', 'Root', 'Block element with no role, or the element given with as.'],
           ['aria-hidden="true"', 'Icon', 'The icon is decorative.'],
         ],
       },
@@ -149,6 +191,11 @@ const item: ComponentDocConfig = {
       title: 'Clickable rows',
       description:
         'When the root is a link or a button, the whole row is one control, named by all its text. A link or a button cannot contain other controls, so leave the actions slot for static content, such as a chevron, and put buttons or menus in a row that is not itself a link or a button.',
+    },
+    {
+      title: 'Disabled rows',
+      description:
+        'disabled only works on a button, which then takes no focus. aria-disabled="true" also works on a link and keeps the focus, so screen readers can find it, but it only changes the look: ignore the press yourself.',
     },
     {
       title: 'Naming',
@@ -164,7 +211,11 @@ const item: ComponentDocConfig = {
   api: {
     props: [
       { name: 'label', type: 'string', description: 'Title of the row.' },
-      { name: 'description', type: 'string', description: 'Text under the label.' },
+      {
+        name: 'description',
+        type: 'string',
+        description: 'Text under the label, up to two lines.',
+      },
       {
         name: 'icon',
         type: 'IconName',
@@ -192,13 +243,6 @@ const item: ComponentDocConfig = {
           'Element or component of the root, such as li, a or RouterLink. Its attributes, such as href or to, are passed to Item.',
       },
       {
-        name: 'asChild',
-        type: 'boolean',
-        default: 'false',
-        description:
-          'Renders the first element of the default slot as the root, with the classes and attributes of Item, and the content of Item inside it. Wins over as.',
-      },
-      {
         name: 'ui',
         type: 'ItemUi',
         typeLink: '#item-ui',
@@ -210,8 +254,7 @@ const item: ComponentDocConfig = {
       {
         name: 'default',
         type: '-',
-        description:
-          'Content under the description. With asChild, the element to render as the root.',
+        description: 'Content under the description.',
       },
       {
         name: 'media',
