@@ -4,13 +4,12 @@ import type {
   ProgressAnimation,
   ProgressOrientation,
   ProgressSize,
-  ProgressValuePosition,
 } from '@/components/Progress/types'
 
-export const progressVariants = cva('gap-1.5', {
+export const progressVariants = cva('gap-y-1.5', {
   variants: {
     orientation: {
-      horizontal: 'grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2',
+      horizontal: 'grid w-full grid-cols-[minmax(0,1fr)_auto] items-center',
       vertical: 'flex h-full flex-col items-center',
     } satisfies Record<ProgressOrientation, string>,
   },
@@ -30,99 +29,53 @@ export const progressLabelVariants = cva('min-w-0 truncate font-medium text-fore
   defaultVariants: { size: progressDefaults.size },
 })
 
-export const progressValueVariants = cva('tabular-nums', {
+export const progressValueVariants = cva('text-muted-foreground', {
   variants: {
     size: textSizes,
     orientation: {
-      horizontal: '',
+      horizontal: 'col-start-2 ms-2 text-end',
       vertical: '',
     } satisfies Record<ProgressOrientation, string>,
-    position: {
-      outside: 'text-muted-foreground',
-      inside: [
-        'pointer-events-none absolute inset-0 flex items-center justify-center px-2 font-medium',
-        'bg-clip-text text-transparent [--progress-fill:var(--progress-value)]',
-        'transition-[--progress-fill] duration-300 ease-out motion-reduce:transition-none',
-      ],
-    } satisfies Record<ProgressValuePosition, string | string[]>,
-    inverted: { true: '', false: '' },
   },
-  compoundVariants: [
-    { orientation: 'horizontal', position: 'outside', class: 'col-start-2 text-end' },
-    { position: 'inside', size: ['xs', 'sm', 'md'], class: 'text-xs' },
-    { position: 'inside', size: ['lg', 'xl'], class: 'text-sm' },
-    {
-      position: 'inside',
-      inverted: false,
-      class: [
-        'bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]',
-        'rtl:bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]',
-      ],
-    },
-    {
-      position: 'inside',
-      inverted: true,
-      class: [
-        'bg-[linear-gradient(to_left,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]',
-        'rtl:bg-[linear-gradient(to_right,var(--progress-color-foreground)_var(--progress-fill),var(--foreground)_var(--progress-fill))]',
-      ],
-    },
-  ],
-  defaultVariants: {
-    size: progressDefaults.size,
-    orientation: progressDefaults.orientation,
-    position: progressDefaults.valuePosition,
-    inverted: false,
-  },
+  defaultVariants: { size: progressDefaults.size, orientation: progressDefaults.orientation },
 })
 
-export const progressTrackVariants = cva(
-  'relative shrink-0 overflow-hidden rounded-full bg-input',
-  {
-    variants: {
-      orientation: {
-        horizontal: 'col-span-2 w-full',
-        vertical: 'min-h-0 flex-1',
-      } satisfies Record<ProgressOrientation, string>,
-      size: {
-        xs: '',
-        sm: '',
-        md: '',
-        lg: '',
-        xl: '',
-      } satisfies Record<ProgressSize, string>,
-      inside: { true: '', false: '' },
-    },
-    compoundVariants: [
-      { orientation: 'horizontal', inside: false, size: 'xs', class: 'h-1' },
-      { orientation: 'horizontal', inside: false, size: 'sm', class: 'h-1.5' },
-      { orientation: 'horizontal', inside: false, size: 'md', class: 'h-2' },
-      { orientation: 'horizontal', inside: false, size: 'lg', class: 'h-3' },
-      { orientation: 'horizontal', inside: false, size: 'xl', class: 'h-4' },
-      { orientation: 'horizontal', inside: true, size: 'xs', class: 'h-4' },
-      { orientation: 'horizontal', inside: true, size: 'sm', class: 'h-4.5' },
-      { orientation: 'horizontal', inside: true, size: 'md', class: 'h-5' },
-      { orientation: 'horizontal', inside: true, size: 'lg', class: 'h-6' },
-      { orientation: 'horizontal', inside: true, size: 'xl', class: 'h-7' },
-      { orientation: 'vertical', size: 'xs', class: 'w-1' },
-      { orientation: 'vertical', size: 'sm', class: 'w-1.5' },
-      { orientation: 'vertical', size: 'md', class: 'w-2' },
-      { orientation: 'vertical', size: 'lg', class: 'w-3' },
-      { orientation: 'vertical', size: 'xl', class: 'w-4' },
-    ],
-    defaultVariants: {
-      orientation: progressDefaults.orientation,
-      size: progressDefaults.size,
-      inside: false,
-    },
+export const progressTrackVariants = cva('relative overflow-hidden rounded-full bg-input', {
+  variants: {
+    orientation: {
+      horizontal: 'col-span-2 w-full',
+      vertical: 'min-h-0 flex-1',
+    } satisfies Record<ProgressOrientation, string>,
+    size: {
+      xs: '',
+      sm: '',
+      md: '',
+      lg: '',
+      xl: '',
+    } satisfies Record<ProgressSize, string>,
   },
-)
+  compoundVariants: [
+    { orientation: 'horizontal', size: 'xs', class: 'h-1' },
+    { orientation: 'horizontal', size: 'sm', class: 'h-1.5' },
+    { orientation: 'horizontal', size: 'md', class: 'h-2' },
+    { orientation: 'horizontal', size: 'lg', class: 'h-3' },
+    { orientation: 'horizontal', size: 'xl', class: 'h-4' },
+    { orientation: 'vertical', size: 'xs', class: 'w-1' },
+    { orientation: 'vertical', size: 'sm', class: 'w-1.5' },
+    { orientation: 'vertical', size: 'md', class: 'w-2' },
+    { orientation: 'vertical', size: 'lg', class: 'w-3' },
+    { orientation: 'vertical', size: 'xl', class: 'w-4' },
+  ],
+  defaultVariants: {
+    orientation: progressDefaults.orientation,
+    size: progressDefaults.size,
+  },
+})
 
 export const progressIndicatorVariants = cva(
   [
     'absolute rounded-full bg-(--progress-color)',
-    'transition-[width,height] duration-300 ease-out motion-reduce:transition-none',
-    'data-indeterminate:inset-0 data-indeterminate:transition-none',
+    'data-indeterminate:inset-0',
     'motion-reduce:data-indeterminate:animate-pulse',
   ],
   {
