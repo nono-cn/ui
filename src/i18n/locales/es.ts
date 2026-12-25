@@ -5,6 +5,7 @@ export default {
   clear: 'Borrar',
   cancel: 'Cancelar',
   confirm: 'Confirmar',
+  moreCount: '{count} más',
   ratingValue: '{value} de {max}',
   remove: 'Quitar',
   showPassword: 'Mostrar contraseña',

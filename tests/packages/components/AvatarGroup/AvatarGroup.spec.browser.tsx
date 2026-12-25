@@ -1,12 +1,16 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { Avatar, AvatarGroup, type AvatarGroupOverflowContext } from '@nono/ui'
+import { defineComponent } from 'vue'
+import { Avatar, AvatarGroup, provideLocale, type AvatarGroupOverflowContext } from '@nono/ui'
+import { expectFill } from '@test/shared/colors'
 import { all, one } from '@test/shared/dom'
+import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="avatar-group-root"]'
 const AVATAR = '[data-ui="avatar-root"]'
+const FALLBACK = '[data-ui="avatar-fallback"]'
 const OVERFLOW = '[data-ui="avatar-group-overflow"]'
 
 const people = ['AL', 'GH', 'AT', 'KJ', 'LT']
@@ -113,12 +117,14 @@ describe('AvatarGroup', () => {
   })
 
   describe('Prop color', () => {
-    describe('with color empty', () => {
-      it.each(['', undefined])('it looks like neutral with "%s"', async (color) => {
-        const empty = (await render(viewAvatarGroup({ color }))).container
-        const neutral = (await render(viewAvatarGroup({ color: 'neutral' }))).container
-        expect(empty.innerHTML).toBe(neutral.innerHTML)
-      })
+    describe('with color unknown', () => {
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like neutral with %j',
+        async (color) => {
+          await render(viewAvatarGroup({ color }))
+          expectFill(one(AVATAR)!, 'avatar', 'neutral')
+        },
+      )
     })
   })
 
@@ -153,6 +159,32 @@ describe('AvatarGroup', () => {
           </AvatarGroup>
         ))
         expect(shown()).toEqual(['AL', 'AT', '+2'])
+      })
+    })
+
+    describe('with default slot of an avatar inside another element', () => {
+      beforeEach(async () => {
+        await render(() => (
+          <AvatarGroup max={2} variant="solid" color="success" size="lg">
+            <a href="#al">
+              <Avatar text="AL" />
+            </a>
+            <Avatar text="GH" />
+            <Avatar text="AT" />
+          </AvatarGroup>
+        ))
+      })
+
+      it('the link counts as one: it shows with the next avatar and the count +1', () => {
+        expect(shown()).toEqual(['AL', 'GH', '+1'])
+        expect(one(ROOT)!.firstElementChild!.localName).toBe('a')
+      })
+
+      it("the avatar inside it takes the group's variant, color and size", () => {
+        const [inside, next] = all(AVATAR)
+        const [insideFallback, nextFallback] = all(FALLBACK)
+        expect(look(inside!)).toEqual(look(next!))
+        expect(look(insideFallback!)).toEqual(look(nextFallback!))
       })
     })
 
@@ -207,6 +239,19 @@ describe('AvatarGroup', () => {
       it('the slot content does not show', async () => {
         await render(viewOverflow(5))
         expect(shown()).toEqual(people)
+      })
+    })
+  })
+
+  describe('Behavior localization', () => {
+    describe('the count is named from the locale', () => {
+      it('the count avatar is named 3 más', async () => {
+        const Localized = defineComponent(() => {
+          provideLocale('en', { messages: { moreCount: '{count} más' } })
+          return () => viewAvatarGroup({ max: 2 })
+        })
+        await render(Localized)
+        expect(one(OVERFLOW)).toHaveAccessibleName('3 más')
       })
     })
   })

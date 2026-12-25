@@ -14,6 +14,7 @@ import type {
 import { avatarGroupVariants } from '@/components/AvatarGroup/variants'
 import { avatarVariantNames } from '@/components/Avatar/constants'
 import Avatar from '@/components/Avatar/Avatar.vue'
+import { useLocale } from '@/i18n/useLocale'
 
 type Entry =
   | { type: 'node'; key: string; node: VNode }
@@ -29,6 +30,7 @@ const props = withDefaults(defineProps<AvatarGroupProps>(), {
 
 const slots = defineSlots<AvatarGroupSlots>()
 const attrs = useAttrs()
+const { t } = useLocale()
 
 const size = computed(() => oneOf(props.size, avatarGroupSizes, avatarGroupDefaults.size))
 const limit = computed(() =>
@@ -73,7 +75,7 @@ const rootProps = computed(() =>
 function overflowProps(context: AvatarGroupOverflowContext) {
   return {
     ...useUi({
-      base: { 'aria-label': `${context.count} more` },
+      base: { 'aria-label': t('moreCount', { count: context.count }) },
       ui: props.ui?.overflow?.(context),
       exclude: avatarGroupUiExclude.overflow,
     }),
