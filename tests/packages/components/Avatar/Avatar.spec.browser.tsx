@@ -30,6 +30,9 @@ const newImage = () =>
     `<svg xmlns="http://www.w3.org/2000/svg" id="image-${images++}" width="10" height="10"/>`,
   )}`
 
+// An image whose load event nobody hears stays loading.
+const holdLoad = (event: Event) => event.stopImmediatePropagation()
+
 const status = () => one(ROOT)!.getAttribute('data-loading-status')
 
 const Section = defineComponent((_, { slots }) => () => <section>{slots.default?.()}</section>)
@@ -75,6 +78,10 @@ describe('Avatar', () => {
       it('its content cannot be selected', () => {
         expect(one(ROOT)).toHaveClass('select-none')
       })
+
+      it('it is a positioning context for its image while hidden', () => {
+        expect(getComputedStyle(one(ROOT)!).position).toBe('relative')
+      })
     })
   })
 
@@ -102,15 +109,13 @@ describe('Avatar', () => {
     })
 
     describe('with image loading', () => {
-      const hold = (event: Event) => event.stopImmediatePropagation()
-
       beforeEach(async () => {
-        document.addEventListener('load', hold, true)
+        document.addEventListener('load', holdLoad, true)
         await render(Avatar, { props: { image: newImage(), text: 'AL' } })
       })
 
       afterEach(() => {
-        document.removeEventListener('load', hold, true)
+        document.removeEventListener('load', holdLoad, true)
       })
 
       it('the image is hidden from screen readers', () => {
@@ -172,6 +177,51 @@ describe('Avatar', () => {
         })
       })
     })
+
+    describe('with image replaced', () => {
+      beforeEach(async () => {
+        const { rerender } = await render(Avatar, { props: { image: newImage(), text: 'AL' } })
+        await expect.poll(status).toBe('loaded')
+
+        document.addEventListener('load', holdLoad, true)
+        const image = newImage()
+        await rerender({ image })
+        await expect.poll(() => one(IMAGE)!.getAttribute('src')).toBe(image)
+        await new Promise((resolve) => setTimeout(resolve, 100))
+      })
+
+      afterEach(() => {
+        document.removeEventListener('load', holdLoad, true)
+      })
+
+      it('the image stays visible', () => {
+        expect(one(IMAGE)).toHaveStyle({ opacity: '1' })
+      })
+
+      it('there is no fallback', () => {
+        expect(one(FALLBACK)).toBeNull()
+      })
+
+      it('it is still marked as loaded', () => {
+        expect(status()).toBe('loaded')
+      })
+    })
+
+    describe('with image replaced by a broken one', () => {
+      beforeEach(async () => {
+        const { rerender } = await render(Avatar, { props: { image: newImage(), text: 'AL' } })
+        await expect.poll(status).toBe('loaded')
+        await rerender({ image: BROKEN_IMAGE })
+      })
+
+      it('the fallback shows', async () => {
+        await expect.poll(() => one(FALLBACK)?.textContent).toBe('AL')
+      })
+
+      it('it is marked as failed', async () => {
+        await expect.poll(status).toBe('error')
+      })
+    })
   })
 
   describe('Prop text', () => {
@@ -218,8 +268,8 @@ describe('Avatar', () => {
     })
 
     describe('with icon empty', () => {
-      it('the fallback shows the user icon', async () => {
-        await render(Avatar)
+      it.each(['', undefined])('the fallback shows the user icon with %j', async (icon) => {
+        await render(viewIconAvatar({ icon }))
         expect(one(ICON)!.innerHTML).toBe(await iconMarkup('user'))
       })
     })
@@ -269,6 +319,23 @@ describe('Avatar', () => {
 
         await expect.poll(() => one(FALLBACK), { interval: 10 }).not.toBeNull()
         expect(performance.now() - start).toBeGreaterThanOrEqual(299)
+      })
+    })
+
+    describe('with delay and image', () => {
+      it('the fallback never shows', async () => {
+        let shown = false
+        const observer = new MutationObserver(() => {
+          shown ||= one(FALLBACK) !== null
+        })
+        observer.observe(document.body, { childList: true, subtree: true })
+
+        await render(Avatar, { props: { image: newImage(), text: 'AL', delay: 300 } })
+        await expect.poll(status).toBe('loaded')
+        await new Promise((resolve) => setTimeout(resolve, 400))
+        observer.disconnect()
+
+        expect(shown).toBe(false)
       })
     })
 
@@ -370,7 +437,7 @@ describe('Avatar', () => {
       onLoadingStatusChange.mock.calls.map(([status, details]) => [status, details.reason])
 
     beforeEach(() => {
-      onLoadingStatusChange.mockClear()
+      onLoadingStatusChange.mockReset()
     })
 
     describe('an image that loads reports its load', () => {
@@ -401,6 +468,25 @@ describe('Avatar', () => {
         await expect.poll(() => reported().at(-1)).toEqual(['idle', 'src-change'])
       })
     })
+
+    describe('canceling a change keeps the status', () => {
+      beforeEach(async () => {
+        onLoadingStatusChange.mockImplementation((next, details) => {
+          if (next === 'loaded') details.cancel()
+        })
+        await render(Avatar, { props: { image: newImage(), text: 'AL', onLoadingStatusChange } })
+        await expect.poll(() => reported().at(-1)).toEqual(['loaded', 'image-load'])
+        await new Promise((resolve) => setTimeout(resolve, 100))
+      })
+
+      it('it is still marked as loading', () => {
+        expect(status()).toBe('loading')
+      })
+
+      it('the fallback still shows', () => {
+        expect(one(FALLBACK)).toHaveTextContent('AL')
+      })
+    })
   })
 
   describe('Slot default', () => {
@@ -414,6 +500,11 @@ describe('Avatar', () => {
           expect(one(FALLBACK)).toHaveTextContent(/^Slot$/)
         },
       )
+
+      it('it is not hidden from screen readers', async () => {
+        await render(() => <Avatar>{{ default: () => <b>Slot</b> }}</Avatar>)
+        expect(one(`${FALLBACK} b`)!.closest('[aria-hidden]')).toBeNull()
+      })
     })
   })
 
@@ -448,6 +539,12 @@ describe('Avatar', () => {
     describe('in avatarGroup with own color', () => {
       it("it looks error, with the group's variant and size", async () => {
         await expectSameLook({ color: 'error' }, { variant: 'solid', color: 'error', size: 'lg' })
+      })
+    })
+
+    describe('in avatarGroup with color empty', () => {
+      it("it looks success, the group's color", async () => {
+        await expectSameLook({ color: '' }, { variant: 'solid', color: 'success', size: 'lg' })
       })
     })
 
@@ -496,10 +593,13 @@ describe('Avatar', () => {
     })
 
     describe('an avatar with a role of its own keeps it', () => {
-      it('it keeps that role', async () => {
-        await render(viewAvatar({ role: 'presentation' }))
-        expect(one(ROOT)).toHaveAttribute('role', 'presentation')
-      })
+      it.each([{}, { 'aria-label': 'Ada Lovelace' }])(
+        'it keeps that role, with %j',
+        async (attrs) => {
+          await render(viewAvatar({ role: 'presentation', ...attrs }))
+          expect(one(ROOT)).toHaveAttribute('role', 'presentation')
+        },
+      )
     })
 
     describe('a button, a link or a component keeps its own role', () => {

@@ -42,7 +42,7 @@ const initials = computed(() => props.text?.trim())
 const variant = computed(() =>
   oneOf(props.variant ?? avatarGroup?.variant(), avatarVariantNames, avatarDefaults.variant),
 )
-const color = computed(() => props.color ?? avatarGroup?.color() ?? avatarDefaults.color)
+const color = computed(() => props.color || avatarGroup?.color() || avatarDefaults.color)
 
 const imageProps = computed(() =>
   useUi({
@@ -75,7 +75,7 @@ const iconProps = computed(() => ({
     ui: props.ui?.icon?.(),
     exclude: avatarUiExclude.icon,
   }),
-  name: props.icon,
+  name: props.icon || avatarDefaults.icon,
 }))
 
 const rootAttrs = computed(() =>
