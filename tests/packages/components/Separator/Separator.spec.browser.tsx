@@ -11,6 +11,12 @@ const LABEL = '[data-ui="separator-label"]'
 
 const viewSeparator = (props: Record<string, unknown> = {}) => <Separator label="or" {...props} />
 
+const expectSameLook = async (props: Record<string, unknown>, expected: SeparatorProps) => {
+  const actual = (await render(viewSeparator(props))).container
+  const reference = (await render(viewSeparator({ ...expected }))).container
+  expect(actual.innerHTML).toBe(reference.innerHTML)
+}
+
 describe('Separator', () => {
   describe('Ui', () => {
     uiTests({
@@ -88,9 +94,7 @@ describe('Separator', () => {
 
     describe('with orientation unknown', () => {
       it.each(['diagonal', undefined])('it looks like horizontal with %s', async (orientation) => {
-        const unknown = (await render(viewSeparator({ orientation }))).container
-        const horizontal = (await render(viewSeparator({ orientation: 'horizontal' }))).container
-        expect(unknown.innerHTML).toBe(horizontal.innerHTML)
+        await expectSameLook({ orientation }, { orientation: 'horizontal' })
       })
     })
   })
@@ -116,14 +120,22 @@ describe('Separator', () => {
         expect(one(ROOT)).toHaveAttribute('aria-orientation', 'horizontal')
       })
     })
+
+    describe('without decorative and with orientation vertical', () => {
+      beforeEach(async () => {
+        await render(Separator, { props: { decorative: false, orientation: 'vertical' } })
+      })
+
+      it('it is announced with its orientation', () => {
+        expect(one(ROOT)).toHaveAttribute('aria-orientation', 'vertical')
+      })
+    })
   })
 
   describe('Prop type', () => {
     describe('with type unknown', () => {
       it.each(['double', undefined])('it looks like solid with %s', async (type) => {
-        const unknown = (await render(viewSeparator({ type }))).container
-        const solid = (await render(viewSeparator({ type: 'solid' }))).container
-        expect(unknown.innerHTML).toBe(solid.innerHTML)
+        await expectSameLook({ type }, { type: 'solid' })
       })
     })
   })
@@ -131,9 +143,7 @@ describe('Separator', () => {
   describe('Prop size', () => {
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like sm with %s', async (size) => {
-        const unknown = (await render(viewSeparator({ size }))).container
-        const sm = (await render(viewSeparator({ size: 'sm' }))).container
-        expect(unknown.innerHTML).toBe(sm.innerHTML)
+        await expectSameLook({ size }, { size: 'sm' })
       })
     })
   })
@@ -155,15 +165,17 @@ describe('Separator', () => {
           expect(root.style.getPropertyValue('--separator-color')).toBe('')
         },
       )
+
+      it.each(['', '  ', '#db2777'])('it looks like without color with %j', async (color) => {
+        await expectSameLook({ color }, {})
+      })
     })
   })
 
   describe('Prop position', () => {
     describe('with position unknown', () => {
       it.each(['top', undefined])('it looks like center with %s', async (position) => {
-        const unknown = (await render(viewSeparator({ position }))).container
-        const center = (await render(viewSeparator({ position: 'center' }))).container
-        expect(unknown.innerHTML).toBe(center.innerHTML)
+        await expectSameLook({ position }, { position: 'center' })
       })
     })
   })

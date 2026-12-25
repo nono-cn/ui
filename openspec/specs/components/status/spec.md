@@ -23,7 +23,7 @@ Every status MUST render as a span, a round dot filled with its color that cente
 
 ### Requirement: Prop color
 
-The status MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--status-color` (the fill `--<color>`), `--status-color-foreground` (`--<color>-foreground`) and `--status-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to neutral.
+The status MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--status-color` (the fill `--<color>`), `--status-color-foreground` (`--<color>-foreground`) and `--status-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to neutral.
 
 #### Scenario: with color primary
 
@@ -62,7 +62,7 @@ The status MUST take its color from the token named by `color`, neutral by defau
 
 #### Scenario: with color unknown
 
-- **WHEN** `color` is not given, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
 - **THEN** it looks like neutral
 
 ### Requirement: Prop size
@@ -118,7 +118,7 @@ The status MUST show a ping ring over its dot, in its color, when `pulse` is tru
 
 ### Requirement: Prop icon
 
-The status MUST show `icon` inside its dot, above the ping ring, at 80% of its size. Without `icon`, the dot MUST be empty.
+The status MUST show `icon` inside its dot, above the ping ring, at 80% of its size. Without `icon`, there MUST be no icon.
 
 #### Scenario: with icon
 

@@ -19,6 +19,12 @@ const ICON = '[data-ui="status-icon"]'
 
 const viewStatus = (props: Record<string, unknown> = {}) => <Status pulse icon="check" {...props} />
 
+const expectSameLook = async (props: Record<string, unknown>, expected: StatusProps) => {
+  const actual = (await render(viewStatus(props))).container
+  const reference = (await render(viewStatus({ ...expected }))).container
+  expect(actual.innerHTML).toBe(reference.innerHTML)
+}
+
 describe('Status', () => {
   describe('Ui', () => {
     uiTests({
@@ -55,10 +61,8 @@ describe('Status', () => {
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '#db2777'])('it looks like neutral with %s', async (color) => {
-        const unknown = (await render(viewStatus({ color }))).container
-        const neutral = (await render(viewStatus({ color: 'neutral' }))).container
-        expect(unknown.innerHTML).toBe(neutral.innerHTML)
+      it.each([undefined, '', '#db2777'])('it looks like neutral with %j', async (color) => {
+        await expectSameLook({ color }, { color: 'neutral' })
       })
 
       it('where the theme does not define --missing, its fill is neutral', async () => {
@@ -71,9 +75,7 @@ describe('Status', () => {
   describe('Prop size', () => {
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
-        const unknown = (await render(viewStatus({ size }))).container
-        const md = (await render(viewStatus({ size: 'md' }))).container
-        expect(unknown.innerHTML).toBe(md.innerHTML)
+        await expectSameLook({ size }, { size: 'md' })
       })
     })
   })
