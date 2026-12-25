@@ -74,7 +74,7 @@ The kbd MUST style its border, background and text after `variant`: `solid`, `ou
 
 ### Requirement: Prop color
 
-The kbd MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--kbd-color` (the fill `--<color>`), `--kbd-color-foreground` (`--<color>-foreground`) and `--kbd-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to neutral.
+The kbd MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--kbd-color` (the fill `--<color>`), `--kbd-color-foreground` (`--<color>-foreground`) and `--kbd-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to neutral.
 
 #### Scenario: with color primary
 
@@ -113,7 +113,7 @@ The kbd MUST take its color from the token named by `color`, neutral by default,
 
 #### Scenario: with color unknown
 
-- **WHEN** `color` is not given, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
 - **THEN** it looks like neutral
 
 ### Requirement: Prop size

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { defineComponent } from 'vue'
-import { Kbd, useShortcut, type KbdState, type KbdVariant } from '@nono/ui'
+import { Kbd, useShortcut, type KbdProps, type KbdState } from '@nono/ui'
 import { expectFill } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { kbdText } from '@test/shared/looks'
@@ -19,6 +19,12 @@ const shortcutText = async (shortcut: string) => {
 }
 
 const viewKbd = (props: Record<string, unknown> = {}) => <Kbd shortcut="k" {...props} />
+
+const expectSameLook = async (props: Record<string, unknown>, expected: KbdProps) => {
+  const actual = (await render(viewKbd(props))).container
+  const reference = (await render(viewKbd({ ...expected }))).container
+  expect(actual.innerHTML).toBe(reference.innerHTML)
+}
 
 describe('Kbd', () => {
   describe('Ui', () => {
@@ -65,20 +71,15 @@ describe('Kbd', () => {
   describe('Prop variant', () => {
     describe('with variant unknown', () => {
       it.each(['ghost', undefined])('it looks like subtle with %s', async (variant) => {
-        const unknown = (await render(viewKbd({ variant: variant as KbdVariant | undefined })))
-          .container
-        const subtle = (await render(viewKbd({ variant: 'subtle' }))).container
-        expect(unknown.innerHTML).toBe(subtle.innerHTML)
+        await expectSameLook({ variant }, { variant: 'subtle' })
       })
     })
   })
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '#db2777'])('it looks like neutral with %s', async (color) => {
-        const unknown = (await render(viewKbd({ color }))).container
-        const neutral = (await render(viewKbd({ color: 'neutral' }))).container
-        expect(unknown.innerHTML).toBe(neutral.innerHTML)
+      it.each([undefined, '', '#db2777'])('it looks like neutral with %j', async (color) => {
+        await expectSameLook({ color }, { color: 'neutral' })
       })
 
       it('where the theme does not define --missing, its fill is neutral', async () => {
@@ -91,9 +92,7 @@ describe('Kbd', () => {
   describe('Prop size', () => {
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
-        const unknown = (await render(viewKbd({ size }))).container
-        const md = (await render(viewKbd({ size: 'md' }))).container
-        expect(unknown.innerHTML).toBe(md.innerHTML)
+        await expectSameLook({ size }, { size: 'md' })
       })
     })
   })

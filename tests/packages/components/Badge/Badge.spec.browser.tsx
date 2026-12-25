@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { Badge, iconAttrsExclude, type BadgeProps, type IconName } from '@nono/ui'
+import { expectFill } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { iconMarkup } from '@test/shared/looks'
 import { attrsTests, uiTests } from '@test/shared/ui'
@@ -15,6 +16,12 @@ const TRAILING_ICON = '[data-ui="badge-trailing-icon"]'
 const viewBadge = (props: Record<string, unknown> = {}) => (
   <Badge label="Badge" icon="heart" trailingIcon="chevronDown" {...props} />
 )
+
+const expectSameLook = async (props: Record<string, unknown>, expected: BadgeProps) => {
+  const actual = (await render(viewBadge(props))).container
+  const reference = (await render(viewBadge({ ...expected }))).container
+  expect(actual.innerHTML).toBe(reference.innerHTML)
+}
 
 describe('Badge', () => {
   describe('Ui', () => {
@@ -65,19 +72,20 @@ describe('Badge', () => {
   describe('Prop variant', () => {
     describe('with variant unknown', () => {
       it.each(['ghost', undefined])('it looks like solid with %s', async (variant) => {
-        const unknown = (await render(viewBadge({ variant }))).container
-        const solid = (await render(viewBadge({ variant: 'solid' }))).container
-        expect(unknown.innerHTML).toBe(solid.innerHTML)
+        await expectSameLook({ variant }, { variant: 'solid' })
       })
     })
   })
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each(['#db2777', undefined])('it looks like primary with %s', async (color) => {
-        const unknown = (await render(viewBadge({ color }))).container
-        const primary = (await render(viewBadge({ color: 'primary' }))).container
-        expect(unknown.innerHTML).toBe(primary.innerHTML)
+      it.each([undefined, '', '#db2777'])('it looks like primary with %j', async (color) => {
+        await expectSameLook({ color }, { color: 'primary' })
+      })
+
+      it('where the theme does not define --missing, its fill is primary', async () => {
+        await render(Badge, { props: { color: 'missing' } })
+        expectFill(one(ROOT)!, 'badge', 'primary')
       })
     })
   })
@@ -85,9 +93,7 @@ describe('Badge', () => {
   describe('Prop size', () => {
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
-        const unknown = (await render(viewBadge({ size }))).container
-        const md = (await render(viewBadge({ size: 'md' }))).container
-        expect(unknown.innerHTML).toBe(md.innerHTML)
+        await expectSameLook({ size }, { size: 'md' })
       })
     })
   })
