@@ -99,6 +99,11 @@ The separator MUST be skipped by screen readers while `decorative` is true, true
 - **THEN** it is announced as a separator (`role="separator"`)
 - **AND** it is announced with its orientation (`aria-orientation="horizontal"`)
 
+#### Scenario: without decorative and with orientation vertical
+
+- **WHEN** `decorative` is false and `orientation` is `vertical`
+- **THEN** it is announced with its orientation (`aria-orientation="vertical"`)
+
 ### Requirement: Prop type
 
 The separator MUST draw its line after `type`: `solid`, `dashed` or `dotted`, solid by default. An unknown type MUST fall back to solid.
