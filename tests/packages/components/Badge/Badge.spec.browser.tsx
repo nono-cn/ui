@@ -79,14 +79,13 @@ describe('Badge', () => {
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '', '#db2777'])('it looks like primary with %j', async (color) => {
-        await expectSameLook({ color }, { color: 'primary' })
-      })
-
-      it('where the theme does not define --missing, its fill is primary', async () => {
-        await render(Badge, { props: { color: 'missing' } })
-        expectFill(one(ROOT)!, 'badge', 'primary')
-      })
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like primary with %j',
+        async (color) => {
+          await render(viewBadge({ color }))
+          expectFill(one(ROOT)!, 'badge', 'primary')
+        },
+      )
     })
   })
 

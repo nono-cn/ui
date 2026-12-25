@@ -14,14 +14,16 @@ Every badge MUST render as a span as wide as its content, with a border and roun
 
 - **WHEN** the badge renders, whatever its props
 - **THEN** it is a `span`
-- **AND** it is as wide as its content (`inline-flex w-fit`)
+- **AND** it sits in a line of text (`inline-flex`)
+- **AND** it is as wide as its content (`w-fit`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
 - **AND** its icons and label sit in a row, centered vertically (`items-center`)
-- **AND** its text is medium weight and on one line (`font-medium whitespace-nowrap`)
+- **AND** its text is medium weight (`font-medium`)
+- **AND** its text stays on one line (`whitespace-nowrap`)
 
 ### Requirement: Prop label
 
-The badge MUST render `label` after its leading icon. An empty or missing `label` MUST render no label.
+The badge MUST render `label` as its text. Without `label` or the default slot, there MUST be no label.
 
 #### Scenario: with label
 
@@ -41,31 +43,36 @@ The badge MUST style its border, background and text after `variant`: `solid`, `
 
 - **WHEN** `variant` is `solid`
 - **THEN** it has no visible border (`border-transparent`)
-- **AND** it is filled with the color, with its text in the color's foreground (`bg-(--badge-color) text-(--badge-color-foreground)`)
+- **AND** it is filled with the color (`bg-(--badge-color)`)
+- **AND** its text is in the color's foreground (`text-(--badge-color-foreground)`)
 
 #### Scenario: with variant outline
 
 - **WHEN** `variant` is `outline`
 - **THEN** it has a border in the text tone at 40% (`border-(--badge-color-text)/40`)
-- **AND** it has no background, with its text in the text tone (`bg-transparent text-(--badge-color-text)`)
+- **AND** it has no background (`bg-transparent`)
+- **AND** its text is in the text tone (`text-(--badge-color-text)`)
 
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
 - **THEN** it has no visible border (`border-transparent`)
-- **AND** it has no background, with its text in the text tone (`bg-transparent text-(--badge-color-text)`)
+- **AND** it has no background (`bg-transparent`)
+- **AND** its text is in the text tone (`text-(--badge-color-text)`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
 - **THEN** it has a border in the text tone at 20% (`border-(--badge-color-text)/20`)
-- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--badge-color)/10 text-(--badge-color-text)`)
+- **AND** its background is the color at 10% (`bg-(--badge-color)/10`)
+- **AND** its text is in the text tone (`text-(--badge-color-text)`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
 - **THEN** it has no visible border (`border-transparent`)
-- **AND** its background is the color at 10%, with its text in the text tone (`bg-(--badge-color)/10 text-(--badge-color-text)`)
+- **AND** its background is the color at 10% (`bg-(--badge-color)/10`)
+- **AND** its text is in the text tone (`text-(--badge-color-text)`)
 
 #### Scenario: with variant unknown
 
@@ -123,31 +130,41 @@ The badge MUST set its text size, side padding and gap, and the box of its icons
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
-- **THEN** it has extra small text, the tightest padding and gap (`gap-0.5 px-0.5 text-xs`)
+- **THEN** it has extra small text (`text-xs`)
+- **AND** its gap is the tightest (`gap-0.5`)
+- **AND** its side padding is the tightest (`px-0.5`)
 - **AND** its icon boxes are the smallest (`size-3`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** it has small text, the tightest padding and gap (`gap-0.5 px-0.5 text-sm`)
+- **THEN** it has small text (`text-sm`)
+- **AND** its gap is the tightest (`gap-0.5`)
+- **AND** its side padding is the tightest (`px-0.5`)
 - **AND** its icon boxes are small (`size-4`)
 
 #### Scenario: with size md
 
 - **WHEN** `size` is `md`
-- **THEN** it has base text, a small padding and gap (`gap-1 px-1 text-base`)
+- **THEN** it has base text (`text-base`)
+- **AND** its gap is small (`gap-1`)
+- **AND** its side padding is small (`px-1`)
 - **AND** its icon boxes are medium (`size-5`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** it has large text, more padding and gap (`gap-1.5 px-2 text-lg`)
+- **THEN** it has large text (`text-lg`)
+- **AND** its gap is large (`gap-1.5`)
+- **AND** its side padding is large (`px-2`)
 - **AND** its icon boxes are large (`size-6`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
-- **THEN** it has extra large text, the widest padding and gap (`gap-2 px-2.5 text-xl`)
+- **THEN** it has extra large text (`text-xl`)
+- **AND** its gap is the widest (`gap-2`)
+- **AND** its side padding is the widest (`px-2.5`)
 - **AND** its icon boxes are the largest (`size-7`)
 
 #### Scenario: with size unknown
@@ -157,13 +174,12 @@ The badge MUST set its text size, side padding and gap, and the box of its icons
 
 ### Requirement: Prop icon
 
-The badge MUST render `icon` before the label, in a box of its size that it fills. Without `icon`, there MUST be no leading box.
+The badge MUST render `icon` before the label, in a box of its size that it fills. Without `icon` or the leading slot, there MUST be no leading box.
 
 #### Scenario: with icon
 
 - **WHEN** `icon` is `heart` and `label` is `Badge`
 - **THEN** the heart icon shows before the label, in a `span`
-- **AND** the box centers the icon (`inline-flex items-center justify-center`)
 - **AND** the icon fills its box (`size-full`)
 
 #### Scenario: with icon empty
@@ -173,13 +189,12 @@ The badge MUST render `icon` before the label, in a box of its size that it fill
 
 ### Requirement: Prop trailingIcon
 
-The badge MUST render `trailingIcon` after the label, in a box of its size that it fills. Without `trailingIcon`, there MUST be no trailing box.
+The badge MUST render `trailingIcon` after the label, in a box of its size that it fills. Without `trailingIcon` or the trailing slot, there MUST be no trailing box.
 
 #### Scenario: with trailingIcon
 
 - **WHEN** `trailingIcon` is `chevronDown` and `label` is `Badge`
 - **THEN** the chevronDown icon shows after the label, in a `span`
-- **AND** the box centers the icon (`inline-flex items-center justify-center`)
 - **AND** the icon fills its box (`size-full`)
 
 #### Scenario: with trailingIcon empty
@@ -198,18 +213,20 @@ The `default` slot MUST render in place of the label, and its node MUST render w
 
 ### Requirement: Slot leading
 
-The `leading` slot MUST render in place of the icon, and its node MUST render when either the slot or `icon` is given.
+The `leading` slot MUST render in place of the icon, centered in its box, and its node MUST render when either the slot or `icon` is given.
 
 #### Scenario: with leading slot
 
 - **WHEN** the leading slot is given, with or without `icon`
 - **THEN** the slot content shows in the leading box, in place of the icon
+- **AND** it is centered in the box (`inline-flex items-center justify-center`)
 
 ### Requirement: Slot trailing
 
-The `trailing` slot MUST render in place of the trailing icon, and its node MUST render when either the slot or `trailingIcon` is given.
+The `trailing` slot MUST render in place of the trailing icon, centered in its box, and its node MUST render when either the slot or `trailingIcon` is given.
 
 #### Scenario: with trailing slot
 
 - **WHEN** the trailing slot is given, with or without `trailingIcon`
 - **THEN** the slot content shows in the trailing box, in place of the trailing icon
+- **AND** it is centered in the box (`inline-flex items-center justify-center`)

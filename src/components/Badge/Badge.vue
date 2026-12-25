@@ -26,9 +26,9 @@ const slots = defineSlots<BadgeSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, badgeSizes, badgeDefaults.size))
-const hasLeading = computed(() => Boolean(props.icon || slots.leading))
-const hasTrailing = computed(() => Boolean(props.trailingIcon || slots.trailing))
-const hasLabel = computed(() => Boolean(props.label || slots.default))
+const hasLeading = () => Boolean(props.icon || slots.leading)
+const hasTrailing = () => Boolean(props.trailingIcon || slots.trailing)
+const hasLabel = () => Boolean(props.label || slots.default)
 
 const rootProps = computed(() =>
   useUi({
@@ -88,15 +88,15 @@ const trailingIconProps = computed(() => ({
 
 <template>
   <BadgeRoot data-ui="badge-root" v-bind="rootProps">
-    <span v-if="hasLeading" data-ui="badge-leading" v-bind="leadingProps">
+    <span v-if="hasLeading()" data-ui="badge-leading" v-bind="leadingProps">
       <slot name="leading">
         <Icon v-if="icon" data-ui="badge-icon" v-bind="iconProps" />
       </slot>
     </span>
-    <span v-if="hasLabel" data-ui="badge-label" v-bind="labelProps">
+    <span v-if="hasLabel()" data-ui="badge-label" v-bind="labelProps">
       <slot>{{ label }}</slot>
     </span>
-    <span v-if="hasTrailing" data-ui="badge-trailing" v-bind="trailingProps">
+    <span v-if="hasTrailing()" data-ui="badge-trailing" v-bind="trailingProps">
       <slot name="trailing">
         <Icon v-if="trailingIcon" data-ui="badge-trailing-icon" v-bind="trailingIconProps" />
       </slot>
