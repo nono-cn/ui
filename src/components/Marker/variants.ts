@@ -24,7 +24,7 @@ export const markerVariants = cva(
   },
 )
 
-export const markerLeadingVariants = cva('inline-flex h-5 shrink-0 items-center justify-center')
+export const markerLeadingVariants = cva('inline-flex h-5 items-center')
 
 export const markerIconVariants = cva('size-4')
 
