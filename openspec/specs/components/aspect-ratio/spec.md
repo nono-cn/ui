@@ -8,7 +8,7 @@ A box that keeps a ratio of width to height, taking its width from the layout an
 
 ### Requirement: Base
 
-Every aspect ratio MUST render as a div that takes its height from its ratio and is a positioning context for its content. It MUST keep its ratio when its content is taller, letting the content overflow.
+Every aspect ratio MUST render as a div that takes its height from its ratio and is a positioning context for its content. It MUST keep its ratio when its content is taller, letting the content overflow, and in a flex column with no room for it.
 
 #### Scenario: every aspect ratio
 
@@ -16,6 +16,7 @@ Every aspect ratio MUST render as a div that takes its height from its ratio and
 - **THEN** it is a `div`
 - **AND** its height follows its ratio, set as `--aspect-ratio` (`aspect-(--aspect-ratio)`)
 - **AND** it keeps its ratio when its content is taller, letting it overflow (`min-h-0`)
+- **AND** it does not shrink in a flex container (`shrink-0`)
 - **AND** it is a positioning context for its content (`relative`)
 
 ### Requirement: Prop ratio

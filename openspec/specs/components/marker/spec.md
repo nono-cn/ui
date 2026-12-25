@@ -41,10 +41,10 @@ The marker MUST render `icon` before the label, in a leading box hidden from scr
 
 #### Scenario: with icon
 
-- **WHEN** `icon` is `check`
+- **WHEN** `icon` is `check` and `label` is `Marker`
 - **THEN** the check icon shows before the label, in a `span`, the leading box
 - **AND** the leading box is hidden from screen readers (`aria-hidden="true"`)
-- **AND** the leading box is one line tall and centers the icon (`inline-flex h-5 items-center justify-center`)
+- **AND** the leading box is one line tall and as wide as the icon, centered vertically (`inline-flex h-5 items-center`)
 - **AND** the icon is small (`size-4`)
 
 #### Scenario: with icon empty

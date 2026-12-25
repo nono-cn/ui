@@ -26,6 +26,12 @@ const viewMarker = (props: Record<string, unknown> = {}) => (
 const viewLoadingMarker = (props: Record<string, unknown> = {}) =>
   viewMarker({ loading: true, ...props })
 
+const expectSameLook = async (props: Record<string, unknown>, expected: MarkerProps) => {
+  const actual = (await render(viewMarker(props))).container
+  const reference = (await render(viewMarker({ ...expected }))).container
+  expect(actual.innerHTML).toBe(reference.innerHTML)
+}
+
 const Section = defineComponent((_, { slots }) => () => <section>{slots.default?.()}</section>)
 
 describe('Marker', () => {
@@ -114,9 +120,7 @@ describe('Marker', () => {
   describe('Prop variant', () => {
     describe('with variant unknown', () => {
       it.each(['ghost', undefined])('it looks like plain with %s', async (variant) => {
-        const unknown = (await render(viewMarker({ variant }))).container
-        const plain = (await render(viewMarker({ variant: 'plain' }))).container
-        expect(unknown.innerHTML).toBe(plain.innerHTML)
+        await expectSameLook({ variant }, { variant: 'plain' })
       })
     })
   })
