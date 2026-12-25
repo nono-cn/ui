@@ -8,24 +8,25 @@ An image that represents a person, with a fallback of text or an icon while the 
 
 ### Requirement: Base
 
-Every avatar MUST render as a round box that clips its content and does not shrink, with a round fallback that fills it while there is no loaded image. It MUST mark the status of its image.
+Every avatar MUST render as a round box that clips its content, does not shrink and is centered in its line of text, with a round fallback that fills it. It MUST mark the status of its image.
 
 #### Scenario: every avatar
 
 - **WHEN** the avatar renders, whatever its props
 - **THEN** it is marked with the status of its image (`data-loading-status`)
 - **AND** its content cannot be selected (`select-none`)
+- **AND** it is a positioning context for its image while hidden (`relative`)
 - **AND** it is round (`rounded-full`)
 - **AND** it clips its content (`overflow-hidden`)
 - **AND** it does not shrink (`shrink-0`)
-- **AND** it is an inline box that centers its content (`inline-flex items-center justify-center`)
+- **AND** it is an inline box centered in its line of text (`inline-flex align-middle`)
 - **AND** its fallback fills it, round and with a border (`size-full rounded-full border`)
 - **AND** its fallback centers its content (`flex items-center justify-center`)
 - **AND** the text of its fallback is medium weight and uppercase (`font-medium uppercase`)
 
 ### Requirement: Prop image
 
-The avatar MUST render `image` as the source of an image with an empty alt, since the root carries the name, covering the box once it loads. The fallback MUST show while the image is missing, loading or broken. An empty or missing `image` MUST render no image.
+The avatar MUST render `image` as the source of an image with an empty alt, since the root carries the name, covering the box once it loads. The fallback MUST show while the image is missing, loading or broken. An image that replaces a loaded one MUST NOT bring the fallback back while it loads. An empty or missing `image` MUST render no image.
 
 #### Scenario: with image
 
@@ -58,6 +59,19 @@ The avatar MUST render `image` as the source of an image with an empty alt, sinc
 - **AND** the fallback shows
 - **AND** it is marked as idle (`data-loading-status="idle"`)
 
+#### Scenario: with image replaced
+
+- **WHEN** `image` changes, once loaded, to a URL that has not loaded yet
+- **THEN** the image stays visible
+- **AND** there is no fallback
+- **AND** it is still marked as loaded (`data-loading-status="loaded"`)
+
+#### Scenario: with image replaced by a broken one
+
+- **WHEN** `image` changes, once loaded, to a URL that fails to load
+- **THEN** the fallback shows
+- **AND** it is marked as failed (`data-loading-status="error"`)
+
 ### Requirement: Prop text
 
 The avatar MUST show `text`, trimmed, as its fallback, hidden from screen readers. Text that is empty once trimmed MUST leave the fallback to the icon.
@@ -76,7 +90,7 @@ The avatar MUST show `text`, trimmed, as its fallback, hidden from screen reader
 
 ### Requirement: Prop icon
 
-Without text, the avatar MUST show `icon` as its fallback, at half its size, `user` by default.
+Without text, the avatar MUST show `icon` as its fallback, at half its size, `user` by default. An empty `icon` MUST fall back to `user`.
 
 #### Scenario: with icon
 
@@ -86,7 +100,7 @@ Without text, the avatar MUST show `icon` as its fallback, at half its size, `us
 
 #### Scenario: with icon empty
 
-- **WHEN** `icon` is not given, without text
+- **WHEN** `icon` is empty or not given, without text
 - **THEN** the fallback shows the user icon
 
 ### Requirement: Prop variant
@@ -99,8 +113,8 @@ The avatar MUST style the border, background and text of its fallback after `var
 - **THEN** its fallback has no visible border (`border-transparent`)
 - **AND** its background is the color (`bg-(--avatar-color)`)
 - **AND** its text is in the color's foreground (`text-(--avatar-color-foreground)`)
-- **AND** when pressable, its background is the color at 90% on hover
-- **AND** when pressable, its background is the color at 80% on press
+- **AND** when pressable, its background is the color at 90% on hover (`group-pressable/avatar:group-hover/avatar:bg-(--avatar-color)/90`)
+- **AND** when pressable, its background is the color at 80% on press (`group-pressable/avatar:group-active/avatar:bg-(--avatar-color)/80`)
 
 #### Scenario: with variant outline
 
@@ -108,8 +122,8 @@ The avatar MUST style the border, background and text of its fallback after `var
 - **THEN** its fallback has a border in the text tone at 40% (`border-(--avatar-color-text)/40`)
 - **AND** it has no background (`bg-transparent`)
 - **AND** its text is in the text tone (`text-(--avatar-color-text)`)
-- **AND** when pressable, its background is the color at 10% on hover
-- **AND** when pressable, its background is the color at 20% on press
+- **AND** when pressable, its background is the color at 10% on hover (`group-pressable/avatar:group-hover/avatar:bg-(--avatar-color)/10`)
+- **AND** when pressable, its background is the color at 20% on press (`group-pressable/avatar:group-active/avatar:bg-(--avatar-color)/20`)
 
 #### Scenario: with variant soft
 
@@ -117,8 +131,8 @@ The avatar MUST style the border, background and text of its fallback after `var
 - **THEN** its fallback has no visible border (`border-transparent`)
 - **AND** its background is the color at 10% (`bg-(--avatar-color)/10`)
 - **AND** its text is in the text tone (`text-(--avatar-color-text)`)
-- **AND** when pressable, its background is the color at 20% on hover
-- **AND** when pressable, its background is the color at 30% on press
+- **AND** when pressable, its background is the color at 20% on hover (`group-pressable/avatar:group-hover/avatar:bg-(--avatar-color)/20`)
+- **AND** when pressable, its background is the color at 30% on press (`group-pressable/avatar:group-active/avatar:bg-(--avatar-color)/30`)
 
 #### Scenario: with variant subtle
 
@@ -126,8 +140,8 @@ The avatar MUST style the border, background and text of its fallback after `var
 - **THEN** its fallback has a border in the text tone at 20% (`border-(--avatar-color-text)/20`)
 - **AND** its background is the color at 10% (`bg-(--avatar-color)/10`)
 - **AND** its text is in the text tone (`text-(--avatar-color-text)`)
-- **AND** when pressable, its background is the color at 15% on hover
-- **AND** when pressable, its background is the color at 25% on press
+- **AND** when pressable, its background is the color at 15% on hover (`group-pressable/avatar:group-hover/avatar:bg-(--avatar-color)/15`)
+- **AND** when pressable, its background is the color at 25% on press (`group-pressable/avatar:group-active/avatar:bg-(--avatar-color)/25`)
 
 #### Scenario: with variant unknown
 
@@ -225,12 +239,17 @@ The avatar MUST set its box and text size after `size`: `xs`, `sm`, `md`, `lg`, 
 
 ### Requirement: Prop delay
 
-The avatar MUST wait `delay` milliseconds, 0 by default, before showing its fallback, so a fast image does not flash it first.
+The avatar MUST wait `delay` milliseconds from when it mounts, 0 by default, before showing its fallback, so a fast image does not flash it first.
 
 #### Scenario: with delay
 
-- **WHEN** `delay` is `300`
+- **WHEN** `delay` is `300`, even without `image`
 - **THEN** there is no fallback until 300 milliseconds have passed
+
+#### Scenario: with delay and image
+
+- **WHEN** `delay` is `300` and `image` loads before
+- **THEN** the fallback never shows
 
 #### Scenario: without delay
 
@@ -257,9 +276,8 @@ The avatar MUST render its root as the element or component named by `as`, nativ
 - **THEN** it shows a pointer (`pressable:cursor-pointer`)
 - **AND** the background of its fallback changes smoothly (`transition-[background-color]`)
 - **AND** its image darkens smoothly (`transition-[filter]`)
-- **AND** its fallback has the hover and press background of its variant
-- **AND** its image is a little darker on hover (`brightness-90`)
-- **AND** its image is darker on press (`brightness-80`)
+- **AND** its image is a little darker on hover (`group-pressable/avatar:group-hover/avatar:brightness-90`)
+- **AND** its image is darker on press (`group-pressable/avatar:group-active/avatar:brightness-80`)
 - **AND** focused from the keyboard, it has an outline in the text tone at 30% (`focus-visible:outline-[3px] focus-visible:outline-(--avatar-color-text)/30`)
 
 #### Scenario: with a root that cannot be pressed
@@ -277,11 +295,11 @@ The avatar MUST render its root as the element or component named by `as`, nativ
 
 ### Requirement: Emit loadingStatusChange
 
-The avatar MUST emit `loadingStatusChange` every time the status of its image changes, with the new status, `idle`, `loading`, `loaded` or `error`, and the details of the change, with its reason.
+The avatar MUST emit `loadingStatusChange` every time the status of its image changes, with the new status, `idle`, `loading`, `loaded` or `error`, and the details of the change: why it changes, `reason`, the `event` behind it, and `cancel`, which keeps the status as it was.
 
 #### Scenario: an image that loads reports its load
 
-- **WHEN** `image` is a URL that loads
+- **WHEN** `image` is a URL that loads, not cached by the browser
 - **THEN** it emits `loading`, with the reason `src-change`
 - **AND** then it emits `loaded`, with the reason `image-load`
 
@@ -295,6 +313,12 @@ The avatar MUST emit `loadingStatusChange` every time the status of its image ch
 - **WHEN** `image` becomes empty after loading
 - **THEN** it emits `idle`, with the reason `src-change`
 
+#### Scenario: canceling a change keeps the status
+
+- **WHEN** a listener calls `cancel()` on the change to `loaded`
+- **THEN** it is still marked as loading (`data-loading-status="loading"`)
+- **AND** the fallback still shows
+
 ### Requirement: Slot default
 
 The `default` slot MUST render as the fallback's content, in place of the text and the icon.
@@ -303,10 +327,11 @@ The `default` slot MUST render as the fallback's content, in place of the text a
 
 - **WHEN** the default slot is given, with or without `text`
 - **THEN** the slot content shows in the fallback, in place of the text and the icon
+- **AND** it is not hidden from screen readers, unlike them
 
 ### Requirement: Context AvatarGroup
 
-Inside an avatar group, the avatar MUST take the group's variant and color unless it sets its own, and MUST always take the group's size.
+Inside an avatar group, the avatar MUST take the group's variant and color unless it sets its own, with an empty `color` counting as not set, and MUST always take the group's size.
 
 #### Scenario: in avatarGroup
 
@@ -322,6 +347,11 @@ Inside an avatar group, the avatar MUST take the group's variant and color unles
 
 - **WHEN** the avatar sets `color` `error` in that group
 - **THEN** it looks error, with the group's variant and size
+
+#### Scenario: in avatarGroup with color empty
+
+- **WHEN** the avatar sets an empty `color` in that group
+- **THEN** it looks success, the group's color
 
 #### Scenario: in avatarGroup with own size
 
@@ -339,7 +369,7 @@ With an `aria-label` or `aria-labelledby`, the avatar MUST be announced as one i
 
 #### Scenario: an avatar without a name is silent
 
-- **WHEN** the avatar renders without `aria-label` or `aria-labelledby`, or with an empty one
+- **WHEN** the avatar renders without `aria-label` or `aria-labelledby`, or with an empty one, and without the default slot
 - **THEN** it has no role
 - **AND** screen readers find nothing to read in it
 
@@ -350,7 +380,7 @@ With an `aria-label` or `aria-labelledby`, the avatar MUST be announced as one i
 
 #### Scenario: an avatar with a role of its own keeps it
 
-- **WHEN** the avatar renders with `role` `presentation` and no name
+- **WHEN** the avatar renders with `role` `presentation`, with or without a name
 - **THEN** it keeps that role
 
 #### Scenario: a button, a link or a component keeps its own role

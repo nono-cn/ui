@@ -4,7 +4,7 @@ import type { AvatarSize, AvatarVariant } from '@/components/Avatar/types'
 
 export const avatarVariants = cva(
   [
-    'group/avatar relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full align-middle select-none',
+    'group/avatar relative inline-flex shrink-0 overflow-hidden rounded-full align-middle select-none',
     'focus-visible:z-10 focus-visible:outline-[3px] focus-visible:outline-(--avatar-color-text)/30',
     'pressable:cursor-pointer',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
