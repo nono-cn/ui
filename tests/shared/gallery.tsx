@@ -2,7 +2,6 @@ import { afterEach, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { page, userEvent } from 'vitest/browser'
 import type { Component, FunctionalComponent } from 'vue'
-import { customColors } from '@docs/config/colors'
 import { browserWindow } from '@test/setup/viewports'
 import { one } from '@test/shared/dom'
 import { forceStates } from '@test/shared/states'
@@ -17,10 +16,12 @@ export const galleryColors = [
   'custom',
 ] as const
 
+const customColor = 'oklch(0.564 0.235 350)'
+
 export const Gallery: FunctionalComponent = (_, { slots }) => (
   <div
     data-testid="gallery"
-    style={{ '--custom': customColors.custom }}
+    style={{ '--custom': customColor }}
     class="flex w-fit flex-col gap-4 bg-background p-4 text-foreground"
   >
     {slots.default?.()}

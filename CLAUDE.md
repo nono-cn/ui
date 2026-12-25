@@ -17,6 +17,6 @@ Vue component library on top of ui-sdk, with Tailwind v4 styles: `src/components
 
 ## Commands
 
-- `npm run dev`: docs with live reload.
+- `npm run dev`: playground (`docs/playground/Playground.vue`) with live reload.
 - `npm run check`: lint, format check, typecheck, tests and build. Run it before committing.
 - Browser tests run in Playwright's Chromium: install it once with `npx playwright install chromium`.

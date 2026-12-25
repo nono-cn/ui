@@ -20,8 +20,6 @@
   "scripts": {
     "dev": "vite --config vite.docs.config.ts",
     "build": "vite build",
-    "build:docs": "vite build --config vite.docs.config.ts",
-    "preview": "vite preview --config vite.docs.config.ts",
     "test": "vitest run",
     "test:visual": "vitest run --project visual",
     "test:docker": "node scripts/test-docker.ts",
@@ -78,7 +76,6 @@
     "vitest": "4.1.10",
     "vitest-browser-vue": "3.1.0",
     "vue": "^3.5.39",
-    "vue-router": "^5.5.1",
     "vue-tsc": "^3.2.5"
   }
 }

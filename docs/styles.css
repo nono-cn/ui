@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 @import '@nono/ui/styles.css';
-@import '@docs/docs-shell.css';
 /* @source does not resolve aliases; an external consumer points it at node_modules/@nono/ui/dist. */
 @source '../src';
 @source '.';
@@ -26,6 +25,17 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: var(--background);
+}
+
+.docs-preview {
+  font-family: var(--font-body);
+  letter-spacing: var(--letter-spacing);
+  line-height: var(--line-height);
+}
+
+/* Tailwind's preflight strips native controls; unstyled ones get their browser look back. */
+.docs-preview :is(input, select, textarea, button):not([class], [data-slot]) {
+  all: revert;
 }
 
 button,
