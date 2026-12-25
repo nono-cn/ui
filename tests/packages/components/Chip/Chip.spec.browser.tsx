@@ -3,6 +3,7 @@ import { render } from 'vitest-browser-vue'
 import { Chip, type ChipProps } from '@nono/ui'
 import { expectFill } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
+import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
@@ -13,6 +14,11 @@ const INDICATOR = '[data-ui="chip-indicator"]'
 const viewChip = (props: Record<string, unknown> = {}) => (
   <Chip {...props}>{{ default: () => <span>Content</span> }}</Chip>
 )
+
+const chipLook = async () => {
+  const { container } = await render(Chip, { props: { text: '99+' } })
+  return look(container.querySelector(INDICATOR)!)
+}
 
 describe('Chip', () => {
   describe('Ui', () => {
@@ -51,9 +57,16 @@ describe('Chip', () => {
     })
 
     describe('with text zero', () => {
-      it('the indicator shows 0', async () => {
+      beforeEach(async () => {
         await render(Chip, { props: { text: 0 } })
+      })
+
+      it('the indicator shows 0', () => {
         expect(one(INDICATOR)).toHaveTextContent(/^0$/)
+      })
+
+      it('it is a badge, as with any other text', async () => {
+        expect(look(one(INDICATOR)!)).toEqual(await chipLook())
       })
     })
 
@@ -67,16 +80,13 @@ describe('Chip', () => {
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '#db2777'])('it looks like primary with %s', async (color) => {
-        const unknown = (await render(viewChip({ color }))).container
-        const primary = (await render(viewChip({ color: 'primary' }))).container
-        expect(unknown.innerHTML).toBe(primary.innerHTML)
-      })
-
-      it('where the theme does not define --missing, its fill is primary', async () => {
-        await render(Chip, { props: { color: 'missing' } })
-        expectFill(one(ROOT)!, 'chip', 'primary')
-      })
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like primary with %j',
+        async (color) => {
+          await render(viewChip({ color }))
+          expectFill(one(ROOT)!, 'chip', 'primary')
+        },
+      )
     })
   })
 

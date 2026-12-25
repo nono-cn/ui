@@ -1,13 +1,15 @@
 import { describe } from 'vitest'
 import type { FunctionalComponent } from 'vue'
-import { Chip, chipPositions, chipSizes } from '@nono/ui'
+import { Chip, chipPositions, chipSizes, Icon } from '@nono/ui'
 import {
   Cell,
   ColorHeader,
   Gallery,
   galleryColors,
+  Header,
   itLooksLikeItsReference,
   Row,
+  Section,
 } from '@test/shared/gallery'
 
 const Box: FunctionalComponent = () => (
@@ -16,70 +18,120 @@ const Box: FunctionalComponent = () => (
 
 const ChipGallery = () => (
   <Gallery>
-    <ColorHeader />
-    <Row title="color">
-      {galleryColors.map((color) => (
-        <Cell>
-          <Chip color={color} text="3">
-            <Box />
-          </Chip>
-        </Cell>
-      ))}
-    </Row>
-    <Row title="text">
-      <Chip>
-        <Box />
-      </Chip>
-      <Chip text={0}>
-        <Box />
-      </Chip>
-      <Chip text="99+">
-        <Box />
-      </Chip>
-    </Row>
-    <Row title="size">
-      {chipSizes.map((size) => (
-        <div class="flex flex-col items-center gap-1">
-          <span class="text-xs text-muted-foreground">{size}</span>
-          <Chip size={size}>
+    <Section title="Base">
+      <Row title="dot">
+        <Chip>
+          <Box />
+        </Chip>
+      </Row>
+      <Row title="text">
+        {[0, 3, '99+'].map((text) => (
+          <Cell>
+            <Chip text={text}>
+              <Box />
+            </Chip>
+          </Cell>
+        ))}
+      </Row>
+      <Row title="does not stretch">
+        <div class="flex w-24 flex-col border border-dashed p-2">
+          <Chip>
             <Box />
           </Chip>
         </div>
-      ))}
-    </Row>
-    <Row title="size + text">
-      {chipSizes.map((size) => (
-        <div class="flex flex-col items-center gap-1">
-          <span class="text-xs text-muted-foreground">{size}</span>
-          <Chip size={size} text="3">
+        <div class="flex h-16 w-24 border border-dashed p-2">
+          <Chip position="bottom-right">
             <Box />
           </Chip>
         </div>
-      ))}
-    </Row>
-    <Row title="position">
-      {chipPositions.map((position) => (
-        <div class="flex flex-col items-center gap-1">
-          <span class="text-xs text-muted-foreground">{position}</span>
-          <Chip position={position}>
-            <Box />
-          </Chip>
-        </div>
-      ))}
-    </Row>
-    <Row title="inset">
-      {chipPositions.map((position) => (
-        <div class="flex flex-col items-center gap-1">
-          <span class="text-xs text-muted-foreground">{position}</span>
-          <Chip inset={true} position={position}>
-            <Box />
-          </Chip>
-        </div>
-      ))}
-    </Row>
+      </Row>
+    </Section>
+    <Section title="Color">
+      <ColorHeader />
+      <Row title="dot">
+        {galleryColors.map((color) => (
+          <Cell>
+            <Chip color={color}>
+              <Box />
+            </Chip>
+          </Cell>
+        ))}
+      </Row>
+      <Row title="text">
+        {galleryColors.map((color) => (
+          <Cell>
+            <Chip color={color} text="3">
+              <Box />
+            </Chip>
+          </Cell>
+        ))}
+      </Row>
+    </Section>
+    <Section title="Size">
+      <Row title="dot">
+        {chipSizes.map((size) => (
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-xs text-muted-foreground">{size}</span>
+            <Chip size={size}>
+              <Box />
+            </Chip>
+          </div>
+        ))}
+      </Row>
+      <Row title="text">
+        {chipSizes.map((size) => (
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-xs text-muted-foreground">{size}</span>
+            <Chip size={size} text="3">
+              <Box />
+            </Chip>
+          </div>
+        ))}
+      </Row>
+      <Row title="indicator slot">
+        {chipSizes.map((size) => (
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-xs text-muted-foreground">{size}</span>
+            <Chip size={size}>
+              {{ default: () => <Box />, indicator: () => <Icon name="check" size="xs" /> }}
+            </Chip>
+          </div>
+        ))}
+      </Row>
+    </Section>
+    <Section title="Position">
+      <Header titles={chipPositions} />
+      <Row title="dot">
+        {chipPositions.map((position) => (
+          <Cell>
+            <Chip position={position}>
+              <Box />
+            </Chip>
+          </Cell>
+        ))}
+      </Row>
+      <Row title="long text">
+        {chipPositions.map((position) => (
+          <Cell>
+            <Chip position={position} text="99+">
+              <Box />
+            </Chip>
+          </Cell>
+        ))}
+      </Row>
+      <Row title="inset">
+        {chipPositions.map((position) => (
+          <Cell>
+            <Chip position={position} inset>
+              <Box />
+            </Chip>
+          </Cell>
+        ))}
+      </Row>
+    </Section>
   </Gallery>
 )
 
 describe('Chip visual', () => {
-  itLooksLikeItsReference('chip', ChipGallery)
+  itLooksLikeItsReference('chip', ChipGallery, { height: 1100 })
 })

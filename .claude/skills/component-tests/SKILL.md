@@ -133,7 +133,7 @@ Following a prop that changes after mounting is what every component does, so th
 
 - **An unknown value** looks like the default: compare the `innerHTML` of both renders.
 - **Classes:** `toHaveClass` with the utilities the scenario names, on the node by `data-ui`.
-- **The cursor:** the one the browser applies, `expect(getComputedStyle(one(ROOT)!).cursor).toBe('not-allowed')`, not its class: another class may override it, or its variant may not match.
+- **The cursor and `select-none`:** what the browser applies, `expect(getComputedStyle(one(ROOT)!).cursor).toBe('not-allowed')` and `expect(getComputedStyle(one(ROOT)!).userSelect).toBe('none')`, not the class: another class may override it, or its variant may not match.
 - **Attributes:** `toHaveAttribute`, and `toHaveAccessibleName` or `toHaveAccessibleDescription` for what names the node.
 - **An inner component** looks like it does alone: `expect(look(node)).toEqual(await buttonLook(props))`, `expect(icon.innerHTML).toBe(await iconMarkup('trash2'))`.
 - **Order and nesting:** `nextElementSibling`, `children` and `toContainElement`.

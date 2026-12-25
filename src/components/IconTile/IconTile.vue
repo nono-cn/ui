@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { getColorToken, getColorVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
 import {
   iconTileDefaults,
@@ -42,7 +42,6 @@ const rootProps = computed(() =>
         class: iconTileVariants({
           size: size.value,
           variant: oneOf(props.variant, iconTileVariantNames, iconTileDefaults.variant),
-          neutral: getColorToken(props.color, iconTileDefaults.color) === 'neutral',
         }),
         style: getColorVariables(props.color, 'icon-tile', iconTileDefaults.color),
       },

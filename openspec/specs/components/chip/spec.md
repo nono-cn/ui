@@ -8,13 +8,13 @@ A dot or a small badge over a corner of its content, to flag it or count somethi
 
 ### Requirement: Base
 
-Every chip MUST render as a box that centers what it holds, as the positioning context of its indicator.
+Every chip MUST render as a box as big as its content, as the positioning context of its indicator. It MUST keep that size in a flex or grid container that stretches its items, so the indicator stays on the corner of the content.
 
 #### Scenario: every chip
 
 - **WHEN** the chip renders, whatever its props
 - **THEN** it is a `div`
-- **AND** it is an inline box that centers its content (`inline-flex items-center justify-center`)
+- **AND** it is an inline box as big as its content, not stretched by a flex or grid container (`inline-flex size-fit`)
 - **AND** it is a positioning context for the indicator (`relative`)
 
 ### Requirement: Prop text
@@ -32,7 +32,7 @@ The chip MUST grow its dot into a badge that shows `text`, growing away from the
 
 - **WHEN** `text` is `0`
 - **THEN** the indicator shows 0
-- **AND** it is a badge, taller and at least as wide as the dot is tall plus a little room (`inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center`)
+- **AND** it is a badge, as with any other text
 
 #### Scenario: with text empty
 
@@ -42,7 +42,7 @@ The chip MUST grow its dot into a badge that shows `text`, growing away from the
 
 ### Requirement: Prop color
 
-The chip MUST take its color from the token named by `color`, primary by default, and set it on its root as `--chip-color` (the fill `--<color>`), `--chip-color-foreground` (`--<color>-foreground`) and `--chip-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
+The chip MUST take its color from the token named by `color`, primary by default, and set it on its root as `--chip-color` (the fill `--<color>`), `--chip-color-foreground` (`--<color>-foreground`) and `--chip-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to primary.
 
 #### Scenario: with color primary
 
@@ -81,7 +81,7 @@ The chip MUST take its color from the token named by `color`, primary by default
 
 #### Scenario: with color unknown
 
-- **WHEN** `color` is not given, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
 - **THEN** it looks like primary
 
 ### Requirement: Prop size
@@ -262,7 +262,7 @@ The `default` slot MUST render as the content, with no content node without it.
 
 - **WHEN** the default slot is given
 - **THEN** the slot content shows in a `div`
-- **AND** it is centered (`inline-flex items-center justify-center`)
+- **AND** what it holds sits in a row, centered vertically (`inline-flex items-center`)
 
 #### Scenario: without default slot
 

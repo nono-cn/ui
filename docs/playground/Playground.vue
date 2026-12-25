@@ -2,50 +2,95 @@
 import { ref } from 'vue'
 import {
   Avatar,
-  AvatarGroup,
   Button,
-  avatarGroupSizes,
-  avatarVariantNames,
+  Chip,
+  Icon,
+  IconTile,
+  chipPositions,
+  chipSizes,
+  iconSizes,
+  iconTileSizes,
+  iconTileVariantNames,
+  icons,
   themeColors,
+  type IconName,
 } from '@nono/ui'
 
-const portrait = (background: string, shirt: string) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="${background}"/><circle cx="50" cy="42" r="18" fill="#fef3c7"/><ellipse cx="50" cy="98" rx="34" ry="32" fill="${shirt}"/></svg>`,
-  )}`
+const names = Object.keys(icons) as IconName[]
+const strokes = [1, 1.5, 2, 3]
 
-const ada = portrait('#0d9488', '#134e4a')
-const grace = portrait('#e11d48', '#4c0519')
-const people = ['al', 'gh', 'at', 'kj', 'lt']
-
-const max = ref(2)
-const members = ref(people.slice(0, 3))
-const owner = ref(true)
-const expanded = ref(false)
+const show = ref(true)
+const count = ref(3)
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">AvatarGroup</h1>
+    <h1 class="text-2xl font-semibold">Icon</h1>
+
+    <section>
+      <h2>name: {{ names.length }} icons</h2>
+      <div class="grid grid-cols-3 gap-4 md:grid-cols-6 xl:grid-cols-9">
+        <div v-for="name in names" :key="name" class="flex flex-col items-center gap-2">
+          <Icon :name="name" />
+          <span class="text-xs text-muted-foreground">{{ name }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>color, size and stroke</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div class="flex flex-col gap-2">
+          <h3>color</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Icon v-for="color in themeColors" :key="color" name="heart" :color="color" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>no color: the one of the text</h3>
+          <p class="flex items-center gap-2 text-sm text-muted-foreground">
+            <Icon name="info" size="sm" /> Saved a minute ago
+          </p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>size</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Icon v-for="size in iconSizes" :key="size" name="heart" :size="size" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>stroke: {{ strokes.join(', ') }}</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Icon v-for="stroke in strokes" :key="stroke" name="heart" size="xl" :stroke="stroke" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>does not shrink</h3>
+          <div class="flex w-48 items-center gap-3 border border-dashed p-2">
+            <Icon name="user" size="lg" />
+            <span class="min-w-0 truncate text-sm">Ada Lovelace, team lead of the design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h1 class="text-2xl font-semibold">IconTile</h1>
 
     <section>
       <h2>variant and color</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2">
-        <div v-for="variant in avatarVariantNames" :key="variant" class="flex flex-col gap-2">
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div v-for="variant in iconTileVariantNames" :key="variant" class="flex flex-col gap-2">
           <h3>{{ variant }}</h3>
-          <div class="flex flex-wrap items-center gap-4">
-            <AvatarGroup
+          <div class="flex flex-wrap items-center gap-2">
+            <IconTile
               v-for="color in themeColors"
               :key="color"
+              icon="heart"
               :variant="variant"
               :color="color"
-              :max="2"
-              :aria-label="`${variant} ${color}`"
-            >
-              <Avatar v-for="text in people" :key="text" :text="text" />
-            </AvatarGroup>
+            />
           </div>
         </div>
       </div>
@@ -54,133 +99,116 @@ const expanded = ref(false)
     <section>
       <h2>size</h2>
       <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
-        <div v-for="size in avatarGroupSizes" :key="size" class="flex flex-col gap-2">
+        <div v-for="size in iconTileSizes" :key="size" class="flex flex-col gap-2">
           <h3>{{ size }}</h3>
-          <AvatarGroup :size="size" :max="3" aria-label="Members">
-            <Avatar :image="ada" text="al" />
-            <Avatar :image="grace" text="gh" />
-            <Avatar text="at" />
-            <Avatar text="kj" />
-          </AvatarGroup>
+          <div class="flex flex-wrap items-center gap-2">
+            <IconTile :size="size" icon="heart" />
+            <IconTile :size="size" icon="heart" variant="frame" />
+            <IconTile :size="size" icon="heart" variant="solid" color="primary" />
+          </div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>max: {{ max }} of {{ people.length }}</h2>
-      <div class="flex flex-wrap items-center gap-2">
-        <Button size="sm" variant="outline" label="Less" @click="max--" />
-        <Button size="sm" variant="outline" label="More" @click="max++" />
-      </div>
-      <AvatarGroup :max="max" color="primary" aria-label="Members">
-        <Avatar v-for="text in people" :key="text" :text="text" />
-      </AvatarGroup>
-    </section>
-
-    <section>
-      <h2>loop and condition, max 3: does the count follow?</h2>
-      <div class="flex flex-wrap items-center gap-2">
-        <Button
-          size="sm"
-          variant="outline"
-          :label="owner ? 'Hide the owner' : 'Show the owner'"
-          @click="owner = !owner"
-        />
-        <Button size="sm" variant="outline" label="Add" @click="members.push('new')" />
-        <Button size="sm" variant="outline" label="Remove" @click="members.pop()" />
-      </div>
-      <AvatarGroup :max="3" aria-label="Members">
-        <Avatar v-if="owner" text="me" variant="solid" color="primary" />
-        <Avatar v-for="(text, index) in members" :key="index" :text="text" />
-      </AvatarGroup>
-    </section>
-
-    <section>
-      <h2>avatars</h2>
+      <h2>content</h2>
       <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
         <div class="flex flex-col gap-2">
-          <h3>image, text and icon</h3>
-          <AvatarGroup aria-label="Members">
-            <Avatar :image="ada" />
-            <Avatar text="gh" />
-            <Avatar />
-          </AvatarGroup>
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>own variant, own color, own size (ignored)</h3>
-          <AvatarGroup variant="solid" color="success" size="lg" aria-label="Members">
-            <Avatar text="al" variant="outline" />
-            <Avatar text="gh" color="error" />
-            <Avatar text="at" size="xs" />
-          </AvatarGroup>
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>buttons: the focus outline shows whole</h3>
-          <AvatarGroup color="primary" size="lg" aria-label="Members">
-            <Avatar
-              v-for="text in people"
-              :key="text"
-              as="button"
-              :text="text"
-              :aria-label="text"
-            />
-          </AvatarGroup>
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>inside a link: same look, no ring</h3>
-          <AvatarGroup variant="solid" color="primary" aria-label="Members">
-            <Avatar text="al" />
-            <a href="#gh" class="flex"><Avatar text="gh" aria-label="Grace Hopper" /></a>
-            <Avatar text="at" />
-          </AvatarGroup>
+          <h3>default slot: text, and an icon that takes the tile's size</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <IconTile variant="soft" color="info"><b class="text-sm">3</b></IconTile>
+            <IconTile variant="soft" color="info"><Icon name="star" size="xs" /></IconTile>
+          </div>
         </div>
         <div class="flex flex-col gap-2">
           <h3>in a line of text</h3>
-          <p class="text-sm">
-            Reviewed by
-            <AvatarGroup size="xs" aria-label="Reviewers">
-              <Avatar :image="ada" />
-              <Avatar :image="grace" />
-            </AvatarGroup>
-            Ada and Grace
-          </p>
+          <p class="text-sm">Saved in <IconTile icon="folder" size="xs" /> Reports</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>does not shrink</h3>
+          <div class="flex w-48 items-center gap-3 border border-dashed p-2">
+            <IconTile icon="fileText" />
+            <span class="min-w-0 truncate text-sm">Quarterly report of the design team</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h1 class="text-2xl font-semibold">Chip</h1>
+
+    <section>
+      <h2>color and size</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <h3>color</h3>
+          <div class="flex flex-wrap items-center gap-6">
+            <Chip v-for="color in themeColors" :key="color" :color="color" text="3">
+              <Avatar />
+            </Chip>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>size</h3>
+          <div class="flex flex-wrap items-center gap-6">
+            <Chip v-for="size in chipSizes" :key="size" :size="size"><Avatar /></Chip>
+          </div>
+          <div class="flex flex-wrap items-center gap-6 pt-2">
+            <Chip v-for="size in chipSizes" :key="size" :size="size" text="3"><Avatar /></Chip>
+          </div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>overflow slot</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2">
+      <h2>position: dot, long text and inset</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-4">
+        <div v-for="position in chipPositions" :key="position" class="flex flex-col gap-4">
+          <h3>{{ position }}</h3>
+          <div class="flex flex-wrap items-center gap-10 px-4">
+            <Chip :position="position"><Avatar /></Chip>
+            <Chip :position="position" text="99+"><Avatar /></Chip>
+            <Chip :position="position" inset><Avatar /></Chip>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>text and show: does zero count, and does empty leave a dot?</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant="outline" label="Less" @click="count--" />
+        <Button size="sm" variant="outline" label="More" @click="count++" />
+        <Button size="sm" variant="outline" :label="show ? 'Hide' : 'Show'" @click="show = !show" />
+      </div>
+      <div class="flex flex-wrap items-center gap-8">
+        <Chip :text="count" :show="show"><Button variant="outline" label="Messages" /></Chip>
+        <Chip text="" :show="show"><Button variant="outline" label="Messages" /></Chip>
+      </div>
+    </section>
+
+    <section>
+      <h2>content</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
         <div class="flex flex-col gap-2">
-          <h3>an avatar button that shows the rest</h3>
-          <AvatarGroup :max="expanded ? undefined : 2" color="info" aria-label="Members">
-            <Avatar v-for="text in people" :key="text" :text="text" />
-            <template #overflow="{ count }">
-              <Avatar
-                as="button"
-                variant="solid"
-                :text="`+${count}`"
-                :aria-label="`Show ${count} more`"
-                @click="expanded = true"
-              />
-            </template>
-          </AvatarGroup>
-          <Button
-            size="sm"
-            variant="outline"
-            class="w-fit"
-            label="Collapse"
-            @click="expanded = false"
-          />
+          <h3>in a column: the dot stays on the corner</h3>
+          <div class="flex w-48 flex-col gap-3 border border-dashed p-3">
+            <Chip color="success"><Avatar text="al" /></Chip>
+            <span class="text-sm">Ada Lovelace</span>
+          </div>
         </div>
         <div class="flex flex-col gap-2">
-          <h3>another component: over the last avatar, no ring</h3>
-          <AvatarGroup :max="2" size="lg" color="primary" aria-label="Members">
-            <Avatar v-for="text in people" :key="text" :text="text" />
-            <template #overflow="{ count }">
-              <Button size="xs" color="warning" :label="`${count} more`" />
-            </template>
-          </AvatarGroup>
+          <h3>in a taller row: the dot stays on the corner</h3>
+          <div class="flex h-24 w-48 gap-3 border border-dashed p-3">
+            <Chip color="success" position="bottom-right"><Avatar text="al" /></Chip>
+            <span class="text-sm">Ada Lovelace</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>indicator slot</h3>
+          <Chip color="success" size="3xl" position="bottom-right">
+            <IconTile icon="fileText" />
+            <template #indicator><Icon name="check" size="xs" /></template>
+          </Chip>
         </div>
       </div>
     </section>

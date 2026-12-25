@@ -8,7 +8,7 @@ An icon centered in a square tile with rounded corners, in the variants, colors 
 
 ### Requirement: Base
 
-Every icon tile MUST render as a square `span` with a border and rounded corners that centers its content, and size any icon inside to the tile's icon size.
+Every icon tile MUST render as a square `span` with a border and rounded corners that centers its content, and size any icon inside to the tile's icon size. It MUST be centered in its line of text.
 
 #### Scenario: every icon tile
 
@@ -16,9 +16,9 @@ Every icon tile MUST render as a square `span` with a border and rounded corners
 - **THEN** it is a `span`
 - **AND** its content cannot be selected (`select-none`)
 - **AND** it is an inline box that centers its content (`inline-flex items-center justify-center`)
+- **AND** it is centered in its line of text (`align-middle`)
 - **AND** it does not shrink (`shrink-0`)
-- **AND** it has a thin border and rounded corners (`rounded-md border`)
-- **AND** what it places behind its content stays inside it, over the page (`relative isolate`)
+- **AND** it has a border and rounded corners (`rounded-md border`)
 - **AND** any icon inside takes the tile's icon size (`[&_svg]:size-(--icon-tile-icon-size)`)
 
 ### Requirement: Prop icon
@@ -37,7 +37,7 @@ The icon tile MUST render `icon` in its center. An empty or missing `icon` MUST 
 
 ### Requirement: Prop variant
 
-The icon tile MUST style its border, background and icon after `variant`: `solid`, `outline`, `soft`, `subtle`, `frame` or `elevated`, outline by default. An unknown variant MUST fall back to outline.
+The icon tile MUST style its border, background and icon after `variant`: `solid`, `outline`, `soft`, `subtle` or `frame`, outline by default. An unknown variant MUST fall back to outline.
 
 #### Scenario: with variant solid
 
@@ -71,19 +71,13 @@ The icon tile MUST style its border, background and icon after `variant`: `solid
 
 - **WHEN** `variant` is `frame`
 - **THEN** its icon keeps the color of the text around it, not the tile's color
-- **AND** it is padded by its inset (`p-(--icon-tile-inset)`)
 - **AND** it has a border in the border color (`border-border`)
 - **AND** its background is muted at 50% (`bg-muted/50`)
 - **AND** an inner tile sits inset from its edge, behind the icon (`after:absolute after:inset-(--icon-tile-inset) after:-z-10`)
+- **AND** the inner tile shows behind the icon, never behind the page (`relative isolate`)
 - **AND** the inner tile is in the card color (`after:bg-card`)
 - **AND** the inner tile has its own border and a light shadow (`after:border after:border-border after:shadow-xs`)
 - **AND** the corners of the inner tile follow the outer ones (`after:rounded-[calc(--theme(--radius-md)-var(--icon-tile-inset))]`)
-
-#### Scenario: with variant elevated
-
-- **WHEN** `variant` is `elevated`
-- **THEN** it has a thick border in the page background, thin in dark mode (`border-2 border-background dark:border`)
-- **AND** it has a drop shadow (`shadow-[0_1px_3px_0_rgb(0_0_0/0.14)]`)
 
 #### Scenario: with variant unknown
 
@@ -92,7 +86,7 @@ The icon tile MUST style its border, background and icon after `variant`: `solid
 
 ### Requirement: Prop color
 
-The icon tile MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--icon-tile-color` (the fill `--<color>`), `--icon-tile-color-foreground` (`--<color>-foreground`) and `--icon-tile-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to neutral. An elevated tile MUST be muted with `neutral`, an empty value or one that is not a token name, and filled with any other color, so a token the theme does not define fills it with neutral.
+The icon tile MUST take its color from the token named by `color`, neutral by default, and set it on its root as `--icon-tile-color` (the fill `--<color>`), `--icon-tile-color-foreground` (`--<color>-foreground`) and `--icon-tile-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to neutral for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to neutral.
 
 #### Scenario: with color primary
 
@@ -133,28 +127,6 @@ The icon tile MUST take its color from the token named by `color`, neutral by de
 
 - **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
 - **THEN** it looks like neutral
-
-#### Scenario: with color neutral and variant elevated
-
-- **WHEN** `variant` is `elevated` and `color` is `neutral`
-- **THEN** its background is muted (`bg-muted`)
-- **AND** its icon is in the accent foreground (`text-accent-foreground`)
-
-#### Scenario: with color primary and variant elevated
-
-- **WHEN** `variant` is `elevated` and `color` is `primary`
-- **THEN** it is filled with the color (`bg-(--icon-tile-color)`)
-- **AND** its icon is in the color's foreground (`text-(--icon-tile-color-foreground)`)
-
-#### Scenario: with color not a token and variant elevated
-
-- **WHEN** `variant` is `elevated` and `color` is not given, empty, or a CSS color, like `#db2777`
-- **THEN** it looks like neutral
-
-#### Scenario: with color missing token and variant elevated
-
-- **WHEN** `variant` is `elevated` and `color` is a token the theme does not define, like `missing`
-- **THEN** it is filled with neutral, not muted
 
 ### Requirement: Prop size
 
