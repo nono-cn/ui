@@ -7,45 +7,61 @@ import {
   galleryColors,
   itLooksLikeItsReference,
   Row,
+  Section,
 } from '@test/shared/gallery'
 
 const BadgeGallery = () => (
   <Gallery>
-    <ColorHeader />
-    {badgeVariantNames.map((variant) => (
-      <Row title={variant}>
-        {galleryColors.map((color) => (
-          <Cell>
-            <Badge label={color} variant={variant} color={color} />
-          </Cell>
+    <Section title="Base">
+      <Row title="in a column">
+        <div class="flex w-56 flex-col border border-dashed">
+          <Badge label="As wide as its content" size="sm" />
+        </div>
+      </Row>
+      <Row title="one line">
+        <div class="flex w-24 border border-dashed">
+          <Badge label="A label longer than its box" icon="heart" trailingIcon="chevronDown" />
+        </div>
+      </Row>
+    </Section>
+    <Section title="Variant × color">
+      <ColorHeader />
+      {badgeVariantNames.map((variant) => (
+        <Row title={variant}>
+          {galleryColors.map((color) => (
+            <Cell>
+              <Badge label={color} variant={variant} color={color} />
+            </Cell>
+          ))}
+        </Row>
+      ))}
+    </Section>
+    <Section title="Size">
+      <Row title="size">
+        {badgeSizes.map((size) => (
+          <Badge label={size} size={size} />
         ))}
       </Row>
-    ))}
-    <Row title="size">
-      {badgeSizes.map((size) => (
-        <Badge label={size} size={size} />
-      ))}
-    </Row>
-    <Row title="size + icons">
-      {badgeSizes.map((size) => (
-        <Badge label={size} size={size} variant="outline" icon="heart" trailingIcon="chevronDown" />
-      ))}
-    </Row>
-    <Row title="icons">
-      <Badge icon="heart" label="Leading" />
-      <Badge trailingIcon="chevronDown" label="Trailing" />
-      <Badge icon="heart" />
-    </Row>
-    <Row title="in a column">
-      <div class="flex w-56 flex-col border border-dashed">
-        <Badge label="As wide as its content" size="sm" />
-      </div>
-    </Row>
-    <Row title="one line">
-      <div class="flex w-24 border border-dashed">
-        <Badge label="A label longer than its box" />
-      </div>
-    </Row>
+      <Row title="size + icons">
+        {badgeSizes.map((size) => (
+          <Badge
+            label={size}
+            size={size}
+            variant="outline"
+            icon="heart"
+            trailingIcon="chevronDown"
+          />
+        ))}
+      </Row>
+    </Section>
+    <Section title="Icons">
+      <Row title="icon">
+        <Badge icon="heart" label="Leading" />
+      </Row>
+      <Row title="trailingIcon">
+        <Badge trailingIcon="chevronDown" label="Trailing" />
+      </Row>
+    </Section>
   </Gallery>
 )
 
