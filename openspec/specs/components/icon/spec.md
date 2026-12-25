@@ -70,7 +70,7 @@ The icon MUST set its width and height after `size`: `xs`, `sm`, `md`, `lg` or `
 
 ### Requirement: Prop color
 
-The icon MUST take the color of the text around it by default. When `color` names a token, it MUST set it on its root as `--icon-color` (the fill `--<color>`), `--icon-color-foreground` (`--<color>-foreground`) and `--icon-color-text` (`--<color>-text`), and draw in the text tone. A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it. An empty or blank `color`, or a value that is not a token name, like a CSS color, MUST leave the text color.
+The icon MUST take the color of the text around it by default. When `color` names a token, it MUST set it on its root as `--icon-color` (the fill `--<color>`), `--icon-color-foreground` (`--<color>-foreground`) and `--icon-color-text` (`--<color>-text`), and draw in the text tone. An empty or blank `color`, or one that is not a token of the theme, like a CSS color, MUST leave the text color.
 
 #### Scenario: with color primary
 
@@ -107,16 +107,10 @@ The icon MUST take the color of the text around it by default. When `color` name
 - **WHEN** `color` names a token the user adds to the theme, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`, drawing in their text tone (`text-(--icon-color-text)`)
 
-#### Scenario: with color missing token
+#### Scenario: with color unknown
 
-- **WHEN** `color` is a token the theme does not define, like `missing`
-- **THEN** it falls back to primary for its fill
-
-#### Scenario: with color not a token
-
-- **WHEN** `color` is not given, blank like `'  '`, or a CSS color, like `#db2777`
+- **WHEN** `color` is not given, `currentColor`, empty, blank like `'  '`, or not a token of the theme, like `missing` or `#db2777`
 - **THEN** it takes the color of the text around it
-- **AND** it has no color variables
 
 ### Requirement: Prop stroke
 
@@ -149,11 +143,11 @@ The icon MUST draw its lines with the width in `stroke`, read as a number, 2 by 
 
 ### Requirement: Behavior announcements
 
-With an `aria-label` or `aria-labelledby`, the icon MUST be announced as one image named by it. Without either it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
+With an `aria-label` or `aria-labelledby`, the icon MUST be announced as one image named by it. Without either, or with an empty one, it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
 
 #### Scenario: an icon without a name is hidden
 
-- **WHEN** the icon renders without `aria-label` or `aria-labelledby`
+- **WHEN** the icon renders without `aria-label` or `aria-labelledby`, or with an empty one
 - **THEN** it is decorative, hidden from screen readers (`aria-hidden="true"`), with no role
 
 #### Scenario: a named icon is an image

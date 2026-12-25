@@ -88,7 +88,7 @@ describe('Button', () => {
       })
 
       it('its text is not selectable', () => {
-        expect(one(ROOT)).toHaveClass('select-none')
+        expect(getComputedStyle(one(ROOT)!).userSelect).toBe('none')
       })
     })
   })

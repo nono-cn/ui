@@ -7,9 +7,9 @@ import { chipDefaults, chipPositions, chipSizes } from '@/components/Chip/consta
 import { chipUiExclude } from '@/components/Chip/exclude'
 import type { ChipProps, ChipSlots } from '@/components/Chip/types'
 import {
+  chipBadgeVariants,
   chipContentVariants,
   chipDotVariants,
-  chipFilledVariants,
   chipIndicatorVariants,
   chipVariants,
 } from '@/components/Chip/variants'
@@ -28,7 +28,7 @@ const slots = defineSlots<ChipSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, chipSizes, chipDefaults.size))
-const filled = () => Boolean(props.text || props.text === 0 || slots.indicator)
+const hasContent = () => Boolean(props.text || props.text === 0 || slots.indicator)
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -62,7 +62,7 @@ const indicatorProps = () =>
           position: oneOf(props.position, chipPositions, chipDefaults.position),
           inset: props.inset,
         }),
-        filled() ? chipFilledVariants({ size: size.value }) : chipDotVariants(),
+        hasContent() ? chipBadgeVariants({ size: size.value }) : chipDotVariants(),
       ],
     },
     ui: props.ui?.indicator?.(),

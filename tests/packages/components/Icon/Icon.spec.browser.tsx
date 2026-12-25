@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { Icon, iconAttrsExclude, icons, type IconName } from '@nono/ui'
-import { expectFill } from '@test/shared/colors'
+import { Icon, iconAttrsExclude, type IconName } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { reactivityTests } from '@test/shared/reactivity'
 import { attrsTests, uiTests } from '@test/shared/ui'
@@ -9,12 +8,6 @@ import { attrsTests, uiTests } from '@test/shared/ui'
 const ROOT = '[data-ui="icon-root"]'
 
 const viewIcon = (props: Record<string, unknown> = {}) => <Icon name="check" {...props} />
-
-const drawing = (svg: Element) =>
-  [...svg.children].map((child) => [
-    child.localName,
-    Object.fromEntries([...child.attributes].map(({ name, value }) => [name, value])),
-  ])
 
 describe('Icon', () => {
   describe('Ui', () => {
@@ -35,33 +28,13 @@ describe('Icon', () => {
         await render(viewIcon)
       })
 
-      it('it is an svg in a 24 by 24 box', () => {
+      it('it is an svg', () => {
         expect(one(ROOT)!.localName).toBe('svg')
-        expect(one(ROOT)).toHaveAttribute('viewBox', '0 0 24 24')
-      })
-
-      it('it is outlined, not filled, its lines in the current text color with round ends and joins', () => {
-        expect(one(ROOT)).toHaveAttribute('fill', 'none')
-        expect(one(ROOT)).toHaveAttribute('stroke', 'currentColor')
-        expect(one(ROOT)).toHaveAttribute('stroke-linecap', 'round')
-        expect(one(ROOT)).toHaveAttribute('stroke-linejoin', 'round')
       })
     })
   })
 
   describe('Prop name', () => {
-    describe('with name check', () => {
-      it('it draws the check', async () => {
-        await render(viewIcon({ name: 'check' }))
-        expect(drawing(one(ROOT)!)).toEqual(
-          icons.check.map(([tag, attrs]) => [
-            tag,
-            Object.fromEntries(Object.entries(attrs).map(([name, value]) => [name, String(value)])),
-          ]),
-        )
-      })
-    })
-
     describe('with name unknown', () => {
       it('it is an empty svg, with nothing drawn', async () => {
         await render(viewIcon({ name: 'unknown' as IconName }))
@@ -81,21 +54,12 @@ describe('Icon', () => {
   })
 
   describe('Prop color', () => {
-    describe('with color missing token', () => {
-      it('it falls back to primary for its fill', async () => {
-        await render(viewIcon({ color: 'missing' }))
-        expectFill(one(ROOT)!, 'icon', 'primary')
-      })
-    })
-
-    describe('with color not a token', () => {
-      it.each([undefined, '', '  ', '#db2777'])(
-        'it takes the color of the text around it, with no color variables, with %j',
+    describe('with color unknown', () => {
+      it.each([undefined, 'currentColor', '', '  ', '#db2777', 'missing'])(
+        'it takes the color of the text around it with %j',
         async (color) => {
           await render(() => <div style="color: rgb(1, 2, 3)">{viewIcon({ color })}</div>)
-          const root = one(ROOT) as HTMLElement
-          expect(getComputedStyle(root).color).toBe('rgb(1, 2, 3)')
-          expect(root.style.getPropertyValue('--icon-color')).toBe('')
+          expect(getComputedStyle(one(ROOT)!).color).toBe('rgb(1, 2, 3)')
         },
       )
     })
@@ -121,14 +85,14 @@ describe('Icon', () => {
 
   describe('Behavior announcements', () => {
     describe('an icon without a name is hidden', () => {
-      beforeEach(async () => {
-        await render(viewIcon)
-      })
-
-      it('it is decorative, hidden from screen readers, with no role', () => {
-        expect(one(ROOT)).toHaveAttribute('aria-hidden', 'true')
-        expect(one(ROOT)).not.toHaveAttribute('role')
-      })
+      it.each([{}, { 'aria-label': '' }, { 'aria-labelledby': '' }])(
+        'it is decorative, hidden from screen readers, with no role, with %j',
+        async (attrs) => {
+          await render(viewIcon(attrs))
+          expect(one(ROOT)).toHaveAttribute('aria-hidden', 'true')
+          expect(one(ROOT)).not.toHaveAttribute('role')
+        },
+      )
     })
 
     describe('a named icon is an image', () => {

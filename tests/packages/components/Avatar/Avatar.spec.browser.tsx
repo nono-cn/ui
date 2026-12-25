@@ -76,7 +76,7 @@ describe('Avatar', () => {
       })
 
       it('its content cannot be selected', () => {
-        expect(one(ROOT)).toHaveClass('select-none')
+        expect(getComputedStyle(one(ROOT)!).userSelect).toBe('none')
       })
 
       it('it is a positioning context for its image while hidden', () => {

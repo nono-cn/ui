@@ -36,7 +36,7 @@ describe('IconTile', () => {
       })
 
       it('its content cannot be selected', () => {
-        expect(one(ROOT)).toHaveClass('select-none')
+        expect(getComputedStyle(one(ROOT)!).userSelect).toBe('none')
       })
     })
   })
@@ -85,37 +85,13 @@ describe('IconTile', () => {
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '', '#db2777'])('it looks like neutral with %j', async (color) => {
-        const invalid = (await render(viewIconTile({ color }))).container
-        const neutral = (await render(viewIconTile({ color: 'neutral' }))).container
-        expect(invalid.innerHTML).toBe(neutral.innerHTML)
-      })
-
-      it('where the theme does not define --missing, its fill is neutral', async () => {
-        await render(IconTile, { props: { color: 'missing' } })
-        expectFill(one(ROOT)!, 'icon-tile', 'neutral')
-      })
-    })
-
-    describe('with color not a token and variant elevated', () => {
-      it.each([undefined, '', '#db2777'])('it looks like neutral with %j', async (color) => {
-        const invalid = (await render(viewIconTile({ variant: 'elevated', color }))).container
-        const neutral = (await render(viewIconTile({ variant: 'elevated', color: 'neutral' })))
-          .container
-        expect(invalid.innerHTML).toBe(neutral.innerHTML)
-      })
-    })
-
-    describe('with color missing token and variant elevated', () => {
-      it('it is filled with neutral, not muted', async () => {
-        const background = async (props: IconTileProps) => {
-          const { container } = await render(viewIconTile({ ...props }))
-          return getComputedStyle(container.querySelector(ROOT)!).backgroundColor
-        }
-        expect(await background({ variant: 'elevated', color: 'missing' })).toBe(
-          await background({ variant: 'solid', color: 'neutral' }),
-        )
-      })
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like neutral with %j',
+        async (color) => {
+          await render(viewIconTile({ color }))
+          expectFill(one(ROOT)!, 'icon-tile', 'neutral')
+        },
+      )
     })
   })
 

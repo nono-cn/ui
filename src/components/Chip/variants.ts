@@ -2,9 +2,10 @@ import { cva } from 'class-variance-authority'
 import { chipDefaults } from '@/components/Chip/constants'
 import type { ChipPosition, ChipSize } from '@/components/Chip/types'
 
-export const chipVariants = cva('relative inline-flex shrink-0 items-center justify-center')
+/* size-fit: stretched by a flex or grid container, its corners would leave the content's. */
+export const chipVariants = cva('relative inline-flex size-fit')
 
-export const chipContentVariants = cva('inline-flex items-center justify-center')
+export const chipContentVariants = cva('inline-flex items-center')
 
 /* It overlaps the content by half a dot, with or without text, so a long text grows outwards. */
 export const chipIndicatorVariants = cva(
@@ -54,7 +55,7 @@ export const chipIndicatorVariants = cva(
 export const chipDotVariants = cva('size-(--chip-dot-size)')
 
 /* 0.5rem taller than the dot, so a number stays readable. */
-export const chipFilledVariants = cva(
+export const chipBadgeVariants = cva(
   'inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center font-medium whitespace-nowrap text-(--chip-color-foreground) tabular-nums',
   {
     variants: {

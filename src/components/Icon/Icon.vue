@@ -37,7 +37,8 @@ const rootAttrs = computed(() => {
       base: [
         {
           class: iconVariants({ size: oneOf(props.size, iconSizes, iconDefaults.size), inherit }),
-          style: inherit ? {} : getColorVariables(color, 'icon', 'primary'),
+          // No other fallback: a token the theme lacks leaves the text color.
+          style: inherit ? {} : getColorVariables(color, 'icon', color),
         },
         attrs,
       ],
