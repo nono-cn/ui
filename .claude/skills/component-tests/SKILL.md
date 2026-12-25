@@ -24,7 +24,7 @@ Before writing a test, say which scenario of the spec it covers. If none, the sc
 
 ## 2. Files and imports
 
-One spec per component: `tests/packages/components/<Component>/<Component>.spec.browser.tsx`. Card is the reference. What a screenshot shows is checked apart, in `<Component>.visual.browser.tsx` next to it (see **How it looks**).
+One spec per component: `tests/packages/components/<Component>/<Component>.spec.browser.tsx`. Avatar is the reference. What a screenshot shows is checked apart, in `<Component>.visual.browser.tsx` next to it (see **How it looks**).
 
 - **Imports:**
   - The component, its constants and types from `@nono/ui`, like an external consumer.
@@ -104,7 +104,7 @@ The `THEN` and `AND` lines are short facts the test checks.
 
 Every component has both. They are contracts checked with probes.
 
-- **`view<Component>`** (`viewCard`) returns the component with the props it receives and whatever else makes all its nodes render.
+- **`view<Component>`** (`viewAvatar`) returns the component with the props it receives and whatever else makes all its nodes render.
 - **What the helpers check:** each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `aria-labelledby`, `class`, `style` and `data-*`. A kept attribute reaches no node at all.
 - **`kept`:** what `ui` cannot override, matching `kept` in the docs. Our `useUi` puts ui-sdk's attributes in the base layer, so `ui` overrides them unless the node's `exclude` lists them: AlertDialog keeps the dialog's `role` and the label and description `id` there, so it stays an `alertdialog` named and described by them. An inner `Icon` keeps `iconAttrsExclude`.
   - `uiTests({ kept: { content: ['role'], icon: iconAttrsExclude } })`
@@ -124,7 +124,8 @@ Following a prop that changes after mounting is what every component does, so th
 
 **What a screenshot shows goes to the visual test, not to the spec test:** colors, borders, spacing, sizes, typography, shadows, positions, layout, and the hover, focus and press styles of the gallery. Those scenarios, and their lines, are covered by the gallery and have no `it`.
 
-- **One gallery per component** with every case: variants, colors with a custom token column, sizes, positions and states, each with a title. Not the slots: the spec test checks that their content replaces the node. `itLooksLikeItsReference(name, Gallery)` from `@test/shared/gallery` takes its light and dark screenshots; `Gallery`, `Row`, `Cell` and `ColorHeader` come from there too.
+- **One gallery per component** with every case: variants, colors with a custom token column, sizes, positions and states, each with a title. Not the slots: the spec test checks that their content replaces the node. `itLooksLikeItsReference(name, Gallery)` from `@test/shared/gallery` takes its light and dark screenshots; `Gallery`, `Section`, `Row`, `Cell` and `ColorHeader` come from there too. A component with no look of its own, like Time, has no gallery.
+- **In sections:** every row goes inside a `Section`. `Base` comes first, with the cases that belong to no prop (in a line of text, does not shrink, a long label), then one section per topic that applies, named after it: `Color`, `Variant × color`, `Size`, `Pressable`. No catch-all like `Other`. A gallery without sections is not finished: when reviewing one, organize it.
 - **A class that only acts when space is short** (`shrink-0`, `min-w-0`, `overflow-hidden`) gets a case that needs it, a narrow flex box or a label that doesn't fit, so the image changes without it. Only in situations the component is meant for: never force a size its spec rules out (a `w-40` on a badge as wide as its content). It has no `toHaveClass` in the spec test.
 - **States:** mark the element with `data-force="hover"`, `focus` or `active` and pass `forced`, which forces them and checks that a style changed.
 - **Screenshots** only compare on Linux: `npm run test:docker`; a new reference with `npm run test:docker -- --update=new`. Look at every new image before keeping it.
