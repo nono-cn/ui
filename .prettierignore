@@ -1,5 +1,4 @@
 dist
-docs-dist
 node_modules
 coverage
 package-lock.json
