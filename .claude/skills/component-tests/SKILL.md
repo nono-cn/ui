@@ -70,6 +70,7 @@ describe('<Component>', () => {
 - **Values of one scenario** (`true` or not given, empty or not given) are one `it.each`, its title ending in `%s`.
 - **A spy per scenario:** a `vi.fn()` declared in the `describe` and cleared in its `beforeEach`.
 - **No anatomy tests:** what a component's own `anatomy.ts` does is tested through the rendered component, never through its parts (`partAttrs`, `partState`).
+- **The snapshots page** of the docs imports the specs, with `vitest` resolved to a stub whose `describe` runs and whose tests don't. Keep module-level code free of test calls: everything that runs a test goes inside an `it` or a hook.
 
 ## 4. The spec
 
@@ -105,7 +106,7 @@ Every component has both. They are contracts checked with probes.
 
 - **`view<Component>`** (`viewCard`) returns the component with the props it receives and whatever else makes all its nodes render.
 - **What the helpers check:** each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `aria-labelledby`, `class`, `style` and `data-*`. A kept attribute reaches no node at all.
-- **`kept`:** what `ui` cannot override. Our `useUi` puts ui-sdk's attributes in the base layer, so `ui` overrides them unless the node's `exclude` lists them: AlertDialog keeps the dialog's `role` and the label and description `id` there, so it stays an `alertdialog` named and described by them. An inner `Icon` keeps `iconAttrsExclude`.
+- **`kept`:** what `ui` cannot override, matching `kept` in the docs. Our `useUi` puts ui-sdk's attributes in the base layer, so `ui` overrides them unless the node's `exclude` lists them: AlertDialog keeps the dialog's `role` and the label and description `id` there, so it stays an `alertdialog` named and described by them. An inner `Icon` keeps `iconAttrsExclude`.
   - `uiTests({ kept: { content: ['role'], icon: iconAttrsExclude } })`
   - `attrsTests({ kept: ['role'] })`
 - **`node`:** pass it to `attrsTests` when the attrs go to a node other than the root.
