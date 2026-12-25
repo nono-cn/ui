@@ -8,6 +8,7 @@ import {
   itLooksLikeItsReference,
   Row,
   Section,
+  SlotBox,
 } from '@test/shared/gallery'
 
 const BadgeGallery = () => (
@@ -17,6 +18,11 @@ const BadgeGallery = () => (
         <div class="flex w-56 flex-col border border-dashed">
           <Badge label="As wide as its content" size="sm" />
         </div>
+      </Row>
+      <Row title="in a sentence">
+        <p class="text-sm">
+          Marked as <Badge label="New" size="xs" /> since today
+        </p>
       </Row>
       <Row title="one line">
         <div class="flex w-24 border border-dashed">
@@ -60,6 +66,23 @@ const BadgeGallery = () => (
       </Row>
       <Row title="trailingIcon">
         <Badge trailingIcon="chevronDown" label="Trailing" />
+      </Row>
+    </Section>
+    <Section title="Slots">
+      <Row title="default">
+        <Badge variant="outline" icon="heart" trailingIcon="chevronDown">
+          {{ default: () => <SlotBox small /> }}
+        </Badge>
+      </Row>
+      <Row title="leading">
+        <Badge variant="outline" label="Leading">
+          {{ leading: () => <SlotBox small /> }}
+        </Badge>
+      </Row>
+      <Row title="trailing">
+        <Badge variant="outline" label="Trailing">
+          {{ trailing: () => <SlotBox small /> }}
+        </Badge>
       </Row>
     </Section>
   </Gallery>
