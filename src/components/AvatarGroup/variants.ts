@@ -3,7 +3,7 @@ import { avatarGroupDefaults } from '@/components/AvatarGroup/constants'
 import type { AvatarGroupSize } from '@/components/AvatarGroup/types'
 
 export const avatarGroupVariants = cva(
-  'inline-flex items-center *:not-data-[slot=avatar]:z-0 *:data-[slot=avatar]:bg-background *:data-[slot=avatar]:ring-background',
+  'inline-flex items-center align-middle *:not-data-[slot=avatar]:z-0 *:data-[slot=avatar]:bg-background *:data-[slot=avatar]:ring-background',
   {
     variants: {
       size: {
