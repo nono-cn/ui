@@ -6,6 +6,7 @@ export const markerVariants = cva(
   [
     'flex min-w-0 items-start gap-2 rounded-sm text-start text-sm text-muted-foreground outline-none transition-[color,box-shadow]',
     'focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-neutral/30',
+    'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     'pressable:cursor-pointer pressable:hover:text-foreground pressable:active:text-foreground',
   ],
   {

@@ -22,7 +22,7 @@ Every marker MUST render as a row of its icon and label aligned to the top, with
 
 ### Requirement: Prop label
 
-The marker MUST render `label` after its leading box. An empty or missing `label` MUST render no label.
+The marker MUST show `label` as its text. An empty or missing `label` MUST render no label.
 
 #### Scenario: with label
 
@@ -84,7 +84,7 @@ The marker MUST set its width, the alignment of its text and its lines after `va
 
 ### Requirement: Prop loading
 
-While `loading` is true, the marker MUST show `loadingIcon`, spinner by default, spinning in the leading box in place of the icon, make its label shimmer and be announced as a status, whatever role is passed to it. `loading` is false by default.
+While `loading` is true, the marker MUST show `loadingIcon`, spinner by default, spinning in the leading box in place of the icon, make its label shimmer and be announced as a status, whatever role is passed to it. `loading` is false by default, and MUST do nothing when `as` is given, so a button, a link or a list item keeps its role.
 
 #### Scenario: with loading
 
@@ -105,6 +105,11 @@ While `loading` is true, the marker MUST show `loadingIcon`, spinner by default,
 - **WHEN** `loading` is true and a `role` like `note` is passed to it
 - **THEN** it is still announced as a status (`role="status"`)
 
+#### Scenario: with loading and as
+
+- **WHEN** `loading` is true and `as` is given, like `div`, `li` or `button`
+- **THEN** it looks like without `loading`, with no role of its own
+
 #### Scenario: without loading
 
 - **WHEN** `loading` is false or not given
@@ -114,7 +119,7 @@ While `loading` is true, the marker MUST show `loadingIcon`, spinner by default,
 
 ### Requirement: Prop as
 
-The marker MUST render its root as the element or component named by `as`, native or your own, a div by default. Where the root can be pressed, a link with an `href` or an enabled button, it MUST show it.
+The marker MUST render its root as the element or component named by `as`, native or your own, a div by default. Where the root can be pressed, a link with an `href` or an enabled button, it MUST show it. A root that is `disabled` or `aria-disabled` MUST look disabled and MUST NOT look pressable.
 
 #### Scenario: with as
 
@@ -137,8 +142,16 @@ The marker MUST render its root as the element or component named by `as`, nativ
 
 #### Scenario: with a root that cannot be pressed
 
-- **WHEN** `as` is `li`, `a` without an `href`, or a disabled `button`
+- **WHEN** `as` is `li`, or `a` without an `href`
 - **THEN** it shows no pointer
+- **AND** its text does not change on hover
+
+#### Scenario: with a disabled root
+
+- **WHEN** `as` is `button` and it is `disabled`, or it is `button` or `a` with an `href` and `aria-disabled="true"`
+- **THEN** it shows a not-allowed cursor (`disabled:cursor-not-allowed aria-disabled:cursor-not-allowed`)
+- **AND** its text does not change on hover
+- **AND** it is faded (`disabled:opacity-50 aria-disabled:opacity-50`)
 
 ### Requirement: Slot label
 

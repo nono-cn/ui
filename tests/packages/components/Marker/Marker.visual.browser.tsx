@@ -1,9 +1,15 @@
 import { describe } from 'vitest'
 import type { FunctionalComponent } from 'vue'
 import { Marker, markerVariantNames } from '@nono/ui'
-import { Gallery, itLooksLikeItsReference, Row, Section } from '@test/shared/gallery'
+import { Gallery, itLooksLikeItsReference, Row, Section, SlotBox } from '@test/shared/gallery'
 
 const link = { as: 'a', href: '#pull-request' }
+const notPressable = { li: { as: 'li' }, 'a without href': { as: 'a' } }
+const disabled = {
+  'disabled button': { as: 'button', disabled: true },
+  'aria-disabled button': { as: 'button', 'aria-disabled': 'true' },
+  'aria-disabled link': { ...link, 'aria-disabled': 'true' },
+} as const
 const longWord = 'summary_of_the_conversation_before_compaction'
 
 const Box: FunctionalComponent = (_, { slots }) => (
@@ -85,12 +91,40 @@ const MarkerGallery = () => (
           <Marker {...link} icon="fileText" label="Keyboard focus" data-force="focus" />
         </Box>
       </Row>
+      <Row title="not pressable, hover">
+        {Object.entries(notPressable).map(([label, props]) => (
+          <Box>
+            <Marker {...props} icon="fileText" label={label} data-force="hover" />
+          </Box>
+        ))}
+      </Row>
+      <Row title="disabled, hover">
+        {Object.entries(disabled).map(([label, props]) => (
+          <Box>
+            <Marker {...props} icon="fileText" label={label} data-force="hover" />
+          </Box>
+        ))}
+      </Row>
+    </Section>
+    <Section title="Slots">
+      <Row title="label">
+        <Marker icon="check">{{ label: () => <SlotBox wide /> }}</Marker>
+      </Row>
+      <Row title="icon">
+        <Marker label="Read the files">{{ icon: () => <SlotBox small /> }}</Marker>
+      </Row>
+      <Row title="loading">
+        <Marker loading label="Running tests">
+          {{ loading: () => <SlotBox small /> }}
+        </Marker>
+      </Row>
     </Section>
   </Gallery>
 )
 
 describe('Marker visual', () => {
   itLooksLikeItsReference('marker', MarkerGallery, {
+    height: 1100,
     forced: { selector: '[data-force="hover"]', property: 'color' },
   })
 })

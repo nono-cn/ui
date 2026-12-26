@@ -22,13 +22,13 @@ const props = withDefaults(defineProps<MarkerProps>(), {
   variant: markerDefaults.variant,
   loading: markerDefaults.loading,
   loadingIcon: markerDefaults.loadingIcon,
-  as: markerDefaults.as,
 })
 
 const slots = defineSlots<MarkerSlots>()
 const attrs = useAttrs()
 
-const hasLeading = () => Boolean(props.loading || props.icon || slots.icon)
+const isLoading = computed(() => props.loading && !props.as)
+const hasLeading = () => Boolean(isLoading.value || props.icon || slots.icon)
 const hasLabel = () => Boolean(props.label || slots.label)
 
 const rootProps = computed(() => ({
@@ -44,7 +44,7 @@ const rootProps = computed(() => ({
     ui: props.ui?.root?.(),
     exclude: markerUiExclude.root,
   }),
-  loading: props.loading,
+  loading: isLoading.value,
 }))
 
 const leadingProps = computed(() =>
@@ -75,7 +75,7 @@ const iconProps = computed(() => ({
 
 const labelProps = computed(() =>
   useUi({
-    base: { class: markerLabelVariants({ loading: props.loading }) },
+    base: { class: markerLabelVariants({ loading: isLoading.value }) },
     ui: props.ui?.label?.(),
     exclude: markerUiExclude.label,
   }),
@@ -85,10 +85,15 @@ const labelProps = computed(() =>
 <template>
   <MarkerRoot v-bind="rootProps">
     <template #render="{ props: partAttrs, children }">
-      <Children :as="as" :children="children" data-ui="marker-root" v-bind="partAttrs" />
+      <Children
+        :as="as || markerDefaults.as"
+        :children="children"
+        data-ui="marker-root"
+        v-bind="partAttrs"
+      />
     </template>
     <MarkerIcon v-if="hasLeading()" data-ui="marker-leading" v-bind="leadingProps">
-      <slot v-if="loading" name="loading">
+      <slot v-if="isLoading" name="loading">
         <Icon data-ui="marker-loading-icon" v-bind="loadingIconProps" />
       </slot>
       <slot v-else name="icon">

@@ -176,6 +176,16 @@ describe('Marker', () => {
       })
     })
 
+    describe('with loading and as', () => {
+      it.each(['div', 'li', 'button'])(
+        'it looks like without loading, with no role of its own, with %s',
+        async (as) => {
+          await expectSameLook({ as, loading: true }, { as })
+          expect(one(ROOT)).not.toHaveAttribute('role')
+        },
+      )
+    })
+
     describe('without loading', () => {
       describe.each([false, undefined])('with loading %s', (loading) => {
         beforeEach(async () => {
@@ -230,13 +240,21 @@ describe('Marker', () => {
     })
 
     describe('with a root that cannot be pressed', () => {
-      it.each([{ as: 'li' }, { as: 'a' }, { as: 'button', disabled: true }])(
-        'it shows no pointer with %o',
-        async (props) => {
-          await render(viewMarker(props))
-          expect(getComputedStyle(one(ROOT)!).cursor).not.toBe('pointer')
-        },
-      )
+      it.each([{ as: 'li' }, { as: 'a' }])('it shows no pointer with %o', async (props) => {
+        await render(viewMarker(props))
+        expect(getComputedStyle(one(ROOT)!).cursor).not.toBe('pointer')
+      })
+    })
+
+    describe('with a disabled root', () => {
+      it.each([
+        { as: 'button', disabled: true },
+        { as: 'button', 'aria-disabled': 'true' },
+        { as: 'a', href: '#', 'aria-disabled': 'true' },
+      ])('it shows a not-allowed cursor with %o', async (props) => {
+        await render(viewMarker(props))
+        expect(getComputedStyle(one(ROOT)!).cursor).toBe('not-allowed')
+      })
     })
   })
 
