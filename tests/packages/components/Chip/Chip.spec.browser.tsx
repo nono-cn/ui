@@ -1,9 +1,9 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
+import { userEvent } from 'vitest/browser'
 import { Chip, type ChipProps } from '@nono/ui'
 import { expectFill } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
-import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
@@ -14,11 +14,6 @@ const INDICATOR = '[data-ui="chip-indicator"]'
 const viewChip = (props: Record<string, unknown> = {}) => (
   <Chip {...props}>{{ default: () => <span>Content</span> }}</Chip>
 )
-
-const chipLook = async () => {
-  const { container } = await render(Chip, { props: { text: '99+' } })
-  return look(container.querySelector(INDICATOR)!)
-}
 
 describe('Chip', () => {
   describe('Ui', () => {
@@ -64,14 +59,10 @@ describe('Chip', () => {
       it('the indicator shows 0', () => {
         expect(one(INDICATOR)).toHaveTextContent(/^0$/)
       })
-
-      it('it is a badge, as with any other text', async () => {
-        expect(look(one(INDICATOR)!)).toEqual(await chipLook())
-      })
     })
 
     describe('with text empty', () => {
-      it.each(['', undefined])('the indicator is a plain dot with %s', async (text) => {
+      it.each(['', undefined])('the indicator shows no text with %j', async (text) => {
         await render(Chip, { props: { text } })
         expect(one(INDICATOR)!.textContent).toBe('')
       })
@@ -102,8 +93,8 @@ describe('Chip', () => {
 
   describe('Prop position', () => {
     describe('with position unknown', () => {
-      it('it looks like top-right', async () => {
-        const unknown = (await render(viewChip({ position: 'center' }))).container
+      it.each(['center', undefined])('it looks like top-right with %s', async (position) => {
+        const unknown = (await render(viewChip({ position }))).container
         const topRight = (await render(viewChip({ position: 'top-right' }))).container
         expect(unknown.innerHTML).toBe(topRight.innerHTML)
       })
@@ -163,6 +154,26 @@ describe('Chip', () => {
           expect(one(INDICATOR)!.innerHTML).toBe('<b>Slot</b>')
         },
       )
+    })
+  })
+
+  describe('Behavior pointer', () => {
+    describe('pressing the indicator presses the content under it', () => {
+      const onClick = vi.fn()
+
+      beforeEach(async () => {
+        onClick.mockClear()
+        await render(() => (
+          <Chip text="3" inset>
+            <button class="size-10" onClick={onClick} />
+          </Chip>
+        ))
+        await userEvent.click(one(INDICATOR)!, { force: true })
+      })
+
+      it('the button is clicked', () => {
+        expect(onClick).toHaveBeenCalledOnce()
+      })
     })
   })
 })

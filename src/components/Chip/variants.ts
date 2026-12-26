@@ -9,7 +9,7 @@ export const chipContentVariants = cva('inline-flex items-center')
 
 /* It overlaps the content by half a dot, with or without text, so a long text grows outwards. */
 export const chipIndicatorVariants = cva(
-  'absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)]',
+  'pointer-events-none absolute rounded-full bg-(--chip-color) ring-2 ring-background [--chip-offset:calc(100%-var(--chip-dot-size)/2)]',
   {
     variants: {
       size: {

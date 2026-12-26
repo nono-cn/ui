@@ -1,6 +1,6 @@
 import { describe } from 'vitest'
 import type { FunctionalComponent } from 'vue'
-import { Chip, chipPositions, chipSizes, Icon } from '@nono/ui'
+import { Chip, chipPositions, chipSizes } from '@nono/ui'
 import {
   Cell,
   ColorHeader,
@@ -10,6 +10,7 @@ import {
   itLooksLikeItsReference,
   Row,
   Section,
+  SlotBox,
 } from '@test/shared/gallery'
 
 const Box: FunctionalComponent = () => (
@@ -20,9 +21,13 @@ const ChipGallery = () => (
   <Gallery>
     <Section title="Base">
       <Row title="dot">
-        <Chip>
-          <Box />
-        </Chip>
+        {[undefined, ''].map((text) => (
+          <Cell>
+            <Chip text={text}>
+              <Box />
+            </Chip>
+          </Cell>
+        ))}
       </Row>
       <Row title="text">
         {[0, 3, '99+'].map((text) => (
@@ -88,16 +93,6 @@ const ChipGallery = () => (
           </div>
         ))}
       </Row>
-      <Row title="indicator slot">
-        {chipSizes.map((size) => (
-          <div class="flex flex-col items-center gap-1">
-            <span class="text-xs text-muted-foreground">{size}</span>
-            <Chip size={size}>
-              {{ default: () => <Box />, indicator: () => <Icon name="check" size="xs" /> }}
-            </Chip>
-          </div>
-        ))}
-      </Row>
     </Section>
     <Section title="Position">
       <Header titles={chipPositions} />
@@ -128,10 +123,30 @@ const ChipGallery = () => (
           </Cell>
         ))}
       </Row>
+      <Row title="inset + text">
+        {chipPositions.map((position) => (
+          <Cell>
+            <Chip position={position} text="99+" inset>
+              <Box />
+            </Chip>
+          </Cell>
+        ))}
+      </Row>
+    </Section>
+    <Section title="Slots">
+      <Row title="default">
+        <Chip>
+          <SlotBox />
+          <SlotBox small />
+        </Chip>
+      </Row>
+      <Row title="indicator">
+        <Chip>{{ default: () => <Box />, indicator: () => <SlotBox small /> }}</Chip>
+      </Row>
     </Section>
   </Gallery>
 )
 
 describe('Chip visual', () => {
-  itLooksLikeItsReference('chip', ChipGallery, { height: 1100 })
+  itLooksLikeItsReference('chip', ChipGallery, { height: 1200 })
 })
