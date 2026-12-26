@@ -65,6 +65,11 @@ const StatusGallery = () => (
       <Row title="default">
         <Status size="xl">{{ default: () => <SlotBox small /> }}</Status>
       </Row>
+      <Row title="default + pulse">
+        <Status size="xl" pulse>
+          {{ default: () => <SlotBox small /> }}
+        </Status>
+      </Row>
     </Section>
   </Gallery>
 )

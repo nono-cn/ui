@@ -104,6 +104,19 @@ describe('Status', () => {
       })
     })
 
+    describe('with pulse and content', () => {
+      it.each([
+        ['an icon', ICON, () => <Status pulse icon="check" />],
+        ['slot content', 'b', () => <Status pulse>{{ default: () => <b>3</b> }}</Status>],
+      ])('the ring stays behind %s', async (_, selector, view) => {
+        await render(view)
+        const content = one(selector)!
+        const { left, top, width, height } = content.getBoundingClientRect()
+        const front = document.elementFromPoint(left + width / 2, top + height / 2)
+        expect(front?.closest(selector)).toBe(content)
+      })
+    })
+
     describe('without pulse', () => {
       it.each([false, undefined])('there is no ping ring with %s', async (pulse) => {
         await render(Status, { props: { pulse } })
@@ -121,20 +134,6 @@ describe('Status', () => {
       it('the check icon shows inside the dot', async () => {
         expect(one(ROOT)).toContainElement(one(ICON) as HTMLElement)
         expect(one(ICON)!.innerHTML).toBe(await iconMarkup('check'))
-      })
-    })
-
-    describe('with icon and pulse', () => {
-      beforeEach(async () => {
-        await render(Status, { props: { icon: 'check', pulse: true } })
-      })
-
-      it('the icon comes after the ping ring', () => {
-        expect(one(ICON)!.previousElementSibling).toBe(one(PING))
-      })
-
-      it('it shows above the ring', () => {
-        expect(one(ICON)).toHaveClass('relative')
       })
     })
 

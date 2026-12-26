@@ -101,7 +101,7 @@ The status MUST set the size of its dot after `size`: `xs`, `sm`, `md`, `lg` or 
 
 ### Requirement: Prop pulse
 
-The status MUST show a ping ring over its dot, in its color, when `pulse` is true, false by default. The ring MUST stay still when the user prefers reduced motion.
+The status MUST show a ping ring over its dot and behind its content, in its color, when `pulse` is true, false by default. The ring MUST stay still when the user prefers reduced motion.
 
 #### Scenario: with pulse
 
@@ -111,6 +111,11 @@ The status MUST show a ping ring over its dot, in its color, when `pulse` is tru
 - **AND** it covers the dot (`absolute inset-0`)
 - **AND** it is round, in the color at 75% (`rounded-full bg-(--status-color) opacity-75`)
 
+#### Scenario: with pulse and content
+
+- **WHEN** `pulse` is true, with an `icon` or the default slot
+- **THEN** the ring stays behind the icon or the slot content, over the dot (`isolate` on the dot, `-z-1` on the ring)
+
 #### Scenario: without pulse
 
 - **WHEN** `pulse` is false or not given
@@ -118,19 +123,13 @@ The status MUST show a ping ring over its dot, in its color, when `pulse` is tru
 
 ### Requirement: Prop icon
 
-The status MUST show `icon` inside its dot, above the ping ring, at 80% of its size. Without `icon`, there MUST be no icon.
+The status MUST show `icon` inside its dot, at 80% of its size. Without `icon`, there MUST be no icon.
 
 #### Scenario: with icon
 
 - **WHEN** `icon` is `check`
 - **THEN** the check icon shows inside the dot
 - **AND** it is 80% of the size of the dot (`size-4/5`)
-
-#### Scenario: with icon and pulse
-
-- **WHEN** `icon` is `check` and `pulse` is true
-- **THEN** the icon comes after the ping ring
-- **AND** it shows above the ring (`relative`)
 
 #### Scenario: with icon empty
 
