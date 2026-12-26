@@ -26,7 +26,7 @@ You build one component of @nono/ui and write its spec. Another agent, `componen
 ## The spec
 
 - It lives in `openspec/specs/components/<component>/spec.md`. Edit it directly, with no OpenSpec change.
-- Write it from what the component does, reading your finished code, not from what you planned.
+- Write it from what the component does, reading your finished code, not from what you planned. What it only hands to ui-sdk is specified as handed over, naming the ui-sdk component; what its own `anatomy.ts` does is specified in full.
 - Every prop except `ui`, and every emit, slot, exposed member and parent context, is covered where the rules put it, and every sentence of a requirement has a scenario.
 
 ## Limits

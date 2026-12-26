@@ -8,12 +8,12 @@ A button that runs an action: a label with optional icons on either side, in the
 
 ### Requirement: Base
 
-Every button MUST render as a `button` as wide as its content, with a border and rounded corners, laying out its icons and label in a centered row on one line, and showing keyboard focus in its color.
+Every button MUST be ui-sdk's `Button`, as wide as its content, with a border and rounded corners, laying out its icons and label in a centered row on one line, and showing keyboard focus in its color.
 
 #### Scenario: every button
 
 - **WHEN** the button renders, whatever its props
-- **THEN** it is a `button`
+- **THEN** its root is ui-sdk's `Button`
 - **AND** it has a pointer cursor (`cursor-pointer`)
 - **AND** its colors change smoothly (`transition-[color,background-color,border-color,box-shadow,opacity]`)
 - **AND** its text is not selectable (`select-none`)
@@ -309,66 +309,44 @@ When `square` is true, the button MUST be as wide as it is tall, with no padding
 
 ### Requirement: Prop disabled
 
-When `disabled` is true, a press MUST NOT call `onClick` nor submit a form, and the button MUST look faded with a not-allowed cursor and keep its colors under the pointer. It MUST leave the tab order, unless `focusableWhenDisabled` is true: then it MUST stay focusable and be announced as disabled.
+The button MUST pass `disabled` and `focusableWhenDisabled` to ui-sdk's `Button`. While disabled, it MUST look faded with a not-allowed cursor and keep its colors under the pointer.
 
 #### Scenario: with disabled
 
 - **WHEN** `disabled` is true
-- **THEN** it is disabled (`disabled`)
-- **AND** it is marked as disabled (`data-disabled`)
+- **THEN** ui-sdk's `Button` receives it
 - **AND** it has a not-allowed cursor (`data-disabled:not-data-pending:cursor-not-allowed`)
 - **AND** it keeps its colors under the pointer
-- **AND** a press does not call `onClick`
 - **AND** it is faded (`data-disabled:opacity-50`)
 
 #### Scenario: with disabled and focusableWhenDisabled
 
 - **WHEN** `disabled` and `focusableWhenDisabled` are true
-- **THEN** it stays focusable, without the `disabled` attribute
-- **AND** it is announced as disabled (`aria-disabled="true"`)
-- **AND** it is marked as disabled (`data-disabled`)
-- **AND** a press does not call `onClick`
-- **AND** a press does not submit its form
+- **THEN** ui-sdk's `Button` receives both
 - **AND** it is faded (`data-disabled:opacity-50`)
 
 ### Requirement: Prop type
 
-The button MUST take its type from `type`, `button` by default, so it submits or resets its form only when asked to.
+The button MUST pass `type` to ui-sdk's `Button`.
 
-#### Scenario: with type button
-
-- **WHEN** `type` is `button` or not given
-- **THEN** it is a plain button (`type="button"`)
-
-#### Scenario: with type submit
+#### Scenario: with type
 
 - **WHEN** `type` is `submit`
-- **THEN** it is a submit button (`type="submit"`)
-
-#### Scenario: with type reset
-
-- **WHEN** `type` is `reset`
-- **THEN** it is a reset button (`type="reset"`)
+- **THEN** ui-sdk's `Button` receives it
 
 ### Requirement: Prop onClick
 
-A press MUST call `onClick` with its event and details, and not while the button is pending. While a promise `onClick` returns is running, the button MUST be pending: it MUST show a spinning loading icon in its leading box, in place of its icon or leading slot, MUST be announced as busy, MUST NOT be pressed but MUST keep focus, MUST keep its colors under the pointer, and MUST look faded with a wait cursor. Once the promise settles, resolved or rejected, it MUST stop being pending. When it stays pending for a second, it MUST announce `pendingAnnouncement` politely, once; empty, the default, it MUST announce nothing.
+The button MUST pass `onClick` and `pendingAnnouncement`, empty by default, to ui-sdk's `Button`, which is pending while a promise `onClick` returns is running. While pending, the button MUST show a spinning loading icon in its leading box, in place of its icon or leading slot, MUST keep its colors under the pointer, and MUST look faded with a wait cursor.
 
-#### Scenario: a press calls onClick
+#### Scenario: with onClick
 
-- **WHEN** the user presses the button
-- **THEN** `onClick` is called once
-- **AND** it receives the click event
-- **AND** it receives how the button was pressed (`source`)
+- **WHEN** `onClick` is given
+- **THEN** ui-sdk's `Button` receives it
 
 #### Scenario: with onClick returning a promise
 
 - **WHEN** `onClick` returns a promise that has not settled
-- **THEN** it is announced as busy (`aria-busy="true"`)
-- **AND** it is marked as pending (`data-pending`)
-- **AND** it keeps focus, without the `disabled` attribute
-- **AND** it is announced as disabled (`aria-disabled="true"`)
-- **AND** it has a wait cursor (`data-pending:cursor-wait`)
+- **THEN** it has a wait cursor (`data-pending:cursor-wait`)
 - **AND** it keeps its colors under the pointer
 - **AND** a leading box shows a spinner icon
 - **AND** the spinner spins (`animate-spin`)
@@ -385,33 +363,15 @@ A press MUST call `onClick` with its event and details, and not while the button
 - **WHEN** `onClick` returns a promise that has not settled and the leading slot is given
 - **THEN** the spinner icon shows in the leading box, in place of the slot content
 
-#### Scenario: a pending button ignores presses
+#### Scenario: with pendingAnnouncement
 
-- **WHEN** the user presses the button while the promise `onClick` returned is running
-- **THEN** `onClick` is not called again
-- **AND** with `type` `submit`, its form is not submitted again
+- **WHEN** `pendingAnnouncement` is `Saving`
+- **THEN** ui-sdk's `Button` receives it
 
-#### Scenario: the promise settles
+#### Scenario: without pendingAnnouncement
 
-- **WHEN** the promise `onClick` returned resolves or rejects
-- **THEN** the button is no longer pending
-- **AND** it can be pressed again
-
-#### Scenario: a long pending is announced
-
-- **WHEN** `onClick` returns a promise with `pendingAnnouncement` `Saving`, and it runs for a second
-- **THEN** screen readers hear Saving, politely
-- **AND** they hear it once
-
-#### Scenario: a short pending is not announced
-
-- **WHEN** `onClick` returns a promise with `pendingAnnouncement` `Publishing`, and it settles before a second
-- **THEN** nothing is announced
-
-#### Scenario: with pendingAnnouncement empty
-
-- **WHEN** `onClick` returns a promise that runs for a second, with `pendingAnnouncement` empty or not given
-- **THEN** nothing is announced
+- **WHEN** `pendingAnnouncement` is not given
+- **THEN** ui-sdk's `Button` receives an empty one
 
 ### Requirement: Slot default
 

@@ -19,7 +19,7 @@ Work in the checkout you were launched in: the component may be uncommitted ther
 Read `openspec/config.yaml` (its `rules.specs`), every file of `src/components/<Component>`, what it imports from `src`, and its spec in `openspec/specs/components/<component>/spec.md`. Compare them in both directions:
 
 - **From the code to the spec:** each prop, default, fallback, emit, slot and its props, exposed member, context, attribute, class and condition has its scenario, unless the rules leave it out.
-- **From the spec to the code:** each `THEN` and `AND` line is true, and you can point to the code, ours or a library's, that makes it true. Read the library in `node_modules/@ui-sdk` instead of assuming.
+- **From the spec to the code:** each `THEN` and `AND` line is true, and you can point to the code of ours that makes it true. Remove a line that only ui-sdk makes true: the spec says that we hand it the prop. Read `node_modules/@ui-sdk` to know which is which instead of assuming.
 - **Dead things:** props, types, constants, variants, classes, exports, `exclude` entries and branches that nothing uses or that never take effect, and scenarios of something that no longer exists. Search the whole repo before calling something dead. A public export that only consumers use is not dead.
 - **The rules of the spec:** the order and names of the requirements, each fact in one place only, and the wording.
 
@@ -33,7 +33,7 @@ Don't edit `src/`: report its bugs and dead code with file, line and the change 
 
 ## 3. Write the tests
 
-Follow the `component-tests` skill, for the spec test and the visual one. Write them from the scenarios, not from the code. For a reported bug, write the test for what the component should do and say in the report that it will fail until it is fixed. Where the right behavior is the user's to decide, write no test and say so.
+Follow the `component-tests` skill, for the spec test, the anatomy one when the component has its own `anatomy.ts` and it gives something, and the visual one. Write them from the scenarios, not from the code. For a reported bug, write the test for what the component should do and say in the report that it will fail until it is fixed. Where the right behavior is the user's to decide, write no test and say so.
 
 When tests already exist, edit only what has to change instead of rewriting the file, and remove the ones whose scenario is gone.
 

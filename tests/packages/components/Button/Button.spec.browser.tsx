@@ -1,10 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
+import { Button as ButtonRoot } from '@ui-sdk/vue/button'
 import { Button, ButtonGroup, iconAttrsExclude, type ButtonProps, type IconName } from '@nono/ui'
 import { expectFill } from '@test/shared/colors'
-import { announced, focused, one } from '@test/shared/dom'
+import { one } from '@test/shared/dom'
 import { buttonLook, iconMarkup, look } from '@test/shared/looks'
+import { received } from '@test/shared/received'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="button-root"]'
@@ -16,8 +18,6 @@ const TRAILING_ICON = '[data-ui="button-trailing-icon"]'
 const LOADING_ICON = '[data-ui="button-loading-icon"]'
 
 const never = () => new Promise(() => {})
-
-const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 const viewButton = (props: Record<string, unknown> = {}) => (
   <Button label="Button" icon="heart" trailingIcon="chevronDown" {...props} />
@@ -73,8 +73,8 @@ describe('Button', () => {
         await render(Button)
       })
 
-      it('it is a button', () => {
-        expect(one(ROOT)!.tagName).toBe('BUTTON')
+      it("its root is ui-sdk's Button", () => {
+        expect(received(ROOT, ButtonRoot)).toBeDefined()
       })
 
       it('it has a pointer cursor', () => {
@@ -196,19 +196,12 @@ describe('Button', () => {
 
   describe('Prop disabled', () => {
     describe('with disabled', () => {
-      const onClick = vi.fn()
-
       beforeEach(async () => {
-        onClick.mockClear()
-        await render(Button, { props: { label: 'Button', disabled: true, onClick } })
+        await render(Button, { props: { label: 'Button', disabled: true } })
       })
 
-      it('it is disabled', () => {
-        expect(one(ROOT)).toHaveAttribute('disabled')
-      })
-
-      it('it is marked as disabled', () => {
-        expect(one(ROOT)).toHaveAttribute('data-disabled')
+      it("ui-sdk's Button receives it", () => {
+        expect(received(ROOT, ButtonRoot)).toMatchObject({ disabled: true })
       })
 
       it('it has a not-allowed cursor', () => {
@@ -218,98 +211,36 @@ describe('Button', () => {
       it('it keeps its colors under the pointer', async () => {
         await expectSameColorsUnderPointer()
       })
-
-      it('a press does not call onClick', async () => {
-        await press()
-        expect(onClick).not.toHaveBeenCalled()
-      })
     })
 
     describe('with disabled and focusableWhenDisabled', () => {
-      const onClick = vi.fn()
-      const onSubmit = vi.fn((event: Event) => event.preventDefault())
-
-      beforeEach(async () => {
-        onClick.mockClear()
-        onSubmit.mockClear()
-        await render(() => (
-          <form onSubmit={onSubmit}>
-            <Button label="Button" type="submit" disabled focusableWhenDisabled onClick={onClick} />
-          </form>
-        ))
-      })
-
-      it('it stays focusable, without the disabled attribute', async () => {
-        await userEvent.tab()
-        expect(focused(ROOT)).toBe(true)
-        expect(one(ROOT)).not.toHaveAttribute('disabled')
-      })
-
-      it('it is announced as disabled', () => {
-        expect(one(ROOT)).toHaveAttribute('aria-disabled', 'true')
-      })
-
-      it('it is marked as disabled', () => {
-        expect(one(ROOT)).toHaveAttribute('data-disabled')
-      })
-
-      it('a press does not call onClick', async () => {
-        await press()
-        expect(onClick).not.toHaveBeenCalled()
-      })
-
-      it('a press does not submit its form', async () => {
-        await press()
-        expect(onSubmit).not.toHaveBeenCalled()
+      it("ui-sdk's Button receives both", async () => {
+        await render(Button, {
+          props: { label: 'Button', disabled: true, focusableWhenDisabled: true },
+        })
+        expect(received(ROOT, ButtonRoot)).toMatchObject({
+          disabled: true,
+          focusableWhenDisabled: true,
+        })
       })
     })
   })
 
   describe('Prop type', () => {
-    describe('with type button', () => {
-      it.each(['button', undefined] as const)('it is a plain button with %s', async (type) => {
-        await render(Button, { props: { type } })
-        expect(one(ROOT)).toHaveAttribute('type', 'button')
-      })
-    })
-
-    describe('with type submit', () => {
-      it('it is a submit button', async () => {
-        await render(Button, { props: { type: 'submit' } })
-        expect(one(ROOT)).toHaveAttribute('type', 'submit')
-      })
-    })
-
-    describe('with type reset', () => {
-      it('it is a reset button', async () => {
-        await render(Button, { props: { type: 'reset' } })
-        expect(one(ROOT)).toHaveAttribute('type', 'reset')
+    describe('with type', () => {
+      it("ui-sdk's Button receives it", async () => {
+        await render(Button, { props: { label: 'Button', type: 'submit' } })
+        expect(received(ROOT, ButtonRoot)).toMatchObject({ type: 'submit' })
       })
     })
   })
 
   describe('Prop onClick', () => {
-    describe('a press calls onClick', () => {
-      const onClick = vi.fn()
-
-      beforeEach(async () => {
-        onClick.mockClear()
+    describe('with onClick', () => {
+      it("ui-sdk's Button receives it", async () => {
+        const onClick = vi.fn()
         await render(Button, { props: { label: 'Button', onClick } })
-        await press()
-      })
-
-      it('onClick is called once', () => {
-        expect(onClick).toHaveBeenCalledOnce()
-      })
-
-      it('it receives the click event', () => {
-        const event = onClick.mock.lastCall![0]
-        expect(event).toBeInstanceOf(MouseEvent)
-        expect(event.type).toBe('click')
-      })
-
-      it('it receives how the button was pressed', () => {
-        expect(onClick.mock.lastCall![1]).toMatchObject({ source: 'mouse' })
+        expect(received(ROOT, ButtonRoot)?.onClick).toBe(onClick)
       })
     })
 
@@ -317,23 +248,6 @@ describe('Button', () => {
       beforeEach(async () => {
         await render(Button, { props: { label: 'Button', onClick: never } })
         await pressUntilPending()
-      })
-
-      it('it is announced as busy', () => {
-        expect(one(ROOT)).toHaveAttribute('aria-busy', 'true')
-      })
-
-      it('it is marked as pending', () => {
-        expect(one(ROOT)).toHaveAttribute('data-pending')
-      })
-
-      it('it keeps focus, without the disabled attribute', () => {
-        expect(focused(ROOT)).toBe(true)
-        expect(one(ROOT)).not.toHaveAttribute('disabled')
-      })
-
-      it('it is announced as disabled', () => {
-        expect(one(ROOT)).toHaveAttribute('aria-disabled', 'true')
       })
 
       it('it has a wait cursor', () => {
@@ -378,122 +292,17 @@ describe('Button', () => {
       })
     })
 
-    describe('a pending button ignores presses', () => {
-      const onClick = vi.fn(never)
-      const onSubmit = vi.fn((event: Event) => event.preventDefault())
-
-      beforeEach(async () => {
-        onClick.mockClear()
-        onSubmit.mockClear()
-        await render(() => (
-          <form onSubmit={onSubmit}>
-            <Button label="Button" type="submit" onClick={onClick} />
-          </form>
-        ))
-        await pressUntilPending()
-        await press()
-      })
-
-      it('onClick is not called again', () => {
-        expect(onClick).toHaveBeenCalledOnce()
-      })
-
-      it('with type submit, its form is not submitted again', () => {
-        expect(onSubmit).toHaveBeenCalledOnce()
+    describe('with pendingAnnouncement', () => {
+      it("ui-sdk's Button receives it", async () => {
+        await render(Button, { props: { label: 'Button', pendingAnnouncement: 'Saving' } })
+        expect(received(ROOT, ButtonRoot)).toMatchObject({ pendingAnnouncement: 'Saving' })
       })
     })
 
-    describe('the promise settles', () => {
-      const onClick = vi.fn()
-
-      afterEach(() => {
-        vi.restoreAllMocks()
-      })
-
-      it.each(['resolves', 'rejects'])(
-        'the button is no longer pending, and can be pressed again when it %s',
-        async (outcome) => {
-          vi.spyOn(console, 'warn').mockImplementation(() => {})
-          vi.spyOn(console, 'error').mockImplementation(() => {})
-          let resolve!: () => void
-          let reject!: (error: Error) => void
-          const promise = new Promise<void>((done, fail) => {
-            resolve = done
-            reject = fail
-          })
-          onClick.mockReset()
-          onClick.mockReturnValueOnce(promise)
-          await render(Button, { props: { label: 'Button', onClick } })
-          await pressUntilPending()
-
-          if (outcome === 'resolves') resolve()
-          else reject(new Error('failed'))
-
-          await expect.poll(() => one(ROOT)!.hasAttribute('data-pending')).toBe(false)
-          expect(one(ROOT)).not.toHaveAttribute('aria-busy')
-          expect(one(ROOT)).not.toHaveAttribute('aria-disabled')
-          await press()
-          expect(onClick).toHaveBeenCalledTimes(2)
-        },
-      )
-    })
-
-    describe('a long pending is announced', () => {
-      const heard: string[] = []
-
-      const observer = new MutationObserver((records) => {
-        for (const { target, addedNodes } of records) {
-          if (!(target instanceof Element) || !target.matches('[aria-live="polite"]')) continue
-          heard.push(...[...addedNodes].map((node) => node.textContent ?? ''))
-        }
-      })
-
-      beforeEach(async () => {
-        heard.length = 0
-        observer.observe(document.body, { childList: true, subtree: true })
-        await render(Button, {
-          props: { label: 'Button', pendingAnnouncement: 'Saving', onClick: never },
-        })
-        await press()
-      })
-
-      afterEach(() => {
-        observer.disconnect()
-      })
-
-      it('screen readers hear Saving, politely', async () => {
-        await expect.poll(announced, { timeout: 3000 }).toContain('Saving')
-      })
-
-      it('they hear it once', async () => {
-        await sleep(2500)
-        expect(heard).toEqual(['Saving'])
-      })
-    })
-
-    describe('a short pending is not announced', () => {
-      beforeEach(async () => {
-        let resolve!: () => void
-        const promise = new Promise<void>((done) => (resolve = done))
-        await render(Button, {
-          props: { label: 'Button', pendingAnnouncement: 'Publishing', onClick: () => promise },
-        })
-        await pressUntilPending()
-        resolve()
-        await sleep(1300)
-      })
-
-      it('nothing is announced', () => {
-        expect(announced()).not.toContain('Publishing')
-      })
-    })
-
-    describe('with pendingAnnouncement empty', () => {
-      it.each(['', undefined])('nothing is announced with %j', async (pendingAnnouncement) => {
-        await render(Button, { props: { label: 'Button', pendingAnnouncement, onClick: never } })
-        await pressUntilPending()
-        await sleep(1300)
-        expect(announced()).not.toContain('Loading')
+    describe('without pendingAnnouncement', () => {
+      it("ui-sdk's Button receives an empty one", async () => {
+        await render(Button, { props: { label: 'Button' } })
+        expect(received(ROOT, ButtonRoot)).toMatchObject({ pendingAnnouncement: '' })
       })
     })
   })
