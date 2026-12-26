@@ -19,13 +19,14 @@ Every chip MUST render as a box as big as its content, as the positioning contex
 
 ### Requirement: Prop text
 
-The chip MUST grow its dot into a badge that shows `text`, growing away from the content. Zero MUST count as a value; an empty or missing text MUST leave a plain dot.
+The chip MUST grow its dot into a badge that shows `text`. Zero MUST count as a value; an empty or missing text MUST leave a plain dot.
 
 #### Scenario: with text
 
 - **WHEN** `text` is `99+`
 - **THEN** the indicator shows 99+
-- **AND** it is a badge, taller and at least as wide as the dot is tall plus a little room (`inline-flex h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)] items-center justify-center`)
+- **AND** it is a badge a little taller than the dot, and at least as wide as it is tall (`h-[calc(var(--chip-dot-size)+0.5rem)] min-w-[calc(var(--chip-dot-size)+0.5rem)]`)
+- **AND** its text is centered (`inline-flex items-center justify-center`)
 - **AND** its text is in the color's foreground, medium weight, on one line, with figures of the same width (`text-(--chip-color-foreground) font-medium whitespace-nowrap tabular-nums`)
 
 #### Scenario: with text zero
@@ -86,7 +87,7 @@ The chip MUST take its color from the token named by `color`, primary by default
 
 ### Requirement: Prop size
 
-The chip MUST set the size of its dot after `size`, from `3xs` to `3xl`, md by default, as `--chip-dot-size`, and with text, the side padding and text size of its badge. An unknown size MUST fall back to md.
+The chip MUST set the size of its dot after `size`, from `3xs` to `3xl`, md by default, as `--chip-dot-size`, and the side padding and text size of its badge. An unknown size MUST fall back to md.
 
 #### Scenario: with size 3xs
 
@@ -185,11 +186,11 @@ The chip MUST set the size of its dot after `size`, from `3xs` to `3xl`, md by d
 
 ### Requirement: Prop position
 
-The chip MUST place its indicator on the corner of the content given by `position`: `top-right`, `bottom-right`, `top-left` or `bottom-left`, top-right by default, overlapping the content by half a dot. An unknown position MUST fall back to top-right.
+The chip MUST place its indicator on the corner of the content given by `position`: `top-right`, `bottom-right`, `top-left` or `bottom-left`, top-right by default, overlapping the content by half a dot, so a long text grows outwards. An unknown position MUST fall back to top-right.
 
 #### Scenario: with position top-right
 
-- **WHEN** `position` is `top-right` or not given
+- **WHEN** `position` is `top-right`
 - **THEN** the indicator sits on the top-right corner, half outside the content (`bottom-(--chip-offset) left-(--chip-offset)`)
 - **AND** it overlaps the content by half a dot (`[--chip-offset:calc(100%-var(--chip-dot-size)/2)]`)
 - **AND** a badge with a long text grows outwards
@@ -211,7 +212,7 @@ The chip MUST place its indicator on the corner of the content given by `positio
 
 #### Scenario: with position unknown
 
-- **WHEN** `position` is not a position, like `center`
+- **WHEN** `position` is not given, or not a position, like `center`
 - **THEN** it looks like top-right
 
 ### Requirement: Prop show
@@ -254,6 +255,11 @@ The chip MUST place its indicator inside the corner of the content given by `pos
 - **WHEN** `inset` is true and `position` is `bottom-left`
 - **THEN** the indicator sits inside the bottom-left corner (`bottom-0 left-0`)
 
+#### Scenario: with inset and text
+
+- **WHEN** `inset` is true and `text` is `99+`
+- **THEN** the badge stays inside the corner and grows over the content
+
 ### Requirement: Slot default
 
 The `default` slot MUST render as the content, with no content node without it.
@@ -277,3 +283,13 @@ The `indicator` slot MUST render in the indicator, in place of `text`, and grow 
 
 - **WHEN** the indicator slot is given, with or without `text`
 - **THEN** the slot content shows in the indicator, in place of the text
+- **AND** the indicator is a badge, as with text
+
+### Requirement: Behavior pointer
+
+A press on the indicator MUST reach the content under it.
+
+#### Scenario: pressing the indicator presses the content under it
+
+- **WHEN** the content is a button and the user presses the indicator where it covers it
+- **THEN** the button is clicked (`pointer-events-none` on the indicator)
