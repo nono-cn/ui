@@ -30,6 +30,7 @@ const rootProps = computed(() =>
           variant: oneOf(props.variant, kbdVariantNames, kbdDefaults.variant),
         }),
         style: getColorVariables(props.color, 'kbd', kbdDefaults.color),
+        translate: 'no',
       },
       attrs,
     ],

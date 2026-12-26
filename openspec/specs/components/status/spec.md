@@ -101,13 +101,13 @@ The status MUST set the size of its dot after `size`: `xs`, `sm`, `md`, `lg` or 
 
 ### Requirement: Prop pulse
 
-The status MUST show a ping ring over its dot, in its color, when `pulse` is true, false by default.
+The status MUST show a ping ring over its dot, in its color, when `pulse` is true, false by default. The ring MUST stay still when the user prefers reduced motion.
 
 #### Scenario: with pulse
 
 - **WHEN** `pulse` is true
 - **THEN** there is a ping ring inside the dot, a `span`
-- **AND** it grows and fades (`animate-ping`)
+- **AND** it grows and fades, staying still when the user prefers reduced motion (`motion-safe:animate-ping`)
 - **AND** it covers the dot (`absolute inset-0`)
 - **AND** it is round, in the color at 75% (`rounded-full bg-(--status-color) opacity-75`)
 

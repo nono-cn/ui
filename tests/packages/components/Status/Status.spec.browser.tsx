@@ -90,8 +90,8 @@ describe('Status', () => {
         expect(one(ROOT)).toContainElement(one(PING) as HTMLElement)
       })
 
-      it('it grows and fades', () => {
-        expect(one(PING)).toHaveClass('animate-ping')
+      it('it grows and fades, staying still when the user prefers reduced motion', () => {
+        expect(one(PING)).toHaveClass('motion-safe:animate-ping')
       })
 
       // Without its animation the ring blends into the dot, so no screenshot shows it.

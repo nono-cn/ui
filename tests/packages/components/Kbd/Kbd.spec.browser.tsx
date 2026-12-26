@@ -48,6 +48,10 @@ describe('Kbd', () => {
       it('it is a kbd', () => {
         expect(one(ROOT)!.tagName).toBe('KBD')
       })
+
+      it('page translators leave its text as it is', () => {
+        expect(one(ROOT)).toHaveAttribute('translate', 'no')
+      })
     })
   })
 

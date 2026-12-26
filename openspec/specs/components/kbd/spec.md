@@ -8,14 +8,16 @@ A keyboard key or shortcut, written the way the user's platform names its keys, 
 
 ### Requirement: Base
 
-Every kbd MUST render as a `kbd` as wide as its content, with a border, rounded corners and a small side padding, showing its text centered, monospace, medium weight and uppercase.
+Every kbd MUST render as a `kbd` as wide as its content, with a border, rounded corners and a small side padding, showing its text centered, monospace, medium weight and uppercase. It MUST NOT shrink, and page translators MUST leave its text as it is.
 
 #### Scenario: every kbd
 
 - **WHEN** the kbd renders, whatever its props
 - **THEN** it is a `kbd`
+- **AND** page translators leave its text as it is (`translate="no"`)
 - **AND** it sits in a line of text (`inline-flex`)
 - **AND** it is as wide as its content (`w-fit`)
+- **AND** it does not shrink (`shrink-0`)
 - **AND** it centers its content (`items-center justify-center`)
 - **AND** it sets the nodes it holds a little apart (`gap-1`)
 - **AND** it has a small side padding (`px-1`)

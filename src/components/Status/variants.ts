@@ -19,7 +19,7 @@ export const statusVariants = cva(
 )
 
 export const statusPingVariants = cva(
-  'absolute inset-0 animate-ping rounded-full bg-(--status-color) opacity-75',
+  'absolute inset-0 motion-safe:animate-ping rounded-full bg-(--status-color) opacity-75',
 )
 
 export const statusIconVariants = cva('relative size-4/5')

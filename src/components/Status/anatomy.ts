@@ -20,11 +20,9 @@ export const status = definePrimitive({
         ariaHidden: 'value',
       },
       attrs: (_, { props }) => ({
-        ...(props.ariaLabel == null && props.ariaLabelledby == null
-          ? { 'aria-hidden': 'true' }
-          : { role: 'img' }),
-        'aria-label': props.ariaLabel,
-        'aria-labelledby': props.ariaLabelledby,
+        ...(props.ariaLabel || props.ariaLabelledby ? { role: 'img' } : { 'aria-hidden': 'true' }),
+        'aria-label': props.ariaLabel || undefined,
+        'aria-labelledby': props.ariaLabelledby || undefined,
       }),
     }),
     ping: slot({}),
