@@ -26,7 +26,7 @@ const KbdGallery = () => (
           <Kbd shortcut="insert" />
         </div>
       </Row>
-      <Row title="in a tight row">
+      <Row title="does not shrink">
         <div class="flex w-40 items-center gap-2 border border-dashed text-sm">
           <span>Add a row above this one</span>
           <Kbd shortcut="insert" />
