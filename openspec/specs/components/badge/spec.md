@@ -8,7 +8,7 @@ A small label that marks or counts something: a text with optional icons on eith
 
 ### Requirement: Base
 
-Every badge MUST render as a span as wide as its content, with a border and rounded corners, laying out its icons and label in a row on one line.
+Every badge MUST render as a `span` as wide as its content and at least as tall as a line of its text, with a border and rounded corners, laying out its icons and label in a row on one line.
 
 #### Scenario: every badge
 
@@ -16,6 +16,7 @@ Every badge MUST render as a span as wide as its content, with a border and roun
 - **THEN** it is a `span`
 - **AND** it sits in a line of text (`inline-flex`)
 - **AND** it is as wide as its content (`w-fit`)
+- **AND** it is as tall with only an icon as with a label (`min-h-[calc(1lh+2px)]`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
 - **AND** its icons and label sit in a row, centered vertically (`items-center`)
 - **AND** its text is medium weight (`font-medium`)
@@ -28,7 +29,7 @@ The badge MUST render `label` as its text. Without `label` or the default slot, 
 #### Scenario: with label
 
 - **WHEN** `label` is `Badge`
-- **THEN** the label is a span that shows Badge
+- **THEN** the label is a `span` that shows Badge
 
 #### Scenario: with label empty
 

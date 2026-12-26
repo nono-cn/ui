@@ -3,7 +3,7 @@ import { badgeDefaults } from '@/components/Badge/constants'
 import type { BadgeSize, BadgeVariant } from '@/components/Badge/types'
 
 export const badgeVariants = cva(
-  'inline-flex w-fit items-center rounded-md border font-medium whitespace-nowrap',
+  'inline-flex min-h-[calc(1lh+2px)] w-fit items-center rounded-md border font-medium whitespace-nowrap',
   {
     variants: {
       size: {
