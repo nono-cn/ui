@@ -78,14 +78,13 @@ describe('Kbd', () => {
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '', '#db2777'])('it looks like neutral with %j', async (color) => {
-        await expectSameLook({ color }, { color: 'neutral' })
-      })
-
-      it('where the theme does not define --missing, its fill is neutral', async () => {
-        await render(Kbd, { props: { color: 'missing' } })
-        expectFill(one(ROOT)!, 'kbd', 'neutral')
-      })
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like neutral with %j',
+        async (color) => {
+          await render(viewKbd({ color }))
+          expectFill(one(ROOT)!, 'kbd', 'neutral')
+        },
+      )
     })
   })
 

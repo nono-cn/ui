@@ -61,14 +61,13 @@ describe('Status', () => {
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '', '#db2777'])('it looks like neutral with %j', async (color) => {
-        await expectSameLook({ color }, { color: 'neutral' })
-      })
-
-      it('where the theme does not define --missing, its fill is neutral', async () => {
-        await render(Status, { props: { color: 'missing' } })
-        expectFill(one(ROOT)!, 'status', 'neutral')
-      })
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like neutral with %j',
+        async (color) => {
+          await render(viewStatus({ color }))
+          expectFill(one(ROOT)!, 'status', 'neutral')
+        },
+      )
     })
   })
 
@@ -162,14 +161,14 @@ describe('Status', () => {
 
   describe('Behavior announcements', () => {
     describe('a status without a name is hidden', () => {
-      beforeEach(async () => {
-        await render(Status)
-      })
-
-      it('it is hidden from screen readers, with no role', () => {
-        expect(one(ROOT)).toHaveAttribute('aria-hidden', 'true')
-        expect(one(ROOT)).not.toHaveAttribute('role')
-      })
+      it.each([{}, { 'aria-label': '' }, { 'aria-labelledby': '' }])(
+        'it is hidden from screen readers, with no role, with %j',
+        async (attrs) => {
+          await render(viewStatus(attrs))
+          expect(one(ROOT)).toHaveAttribute('aria-hidden', 'true')
+          expect(one(ROOT)).not.toHaveAttribute('role')
+        },
+      )
     })
 
     describe('a named status is an image', () => {

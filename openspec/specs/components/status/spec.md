@@ -148,11 +148,11 @@ The `default` slot MUST render inside the dot, in place of the icon.
 
 ### Requirement: Behavior announcements
 
-With an `aria-label` or `aria-labelledby`, the status MUST be announced as one image named by it. Without either it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
+With an `aria-label` or `aria-labelledby`, the status MUST be announced as one image named by it. Without either, or with an empty one, it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
 
 #### Scenario: a status without a name is hidden
 
-- **WHEN** the status renders without `aria-label` or `aria-labelledby`
+- **WHEN** the status renders without `aria-label` or `aria-labelledby`, or with an empty one
 - **THEN** it is hidden from screen readers (`aria-hidden="true"`), with no role
 
 #### Scenario: a named status is an image
