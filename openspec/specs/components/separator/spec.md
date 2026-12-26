@@ -42,7 +42,6 @@ The separator MUST run its line after `orientation`, `horizontal` or `vertical`,
 
 - **WHEN** `orientation` is `horizontal`
 - **THEN** it is as wide as its container (`w-full`)
-- **AND** it is laid out as a row (`flex-row`)
 - **AND** its line is its top border
 
 #### Scenario: with orientation vertical
