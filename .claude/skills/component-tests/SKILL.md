@@ -7,27 +7,46 @@ description: How to test a component of @nono/ui. Use whenever writing, reviewin
 
 ## 1. The rule
 
-Test the spec. A test checks what the component's spec says it does, whoever does it: our code, ui-sdk or any library the component is built on. Tests don't know or care which one; swapping ui-sdk's toggle for a button of our own must leave them passing only if the component still does what the spec says.
+Each behavior is tested once, where it lives. A test checks what our code does: if only a change in ui-sdk can break it, it is not our test.
 
-**Native, neither specified nor tested:** what the browser does by itself with the elements the component renders. A `<button>` activates with Enter and Space, Tab follows the DOM order, an `<input name>` submits with its form, a form reset restores the default value, Enter in an input submits its form. Not when the component makes a control out of another element: a radio made of a `<button>` checks with Space because the component makes it do so, so it is specified and tested.
+| What                                                              | Where                                 | How much                     |
+| ----------------------------------------------------------------- | ------------------------------------- | ---------------------------- |
+| A prop, emit or exposed member the component only hands to ui-sdk | `<Component>.spec.browser.tsx`        | That it is handed over, once |
+| What the `.vue` does                                              | `<Component>.spec.browser.tsx`        | Every scenario               |
+| What its own `anatomy.ts` does                                    | `<Component>.anatomy.spec.browser.ts` | Every scenario               |
+| How it looks                                                      | `<Component>.visual.browser.tsx`      | Every case                   |
 
-**Everything else the component does is specified and tested**, including what a library does for it: how it looks (its classes and the attributes it writes), a pointer press on a toggle that keeps focus in the input, a password hidden when its form submits, a default it sets, a condition it checks, an order it relies on (`onClick: close` after the spread of `closeButton`), a prop it reads to choose behavior (`finalFocus`), what it emits and exposes.
+**Handed to ui-sdk:** check what its component receives, not what it does with it. `disabled` reaches ui-sdk's `Button`; the `disabled` attribute, the tab order and the presses it ignores are ui-sdk's.
+
+**What the `.vue` does:** what renders and when, slots, fallbacks, contexts, a default it sets, a value it changes before passing it on (`initialFocus` `none` as `auto`), an order it relies on (`onClick: close` after the spread of `closeButton`), a prop it reads to choose behavior, and what it renders or styles from ui-sdk's state (the spinner while pending).
+
+**Its own `anatomy.ts`:** the roles, `aria-*`, state, keyboard and focus it gives. No one else tests them, so they are tested in full, on the primitive alone. The spec test then treats it like ui-sdk: each prop reaches its part, once. What the anatomy takes from ui-sdk (`createRovingFocus`) follows the same rule: test which steps can be reached, not every arrow key.
+
+**Native, neither specified nor tested:** what the browser does by itself with the elements the component renders. A `<button>` activates with Enter and Space, Tab follows the DOM order, an `<input name>` submits with its form, a form reset restores the default value, Enter in an input submits its form. Not when our anatomy makes a control out of another element: a radio made of a `<button>` checks with Space because the anatomy makes it do so, so it is specified and tested.
 
 **Tested elsewhere, not in each component:**
 
 - `useUi`: how `ui` and attrs merge (later layers win, classes merge, styles combine, `on*`, `data-ui` and `data-slot` are dropped, `exclude`). It has its own tests.
 - Another component's props: passing `variant` through `closeButton` to `Button` is not an Alert test; Button's spec covers it. Check that the inner component looks like it does alone with those props (`buttonLook`), not each prop again.
-- What a library resolves by itself from a value we pass through untouched: `initialFocus` as a selector, an element or a function all end on an element, so the selector scenario is enough.
 - Vue itself: `defineModel` emits `update:<model>`.
 
 Before writing a test, say which scenario of the spec it covers. If none, the scenario is missing or the behavior is native: add the scenario, or don't write the test. Every scenario has a test.
 
 ## 2. Files and imports
 
-One spec per component: `tests/packages/components/<Component>/<Component>.spec.browser.tsx`. Avatar is the reference. What a screenshot shows is checked apart, in `<Component>.visual.browser.tsx` next to it (see **How it looks**).
+Up to three files per component, in `tests/packages/components/<Component>/`:
+
+- `<Component>.spec.browser.tsx`: the component. Button is the reference; the ones written before it still test what ui-sdk does, and change when their component is reviewed.
+- `<Component>.anatomy.spec.browser.ts`: its `anatomy.ts`, only when it gives something (a role, an attribute, state, keys). One whose slots are all empty (`slot({})`) has none.
+- `<Component>.visual.browser.tsx`: what a screenshot shows (see **How it looks**).
+
+What goes in them:
 
 - **Imports:**
   - The component, its constants and types from `@nono/ui`, like an external consumer.
+  - The ui-sdk component from its own module (`import { Button as ButtonRoot } from '@ui-sdk/vue/button'`), and our own parts from `@/components/<Component>/anatomy`, to check what they receive.
+  - `received(selector, Part)` from `@test/shared/received`.
+  - In the anatomy test, the primitive (`stepper`) from `@/components/<Component>/anatomy`, and `mount`, `checkDirection` and `checkServer` from `@ui-sdk/core/testing`.
   - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`, `reactivityTests` from `@test/shared/reactivity`.
   - DOM helpers from `@test/shared/dom`: `one` and `all` query the whole document (a node may render outside the container), `focused(selector)` tells whether that node has focus, `announced()` reads the polite live regions.
@@ -69,19 +88,19 @@ describe('<Component>', () => {
 - **The scenario sets up, the `it`s check:** the `beforeEach` of a scenario renders and acts (its `WHEN`); each `THEN` or `AND` line is an `it` named like it, or one `it` when they are one fact.
 - **Values of one scenario** (`true` or not given, empty or not given) are one `it.each`, its title ending in `%s`.
 - **A spy per scenario:** a `vi.fn()` declared in the `describe` and cleared in its `beforeEach`.
-- **No anatomy tests:** what a component's own `anatomy.ts` does is tested through the rendered component, never through its parts (`partAttrs`, `partState`).
+- **The anatomy test** mounts the primitive without Vue (see **The anatomy**), with one `describe` per requirement and scenario of the anatomy spec, like the spec test does with its own.
 - **The snapshots page** of the docs imports the specs, with `vitest` resolved to a stub whose `describe` runs and whose tests don't. Keep module-level code free of test calls: everything that runs a test goes inside an `it` or a hook.
 
 ## 4. The spec
 
-Every component with tests has a spec, `openspec/specs/components/<component>/spec.md` (kebab case). Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`). There is no `Anatomy` requirement, and no `ui` one: the `ui` and attrs helpers cover it. Write or change the scenario first, then the test. No test reads the spec: keep both in step by hand.
+Every component with tests has a spec, `openspec/specs/components/<component>/spec.md` (kebab case). Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`). There is no `ui` requirement: the `ui` and attrs helpers cover it. A component with its own `anatomy.ts` that gives something has a second spec, `openspec/specs/components/<component>/anatomy/spec.md`, for what the anatomy does; one built on ui-sdk alone has none. Write or change the scenario first, then the test. No test reads the spec: keep both in step by hand.
 
 ### Where a fact goes
 
 - **Every fact in one requirement only**, as `openspec/config.yaml` says.
-- **What a prop changes goes in that prop's requirement,** even when it shows through an emit or a slot. The emit or slot requirement says what it carries in general, and its scenario checks that shape; the value a prop or a situation gives goes in that one's scenario. `Emit dismissAttempt` says it carries `reason` and `event`; `Prop dismissible` says Escape gives `escape-key`, `Behavior pointer` says an outside press gives `outside-press`. `Slot default` says it receives `disabled`; `Prop disabled` says it receives `true`.
+- **What a prop changes goes in that prop's requirement,** even when it shows through an emit or a slot. The emit or slot requirement says what it carries in general, and its scenario checks that shape; the value a prop or a situation gives goes in that one's scenario. `Slot default` says it receives `disabled`; `Prop disabled` says it receives `true`.
 - **A prop that only tunes another goes in that one's requirement:** `loadingIcon` and `pendingAnnouncement` only act while `onConfirm` is pending, so they are scenarios of `Prop onConfirm`.
-- **Every value a prop takes that behaves differently gets a scenario:** `with finalFocus none`, not only the default. Each requirement sentence needs one; a sentence with no scenario is untested.
+- **Every value a prop takes that behaves differently in our code gets a scenario**, not only the default; one only handed to ui-sdk has one scenario, whatever its values. Each requirement sentence needs one; a sentence with no scenario is untested.
 - **A value that goes against the component's pattern** is a question for the user: AlertDialog dropped `initialFocus` `none` from its type and treats it as `auto`, since an alert dialog always takes focus.
 
 ### How facts read
@@ -93,7 +112,7 @@ The `THEN` and `AND` lines are short facts the test checks.
 - **Plain words followed by the Tailwind utilities that give it**, never px, as `openspec/config.yaml` says: ``it has a light shadow (`shadow-xs`)``, `there is no clear button`.
 - **Attributes with meaning in parentheses**: ``it is marked as filled (`data-filled`)``, ``it shows as invalid (`aria-invalid="true"`)``. Theme tokens too (`--input-color-text`).
 - **Same axes for the values of a prop**, so they compare: each variant says its border, background and shadow.
-- **A prop that only goes through** says what it shows, never which library takes it.
+- **A prop that only goes through** says which ui-sdk component receives it (``ui-sdk's `Button` receives it``), never what ui-sdk does with it. One that goes to our own `anatomy.ts` says which part receives it, and the anatomy spec says what it does.
 - **Never twice:** a fact another scenario already states is not repeated.
 - **Only where it applies:** a state that needs the element to be pressable or focusable goes in the scenario that makes it so.
 - **From what the component does**, not from memory: when a test fails because the scenario was wrong (the dialog renders in place, not at the end of the page), fix the scenario and say so.
@@ -112,6 +131,54 @@ Every component has both. They are contracts checked with probes.
 - **`node`:** pass it to `attrsTests` when the attrs go to a node other than the root.
 - **Nodes that show later**, like a loading icon: pass `act`, an action that receives the container, runs after rendering and waits until the node is there (`pressConfirm`).
 
+### Handed to ui-sdk or to the anatomy
+
+`received(selector, Part)` returns the props that the `Part` rendering that node, or the closest one around it, has received. It only has the props `Part` declares, so one that ui-sdk renames or drops makes the test fail.
+
+```tsx
+it("ui-sdk's Button receives it", async () => {
+  await render(Button, { props: { disabled: true } })
+  expect(received(ROOT, ButtonRoot)).toMatchObject({ disabled: true })
+})
+```
+
+- **One value per prop**, different from its default. Not each value of the prop, nor what each one does.
+- **A default of ours** is one more `it`, without the prop (`pendingAnnouncement` is `''`, not ui-sdk's default).
+- **An emit** is not among those props: make it happen once, the simplest way, and check that it arrives with its arguments.
+- **An exposed member:** call it once and check one effect.
+- **Never mock** ui-sdk: the rest of the test needs the real one.
+
+### The anatomy
+
+`mount(primitive, options, markup)` from `@ui-sdk/core/testing` renders the primitive's slots from markup, without Vue: each tag is a slot and its attributes are the slot's props.
+
+```ts
+const markup = `<root><list><item value="a"><trigger>A</trigger></item>…</list></root>`
+
+let view: ReturnType<typeof mount<typeof stepper>>
+
+beforeEach(async () => {
+  view = mount(stepper, { steps, linear: true }, markup)
+  await view.click(view.part('trigger', 'd')!)
+})
+
+afterEach(() => {
+  view.unmount()
+})
+
+it('the current step does not change', () => {
+  expect(view.state.value).toBe('a')
+})
+```
+
+- **Act** with `view.click`, `view.keys('Tab', 'ArrowRight')`, `view.type` or `view.api`, and wait with `view.settle()` for what comes later, like an announcement.
+- **Check** the attributes of `view.root` and `view.part(slot, key)`, and `view.state`, `view.changes` (each with its `reason`) and `view.announced`. Not `partAttrs`, `partState` or `partPresent`: `mount` already covers them.
+- **`checkDirection`** when it has horizontal arrow keys: they swap right to left.
+- **`checkServer`** when its `state`, `attrs` or `present` compute something that could differ on the server: a date, a random value, a browser global.
+- **`checkPattern`** only when the anatomy is one of its patterns (`tabs`, `radio-group`, `menu`…), never on a ui-sdk component.
+- **Not here, but in the spec test:** the element of each part (`ol`, `li`), which `createParts` gives and `mount` doesn't use, and reactivity, since `mount` can't change the options.
+- **A disabled item may take focus:** with `createRovingFocus`, the arrows reach the ones its `disabled` marks, on purpose.
+
 ### Reactivity
 
 Following a prop that changes after mounting is what every component does, so the spec never states it. `reactivityTests` covers it where Vue alone does not guarantee it.
@@ -125,7 +192,8 @@ Following a prop that changes after mounting is what every component does, so th
 **What a screenshot shows goes to the visual test, not to the spec test:** colors, borders, spacing, sizes, typography, shadows, positions, layout, and the hover, focus and press styles of the gallery. Those scenarios, and their lines, are covered by the gallery and have no `it`.
 
 - **One gallery per component** with every case: variants, colors with a custom token column, sizes, positions and states, each with a title. The slots go in a `Slots` section, each filled with a `SlotBox` that shows where its content sits (`small` or `wide` when it fits better); that it replaces the node is checked in the spec test. `itLooksLikeItsReference(name, Gallery)` from `@test/shared/gallery` takes its light and dark screenshots; `Gallery`, `Section`, `Row`, `Cell`, `SlotBox` and `ColorHeader` come from there too. A component with no look of its own, like Time, has no gallery.
-- **In sections:** every row goes inside a `Section`. `Base` comes first, with the cases that belong to no prop (in a line of text, does not shrink, a long label), then one section per topic that applies, named after it: `Color`, `Variant × color`, `Size`, `Pressable`. No catch-all like `Other`. A gallery without sections is not finished: when reviewing one, organize it.
+- **In sections:** every row goes inside a `Section`. `Base` comes first, with the cases that belong to no prop (in a line of text, does not shrink, a long label), then one section per topic that applies, named after it: `Color`, `Size`, `Icons`, `Block`. No catch-all like `Other`. A gallery without sections is not finished: when reviewing one, organize it.
+- **Variant, color and state together:** one section per variant (`Variant solid`), with the colors as columns and the states as rows (default, hover, press, focus, disabled, pending), never the variants and their states in one list. Button is the reference. A gallery that gets too tall puts its sections in two columns instead of raising the window's height.
 - **A class that only acts when space is short** (`shrink-0`, `min-w-0`, `overflow-hidden`) gets a case that needs it, a narrow flex box or a label that doesn't fit, so the image changes without it. Only in situations the component is meant for: never force a size its spec rules out (a `w-40` on a badge as wide as its content). It has no `toHaveClass` in the spec test.
 - **States:** mark the element with `data-force="hover"`, `focus` or `active` and pass `forced`, which forces them and checks that a style changed.
 - **Screenshots** only compare on Linux: `npm run test:docker`; a new reference with `npm run test:docker -- --update=new`. Look at every new image before keeping it.
@@ -180,7 +248,7 @@ Following a prop that changes after mounting is what every component does, so th
 
 Done by the user, or by Claude only when asked.
 
-1. For each test, break what makes its scenario true: remove the condition, move the spread, skip the call, or, when a library provides it, swap the part that does it or drop the prop that turns it on.
+1. For each test, break what makes its scenario true: remove the condition, move the spread, skip the call, or stop passing the prop.
 2. Run the tests and confirm that test fails.
 3. Restore the file.
 4. A test that still passes checks nothing: fix it so it fails when the scenario stops being true.
