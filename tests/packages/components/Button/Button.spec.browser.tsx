@@ -34,14 +34,6 @@ const pressUntilPending = async () => {
   await expect.poll(() => one(ROOT)!.hasAttribute('data-pending')).toBe(true)
 }
 
-const expectSameColorsUnderPointer = async () => {
-  const button = one(ROOT)!
-  await userEvent.unhover(button)
-  const background = getComputedStyle(button).backgroundColor
-  await userEvent.hover(button, { force: true })
-  expect(getComputedStyle(button).backgroundColor).toBe(background)
-}
-
 describe('Button', () => {
   describe('Ui', () => {
     uiTests({
@@ -125,16 +117,13 @@ describe('Button', () => {
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '', '#db2777'])('it looks like primary with %j', async (color) => {
-        const unknown = (await render(viewButton({ color }))).container
-        const primary = (await render(viewButton({ color: 'primary' }))).container
-        expect(unknown.innerHTML).toBe(primary.innerHTML)
-      })
-
-      it('where the theme does not define --missing, its fill is primary', async () => {
-        await render(Button, { props: { color: 'missing' } })
-        expectFill(one(ROOT)!, 'button', 'primary')
-      })
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like primary with %j',
+        async (color) => {
+          await render(viewButton({ color }))
+          expectFill(one(ROOT)!, 'button', 'primary')
+        },
+      )
     })
   })
 
@@ -207,10 +196,6 @@ describe('Button', () => {
       it('it has a not-allowed cursor', () => {
         expect(getComputedStyle(one(ROOT)!).cursor).toBe('not-allowed')
       })
-
-      it('it keeps its colors under the pointer', async () => {
-        await expectSameColorsUnderPointer()
-      })
     })
 
     describe('with disabled and focusableWhenDisabled', () => {
@@ -252,10 +237,6 @@ describe('Button', () => {
 
       it('it has a wait cursor', () => {
         expect(getComputedStyle(one(ROOT)!).cursor).toBe('wait')
-      })
-
-      it('it keeps its colors under the pointer', async () => {
-        await expectSameColorsUnderPointer()
       })
 
       it('a leading box shows a spinner icon', async () => {

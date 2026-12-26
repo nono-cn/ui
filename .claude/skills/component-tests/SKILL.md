@@ -88,12 +88,12 @@ describe('<Component>', () => {
 - **The scenario sets up, the `it`s check:** the `beforeEach` of a scenario renders and acts (its `WHEN`); each `THEN` or `AND` line is an `it` named like it, or one `it` when they are one fact.
 - **Values of one scenario** (`true` or not given, empty or not given) are one `it.each`, its title ending in `%s`.
 - **A spy per scenario:** a `vi.fn()` declared in the `describe` and cleared in its `beforeEach`.
-- **The anatomy test** mounts the primitive without Vue (see **The anatomy**), with one `describe` per scenario it covers, named like it.
+- **The anatomy test** mounts the primitive without Vue (see **The anatomy**), with one `describe` per requirement and scenario of the anatomy spec, like the spec test does with its own.
 - **The snapshots page** of the docs imports the specs, with `vitest` resolved to a stub whose `describe` runs and whose tests don't. Keep module-level code free of test calls: everything that runs a test goes inside an `it` or a hook.
 
 ## 4. The spec
 
-Every component with tests has a spec, `openspec/specs/components/<component>/spec.md` (kebab case). Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`). There is no `Anatomy` requirement, and no `ui` one: the `ui` and attrs helpers cover it. Write or change the scenario first, then the test. No test reads the spec: keep both in step by hand.
+Every component with tests has a spec, `openspec/specs/components/<component>/spec.md` (kebab case). Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`). There is no `ui` requirement: the `ui` and attrs helpers cover it. A component with its own `anatomy.ts` that gives something has a second spec, `openspec/specs/components/<component>/anatomy/spec.md`, for what the anatomy does; one built on ui-sdk alone has none. Write or change the scenario first, then the test. No test reads the spec: keep both in step by hand.
 
 ### Where a fact goes
 
@@ -112,7 +112,7 @@ The `THEN` and `AND` lines are short facts the test checks.
 - **Plain words followed by the Tailwind utilities that give it**, never px, as `openspec/config.yaml` says: ``it has a light shadow (`shadow-xs`)``, `there is no clear button`.
 - **Attributes with meaning in parentheses**: ``it is marked as filled (`data-filled`)``, ``it shows as invalid (`aria-invalid="true"`)``. Theme tokens too (`--input-color-text`).
 - **Same axes for the values of a prop**, so they compare: each variant says its border, background and shadow.
-- **A prop that only goes through** says which ui-sdk component receives it (``ui-sdk's `Button` receives it``), never what ui-sdk does with it. One that goes to our own `anatomy.ts` says what the component does with it.
+- **A prop that only goes through** says which ui-sdk component receives it (``ui-sdk's `Button` receives it``), never what ui-sdk does with it. One that goes to our own `anatomy.ts` says which part receives it, and the anatomy spec says what it does.
 - **Never twice:** a fact another scenario already states is not repeated.
 - **Only where it applies:** a state that needs the element to be pressable or focusable goes in the scenario that makes it so.
 - **From what the component does**, not from memory: when a test fails because the scenario was wrong (the dialog renders in place, not at the end of the page), fix the scenario and say so.
@@ -192,7 +192,8 @@ Following a prop that changes after mounting is what every component does, so th
 **What a screenshot shows goes to the visual test, not to the spec test:** colors, borders, spacing, sizes, typography, shadows, positions, layout, and the hover, focus and press styles of the gallery. Those scenarios, and their lines, are covered by the gallery and have no `it`.
 
 - **One gallery per component** with every case: variants, colors with a custom token column, sizes, positions and states, each with a title. The slots go in a `Slots` section, each filled with a `SlotBox` that shows where its content sits (`small` or `wide` when it fits better); that it replaces the node is checked in the spec test. `itLooksLikeItsReference(name, Gallery)` from `@test/shared/gallery` takes its light and dark screenshots; `Gallery`, `Section`, `Row`, `Cell`, `SlotBox` and `ColorHeader` come from there too. A component with no look of its own, like Time, has no gallery.
-- **In sections:** every row goes inside a `Section`. `Base` comes first, with the cases that belong to no prop (in a line of text, does not shrink, a long label), then one section per topic that applies, named after it: `Color`, `Variant × color`, `Size`, `Pressable`. No catch-all like `Other`. A gallery without sections is not finished: when reviewing one, organize it.
+- **In sections:** every row goes inside a `Section`. `Base` comes first, with the cases that belong to no prop (in a line of text, does not shrink, a long label), then one section per topic that applies, named after it: `Color`, `Size`, `Icons`, `Block`. No catch-all like `Other`. A gallery without sections is not finished: when reviewing one, organize it.
+- **Variant, color and state together:** one section per variant (`Variant solid`), with the colors as columns and the states as rows (default, hover, press, focus, disabled, pending), never the variants and their states in one list. Button is the reference. A gallery that gets too tall puts its sections in two columns instead of raising the window's height.
 - **A class that only acts when space is short** (`shrink-0`, `min-w-0`, `overflow-hidden`) gets a case that needs it, a narrow flex box or a label that doesn't fit, so the image changes without it. Only in situations the component is meant for: never force a size its spec rules out (a `w-40` on a badge as wide as its content). It has no `toHaveClass` in the spec test.
 - **States:** mark the element with `data-force="hover"`, `focus` or `active` and pass `forced`, which forces them and checks that a style changed.
 - **Screenshots** only compare on Linux: `npm run test:docker`; a new reference with `npm run test:docker -- --update=new`. Look at every new image before keeping it.

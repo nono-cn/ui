@@ -16,7 +16,7 @@ Work in the checkout you were launched in: the component may be uncommitted ther
 
 ## 1. Review
 
-Read `openspec/config.yaml` (its `rules.specs`), every file of `src/components/<Component>`, what it imports from `src`, and its spec in `openspec/specs/components/<component>/spec.md`. Compare them in both directions:
+Read `openspec/config.yaml` (its `rules.specs`), every file of `src/components/<Component>`, what it imports from `src`, and its spec in `openspec/specs/components/<component>/spec.md`, with the one of its own `anatomy.ts` in `anatomy/spec.md` next to it. Compare them in both directions:
 
 - **From the code to the spec:** each prop, default, fallback, emit, slot and its props, exposed member, context, attribute, class and condition has its scenario, unless the rules leave it out.
 - **From the spec to the code:** each `THEN` and `AND` line is true, and you can point to the code of ours that makes it true. Remove a line that only ui-sdk makes true: the spec says that we hand it the prop. Read `node_modules/@ui-sdk` to know which is which instead of assuming.

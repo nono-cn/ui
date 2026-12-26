@@ -316,8 +316,8 @@ The button MUST pass `disabled` and `focusableWhenDisabled` to ui-sdk's `Button`
 - **WHEN** `disabled` is true
 - **THEN** ui-sdk's `Button` receives it
 - **AND** it has a not-allowed cursor (`data-disabled:not-data-pending:cursor-not-allowed`)
-- **AND** it keeps its colors under the pointer
 - **AND** it is faded (`data-disabled:opacity-50`)
+- **AND** it keeps its colors under the pointer
 
 #### Scenario: with disabled and focusableWhenDisabled
 
@@ -347,11 +347,11 @@ The button MUST pass `onClick` and `pendingAnnouncement`, empty by default, to u
 
 - **WHEN** `onClick` returns a promise that has not settled
 - **THEN** it has a wait cursor (`data-pending:cursor-wait`)
-- **AND** it keeps its colors under the pointer
 - **AND** a leading box shows a spinner icon
 - **AND** the spinner spins (`animate-spin`)
 - **AND** it is faded (`data-pending:opacity-50`)
 - **AND** the spinner fills the box (`size-full`)
+- **AND** it keeps its colors under the pointer
 
 #### Scenario: with onClick returning a promise and icon
 
