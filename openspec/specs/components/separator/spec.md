@@ -8,17 +8,17 @@ A line that divides content, horizontal or vertical, with an optional label over
 
 ### Requirement: Base
 
-Every separator MUST render as a div, a line drawn by its border that centers its label across it.
+Every separator MUST be ui-sdk's `Separator`, a line that centers what it holds across it.
 
 #### Scenario: every separator
 
 - **WHEN** the separator renders, whatever its props
-- **THEN** it is a `div`
-- **AND** it centers its label across its line, pulled back by the line's thickness (`flex items-center`, with a negative `-mt-*` on the label, or `-ml-*` when vertical)
+- **THEN** its root is ui-sdk's `Separator`
+- **AND** it centers what it holds across its line (`flex items-center`)
 
 ### Requirement: Prop label
 
-The separator MUST show `label` over its line, on the page background. An empty or missing `label` MUST render no label.
+The separator MUST show `label` over its line, on the page background. Without `label` or the default slot, there MUST be no label.
 
 #### Scenario: with label
 
@@ -31,25 +31,24 @@ The separator MUST show `label` over its line, on the page background. An empty 
 
 #### Scenario: with label empty
 
-- **WHEN** `label` is empty or not given
+- **WHEN** `label` is empty or not given, without the default slot
 - **THEN** there is no label
 
 ### Requirement: Prop orientation
 
-The separator MUST run its line after `orientation`, `horizontal` or `vertical`, horizontal by default, and mark it in `data-orientation`. A vertical separator MUST take the full height of its row, with its size as the line's width. An unknown orientation MUST fall back to horizontal.
+The separator MUST run its line after `orientation`, `horizontal` or `vertical`, horizontal by default, and pass it to ui-sdk's `Separator`. A horizontal separator MUST be as wide as its container. A vertical separator MUST take the full height of its container or its row, with its size as the line's width and its label centered over it. An unknown orientation MUST fall back to horizontal, also in what ui-sdk's `Separator` receives.
 
 #### Scenario: with orientation horizontal
 
 - **WHEN** `orientation` is `horizontal`
-- **THEN** it is marked horizontal (`data-orientation="horizontal"`)
-- **AND** it is as wide as its container (`w-full`)
+- **THEN** it is as wide as its container (`w-full`)
 - **AND** it is laid out as a row (`flex-row`)
 - **AND** its line is its top border
 
 #### Scenario: with orientation vertical
 
 - **WHEN** `orientation` is `vertical`
-- **THEN** it is marked vertical (`data-orientation="vertical"`)
+- **THEN** ui-sdk's `Separator` receives it
 - **AND** it takes the full height of its container or its row (`min-h-full self-stretch`)
 - **AND** it is laid out as a column (`flex-col`)
 - **AND** its line is its left border
@@ -58,57 +57,62 @@ The separator MUST run its line after `orientation`, `horizontal` or `vertical`,
 
 - **WHEN** `orientation` is `vertical` and `size` is `xs`
 - **THEN** its line is the thinnest (`w-px border-l`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-ml-px`)
 
 #### Scenario: with orientation vertical and size sm
 
 - **WHEN** `orientation` is `vertical` and `size` is `sm`
 - **THEN** its line is thin (`w-[2px] border-l-[2px]`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-ml-[2px]`)
 
 #### Scenario: with orientation vertical and size md
 
 - **WHEN** `orientation` is `vertical` and `size` is `md`
 - **THEN** its line is medium (`w-[3px] border-l-[3px]`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-ml-[3px]`)
 
 #### Scenario: with orientation vertical and size lg
 
 - **WHEN** `orientation` is `vertical` and `size` is `lg`
 - **THEN** its line is thick (`w-[4px] border-l-[4px]`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-ml-[4px]`)
 
 #### Scenario: with orientation vertical and size xl
 
 - **WHEN** `orientation` is `vertical` and `size` is `xl`
 - **THEN** its line is the thickest (`w-[5px] border-l-[5px]`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-ml-[5px]`)
 
 #### Scenario: with orientation unknown
 
 - **WHEN** `orientation` is not given, or not an orientation, like `diagonal`
-- **THEN** it looks like horizontal
+- **THEN** ui-sdk's `Separator` receives `horizontal`
+- **AND** it looks like horizontal
 
 ### Requirement: Prop decorative
 
-While `decorative` is true, true by default, screen readers MUST skip the line and still read its label. When it is false, the separator MUST be announced as a separator, with its orientation and named by `label`.
+The separator MUST pass `decorative`, true by default, to ui-sdk's `Separator`. When it is false, `label` MUST name the separator. While it is true, or without `label`, the separator MUST have no name of its own, even with the default slot.
 
 #### Scenario: with decorative
 
-- **WHEN** `decorative` is true or not given
-- **THEN** screen readers skip the line (`role="none"`)
-- **AND** they still read its label
+- **WHEN** `decorative` is true or not given, and `label` is `or`
+- **THEN** ui-sdk's `Separator` receives it as true
+- **AND** it has no name (no `aria-label`)
 
 #### Scenario: without decorative
 
 - **WHEN** `decorative` is false
-- **THEN** it is announced as a separator (`role="separator"`)
-- **AND** it is announced with its orientation (`aria-orientation="horizontal"`)
+- **THEN** ui-sdk's `Separator` receives it
 
 #### Scenario: without decorative and with label
 
 - **WHEN** `decorative` is false and `label` is `or`
 - **THEN** it is named by its label (`aria-label="or"`)
 
-#### Scenario: without decorative and with orientation vertical
+#### Scenario: without decorative and with label empty
 
-- **WHEN** `decorative` is false and `orientation` is `vertical`
-- **THEN** it is announced with its orientation (`aria-orientation="vertical"`)
+- **WHEN** `decorative` is false and `label` is empty or not given, with or without the default slot
+- **THEN** it has no name (no `aria-label`)
 
 ### Requirement: Prop type
 
@@ -136,32 +140,37 @@ The separator MUST draw its line after `type`: `solid`, `dashed` or `dotted`, so
 
 ### Requirement: Prop size
 
-The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`, `lg` or `xl`, sm by default. An unknown size MUST fall back to sm.
+The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`, `lg` or `xl`, sm by default, and keep its label centered over it. An unknown size MUST fall back to sm.
 
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
 - **THEN** its line is the thinnest (`h-px border-t`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-mt-px`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
 - **THEN** its line is thin (`h-[2px] border-t-[2px]`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-mt-[2px]`)
 
 #### Scenario: with size md
 
 - **WHEN** `size` is `md`
 - **THEN** its line is medium (`h-[3px] border-t-[3px]`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-mt-[3px]`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
 - **THEN** its line is thick (`h-[4px] border-t-[4px]`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-mt-[4px]`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
 - **THEN** its line is the thickest (`h-[5px] border-t-[5px]`)
+- **AND** its label is pulled back by that thickness, so it stays centered over the line (`-mt-[5px]`)
 
 #### Scenario: with size unknown
 
@@ -175,37 +184,44 @@ Without `color`, the separator MUST draw its line in the border color. With `col
 #### Scenario: with color primary
 
 - **WHEN** `color` is `primary`
-- **THEN** its line uses the `--primary` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
+- **THEN** its root sets the `--primary` tokens
+- **AND** its line is in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color neutral
 
 - **WHEN** `color` is `neutral`
-- **THEN** its line uses the `--neutral` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
+- **THEN** its root sets the `--neutral` tokens
+- **AND** its line is in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** its line uses the `--info` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
+- **THEN** its root sets the `--info` tokens
+- **AND** its line is in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** its line uses the `--success` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
+- **THEN** its root sets the `--success` tokens
+- **AND** its line is in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** its line uses the `--warning` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
+- **THEN** its root sets the `--warning` tokens
+- **AND** its line is in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** its line uses the `--error` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
+- **THEN** its root sets the `--error` tokens
+- **AND** its line is in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color custom token
 
 - **WHEN** `color` names a token the user adds to the theme, like `custom`
-- **THEN** its line uses `--custom`, `--custom-foreground` and `--custom-text`, in their text tone (`border-(--separator-color-text,var(--border))`)
+- **THEN** its root sets `--custom`, `--custom-foreground` and `--custom-text`
+- **AND** its line is in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color unknown
 
