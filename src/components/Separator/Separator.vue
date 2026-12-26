@@ -30,13 +30,16 @@ const attrs = useAttrs()
 const orientation = computed(() =>
   oneOf(props.orientation, separatorOrientations, separatorDefaults.orientation),
 )
+const size = computed(() => oneOf(props.size, separatorSizes, separatorDefaults.size))
 const hasLabel = () => Boolean(props.label || slots.default)
 
 const color = computed(() => getColorToken(props.color, ''))
 
 const labelProps = computed(() =>
   useUi({
-    base: { class: separatorLabelVariants() },
+    base: {
+      class: separatorLabelVariants({ orientation: orientation.value, size: size.value }),
+    },
     ui: props.ui?.label?.(),
     exclude: separatorUiExclude.label,
   }),
@@ -47,13 +50,13 @@ const rootProps = computed(() => ({
     base: [
       {
         class: separatorVariants({
-          colored: Boolean(color.value),
           orientation: orientation.value,
           type: oneOf(props.type, separatorTypes, separatorDefaults.type),
-          size: oneOf(props.size, separatorSizes, separatorDefaults.size),
+          size: size.value,
           position: oneOf(props.position, separatorPositions, separatorDefaults.position),
         }),
-        style: color.value ? getColorVariables(color.value, 'separator', 'neutral') : {},
+        style: color.value ? getColorVariables(color.value, 'separator', color.value) : {},
+        'aria-label': props.decorative ? undefined : props.label || undefined,
       },
       attrs,
     ],

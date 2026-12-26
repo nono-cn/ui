@@ -14,7 +14,7 @@ Every separator MUST render as a div, a line drawn by its border that centers it
 
 - **WHEN** the separator renders, whatever its props
 - **THEN** it is a `div`
-- **AND** it centers its label across its line (`flex items-center`)
+- **AND** it centers its label across its line, pulled back by the line's thickness (`flex items-center`, with a negative `-mt-*` on the label, or `-ml-*` when vertical)
 
 ### Requirement: Prop label
 
@@ -86,18 +86,24 @@ The separator MUST run its line after `orientation`, `horizontal` or `vertical`,
 
 ### Requirement: Prop decorative
 
-The separator MUST be skipped by screen readers while `decorative` is true, true by default, and be announced as a separator, with its orientation, when it is false.
+While `decorative` is true, true by default, screen readers MUST skip the line and still read its label. When it is false, the separator MUST be announced as a separator, with its orientation and named by `label`.
 
 #### Scenario: with decorative
 
 - **WHEN** `decorative` is true or not given
-- **THEN** it is skipped by screen readers (`role="none"`)
+- **THEN** screen readers skip the line (`role="none"`)
+- **AND** they still read its label
 
 #### Scenario: without decorative
 
 - **WHEN** `decorative` is false
 - **THEN** it is announced as a separator (`role="separator"`)
 - **AND** it is announced with its orientation (`aria-orientation="horizontal"`)
+
+#### Scenario: without decorative and with label
+
+- **WHEN** `decorative` is false and `label` is `or`
+- **THEN** it is named by its label (`aria-label="or"`)
 
 #### Scenario: without decorative and with orientation vertical
 
@@ -164,76 +170,70 @@ The separator MUST set the thickness of its line after `size`: `xs`, `sm`, `md`,
 
 ### Requirement: Prop color
 
-Without `color`, the separator MUST draw its line in the border color. With `color` naming a token, it MUST set `--separator-color` (the fill `--<color>`), `--separator-color-foreground` (`--<color>-foreground`) and `--separator-color-text` (`--<color>-text`) on its root and draw its line in the text tone. A token the theme does not define MUST fall back to neutral for the fill, with its text tone derived from it. An empty or blank `color`, or a value that is not a token name, like a CSS color, MUST leave the border color.
+Without `color`, the separator MUST draw its line in the border color. With `color` naming a token, it MUST set `--separator-color` (the fill `--<color>`), `--separator-color-foreground` (`--<color>-foreground`) and `--separator-color-text` (`--<color>-text`) on its root and draw its line in the text tone. An empty or blank `color`, or one that is not a token of the theme, like a CSS color, MUST leave the border color.
 
 #### Scenario: with color primary
 
 - **WHEN** `color` is `primary`
-- **THEN** its line uses the `--primary` tokens, in their text tone (`border-(--separator-color-text)`)
+- **THEN** its line uses the `--primary` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color neutral
 
 - **WHEN** `color` is `neutral`
-- **THEN** its line uses the `--neutral` tokens, in their text tone (`border-(--separator-color-text)`)
+- **THEN** its line uses the `--neutral` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** its line uses the `--info` tokens, in their text tone (`border-(--separator-color-text)`)
+- **THEN** its line uses the `--info` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** its line uses the `--success` tokens, in their text tone (`border-(--separator-color-text)`)
+- **THEN** its line uses the `--success` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** its line uses the `--warning` tokens, in their text tone (`border-(--separator-color-text)`)
+- **THEN** its line uses the `--warning` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** its line uses the `--error` tokens, in their text tone (`border-(--separator-color-text)`)
+- **THEN** its line uses the `--error` tokens, in their text tone (`border-(--separator-color-text,var(--border))`)
 
 #### Scenario: with color custom token
 
 - **WHEN** `color` names a token the user adds to the theme, like `custom`
-- **THEN** its line uses `--custom`, `--custom-foreground` and `--custom-text`, in their text tone (`border-(--separator-color-text)`)
+- **THEN** its line uses `--custom`, `--custom-foreground` and `--custom-text`, in their text tone (`border-(--separator-color-text,var(--border))`)
 
-#### Scenario: with color missing token
+#### Scenario: with color unknown
 
-- **WHEN** `color` is a token the theme does not define, like `missing`
-- **THEN** it falls back to neutral for its fill
-
-#### Scenario: with color not a token
-
-- **WHEN** `color` is not given, empty or blank like `'  '`, or a CSS color, like `#db2777`
-- **THEN** it has no color variables
-- **AND** its line is in the border color (`border-border`)
+- **WHEN** `color` is not given, empty, blank like `'  '`, or not a token of the theme, like `missing` or `#db2777`
+- **THEN** its line is in the border color (`--border`)
 
 ### Requirement: Prop position
 
-The separator MUST place its label along the line after `position`: `left`, `center` or `right`, center by default. An unknown position MUST fall back to center.
+The separator MUST place its label along the line after `position`: `start`, `center` or `end`, center by default. An unknown position MUST fall back to center.
 
-#### Scenario: with position left
+#### Scenario: with position start
 
-- **WHEN** `position` is `left`, with a label
-- **THEN** the label sits at the start of the line (`justify-start`)
+- **WHEN** `position` is `start`, with a label
+- **THEN** the label sits at the start of the line, its top when vertical (`justify-start`)
 
 #### Scenario: with position center
 
 - **WHEN** `position` is `center`, with a label
 - **THEN** the label sits in the middle of the line (`justify-center`)
 
-#### Scenario: with position right
+#### Scenario: with position end
 
-- **WHEN** `position` is `right`, with a label
-- **THEN** the label sits at the end of the line (`justify-end`)
+- **WHEN** `position` is `end`, with a label
+- **THEN** the label sits at the end of the line, its bottom when vertical (`justify-end`)
 
 #### Scenario: with position unknown
 
-- **WHEN** `position` is not given, or not a position, like `top`, with a label
+- **WHEN** `position` is not given, or not a position, like `left`, with a label
 - **THEN** it looks like center
 
 ### Requirement: Slot default
