@@ -9,18 +9,18 @@ description: How to test a component of @nono/ui. Use whenever writing, reviewin
 
 Each behavior is tested once, where it lives. A test checks what our code does: if only a change in ui-sdk can break it, it is not our test.
 
-| What                                                              | Where                                  | How much                     |
-| ----------------------------------------------------------------- | -------------------------------------- | ---------------------------- |
-| A prop, emit or exposed member the component only hands to ui-sdk | `<Component>.spec.browser.tsx`         | That it is handed over, once |
-| What the `.vue` does                                              | `<Component>.spec.browser.tsx`         | Every scenario               |
-| What its own `anatomy.ts` does                                    | `<Component>.anatomy.spec.browser.tsx` | Every scenario               |
-| How it looks                                                      | `<Component>.visual.browser.tsx`       | Every case                   |
+| What                                                              | Where                                 | How much                     |
+| ----------------------------------------------------------------- | ------------------------------------- | ---------------------------- |
+| A prop, emit or exposed member the component only hands to ui-sdk | `<Component>.spec.browser.tsx`        | That it is handed over, once |
+| What the `.vue` does                                              | `<Component>.spec.browser.tsx`        | Every scenario               |
+| What its own `anatomy.ts` does                                    | `<Component>.anatomy.spec.browser.ts` | Every scenario               |
+| How it looks                                                      | `<Component>.visual.browser.tsx`      | Every case                   |
 
 **Handed to ui-sdk:** check what its component receives, not what it does with it. `disabled` reaches ui-sdk's `Button`; the `disabled` attribute, the tab order and the presses it ignores are ui-sdk's.
 
 **What the `.vue` does:** what renders and when, slots, fallbacks, contexts, a default it sets, a value it changes before passing it on (`initialFocus` `none` as `auto`), an order it relies on (`onClick: close` after the spread of `closeButton`), a prop it reads to choose behavior, and what it renders or styles from ui-sdk's state (the spinner while pending).
 
-**Its own `anatomy.ts`:** the roles, `aria-*`, state, keyboard and focus it gives. No one else tests them, so they are tested in full, on the parts alone. The spec test then treats it like ui-sdk: each prop reaches its part, once. What the anatomy takes from ui-sdk (`createRovingFocus`) follows the same rule: test which steps can be reached, not every arrow key.
+**Its own `anatomy.ts`:** the roles, `aria-*`, state, keyboard and focus it gives. No one else tests them, so they are tested in full, on the primitive alone. The spec test then treats it like ui-sdk: each prop reaches its part, once. What the anatomy takes from ui-sdk (`createRovingFocus`) follows the same rule: test which steps can be reached, not every arrow key.
 
 **Native, neither specified nor tested:** what the browser does by itself with the elements the component renders. A `<button>` activates with Enter and Space, Tab follows the DOM order, an `<input name>` submits with its form, a form reset restores the default value, Enter in an input submits its form. Not when our anatomy makes a control out of another element: a radio made of a `<button>` checks with Space because the anatomy makes it do so, so it is specified and tested.
 
@@ -37,7 +37,7 @@ Before writing a test, say which scenario of the spec it covers. If none, the sc
 Up to three files per component, in `tests/packages/components/<Component>/`:
 
 - `<Component>.spec.browser.tsx`: the component. Button is the reference; the ones written before it still test what ui-sdk does, and change when their component is reviewed.
-- `<Component>.anatomy.spec.browser.tsx`: its `anatomy.ts`, only when it gives something (a role, an attribute, state, keys). One whose slots are all empty (`slot({})`) has none.
+- `<Component>.anatomy.spec.browser.ts`: its `anatomy.ts`, only when it gives something (a role, an attribute, state, keys). One whose slots are all empty (`slot({})`) has none.
 - `<Component>.visual.browser.tsx`: what a screenshot shows (see **How it looks**).
 
 What goes in them:
@@ -46,6 +46,7 @@ What goes in them:
   - The component, its constants and types from `@nono/ui`, like an external consumer.
   - The ui-sdk component from its own module (`import { Button as ButtonRoot } from '@ui-sdk/vue/button'`), and our own parts from `@/components/<Component>/anatomy`, to check what they receive.
   - `received(selector, Part)` from `@test/shared/received`.
+  - In the anatomy test, the primitive (`stepper`) from `@/components/<Component>/anatomy`, and `mount`, `checkDirection` and `checkServer` from `@ui-sdk/core/testing`.
   - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`, `reactivityTests` from `@test/shared/reactivity`.
   - DOM helpers from `@test/shared/dom`: `one` and `all` query the whole document (a node may render outside the container), `focused(selector)` tells whether that node has focus, `announced()` reads the polite live regions.
@@ -87,7 +88,7 @@ describe('<Component>', () => {
 - **The scenario sets up, the `it`s check:** the `beforeEach` of a scenario renders and acts (its `WHEN`); each `THEN` or `AND` line is an `it` named like it, or one `it` when they are one fact.
 - **Values of one scenario** (`true` or not given, empty or not given) are one `it.each`, its title ending in `%s`.
 - **A spy per scenario:** a `vi.fn()` declared in the `describe` and cleared in its `beforeEach`.
-- **The anatomy test** renders the parts (`<StepperRoot>`…) without the component, with one `describe` per scenario it covers, named like it. It checks the DOM they give, never their internals (`partAttrs`, `partState`).
+- **The anatomy test** mounts the primitive without Vue (see **The anatomy**), with one `describe` per scenario it covers, named like it.
 - **The snapshots page** of the docs imports the specs, with `vitest` resolved to a stub whose `describe` runs and whose tests don't. Keep module-level code free of test calls: everything that runs a test goes inside an `it` or a hook.
 
 ## 4. The spec
@@ -147,11 +148,42 @@ it("ui-sdk's Button receives it", async () => {
 - **An exposed member:** call it once and check one effect.
 - **Never mock** ui-sdk: the rest of the test needs the real one.
 
+### The anatomy
+
+`mount(primitive, options, markup)` from `@ui-sdk/core/testing` renders the primitive's slots from markup, without Vue: each tag is a slot and its attributes are the slot's props.
+
+```ts
+const markup = `<root><list><item value="a"><trigger>A</trigger></item>…</list></root>`
+
+let view: ReturnType<typeof mount<typeof stepper>>
+
+beforeEach(async () => {
+  view = mount(stepper, { steps, linear: true }, markup)
+  await view.click(view.part('trigger', 'd')!)
+})
+
+afterEach(() => {
+  view.unmount()
+})
+
+it('the current step does not change', () => {
+  expect(view.state.value).toBe('a')
+})
+```
+
+- **Act** with `view.click`, `view.keys('Tab', 'ArrowRight')`, `view.type` or `view.api`, and wait with `view.settle()` for what comes later, like an announcement.
+- **Check** the attributes of `view.root` and `view.part(slot, key)`, and `view.state`, `view.changes` (each with its `reason`) and `view.announced`. Not `partAttrs`, `partState` or `partPresent`: `mount` already covers them.
+- **`checkDirection`** when it has horizontal arrow keys: they swap right to left.
+- **`checkServer`** when its `state`, `attrs` or `present` compute something that could differ on the server: a date, a random value, a browser global.
+- **`checkPattern`** only when the anatomy is one of its patterns (`tabs`, `radio-group`, `menu`…), never on a ui-sdk component.
+- **Not here, but in the spec test:** the element of each part (`ol`, `li`), which `createParts` gives and `mount` doesn't use, and reactivity, since `mount` can't change the options.
+- **A disabled item may take focus:** with `createRovingFocus`, the arrows reach the ones its `disabled` marks, on purpose.
+
 ### Reactivity
 
 Following a prop that changes after mounting is what every component does, so the spec never states it. `reactivityTests` covers it where Vue alone does not guarantee it.
 
-- **List a prop when it reaches the DOM through code of ours that runs outside a `computed`:** the anatomy's `sync` (in the anatomy test), a `provide` or a composable that takes a getter (Kbd's `shortcut` through `useShortcutHint`). Leave out props that a `computed` in the `.vue` reads directly.
+- **List a prop when it reaches the DOM through code of ours that runs outside a `computed`:** the anatomy's `sync`, a `provide` or a composable that takes a getter (Kbd's `shortcut` through `useShortcutHint`). Leave out props that a `computed` in the `.vue` reads directly.
 - **`changes`:** each prop with two values whose HTML differs: `reactivityTests({ render: viewChip, changes: { show: [true, false] } })`.
 - A value the component reads from a provider of another module (the locale) is tested once where that provider lives, not in each component.
 
