@@ -17,7 +17,7 @@ export const separatorVariants = cva(
         dotted: 'border-dotted',
       } satisfies Record<SeparatorType, string>,
       orientation: {
-        horizontal: 'w-full flex-row',
+        horizontal: 'w-full',
         vertical: 'min-h-full flex-col self-stretch',
       } satisfies Record<SeparatorOrientation, string>,
       position: {
