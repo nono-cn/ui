@@ -8,30 +8,32 @@ A box that keeps a ratio of width to height, taking its width from the layout an
 
 ### Requirement: Base
 
-Every aspect ratio MUST render as a div that takes its height from its ratio and is a positioning context for its content. It MUST keep its ratio when its content is taller, letting the content overflow, and in a flex column with no room for it.
+Every aspect ratio MUST render as a `div` that takes its height from its ratio and is a positioning context for its content. It MUST keep its ratio when its content is taller, letting the content overflow, or when a sibling in a flex row is taller, and MUST NOT shrink in a flex container.
 
 #### Scenario: every aspect ratio
 
 - **WHEN** the aspect ratio renders, whatever its props
 - **THEN** it is a `div`
-- **AND** its height follows its ratio, set as `--aspect-ratio` (`aspect-(--aspect-ratio)`)
+- **AND** its height follows its ratio (`aspect-(--aspect-ratio)`)
 - **AND** it keeps its ratio when its content is taller, letting it overflow (`min-h-0`)
+- **AND** it keeps its ratio beside a taller sibling in a flex row (`h-fit`)
 - **AND** it does not shrink in a flex container (`shrink-0`)
 - **AND** it is a positioning context for its content (`relative`)
 
 ### Requirement: Prop ratio
 
-The aspect ratio MUST take its height from `ratio`, its width divided by its height, 1 by default, and set it as `--aspect-ratio`. A ratio that is not a finite positive number MUST fall back to 1.
+The aspect ratio MUST set `ratio`, its width divided by its height, on its root as `--aspect-ratio`, 1 by default. A ratio that is not a finite positive number MUST fall back to 1.
 
 #### Scenario: with ratio 1
 
 - **WHEN** `ratio` is `1` or not given
-- **THEN** it is as tall as it is wide (`--aspect-ratio: 1`)
+- **THEN** it is as tall as it is wide
 
 #### Scenario: with ratio 16 / 9
 
 - **WHEN** `ratio` is `16 / 9`
-- **THEN** its height is 9/16 of its width (`--aspect-ratio: 1.7777777777777777`)
+- **THEN** it sets `--aspect-ratio` to `1.7777777777777777`
+- **AND** its height is 9/16 of its width
 
 #### Scenario: with ratio not positive
 
