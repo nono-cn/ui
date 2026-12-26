@@ -4,6 +4,7 @@ import { defineComponent } from 'vue'
 import {
   Bubble,
   bubbleReactionsAttrsExclude,
+  bubbleReactionsSides,
   bubbleRootAttrsExclude,
   type BubbleProps,
 } from '@nono/ui'
@@ -235,6 +236,20 @@ describe('Bubble', () => {
         expect(one(REACTIONS)!.tagName).toBe('DIV')
         expect(one(CONTENT)!.nextElementSibling).toBe(one(REACTIONS))
         expect(one(REACTIONS)!.innerHTML).toBe('<b>Slot</b>')
+      })
+    })
+
+    describe('with reactions slot and a button', () => {
+      it.each(bubbleReactionsSides)('the bubble grows to hold it with %s', async (side) => {
+        await render(() => (
+          <Bubble text={text} reactionsSide={side}>
+            {{ reactions: () => <button style="height: 5rem">Retry</button> }}
+          </Bubble>
+        ))
+        const bubble = one(ROOT)!.getBoundingClientRect()
+        const reactions = one(REACTIONS)!.getBoundingClientRect()
+        expect(reactions.top).toBeGreaterThanOrEqual(bubble.top)
+        expect(reactions.bottom).toBeLessThanOrEqual(bubble.bottom)
       })
     })
 

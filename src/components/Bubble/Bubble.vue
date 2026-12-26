@@ -41,22 +41,18 @@ const reactionsSide = computed(() =>
 const reactionsAlign = computed(() =>
   oneOf(props.reactionsAlign, bubbleReactionsAligns, bubbleDefaults.reactionsAlign),
 )
-const hasReactions = () => Boolean(slots.reactions)
 
-const rootProps = () => ({
+const rootProps = computed(() => ({
   ...useUi({
     base: {
-      class: bubbleVariants({
-        align: align.value,
-        reactions: hasReactions() ? reactionsSide.value : 'none',
-      }),
+      class: bubbleVariants({ align: align.value }),
       style: getColorVariables(props.color, 'bubble', bubbleDefaults.color),
     },
     ui: props.ui?.root?.(),
     exclude: bubbleUiExclude.root,
   }),
   align: align.value,
-})
+}))
 
 const contentProps = computed(() =>
   useUi({
@@ -69,7 +65,11 @@ const contentProps = computed(() =>
 const reactionsProps = computed(() => ({
   ...useUi({
     base: {
-      class: bubbleReactionsVariants({ side: reactionsSide.value, align: reactionsAlign.value }),
+      class: bubbleReactionsVariants({
+        side: reactionsSide.value,
+        align: reactionsAlign.value,
+        variant: variant.value,
+      }),
     },
     ui: props.ui?.reactions?.(),
     exclude: bubbleUiExclude.reactions,
@@ -80,7 +80,7 @@ const reactionsProps = computed(() => ({
 </script>
 
 <template>
-  <BubbleRoot data-ui="bubble-root" v-bind="rootProps()">
+  <BubbleRoot data-ui="bubble-root" v-bind="rootProps">
     <BubbleContent data-ui="bubble-content" v-bind="contentProps">
       <template #render="{ props: contentAttrs }">
         <Children :as="as" v-bind="contentAttrs">
@@ -88,7 +88,7 @@ const reactionsProps = computed(() => ({
         </Children>
       </template>
     </BubbleContent>
-    <BubbleReactions v-if="hasReactions()" data-ui="bubble-reactions" v-bind="reactionsProps">
+    <BubbleReactions v-if="slots.reactions" data-ui="bubble-reactions" v-bind="reactionsProps">
       <slot name="reactions" />
     </BubbleReactions>
   </BubbleRoot>
