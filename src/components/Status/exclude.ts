@@ -5,7 +5,7 @@ import Icon from '@/components/Icon/Icon.vue'
 
 export const statusAttrsExclude: readonly string[] = ['role', 'aria-hidden']
 
-export const propsStatusRootExclude = propsOf(StatusRoot).filter(
+const propsStatusRootExclude = propsOf(StatusRoot).filter(
   (p) => !['ariaLabel', 'ariaLabelledby'].includes(p),
 )
 

@@ -1,17 +1,21 @@
 import { definePrimitive } from '@ui-sdk/core'
 import { createParts } from '@ui-sdk/vue/primitive'
 
+interface StatusRootProps {
+  ariaLabel?: string
+  ariaLabelledby?: string
+  role?: unknown
+  ariaHidden?: unknown
+}
+
+const isNamed = (props: StatusRootProps) => Boolean(props.ariaLabel || props.ariaLabelledby)
+
 export const status = definePrimitive({
   name: 'status',
   state: () => ({}),
   api: () => ({}),
   slots: (slot) => ({
-    root: slot<{
-      ariaLabel?: string
-      ariaLabelledby?: string
-      role?: unknown
-      ariaHidden?: unknown
-    }>({
+    root: slot<StatusRootProps>({
       // role and ariaHidden are never read: declaring them keeps the ones passed out of the attrs.
       props: {
         ariaLabel: 'string',
@@ -19,8 +23,10 @@ export const status = definePrimitive({
         role: 'value',
         ariaHidden: 'value',
       },
+      role: (_, { props }) => (isNamed(props) ? 'img' : undefined),
+      roles: ['img'],
       attrs: (_, { props }) => ({
-        ...(props.ariaLabel || props.ariaLabelledby ? { role: 'img' } : { 'aria-hidden': 'true' }),
+        'aria-hidden': isNamed(props) ? undefined : 'true',
         'aria-label': props.ariaLabel || undefined,
         'aria-labelledby': props.ariaLabelledby || undefined,
       }),
