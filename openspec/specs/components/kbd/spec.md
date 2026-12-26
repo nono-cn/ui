@@ -8,7 +8,7 @@ A keyboard key or shortcut, written the way the user's platform names its keys, 
 
 ### Requirement: Base
 
-Every kbd MUST render as a `kbd` as wide as its content, with a border, rounded corners and a small side padding, showing its text centered, monospace, medium weight and uppercase. It MUST NOT shrink, and page translators MUST leave its text as it is.
+Every kbd MUST render as a `kbd` as wide as its content, with a border, rounded corners and a small side padding, showing its text centered, on one line, in the code font, medium weight and uppercase. It MUST NOT shrink, and page translators MUST leave its text as it is.
 
 #### Scenario: every kbd
 
@@ -22,13 +22,14 @@ Every kbd MUST render as a `kbd` as wide as its content, with a border, rounded 
 - **AND** it sets the nodes it holds a little apart (`gap-1`)
 - **AND** it has a small side padding (`px-1`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
-- **AND** its text is monospace (`font-mono`)
+- **AND** its text stays on one line (`whitespace-nowrap`)
+- **AND** its text is in the code font (`font-mono`)
 - **AND** its text is medium weight (`font-medium`)
 - **AND** its text is uppercase (`uppercase`)
 
 ### Requirement: Prop shortcut
 
-The kbd MUST show `shortcut` as `useShortcut` writes it in `text`. An empty or missing `shortcut` MUST render an empty kbd.
+The kbd MUST show `shortcut` as `useShortcut` writes it in `text`. Without `shortcut` or the default slot, it MUST be an empty kbd.
 
 #### Scenario: with shortcut
 
@@ -37,7 +38,7 @@ The kbd MUST show `shortcut` as `useShortcut` writes it in `text`. An empty or m
 
 #### Scenario: with shortcut empty
 
-- **WHEN** `shortcut` is empty or not given
+- **WHEN** `shortcut` is empty or not given, without the default slot
 - **THEN** it is an empty kbd, with no text
 
 ### Requirement: Prop variant
@@ -129,13 +130,13 @@ The kbd MUST set its height, minimum width and text size after `size`: `sm`, `md
 
 - **WHEN** `size` is `sm`
 - **THEN** it is the smallest, at least as wide as it is tall (`h-4 min-w-4`)
-- **AND** it has tiny text (`text-[10px]`)
+- **AND** it has tiny text (`text-[0.625rem]`)
 
 #### Scenario: with size md
 
 - **WHEN** `size` is `md`
 - **THEN** it is medium, at least as wide as it is tall (`h-5 min-w-5`)
-- **AND** it has tiny text (`text-[11px]`)
+- **AND** it has tiny text (`text-[0.6875rem]`)
 
 #### Scenario: with size lg
 

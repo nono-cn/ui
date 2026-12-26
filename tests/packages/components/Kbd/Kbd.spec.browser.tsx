@@ -1,0 +1,137 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import { render } from 'vitest-browser-vue'
+import { defineComponent } from 'vue'
+import { Kbd, useShortcut, type KbdState } from '@nono/ui'
+import { expectFill } from '@test/shared/colors'
+import { one } from '@test/shared/dom'
+import { kbdText } from '@test/shared/looks'
+import { reactivityTests } from '@test/shared/reactivity'
+import { attrsTests, uiTests } from '@test/shared/ui'
+
+const ROOT = '[data-ui="kbd-root"]'
+
+const viewKbd = (props: Record<string, unknown> = {}) => <Kbd shortcut="k" {...props} />
+
+const hintText = async (shortcut: string) => {
+  const Hint = defineComponent(() => {
+    const { text } = useShortcut(shortcut, () => {})
+    return () => text.value
+  })
+  return (await render(Hint)).container.textContent
+}
+
+describe('Kbd', () => {
+  describe('Ui', () => {
+    uiTests({ name: 'kbd', nodes: ['root'], render: viewKbd })
+  })
+
+  describe('Attrs', () => {
+    attrsTests({ name: 'kbd', render: viewKbd })
+  })
+
+  describe('Reactivity', () => {
+    reactivityTests({ render: viewKbd, changes: { shortcut: ['k', 'j'] } })
+  })
+
+  describe('Base', () => {
+    describe('every kbd', () => {
+      beforeEach(async () => {
+        await render(Kbd)
+      })
+
+      it('it is a kbd', () => {
+        expect(one(ROOT)!.tagName).toBe('KBD')
+      })
+
+      it('page translators leave its text as it is', () => {
+        expect(one(ROOT)).toHaveAttribute('translate', 'no')
+      })
+    })
+  })
+
+  describe('Prop shortcut', () => {
+    describe('with shortcut', () => {
+      it('it shows the text that useShortcut gives for it', async () => {
+        const expected = await hintText('mod+k')
+        await render(Kbd, { props: { shortcut: 'mod+k' } })
+        expect(expected).not.toBe('')
+        await expect.poll(() => one(ROOT)!.textContent).toBe(expected)
+      })
+    })
+
+    describe('with shortcut empty', () => {
+      it.each(['', undefined])('it is an empty kbd, with no text, with %j', async (shortcut) => {
+        await render(Kbd, { props: { shortcut } })
+        expect(one(ROOT)!.textContent).toBe('')
+      })
+    })
+  })
+
+  describe('Prop variant', () => {
+    describe('with variant unknown', () => {
+      it.each(['ghost', undefined])('it looks like subtle with %s', async (variant) => {
+        const unknown = (await render(viewKbd({ variant }))).container
+        const subtle = (await render(viewKbd({ variant: 'subtle' }))).container
+        expect(unknown.innerHTML).toBe(subtle.innerHTML)
+      })
+    })
+  })
+
+  describe('Prop color', () => {
+    describe('with color unknown', () => {
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like neutral with %j',
+        async (color) => {
+          await render(viewKbd({ color }))
+          expectFill(one(ROOT)!, 'kbd', 'neutral')
+        },
+      )
+    })
+  })
+
+  describe('Prop size', () => {
+    describe('with size unknown', () => {
+      it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
+        const unknown = (await render(viewKbd({ size }))).container
+        const md = (await render(viewKbd({ size: 'md' }))).container
+        expect(unknown.innerHTML).toBe(md.innerHTML)
+      })
+    })
+  })
+
+  describe('Slot default', () => {
+    describe('with default slot', () => {
+      const states: KbdState[] = []
+
+      beforeEach(() => {
+        states.length = 0
+      })
+
+      it.each(['mod+k', undefined])(
+        'the slot content shows in place of the shortcut text, with shortcut %s',
+        async (shortcut) => {
+          await render(() => <Kbd shortcut={shortcut}>{{ default: () => <b>Slot</b> }}</Kbd>)
+          expect(one(ROOT)!.innerHTML).toBe('<b>Slot</b>')
+        },
+      )
+
+      it.each(['mod+k', undefined])(
+        'it receives text, the shortcut as the kbd shows it without the slot, with shortcut %s',
+        async (shortcut) => {
+          const expected = await kbdText(shortcut ?? '')
+          await render(() => (
+            <Kbd shortcut={shortcut}>
+              {{
+                default: (state: KbdState) => {
+                  states.push(state)
+                  return <b>Slot</b>
+                },
+              }}
+            </Kbd>
+          ))
+          await expect.poll(() => states.at(-1)).toEqual({ text: expected })
+        },
+      )
+    })
+  })
+})
