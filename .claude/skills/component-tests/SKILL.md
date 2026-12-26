@@ -89,7 +89,6 @@ describe('<Component>', () => {
 - **Values of one scenario** (`true` or not given, empty or not given) are one `it.each`, its title ending in `%s`.
 - **A spy per scenario:** a `vi.fn()` declared in the `describe` and cleared in its `beforeEach`.
 - **The anatomy test** mounts the primitive without Vue (see **The anatomy**), with one `describe` per requirement and scenario of the anatomy spec, like the spec test does with its own.
-- **The snapshots page** of the docs imports the specs, with `vitest` resolved to a stub whose `describe` runs and whose tests don't. Keep module-level code free of test calls: everything that runs a test goes inside an `it` or a hook.
 
 ## 4. The spec
 
