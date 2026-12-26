@@ -68,18 +68,10 @@ export const bubbleReactionsVariants = cva(
         start: 'ms-3 self-start',
         end: 'me-3 self-end',
       } satisfies Record<BubbleReactionsAlign, string>,
-      variant: {
-        solid: '',
-        outline: '',
-        subtle: '',
-        soft: '',
-        plain: 'my-0',
-      } satisfies Record<BubbleVariant, string>,
     },
     defaultVariants: {
       side: bubbleDefaults.reactionsSide,
       align: bubbleDefaults.reactionsAlign,
-      variant: bubbleDefaults.variant,
     },
   },
 )

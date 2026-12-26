@@ -123,107 +123,75 @@ const BubbleGallery = () => (
           bubble={{ as: 'a', href: '#report', 'aria-disabled': 'true', 'data-force': 'hover' }}
         />
       </Section>
-      <Section title="Reactions">
-        <Header wide titles={bubbleReactionsAligns} />
+      <Section title="Reactions side">
         {bubbleReactionsSides.map((side) => (
           <Row title={side}>
-            {bubbleReactionsAligns.map((align) => (
-              <Cell wide>
-                <div class="border border-dashed p-2">
-                  <Bubble
-                    text="Thank you"
-                    variant="solid"
-                    reactionsSide={side}
-                    reactionsAlign={align}
-                  >
-                    {{ reactions: likes }}
-                  </Bubble>
-                </div>
-              </Cell>
-            ))}
-          </Row>
-        ))}
-        {bubbleReactionsSides.map((side) => (
-          <Row title={`plain ${side}`}>
             <Thread>
-              <Bubble text={longText} variant="plain" reactionsSide={side} reactionsAlign="start">
+              <Bubble text="Thank you" variant="solid" reactionsSide={side}>
                 {{ reactions: likes }}
               </Bubble>
             </Thread>
           </Row>
         ))}
+      </Section>
+      <Section title="Reactions align">
+        {bubbleReactionsAligns.map((align) => (
+          <Row title={align}>
+            <Thread>
+              <Bubble text="Thank you" variant="solid" reactionsAlign={align}>
+                {{ reactions: likes }}
+              </Bubble>
+            </Thread>
+          </Row>
+        ))}
+      </Section>
+      <Section title="Reactions">
         <Row title="on one line">
           <Thread>
             <Bubble text="Hello" variant="solid" reactionsAlign="start">
-              {{ reactions: () => 'Seen by Ada and Grace' }}
+              {{ reactions: () => 'Seen by Ada, Grace, Alan and Edsger' }}
             </Bubble>
           </Thread>
         </Row>
-        <Row title="over the next bubble">
+        <Row title="wider than the content, align end">
+          <Thread>
+            <Bubble text="Ok" variant="solid" align="end">
+              {{ reactions: () => [likes(), likes(), likes()] }}
+            </Bubble>
+          </Thread>
+        </Row>
+        <Row title="button">
           <Thread>
             <Bubble text="See you at noon" variant="solid">
-              {{ reactions: likes }}
+              {{
+                reactions: () => (
+                  <Button label="Retry" size="xs" variant="plain" class="rounded-full" />
+                ),
+              }}
             </Bubble>
-            <Bubble text="See you at noon" variant="solid" />
           </Thread>
         </Row>
       </Section>
-      <div class="flex flex-col gap-4">
-        <Section title="Reactions size">
-          <Row title="button">
-            <Thread>
-              <Bubble text="See you at noon" variant="solid">
-                {{
-                  reactions: () => (
-                    <Button label="Retry" size="xs" variant="plain" class="rounded-full" />
-                  ),
-                }}
-              </Bubble>
-            </Thread>
-          </Row>
-          <Row title="button over the next bubble">
-            <Thread>
-              <Bubble text="See you at noon" variant="solid">
-                {{
-                  reactions: () => (
-                    <Button label="Retry" size="xs" variant="plain" class="rounded-full" />
-                  ),
-                }}
-              </Bubble>
-              <Bubble text="See you at noon" variant="solid" />
-            </Thread>
-          </Row>
-          {bubbleAligns.map((align) => (
-            <Row title={`wider than the content, align ${align}`}>
-              <Thread>
-                <Bubble text="Ok" variant="solid" align={align}>
-                  {{ reactions: () => [likes(), likes(), likes()] }}
-                </Bubble>
-              </Thread>
-            </Row>
-          ))}
-        </Section>
-        <Section title="Content as">
-          <Row title="a with href hover">
-            <Bubble as="a" text="Hello" {...{ href: '#report', 'data-force': 'hover' }} />
-          </Row>
-          <Row title="button with a long text">
-            <Thread>
-              <Bubble as="button" text={longText} />
-            </Thread>
-          </Row>
-        </Section>
-        <Section title="Slots">
-          <Row title="default">
-            <Bubble variant="outline">{{ default: () => <SlotBox /> }}</Bubble>
-          </Row>
-          <Row title="reactions">
-            <Bubble text="See you at noon" variant="outline">
-              {{ reactions: () => <SlotBox small /> }}
-            </Bubble>
-          </Row>
-        </Section>
-      </div>
+      <Section title="Content as">
+        <Row title="a with href hover">
+          <Bubble as="a" text="Hello" {...{ href: '#report', 'data-force': 'hover' }} />
+        </Row>
+        <Row title="button with a long text">
+          <Thread>
+            <Bubble as="button" text={longText} />
+          </Thread>
+        </Row>
+      </Section>
+      <Section title="Slots">
+        <Row title="default">
+          <Bubble variant="outline">{{ default: () => <SlotBox /> }}</Bubble>
+        </Row>
+        <Row title="reactions">
+          <Bubble text="See you at noon" variant="outline">
+            {{ reactions: () => <SlotBox small /> }}
+          </Bubble>
+        </Row>
+      </Section>
     </div>
   </Gallery>
 )

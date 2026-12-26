@@ -65,11 +65,7 @@ const contentProps = computed(() =>
 const reactionsProps = computed(() => ({
   ...useUi({
     base: {
-      class: bubbleReactionsVariants({
-        side: reactionsSide.value,
-        align: reactionsAlign.value,
-        variant: variant.value,
-      }),
+      class: bubbleReactionsVariants({ side: reactionsSide.value, align: reactionsAlign.value }),
     },
     ui: props.ui?.reactions?.(),
     exclude: bubbleUiExclude.reactions,

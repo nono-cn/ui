@@ -88,7 +88,6 @@ The bubble MUST style its content's shape, border, background and text after `va
 - **AND** its text is in the text tone (`text-(--bubble-color-text)`)
 - **AND** when pressable, its background is the color at 10% on hover (`pressable:hover:bg-(--bubble-color)/10`)
 - **AND** when pressable, its background is the color at 20% on press (`pressable:active:bg-(--bubble-color)/20`)
-- **AND** its reactions sit next to the content, without covering it (`my-0`)
 
 #### Scenario: with variant unknown
 
@@ -257,7 +256,7 @@ The `reactions` slot MUST render in a pill over an edge of the content, which MU
 - **WHEN** the reactions slot is given
 - **THEN** the slot content shows in a `div`, after the content and not inside it
 - **AND** it is a row with a small gap, centered vertically (`inline-flex items-center gap-1`)
-- **AND** it is a pill over the content and over the next bubble (`z-10 min-h-6 rounded-full px-2`)
+- **AND** it is a pill over the content (`z-10 min-h-6 rounded-full px-2`)
 - **AND** it has a border and a light shadow (`border border-border shadow-xs`)
 - **AND** it has the card background and text (`bg-card text-card-foreground`)
 - **AND** a ring in the card color sets it off (`ring-2 ring-card`)
