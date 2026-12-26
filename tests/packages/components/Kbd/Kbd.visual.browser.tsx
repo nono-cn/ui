@@ -8,6 +8,7 @@ import {
   itLooksLikeItsReference,
   Row,
   Section,
+  SlotBox,
 } from '@test/shared/gallery'
 
 // The text of insert is the same on every platform, Insert, so it needs the uppercase style.
@@ -22,6 +23,12 @@ const KbdGallery = () => (
     <Section title="Base">
       <Row title="in a column">
         <div class="flex w-56 flex-col border border-dashed">
+          <Kbd shortcut="insert" />
+        </div>
+      </Row>
+      <Row title="in a tight row">
+        <div class="flex w-40 items-center gap-2 border border-dashed text-sm">
+          <span>Add a row above this one</span>
           <Kbd shortcut="insert" />
         </div>
       </Row>
@@ -57,6 +64,11 @@ const KbdGallery = () => (
           ))}
         </Row>
       ))}
+    </Section>
+    <Section title="Slots">
+      <Row title="default">
+        <Kbd>{{ default: () => <SlotBox small /> }}</Kbd>
+      </Row>
     </Section>
   </Gallery>
 )

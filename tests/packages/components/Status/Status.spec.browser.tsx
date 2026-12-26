@@ -61,14 +61,13 @@ describe('Status', () => {
 
   describe('Prop color', () => {
     describe('with color unknown', () => {
-      it.each([undefined, '', '#db2777'])('it looks like neutral with %j', async (color) => {
-        await expectSameLook({ color }, { color: 'neutral' })
-      })
-
-      it('where the theme does not define --missing, its fill is neutral', async () => {
-        await render(Status, { props: { color: 'missing' } })
-        expectFill(one(ROOT)!, 'status', 'neutral')
-      })
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like neutral with %j',
+        async (color) => {
+          await render(viewStatus({ color }))
+          expectFill(one(ROOT)!, 'status', 'neutral')
+        },
+      )
     })
   })
 
@@ -91,8 +90,8 @@ describe('Status', () => {
         expect(one(ROOT)).toContainElement(one(PING) as HTMLElement)
       })
 
-      it('it grows and fades', () => {
-        expect(one(PING)).toHaveClass('animate-ping')
+      it('it grows and fades, staying still when the user prefers reduced motion', () => {
+        expect(one(PING)).toHaveClass('motion-safe:animate-ping')
       })
 
       // Without its animation the ring blends into the dot, so no screenshot shows it.
@@ -102,6 +101,19 @@ describe('Status', () => {
 
       it('it is round, in the color at 75%', () => {
         expect(one(PING)).toHaveClass('rounded-full', 'bg-(--status-color)', 'opacity-75')
+      })
+    })
+
+    describe('with pulse and content', () => {
+      it.each([
+        ['an icon', ICON, () => <Status pulse icon="check" />],
+        ['slot content', 'b', () => <Status pulse>{{ default: () => <b>3</b> }}</Status>],
+      ])('the ring stays behind %s', async (_, selector, view) => {
+        await render(view)
+        const content = one(selector)!
+        const { left, top, width, height } = content.getBoundingClientRect()
+        const front = document.elementFromPoint(left + width / 2, top + height / 2)
+        expect(front?.closest(selector)).toBe(content)
       })
     })
 
@@ -122,20 +134,6 @@ describe('Status', () => {
       it('the check icon shows inside the dot', async () => {
         expect(one(ROOT)).toContainElement(one(ICON) as HTMLElement)
         expect(one(ICON)!.innerHTML).toBe(await iconMarkup('check'))
-      })
-    })
-
-    describe('with icon and pulse', () => {
-      beforeEach(async () => {
-        await render(Status, { props: { icon: 'check', pulse: true } })
-      })
-
-      it('the icon comes after the ping ring', () => {
-        expect(one(ICON)!.previousElementSibling).toBe(one(PING))
-      })
-
-      it('it shows above the ring', () => {
-        expect(one(ICON)).toHaveClass('relative')
       })
     })
 
@@ -162,14 +160,14 @@ describe('Status', () => {
 
   describe('Behavior announcements', () => {
     describe('a status without a name is hidden', () => {
-      beforeEach(async () => {
-        await render(Status)
-      })
-
-      it('it is hidden from screen readers, with no role', () => {
-        expect(one(ROOT)).toHaveAttribute('aria-hidden', 'true')
-        expect(one(ROOT)).not.toHaveAttribute('role')
-      })
+      it.each([{}, { 'aria-label': '' }, { 'aria-labelledby': '' }])(
+        'it is hidden from screen readers, with no role, with %j',
+        async (attrs) => {
+          await render(viewStatus(attrs))
+          expect(one(ROOT)).toHaveAttribute('aria-hidden', 'true')
+          expect(one(ROOT)).not.toHaveAttribute('role')
+        },
+      )
     })
 
     describe('a named status is an image', () => {

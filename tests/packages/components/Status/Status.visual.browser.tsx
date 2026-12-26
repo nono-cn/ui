@@ -8,6 +8,7 @@ import {
   itLooksLikeItsReference,
   Row,
   Section,
+  SlotBox,
 } from '@test/shared/gallery'
 
 const StatusGallery = () => (
@@ -58,6 +59,16 @@ const StatusGallery = () => (
             <Status size={size} icon="check" />
           </div>
         ))}
+      </Row>
+    </Section>
+    <Section title="Slots">
+      <Row title="default">
+        <Status size="xl">{{ default: () => <SlotBox small /> }}</Status>
+      </Row>
+      <Row title="default + pulse">
+        <Status size="xl" pulse>
+          {{ default: () => <SlotBox small /> }}
+        </Status>
       </Row>
     </Section>
   </Gallery>

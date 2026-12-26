@@ -8,18 +8,23 @@ A keyboard key or shortcut, written the way the user's platform names its keys, 
 
 ### Requirement: Base
 
-Every kbd MUST render as a `kbd` as wide as its content, with a border and rounded corners, showing its text centered, monospace and uppercase.
+Every kbd MUST render as a `kbd` as wide as its content, with a border, rounded corners and a small side padding, showing its text centered, monospace, medium weight and uppercase. It MUST NOT shrink, and page translators MUST leave its text as it is.
 
 #### Scenario: every kbd
 
 - **WHEN** the kbd renders, whatever its props
 - **THEN** it is a `kbd`
-- **AND** its text is monospace and medium weight (`font-mono font-medium`)
-- **AND** its text is uppercase (`uppercase`)
-- **AND** it is as wide as its content (`inline-flex w-fit`)
+- **AND** page translators leave its text as it is (`translate="no"`)
+- **AND** it sits in a line of text (`inline-flex`)
+- **AND** it is as wide as its content (`w-fit`)
+- **AND** it does not shrink (`shrink-0`)
 - **AND** it centers its content (`items-center justify-center`)
 - **AND** it sets the nodes it holds a little apart (`gap-1`)
+- **AND** it has a small side padding (`px-1`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
+- **AND** its text is monospace (`font-mono`)
+- **AND** its text is medium weight (`font-medium`)
+- **AND** its text is uppercase (`uppercase`)
 
 ### Requirement: Prop shortcut
 
@@ -113,32 +118,29 @@ The kbd MUST take its color from the token named by `color`, neutral by default,
 
 #### Scenario: with color unknown
 
-- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or `#db2777`
 - **THEN** it looks like neutral
 
 ### Requirement: Prop size
 
-The kbd MUST set its height, minimum width, side padding and text size after `size`: `sm`, `md` or `lg`, md by default. An unknown size MUST fall back to md.
+The kbd MUST set its height, minimum width and text size after `size`: `sm`, `md` or `lg`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
 - **THEN** it is the smallest, at least as wide as it is tall (`h-4 min-w-4`)
-- **AND** it has a small side padding (`px-1`)
 - **AND** it has tiny text (`text-[10px]`)
 
 #### Scenario: with size md
 
 - **WHEN** `size` is `md`
 - **THEN** it is medium, at least as wide as it is tall (`h-5 min-w-5`)
-- **AND** it has a small side padding (`px-1`)
 - **AND** it has tiny text (`text-[11px]`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
 - **THEN** it is the largest, at least as wide as it is tall (`h-6 min-w-6`)
-- **AND** it has a small side padding (`px-1`)
 - **AND** it has extra small text (`text-xs`)
 
 #### Scenario: with size unknown

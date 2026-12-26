@@ -3,13 +3,13 @@ import { kbdDefaults } from '@/components/Kbd/constants'
 import type { KbdSize, KbdVariant } from '@/components/Kbd/types'
 
 export const kbdVariants = cva(
-  'inline-flex w-fit items-center justify-center gap-1 rounded-md border font-mono font-medium uppercase',
+  'inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-md border px-1 font-mono font-medium uppercase',
   {
     variants: {
       size: {
-        sm: 'h-4 min-w-4 px-1 text-[10px]',
-        md: 'h-5 min-w-5 px-1 text-[11px]',
-        lg: 'h-6 min-w-6 px-1 text-xs',
+        sm: 'h-4 min-w-4 text-[10px]',
+        md: 'h-5 min-w-5 text-[11px]',
+        lg: 'h-6 min-w-6 text-xs',
       } satisfies Record<KbdSize, string>,
       variant: {
         solid: 'border-transparent bg-(--kbd-color) text-(--kbd-color-foreground)',
