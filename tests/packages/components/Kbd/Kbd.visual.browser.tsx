@@ -31,6 +31,11 @@ const KbdGallery = () => (
           <Kbd shortcut="mod+shift+k" />
         </div>
       </Row>
+      <Row title="stays on one line">
+        <div class="w-12 border border-dashed p-2">
+          <Kbd>Ctrl + Shift + K</Kbd>
+        </div>
+      </Row>
       <Row title="code font">
         <div style={{ '--font-code': 'serif' }}>
           <Kbd shortcut="escape" size="lg" />
