@@ -7,27 +7,19 @@ import type {
   BubbleVariant,
 } from '@/components/Bubble/types'
 
-export const bubbleVariants = cva('relative flex w-fit max-w-[80%] flex-col', {
+export const bubbleVariants = cva('flex w-fit max-w-[80%] flex-col', {
   variants: {
     align: {
-      start: 'me-auto',
-      end: 'ms-auto',
+      start: 'me-auto items-start',
+      end: 'ms-auto items-end',
     } satisfies Record<BubbleAlign, string>,
-    reactions: {
-      none: '',
-      top: 'pt-4',
-      bottom: 'pb-4',
-    } satisfies Record<BubbleReactionsSide | 'none', string>,
   },
-  defaultVariants: {
-    align: bubbleDefaults.align,
-    reactions: 'none',
-  },
+  defaultVariants: { align: bubbleDefaults.align },
 })
 
 export const bubbleContentVariants = cva(
   [
-    'rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none',
+    'max-w-full rounded-2xl border px-3 py-2 text-start text-sm break-words outline-none',
     'focus-visible:border-(--bubble-color-text) focus-visible:ring-[3px] focus-visible:ring-(--bubble-color-text)/30',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     'pressable:cursor-pointer pressable:transition-[color,background-color,border-color,box-shadow]',
@@ -63,19 +55,18 @@ export const bubbleContentVariants = cva(
 
 export const bubbleReactionsVariants = cva(
   [
-    'absolute z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card',
+    'z-10 inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs whitespace-nowrap text-card-foreground shadow-xs ring-2 ring-card',
     'has-[button]:p-0',
   ],
   {
     variants: {
-      /* The root pads 1rem for the reactions, so they overlap the content by 0.5rem at any height. */
       side: {
-        top: 'bottom-[calc(100%-1.5rem)]',
-        bottom: 'top-[calc(100%-1.5rem)]',
+        top: 'order-first -mb-2',
+        bottom: '-mt-2',
       } satisfies Record<BubbleReactionsSide, string>,
       align: {
-        start: 'start-3',
-        end: 'end-3',
+        start: 'ms-3 self-start',
+        end: 'me-3 self-end',
       } satisfies Record<BubbleReactionsAlign, string>,
     },
     defaultVariants: {

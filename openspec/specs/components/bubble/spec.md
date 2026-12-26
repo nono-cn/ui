@@ -8,15 +8,15 @@ A chat message: a text in a rounded bubble, aligned to either side of its row, w
 
 ### Requirement: Base
 
-Every bubble MUST render as a `div` as wide as its content, up to 80% of its row, holding its content in a column, with small text that wraps long words. It MUST mark its align.
+Every bubble MUST render as a `div` as wide as its content, up to 80% of its row, holding its content in a column, with small text that wraps long words. Reactions wider than the content MUST widen the bubble, not its content.
 
 #### Scenario: every bubble
 
 - **WHEN** the bubble renders, whatever its props
 - **THEN** it is a `div`
-- **AND** it is marked with its align (`data-align`)
 - **AND** it is a column as wide as its content (`flex w-fit flex-col`)
 - **AND** it is up to 80% of its row wide (`max-w-[80%]`)
+- **AND** its content is never wider than the bubble (`max-w-full`)
 - **AND** its content has a border (`border`)
 - **AND** its text is small and aligned to the start (`text-sm text-start`)
 - **AND** its long words wrap (`break-words`)
@@ -140,68 +140,68 @@ The bubble MUST take its color from the token named by `color`, primary by defau
 
 ### Requirement: Prop align
 
-The bubble MUST sit at the side of its row given by `align`, `start` or `end`, start by default, and mark it in `data-align`. An unknown align MUST fall back to start.
+The bubble MUST sit at the side of its row given by `align`, `start` or `end`, start by default, and pass it to `BubbleRoot`. An unknown align MUST fall back to start, also in what `BubbleRoot` receives.
 
 #### Scenario: with align start
 
 - **WHEN** `align` is `start`
-- **THEN** it is marked as start (`data-align="start"`)
-- **AND** it sits at the start of its row (`me-auto`)
+- **THEN** it sits at the start of its row (`me-auto`)
+- **AND** its content sits at its start when the reactions are wider (`items-start`)
 
 #### Scenario: with align end
 
 - **WHEN** `align` is `end`
-- **THEN** it is marked as end (`data-align="end"`)
+- **THEN** `BubbleRoot` receives it
 - **AND** it sits at the end of its row (`ms-auto`)
+- **AND** its content sits at its end when the reactions are wider (`items-end`)
 
 #### Scenario: with align unknown
 
 - **WHEN** `align` is not given, or not an align, like `center`
-- **THEN** it looks like start
+- **THEN** `BubbleRoot` receives `start`
+- **AND** it looks like start
 
 ### Requirement: Prop reactionsSide
 
-With the reactions slot, the bubble MUST place its reactions over the edge of its content given by `reactionsSide`, `top` or `bottom`, bottom by default, leave room for them outside the content, and mark the side in their `data-side`. An unknown side MUST fall back to bottom.
+With the reactions slot, the bubble MUST place its reactions over the edge of its content given by `reactionsSide`, `top` or `bottom`, bottom by default, be tall enough to hold them, and pass the side to `BubbleReactions`. An unknown side MUST fall back to bottom, also in what `BubbleReactions` receives.
 
 #### Scenario: with reactionsSide top
 
 - **WHEN** `reactionsSide` is `top` and the reactions slot is given
-- **THEN** the reactions are marked as top (`data-side="top"`)
-- **AND** they overlap the top edge of the content (`bottom-[calc(100%-1.5rem)]`)
-- **AND** the bubble leaves room for them above the content (`pt-4`)
+- **THEN** `BubbleReactions` receives it as `side`
+- **AND** the reactions show above the content and overlap its top edge (`order-first -mb-2`)
 
 #### Scenario: with reactionsSide bottom
 
 - **WHEN** `reactionsSide` is `bottom` and the reactions slot is given
-- **THEN** the reactions are marked as bottom (`data-side="bottom"`)
-- **AND** they overlap the bottom edge of the content (`top-[calc(100%-1.5rem)]`)
-- **AND** the bubble leaves room for them below the content (`pb-4`)
+- **THEN** the reactions show below the content and overlap its bottom edge (`-mt-2`)
 
 #### Scenario: with reactionsSide unknown
 
 - **WHEN** `reactionsSide` is not given, or not a side, like `left`, and the reactions slot is given
-- **THEN** it looks like bottom
+- **THEN** `BubbleReactions` receives `bottom` as `side`
+- **AND** it looks like bottom
 
 ### Requirement: Prop reactionsAlign
 
-With the reactions slot, the bubble MUST place its reactions near the end of that edge given by `reactionsAlign`, `start` or `end`, end by default, and mark it in their `data-align`. An unknown value MUST fall back to end.
+With the reactions slot, the bubble MUST place its reactions near the end of that edge given by `reactionsAlign`, `start` or `end`, end by default, be wide enough to hold them, up to its 80% of the row, and pass it to `BubbleReactions`. An unknown value MUST fall back to end, also in what `BubbleReactions` receives.
 
 #### Scenario: with reactionsAlign start
 
 - **WHEN** `reactionsAlign` is `start` and the reactions slot is given
-- **THEN** the reactions are marked as start (`data-align="start"`)
-- **AND** they sit near the start of the edge (`start-3`)
+- **THEN** `BubbleReactions` receives it as `align`
+- **AND** the reactions sit near the start of the edge (`ms-3 self-start`)
 
 #### Scenario: with reactionsAlign end
 
 - **WHEN** `reactionsAlign` is `end` and the reactions slot is given
-- **THEN** the reactions are marked as end (`data-align="end"`)
-- **AND** they sit near the end of the edge (`end-3`)
+- **THEN** the reactions sit near the end of the edge (`me-3 self-end`)
 
 #### Scenario: with reactionsAlign unknown
 
 - **WHEN** `reactionsAlign` is not given, or not an align, like `center`, and the reactions slot is given
-- **THEN** it looks like end
+- **THEN** `BubbleReactions` receives `end` as `align`
+- **AND** it looks like end
 
 ### Requirement: Prop as
 
@@ -256,7 +256,7 @@ The `reactions` slot MUST render in a pill over an edge of the content, which MU
 - **WHEN** the reactions slot is given
 - **THEN** the slot content shows in a `div`, after the content and not inside it
 - **AND** it is a row with a small gap, centered vertically (`inline-flex items-center gap-1`)
-- **AND** it is a pill over the content (`absolute z-10 min-h-6 rounded-full px-2`)
+- **AND** it is a pill over the content (`z-10 min-h-6 rounded-full px-2`)
 - **AND** it has a border and a light shadow (`border border-border shadow-xs`)
 - **AND** it has the card background and text (`bg-card text-card-foreground`)
 - **AND** a ring in the card color sets it off (`ring-2 ring-card`)
@@ -266,9 +266,10 @@ The `reactions` slot MUST render in a pill over an edge of the content, which MU
 
 - **WHEN** the reactions slot has a button
 - **THEN** the pill has no padding around it (`has-[button]:p-0`)
+- **AND** the bubble grows to hold it
 
 #### Scenario: without reactions slot
 
 - **WHEN** the reactions slot is not given
 - **THEN** there are no reactions
-- **AND** the bubble leaves no room for them
+- **AND** the bubble is as tall as its content
