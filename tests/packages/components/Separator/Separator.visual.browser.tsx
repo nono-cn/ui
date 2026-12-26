@@ -8,6 +8,7 @@ import {
   itLooksLikeItsReference,
   Row,
   Section,
+  SlotBox,
 } from '@test/shared/gallery'
 
 const SeparatorGallery = () => (
@@ -96,9 +97,21 @@ const SeparatorGallery = () => (
         </div>
       </Row>
     </Section>
+    <Section title="Slots">
+      <Row title="default">
+        <div class="w-40">
+          <Separator>{{ default: () => <SlotBox small /> }}</Separator>
+        </div>
+      </Row>
+      <Row title="vertical default">
+        <div class="h-24 px-8">
+          <Separator orientation="vertical">{{ default: () => <SlotBox small /> }}</Separator>
+        </div>
+      </Row>
+    </Section>
   </Gallery>
 )
 
 describe('Separator visual', () => {
-  itLooksLikeItsReference('separator', SeparatorGallery)
+  itLooksLikeItsReference('separator', SeparatorGallery, { height: 1300 })
 })

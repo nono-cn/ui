@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { Separator, separatorAttrsExclude, type SeparatorProps } from '@nono/ui'
-import { expectFill } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { reactivityTests } from '@test/shared/reactivity'
 import { attrsTests, uiTests } from '@test/shared/ui'
@@ -101,9 +100,14 @@ describe('Separator', () => {
 
   describe('Prop decorative', () => {
     describe('with decorative', () => {
-      it.each([true, undefined])('it is skipped by screen readers with %s', async (decorative) => {
+      it.each([true, undefined])('screen readers skip the line with %s', async (decorative) => {
         await render(Separator, { props: { decorative } })
         expect(one(ROOT)).toHaveAttribute('role', 'none')
+      })
+
+      it('they still read its label', async () => {
+        await render(Separator, { props: { label: 'or' } })
+        expect(one(LABEL)!.closest('[aria-hidden="true"]')).toBeNull()
       })
     })
 
@@ -118,6 +122,16 @@ describe('Separator', () => {
 
       it('it is announced with its orientation', () => {
         expect(one(ROOT)).toHaveAttribute('aria-orientation', 'horizontal')
+      })
+    })
+
+    describe('without decorative and with label', () => {
+      beforeEach(async () => {
+        await render(Separator, { props: { decorative: false, label: 'or' } })
+      })
+
+      it('it is named by its label', () => {
+        expect(one(ROOT)).toHaveAttribute('aria-label', 'or')
       })
     })
 
@@ -149,32 +163,20 @@ describe('Separator', () => {
   })
 
   describe('Prop color', () => {
-    describe('with color missing token', () => {
-      it('it falls back to neutral for its fill', async () => {
-        await render(Separator, { props: { color: 'missing' } })
-        expectFill(one(ROOT)!, 'separator', 'neutral')
-      })
-    })
-
-    describe('with color not a token', () => {
-      it.each([undefined, '', '  ', '#db2777'])(
-        'it has no color variables with %j',
+    describe('with color unknown', () => {
+      it.each([undefined, '', '  ', '#db2777', 'missing'])(
+        'its line is in the border color with %j',
         async (color) => {
-          await render(Separator, { props: { color } })
-          const root = one(ROOT) as HTMLElement
-          expect(root.style.getPropertyValue('--separator-color')).toBe('')
+          await render(() => <div style="--border: rgb(1, 2, 3)">{viewSeparator({ color })}</div>)
+          expect(getComputedStyle(one(ROOT)!).borderTopColor).toBe('rgb(1, 2, 3)')
         },
       )
-
-      it.each(['', '  ', '#db2777'])('it looks like without color with %j', async (color) => {
-        await expectSameLook({ color }, {})
-      })
     })
   })
 
   describe('Prop position', () => {
     describe('with position unknown', () => {
-      it.each(['top', undefined])('it looks like center with %s', async (position) => {
+      it.each(['left', undefined])('it looks like center with %s', async (position) => {
         await expectSameLook({ position }, { position: 'center' })
       })
     })
