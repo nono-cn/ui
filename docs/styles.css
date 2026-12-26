@@ -4,6 +4,12 @@
 @source '../src';
 @source '.';
 
+:root {
+  --radius: 0rem;
+  --primary: light-dark(#000000, #ffffff);
+  --font-body: 'Inter', sans-serif;
+}
+
 @layer base {
   *,
   ::before,
