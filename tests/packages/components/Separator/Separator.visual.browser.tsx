@@ -25,17 +25,16 @@ const SeparatorGallery = () => (
           <Separator label="or" />
         </Cell>
       </Row>
-      <Row title="stays on one line">
-        <div class="px-12">
-          <Cell>
-            <Separator label="or continue with" />
-          </Cell>
+      <Row title="label on one line">
+        <div class="flex h-20 w-56 justify-center">
+          <Separator orientation="vertical" label="or continue with" />
         </div>
       </Row>
-      <Row title="over what follows">
-        <div class="flex w-36 flex-col">
+      <Row title="label over its neighbors">
+        <div class="flex w-56 flex-col">
+          <div class="h-8 bg-primary/20" />
           <Separator label="or" />
-          <div class="h-6 bg-primary/20" />
+          <div class="h-8 bg-primary/20" />
         </div>
       </Row>
     </Section>
@@ -57,9 +56,13 @@ const SeparatorGallery = () => (
           <span>Terms</span>
         </div>
       </Row>
-      <Row title="vertical in a box">
-        <div class="h-12 w-56 border border-dashed">
-          <Separator orientation="vertical" />
+      <Row title="vertical in a wrapper">
+        <div class="flex h-16 w-56 items-center gap-3 border border-dashed p-2 text-sm">
+          <span>Privacy</span>
+          <div class="h-full">
+            <Separator orientation="vertical" />
+          </div>
+          <span>Terms</span>
         </div>
       </Row>
     </Section>
@@ -146,5 +149,5 @@ const SeparatorGallery = () => (
 )
 
 describe('Separator visual', () => {
-  itLooksLikeItsReference('separator', SeparatorGallery, { height: 1500 })
+  itLooksLikeItsReference('separator', SeparatorGallery, { height: 1600 })
 })
