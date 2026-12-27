@@ -14,7 +14,8 @@ export interface DatesContext {
 }
 
 function toDate(value: DateInput): Date | undefined {
-  const date = new Date(value)
+  // An API can send null despite the types, and `new Date(null)` is 1970.
+  const date = new Date(value ?? NaN)
   return Number.isNaN(date.getTime()) ? undefined : date
 }
 

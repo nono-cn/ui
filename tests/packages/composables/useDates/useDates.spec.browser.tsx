@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { defineComponent } from 'vue'
-import { provideLocale, useDates, type DatesContext } from '@nono/ui'
+import { provideLocale, useDates, type DateInput, type DatesContext } from '@nono/ui'
 
 const DATETIME = '2026-04-22T08:30:00Z'
 
@@ -44,6 +44,7 @@ describe('useDates', () => {
       ['a string that is not a date', 'not a date'],
       ['NaN', Number.NaN],
       ['an invalid Date', new Date('not a date')],
+      ['null', null as unknown as DateInput],
     ])('it gives undefined for %s', async (_, value) => {
       const { toDate } = await datesIn()
       expect(toDate(value)).toBeUndefined()

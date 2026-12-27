@@ -8,7 +8,7 @@ An outlined drawing from the icon set, sized after the theme and colored like th
 
 ### Requirement: Base
 
-Every icon MUST render as an outlined svg in a 24 by 24 box that does not shrink, its lines in the current text color with round ends.
+Every icon MUST render as an outlined svg in a 24 by 24 box that does not shrink, its lines in its own text color, with round ends and joins.
 
 #### Scenario: every icon
 
@@ -16,7 +16,7 @@ Every icon MUST render as an outlined svg in a 24 by 24 box that does not shrink
 - **THEN** it is an svg
 - **AND** it is in a 24 by 24 box (`viewBox="0 0 24 24"`)
 - **AND** it is outlined, not filled (`fill="none"`)
-- **AND** its lines are in the current text color (`stroke="currentColor"`)
+- **AND** its lines are in its own text color (`stroke="currentColor"`)
 - **AND** its lines have round ends and joins (`stroke-linecap="round"`, `stroke-linejoin="round"`)
 - **AND** it does not shrink (`shrink-0`)
 
@@ -32,7 +32,7 @@ The icon MUST draw the drawing of the icon set named by `name`. A name that is n
 #### Scenario: with name unknown
 
 - **WHEN** `name` is not an icon, like `unknown`
-- **THEN** it is an empty svg, with nothing drawn
+- **THEN** it draws nothing
 
 ### Requirement: Prop size
 
@@ -75,37 +75,44 @@ The icon MUST take the color of the text around it by default. When `color` name
 #### Scenario: with color primary
 
 - **WHEN** `color` is `primary`
-- **THEN** it uses the `--primary` tokens, drawing in their text tone (`text-(--icon-color-text)`)
+- **THEN** it uses the `--primary` tokens
+- **AND** its lines are in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color neutral
 
 - **WHEN** `color` is `neutral`
-- **THEN** it uses the `--neutral` tokens, drawing in their text tone (`text-(--icon-color-text)`)
+- **THEN** it uses the `--neutral` tokens
+- **AND** its lines are in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color info
 
 - **WHEN** `color` is `info`
-- **THEN** it uses the `--info` tokens, drawing in their text tone (`text-(--icon-color-text)`)
+- **THEN** it uses the `--info` tokens
+- **AND** its lines are in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color success
 
 - **WHEN** `color` is `success`
-- **THEN** it uses the `--success` tokens, drawing in their text tone (`text-(--icon-color-text)`)
+- **THEN** it uses the `--success` tokens
+- **AND** its lines are in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color warning
 
 - **WHEN** `color` is `warning`
-- **THEN** it uses the `--warning` tokens, drawing in their text tone (`text-(--icon-color-text)`)
+- **THEN** it uses the `--warning` tokens
+- **AND** its lines are in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color error
 
 - **WHEN** `color` is `error`
-- **THEN** it uses the `--error` tokens, drawing in their text tone (`text-(--icon-color-text)`)
+- **THEN** it uses the `--error` tokens
+- **AND** its lines are in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color custom token
 
 - **WHEN** `color` names a token the user adds to the theme, like `custom`
-- **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`, drawing in their text tone (`text-(--icon-color-text)`)
+- **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
+- **AND** its lines are in their text tone (`text-(--icon-color-text)`)
 
 #### Scenario: with color unknown
 
@@ -138,24 +145,5 @@ The icon MUST draw its lines with the width in `stroke`, read as a number, 2 by 
 
 #### Scenario: with stroke not finite
 
-- **WHEN** `stroke` is not given, or not a finite number, like `thick` or `Infinity`
+- **WHEN** `stroke` is not given, empty, or not a finite number, like `thick` or `Infinity`
 - **THEN** it looks like 2
-
-### Requirement: Behavior announcements
-
-With an `aria-label` or `aria-labelledby`, the icon MUST be announced as one image named by it. Without either, or with an empty one, it MUST be hidden from screen readers. A `role` or `aria-hidden` passed to it MUST be ignored.
-
-#### Scenario: an icon without a name is hidden
-
-- **WHEN** the icon renders without `aria-label` or `aria-labelledby`, or with an empty one
-- **THEN** it is decorative, hidden from screen readers (`aria-hidden="true"`), with no role
-
-#### Scenario: a named icon is an image
-
-- **WHEN** the icon renders with `aria-label` or `aria-labelledby`
-- **THEN** it is announced as one image named by it (`role="img"`), not hidden
-
-#### Scenario: an icon ignores a role and aria-hidden of its own
-
-- **WHEN** the icon renders with a `role` or `aria-hidden` of its own
-- **THEN** they are ignored: only its name decides its role and whether it is hidden

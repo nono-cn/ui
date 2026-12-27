@@ -4,7 +4,7 @@ import { propsOf } from '@/composables/useUi'
 
 export const iconAttrsExclude: readonly string[] = ['role', 'aria-hidden']
 
-export const propsIconRootExclude = propsOf(IconRoot).filter(
+const propsIconRootExclude = propsOf(IconRoot).filter(
   (p) => !['ariaLabel', 'ariaLabelledby'].includes(p),
 )
 
