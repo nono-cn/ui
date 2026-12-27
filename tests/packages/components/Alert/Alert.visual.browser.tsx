@@ -14,6 +14,7 @@ const description = 'Your report is up to date.'
 const longLabel = 'Your report could not be saved because the connection was lost'
 const longDescription =
   'We could not reach the server. Check your connection, and save the report again before you close this page.'
+const longWord = 'https://example.com/reports/2026/quarterly-results-by-region-and-product'
 
 const Cases: FunctionalComponent = (_, { slots }) => (
   <div class="grid grid-cols-2 items-start gap-x-8 gap-y-6">{slots.default?.()}</div>
@@ -109,6 +110,7 @@ const AlertGallery = () => (
                 closable: true,
               }}
             />
+            <AlertCase title="long word" alert={{ label, description: longWord, closable: true }} />
           </Cases>
         </Section>
         <Section title="Slots">

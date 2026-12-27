@@ -31,7 +31,7 @@ export const alertLeadingVariants = cva(
 
 export const alertLabelVariants = cva('col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight')
 
-export const alertDescriptionVariants = cva('col-start-2 text-current/80')
+export const alertDescriptionVariants = cva('col-start-2 min-w-0 text-current/80 break-words')
 
 export const alertActionVariants = cva(
   'col-start-3 row-span-2 row-start-1 -my-1.5 ms-2 -me-2 flex items-center self-start empty:hidden',
