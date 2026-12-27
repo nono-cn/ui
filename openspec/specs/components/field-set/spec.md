@@ -29,6 +29,7 @@ The field set MUST show `legend` at its top, in ui-sdk's `FieldLegend`. An empty
 - **WHEN** `legend` is `Shipping address`
 - **THEN** the legend is ui-sdk's `FieldLegend`, which shows Shipping address
 - **AND** it is the first thing in the field set
+- **AND** it is as wide as the field set, so that its slot can fill the line (`w-full`)
 - **AND** it is apart from what follows (`mb-3`)
 - **AND** it is base size and semibold weight, with a tight line height, in the foreground color (`text-base leading-tight font-semibold text-foreground`)
 

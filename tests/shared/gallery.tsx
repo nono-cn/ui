@@ -48,20 +48,21 @@ export const Cell: FunctionalComponent<{ wide?: boolean }> = ({ wide }, { slots 
 )
 Cell.props = { wide: Boolean }
 
-export const SlotBox: FunctionalComponent<{ wide?: boolean; small?: boolean }> = ({
+export const SlotBox: FunctionalComponent<{ wide?: boolean; small?: boolean; full?: boolean }> = ({
   wide,
   small,
+  full,
 }) => (
   <div
     class={[
       'flex items-center justify-center border border-dotted border-muted-foreground/60',
-      wide ? 'h-8 w-28' : small ? 'size-3' : 'size-10',
+      wide ? 'h-8 w-28' : small ? 'size-3' : full ? 'h-10 w-full' : 'size-10',
     ]}
   >
     <span class="size-1 rounded-full bg-muted-foreground/60" />
   </div>
 )
-SlotBox.props = { wide: Boolean, small: Boolean }
+SlotBox.props = { wide: Boolean, small: Boolean, full: Boolean }
 
 export const Header: FunctionalComponent<{ titles: readonly string[]; wide?: boolean }> = ({
   titles,
