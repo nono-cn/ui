@@ -5,7 +5,7 @@ import type { ChipPosition, ChipSize } from '@/components/Chip/types'
 /* size-fit: stretched by a flex or grid container, its corners would leave the content's. */
 export const chipVariants = cva('relative inline-flex size-fit')
 
-export const chipContentVariants = cva('inline-flex items-center')
+export const chipContentVariants = cva('isolate inline-flex items-center')
 
 /* It overlaps the content by half a dot, with or without text, so a long text grows outwards. */
 export const chipIndicatorVariants = cva(
