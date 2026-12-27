@@ -37,7 +37,7 @@ The button group MUST give every button inside it, also one inside another eleme
 
 ### Requirement: Prop orientation
 
-The button group MUST lay out its buttons after `orientation`, `horizontal` or `vertical`, horizontal by default, and pass it to `ButtonGroupRoot`. A horizontal group MUST be a row as wide as its buttons. A vertical group MUST be a column as wide as its widest button, with the others as wide as it, except one with only an icon, which MUST keep its own width. In both, the borders of neighbouring buttons MUST overlap and only the outer corners of the group MUST be rounded. An unknown orientation MUST fall back to horizontal, also in what `ButtonGroupRoot` receives.
+The button group MUST lay out its buttons after `orientation`, `horizontal` or `vertical`, horizontal by default, and pass it to `ButtonGroupRoot`. A horizontal group MUST be a row as wide as its buttons. A vertical group MUST be a column as wide as its widest button, with the others as wide as it, also one with only an icon. In both, the borders of neighbouring buttons MUST overlap and only the outer corners of the group MUST be rounded. An unknown orientation MUST fall back to horizontal, also in what `ButtonGroupRoot` receives.
 
 #### Scenario: with orientation horizontal
 
@@ -51,8 +51,7 @@ The button group MUST lay out its buttons after `orientation`, `horizontal` or `
 - **WHEN** `orientation` is `vertical`
 - **THEN** `ButtonGroupRoot` receives it
 - **AND** it is a column as wide as its widest button (`inline-flex flex-col`)
-- **AND** its other buttons are as wide as it
-- **AND** a button with only an icon keeps its own width
+- **AND** its other buttons are as wide as it, also one with only an icon (`*:min-w-full`)
 - **AND** its buttons overlap by their border (`-space-y-px`)
 - **AND** only the outer corners of the column are rounded (`*:not-first:rounded-t-none *:not-last:rounded-b-none`)
 

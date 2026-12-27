@@ -53,13 +53,17 @@ const ButtonGroupGallery = () => (
           </Box>
         ))}
       </Row>
-      <Row title="vertical">
+      <Row title="vertical, and only icons">
         {variants.map((variant) => (
           <Box>
             <ButtonGroup orientation="vertical">
               <Button label="Copy" variant={variant} />
               <Button label="Cut" variant={variant} />
               <Button label="Paste" variant={variant} />
+              <Button icon="trash2" variant={variant} />
+            </ButtonGroup>{' '}
+            <ButtonGroup orientation="vertical">
+              <Button icon="check" variant={variant} />
               <Button icon="trash2" variant={variant} />
             </ButtonGroup>
           </Box>
