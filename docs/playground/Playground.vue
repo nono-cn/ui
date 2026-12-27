@@ -1,59 +1,39 @@
 <script setup lang="ts">
-import {
-  Button,
-  ButtonGroup,
-  buttonGroupOrientations,
-  buttonGroupSizes,
-  buttonVariantNames,
-} from '@nono/ui'
+import { Time } from '@nono/ui'
+
+const datetime = '2026-04-22T08:30:00Z'
 </script>
 
 <template>
   <main
-    class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
+    class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">ButtonGroup</h1>
+    <h1 class="text-2xl font-semibold">Time</h1>
 
     <section>
-      <h2>size</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
-        <div v-for="size in buttonGroupSizes" :key="size" class="flex flex-col gap-4">
-          <h3>{{ size }}</h3>
-          <div>
-            <ButtonGroup :size="size" aria-label="Edit">
-              <Button label="Copy" variant="outline" />
-              <Button label="Paste" variant="outline" />
-              <Button icon="trash2" variant="outline" aria-label="Delete" />
-            </ButtonGroup>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section v-for="orientation in buttonGroupOrientations" :key="orientation">
-      <h2>orientation {{ orientation }}</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
-        <div v-for="variant in buttonVariantNames" :key="variant" class="flex flex-col gap-4">
-          <h3>{{ variant }}</h3>
-          <div>
-            <ButtonGroup :orientation="orientation" aria-label="Edit">
-              <Button label="Copy" :variant="variant" />
-              <Button label="Cut" :variant="variant" />
-              <Button label="Paste" :variant="variant" />
-            </ButtonGroup>
-          </div>
-        </div>
-      </div>
+      <h2>datetime</h2>
+      <p>Published on <Time :datetime="datetime" />, in the text around it.</p>
     </section>
 
     <section>
-      <h2>size over the button's own</h2>
-      <div>
-        <ButtonGroup size="lg" aria-label="Edit">
-          <Button label="Copy" size="xs" variant="outline" />
-          <Button label="Paste" size="xs" variant="outline" />
-        </ButtonGroup>
-      </div>
+      <h2>datetime invalid</h2>
+      <p>Nothing between the brackets: [<Time datetime="not a date" />]</p>
+    </section>
+
+    <section>
+      <h2>options</h2>
+      <Time
+        :datetime="datetime"
+        :options="{ dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Tokyo' }"
+      />
+      <Time :datetime="datetime" :options="{ dateStyle: 'full', locale: 'es-ES' }" />
+    </section>
+
+    <section>
+      <h2>default slot</h2>
+      <Time v-slot="{ formatted }" :datetime="datetime">
+        <strong>{{ formatted }}</strong>
+      </Time>
     </section>
   </main>
 </template>
