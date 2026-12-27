@@ -18,11 +18,9 @@ export const buttonGroup = definePrimitive({
   slots: (slot) => ({
     root: slot({
       role: 'group',
-      state: (state) => ({ orientation: state.orientation }),
       attrs: (state) => ({ 'data-orientation': state.orientation }),
     }),
   }),
-  agent: { actions: [] },
 })
 
 const parts = createParts(buttonGroup, { root: 'div' })
