@@ -6,7 +6,7 @@
 :root {
   --radius: 0.5rem;
   --spacing: 0.25rem;
-  --font-body: system-ui;
+  --font-body: sans-serif;
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-semibold: 700;
