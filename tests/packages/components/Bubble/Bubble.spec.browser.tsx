@@ -96,14 +96,14 @@ describe('Bubble', () => {
     describe('with align end', () => {
       it('BubbleRoot receives it', async () => {
         await render(viewBubble({ align: 'end' }))
-        expect(received(ROOT, BubbleRoot)).toMatchObject({ align: 'end' })
+        expect(received(ROOT, BubbleRoot)).toMatchObject({ props: { align: 'end' } })
       })
     })
 
     describe('with align unknown', () => {
       it.each(['center', undefined])('BubbleRoot receives start with %s', async (align) => {
         await render(viewBubble({ align }))
-        expect(received(ROOT, BubbleRoot)).toMatchObject({ align: 'start' })
+        expect(received(ROOT, BubbleRoot)).toMatchObject({ props: { align: 'start' } })
       })
 
       it.each(['center', undefined])('it looks like start with %s', async (align) => {
@@ -116,7 +116,7 @@ describe('Bubble', () => {
     describe('with reactionsSide top', () => {
       it('BubbleReactions receives it as side', async () => {
         await render(viewBubble({ reactionsSide: 'top' }))
-        expect(received(REACTIONS, BubbleReactions)).toMatchObject({ side: 'top' })
+        expect(received(REACTIONS, BubbleReactions)).toMatchObject({ props: { side: 'top' } })
       })
     })
 
@@ -125,7 +125,7 @@ describe('Bubble', () => {
         'BubbleReactions receives bottom as side with %s',
         async (reactionsSide) => {
           await render(viewBubble({ reactionsSide }))
-          expect(received(REACTIONS, BubbleReactions)).toMatchObject({ side: 'bottom' })
+          expect(received(REACTIONS, BubbleReactions)).toMatchObject({ props: { side: 'bottom' } })
         },
       )
 
@@ -139,7 +139,7 @@ describe('Bubble', () => {
     describe('with reactionsAlign start', () => {
       it('BubbleReactions receives it as align', async () => {
         await render(viewBubble({ reactionsAlign: 'start' }))
-        expect(received(REACTIONS, BubbleReactions)).toMatchObject({ align: 'start' })
+        expect(received(REACTIONS, BubbleReactions)).toMatchObject({ props: { align: 'start' } })
       })
     })
 
@@ -148,7 +148,7 @@ describe('Bubble', () => {
         'BubbleReactions receives end as align with %s',
         async (reactionsAlign) => {
           await render(viewBubble({ reactionsAlign }))
-          expect(received(REACTIONS, BubbleReactions)).toMatchObject({ align: 'end' })
+          expect(received(REACTIONS, BubbleReactions)).toMatchObject({ props: { align: 'end' } })
         },
       )
 

@@ -7,5 +7,6 @@ type RenderedElement = Element & { __vueParentComponent?: ComponentInternalInsta
 export function received(selector: string, part: Component) {
   let instance = (one(selector) as RenderedElement | null)?.__vueParentComponent ?? null
   while (instance && instance.type !== part) instance = instance.parent
-  return instance?.props
+  if (!instance) return undefined
+  return { props: instance.props, attrs: instance.attrs }
 }

@@ -89,12 +89,12 @@ describe('Time', () => {
       it.each(values)('TimeRoot receives that text as formatted, with %s', async (_, datetime) => {
         const expected = await formattedText()
         await render(viewTime({ datetime }))
-        expect(received(ROOT, TimeRoot)).toMatchObject({ formatted: expected })
+        expect(received(ROOT, TimeRoot)).toMatchObject({ props: { formatted: expected } })
       })
 
       it.each(values)('TimeRoot receives the moment as iso, with %s', async (_, datetime) => {
         await render(viewTime({ datetime }))
-        expect(received(ROOT, TimeRoot)).toMatchObject({ iso: ISO })
+        expect(received(ROOT, TimeRoot)).toMatchObject({ props: { iso: ISO } })
       })
     })
 
@@ -106,7 +106,7 @@ describe('Time', () => {
 
       it.each(['', null, 'not a date'])('TimeRoot receives no iso with %j', async (datetime) => {
         await render(viewTime({ datetime }))
-        expect(received(ROOT, TimeRoot)).toMatchObject({ iso: undefined })
+        expect(received(ROOT, TimeRoot)).toMatchObject({ props: { iso: undefined } })
       })
     })
 
@@ -154,7 +154,7 @@ describe('Time', () => {
 
       it('TimeRoot still receives the moment as iso', async () => {
         await render(viewTime({ options }))
-        expect(received(ROOT, TimeRoot)).toMatchObject({ iso: ISO })
+        expect(received(ROOT, TimeRoot)).toMatchObject({ props: { iso: ISO } })
       })
     })
   })

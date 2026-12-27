@@ -65,7 +65,9 @@ describe('ButtonGroup', () => {
     describe('with orientation', () => {
       it('ButtonGroupRoot receives it', async () => {
         await render(viewButtonGroup({ orientation: 'vertical' }))
-        expect(received(ROOT, ButtonGroupRoot)).toMatchObject({ orientation: 'vertical' })
+        expect(received(ROOT, ButtonGroupRoot)).toMatchObject({
+          props: { orientation: 'vertical' },
+        })
       })
     })
 

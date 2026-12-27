@@ -66,7 +66,7 @@ describe('Separator', () => {
     describe('with orientation vertical', () => {
       it("ui-sdk's Separator receives it", async () => {
         await render(Separator, { props: { orientation: 'vertical' } })
-        expect(received(ROOT, SeparatorRoot)).toMatchObject({ orientation: 'vertical' })
+        expect(received(ROOT, SeparatorRoot)).toMatchObject({ props: { orientation: 'vertical' } })
       })
     })
 
@@ -75,7 +75,9 @@ describe('Separator', () => {
         "ui-sdk's Separator receives horizontal with %s",
         async (orientation) => {
           await render(viewSeparator({ orientation }))
-          expect(received(ROOT, SeparatorRoot)).toMatchObject({ orientation: 'horizontal' })
+          expect(received(ROOT, SeparatorRoot)).toMatchObject({
+            props: { orientation: 'horizontal' },
+          })
         },
       )
 
@@ -93,7 +95,7 @@ describe('Separator', () => {
         "ui-sdk's Separator receives it as true with %s",
         async (decorative) => {
           await render(Separator, { props: { decorative, label: 'or' } })
-          expect(received(ROOT, SeparatorRoot)).toMatchObject({ decorative: true })
+          expect(received(ROOT, SeparatorRoot)).toMatchObject({ props: { decorative: true } })
         },
       )
 
@@ -106,7 +108,7 @@ describe('Separator', () => {
     describe('without decorative', () => {
       it("ui-sdk's Separator receives it", async () => {
         await render(Separator, { props: { decorative: false } })
-        expect(received(ROOT, SeparatorRoot)).toMatchObject({ decorative: false })
+        expect(received(ROOT, SeparatorRoot)).toMatchObject({ props: { decorative: false } })
       })
     })
 

@@ -27,7 +27,7 @@ Each behavior is tested once, where it lives. A test checks what our code does: 
 **Tested elsewhere, not in each component:**
 
 - `useUi`: how `ui` and attrs merge (later layers win, classes merge, styles combine, `on*`, `data-ui` and `data-slot` are dropped, `exclude`). It has its own tests.
-- Another component's props: passing `variant` through `closeButton` to `Button` is not an Alert test; Button's spec covers it. Check that the inner component looks like it does alone with those props (`buttonLook`), not each prop again.
+- Another component's props: passing `variant` through `closeButton` to `Button` is not an Alert test; Button's spec covers it. Check that the inner component is ours and receives them (`received(CLOSE, Button)`), not what it does with them.
 - Vue itself: `defineModel` emits `update:<model>`.
 
 Before writing a test, say which scenario of the spec it covers. If none, the scenario is missing or the behavior is native: add the scenario, or don't write the test. Every scenario has a test.
@@ -45,13 +45,13 @@ What goes in them:
 - **Imports:**
   - The component, its constants and types from `@nono/ui`, like an external consumer.
   - The ui-sdk component from its own module (`import { Button as ButtonRoot } from '@ui-sdk/vue/button'`), and our own parts from `@/components/<Component>/anatomy`, to check what they receive.
-  - `received(selector, Part)` from `@test/shared/received`.
+  - `received(selector, Component)` from `@test/shared/received`, for a part of ui-sdk or the anatomy and for an inner component of ours.
   - In the anatomy test, the primitive (`stepper`) from `@/components/<Component>/anatomy`, and `mount`, `checkDirection` and `checkServer` from `@ui-sdk/core/testing`.
   - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`, `reactivityTests` from `@test/shared/reactivity`.
   - DOM helpers from `@test/shared/dom`: `one` and `all` query the whole document (a node may render outside the container), `focused(selector)` tells whether that node has focus, `announced()` reads the polite live regions.
   - Colors from `@test/shared/colors`: `expectTokens(root, prefix, token)` checks that `--<prefix>-color`, its `-foreground` and its `-text` give the same colors as the token's, `expectFill(root, prefix, token)` only the fill. Both compare resolved colors, never a value of the theme.
-  - Comparisons from `@test/shared/looks`: `look(element)` (its `class` and `style`), `buttonLook(props)`, `iconMarkup(name)` and `kbdText(shortcut)` render the inner component alone, to compare with the one the component renders.
+  - Comparisons from `@test/shared/looks`: `look(element)` (its `class` and `style`), `buttonLook(props)`, `iconMarkup(name)` and `kbdText(shortcut)`, to compare a component with another render of it (a Button in a group with one alone). Not for an inner component: that is `received`.
 - A helper two specs need goes in `tests/shared/`, one file per topic, never copied.
 
 ## 3. Structure
@@ -92,7 +92,7 @@ describe('<Component>', () => {
 
 ## 4. The spec
 
-Every component with tests has a spec, `openspec/specs/components/<component>/spec.md` (kebab case). Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`). There is no `ui` requirement: the `ui` and attrs helpers cover it. A component with its own `anatomy.ts` that gives something has a second spec, `openspec/specs/components/<component>/anatomy/spec.md`, for what the anatomy does; one built on ui-sdk alone has none. Write or change the scenario first, then the test. No test reads the spec: keep both in step by hand.
+Every component with tests has a spec, `openspec/specs/components/<component>/spec.md` (kebab case). Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`). There is no `ui` requirement: the `ui` and attrs helpers cover it. A component with its own `anatomy.ts` that gives something has a second spec, `openspec/specs/components/<component>/anatomy/spec.md`, for what the anatomy does: first the anatomy as a whole (`Prop`, `Emit`, `Expose`, `Behavior`), then one `Part <name>` per part that gives something, with its fixed attributes, props and interactions, and no `Base`; one built on ui-sdk alone has none. Write or change the scenario first, then the test. No test reads the spec: keep both in step by hand.
 
 ### Where a fact goes
 
@@ -132,12 +132,12 @@ Every component has both. They are contracts checked with probes.
 
 ### Handed to ui-sdk or to the anatomy
 
-`received(selector, Part)` returns the props that the `Part` rendering that node, or the closest one around it, has received. It only has the props `Part` declares, so one that ui-sdk renames or drops makes the test fail.
+`received(selector, Part)` returns the `{ props, attrs }` that the `Part` rendering that node, or the closest one around it, has received. `props` only has the ones `Part` declares, and the rest lands in `attrs`: expect each value where it belongs, so a prop that ui-sdk renames or drops makes the test fail.
 
 ```tsx
 it("ui-sdk's Button receives it", async () => {
   await render(Button, { props: { disabled: true } })
-  expect(received(ROOT, ButtonRoot)).toMatchObject({ disabled: true })
+  expect(received(ROOT, ButtonRoot)).toMatchObject({ props: { disabled: true } })
 })
 ```
 
@@ -204,7 +204,7 @@ Following a prop that changes after mounting is what every component does, so th
 - **Classes:** `toHaveClass` with the utilities the scenario names, on the node by `data-ui`.
 - **The cursor and `select-none`:** what the browser applies, `expect(getComputedStyle(one(ROOT)!).cursor).toBe('not-allowed')` and `expect(getComputedStyle(one(ROOT)!).userSelect).toBe('none')`, not the class: another class may override it, or its variant may not match.
 - **Attributes:** `toHaveAttribute`, and `toHaveAccessibleName` or `toHaveAccessibleDescription` for what names the node.
-- **An inner component** looks like it does alone: `expect(look(node)).toEqual(await buttonLook(props))`, `expect(icon.innerHTML).toBe(await iconMarkup('trash2'))`.
+- **An inner component of ours** (Button, Icon) is checked with `received`: that it is that component, and the props and attrs it gets from this one, `expect(received(CLOSE, Button)).toMatchObject({ props: { icon: 'x' }, attrs: { 'aria-label': 'close-message' } })`. An event is checked by making it happen. What it does with them is in its own spec, and how it looks inside this one is in the gallery.
 - **Order and nesting:** `nextElementSibling`, `children` and `toContainElement`.
 - **Layout that classes don't prove** (centered in a box, covering it): compare `getBoundingClientRect()`.
 - **The top layer:** `closest(':popover-open')`, since ui-sdk may show a host around the node.
