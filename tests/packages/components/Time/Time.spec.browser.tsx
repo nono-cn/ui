@@ -99,12 +99,12 @@ describe('Time', () => {
     })
 
     describe('with datetime invalid', () => {
-      it.each(['', 'not a date'])('it has no text with %j', async (datetime) => {
+      it.each(['', null, 'not a date'])('it has no text with %j', async (datetime) => {
         await render(viewTime({ datetime }))
         expect(one(ROOT)!.textContent).toBe('')
       })
 
-      it.each(['', 'not a date'])('TimeRoot receives no iso with %j', async (datetime) => {
+      it.each(['', null, 'not a date'])('TimeRoot receives no iso with %j', async (datetime) => {
         await render(viewTime({ datetime }))
         expect(received(ROOT, TimeRoot)).toMatchObject({ iso: undefined })
       })

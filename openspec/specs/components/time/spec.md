@@ -18,7 +18,7 @@ Every time MUST render as a native `time` with no styles of its own, so it takes
 
 ### Requirement: Prop datetime
 
-The time MUST show `datetime`, a Date, a timestamp in milliseconds or a date string, as `useDates().format` gives it. It MUST pass that text to `TimeRoot` as `formatted`, and the moment, in ISO 8601 and in UTC, as `iso`. A value that is not a valid date MUST render an empty time, pass no `iso`, and give the default slot an empty `formatted`.
+The time MUST show `datetime`, a Date, a timestamp in milliseconds or a date string, as `useDates().format` gives it. It MUST pass that text to `TimeRoot` as `formatted`, and the moment, in ISO 8601 and in UTC, as `iso`. A value that is not a valid date, `null` included, MUST render an empty time, pass no `iso`, and give the default slot an empty `formatted`.
 
 #### Scenario: with datetime
 
@@ -29,7 +29,7 @@ The time MUST show `datetime`, a Date, a timestamp in milliseconds or a date str
 
 #### Scenario: with datetime invalid
 
-- **WHEN** `datetime` is empty or not a valid date, like `not a date`
+- **WHEN** `datetime` is empty, `null` or not a valid date, like `not a date`
 - **THEN** it has no text
 - **AND** `TimeRoot` receives no `iso`
 
