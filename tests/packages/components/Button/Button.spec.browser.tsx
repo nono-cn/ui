@@ -190,7 +190,7 @@ describe('Button', () => {
       })
 
       it("ui-sdk's Button receives it", () => {
-        expect(received(ROOT, ButtonRoot)).toMatchObject({ disabled: true })
+        expect(received(ROOT, ButtonRoot)).toMatchObject({ props: { disabled: true } })
       })
 
       it('it has a not-allowed cursor', () => {
@@ -204,8 +204,10 @@ describe('Button', () => {
           props: { label: 'Button', disabled: true, focusableWhenDisabled: true },
         })
         expect(received(ROOT, ButtonRoot)).toMatchObject({
-          disabled: true,
-          focusableWhenDisabled: true,
+          props: {
+            disabled: true,
+            focusableWhenDisabled: true,
+          },
         })
       })
     })
@@ -215,7 +217,7 @@ describe('Button', () => {
     describe('with type', () => {
       it("ui-sdk's Button receives it", async () => {
         await render(Button, { props: { label: 'Button', type: 'submit' } })
-        expect(received(ROOT, ButtonRoot)).toMatchObject({ type: 'submit' })
+        expect(received(ROOT, ButtonRoot)).toMatchObject({ props: { type: 'submit' } })
       })
     })
   })
@@ -225,7 +227,7 @@ describe('Button', () => {
       it("ui-sdk's Button receives it", async () => {
         const onClick = vi.fn()
         await render(Button, { props: { label: 'Button', onClick } })
-        expect(received(ROOT, ButtonRoot)?.onClick).toBe(onClick)
+        expect(received(ROOT, ButtonRoot)?.props.onClick).toBe(onClick)
       })
     })
 
@@ -276,14 +278,16 @@ describe('Button', () => {
     describe('with pendingAnnouncement', () => {
       it("ui-sdk's Button receives it", async () => {
         await render(Button, { props: { label: 'Button', pendingAnnouncement: 'Saving' } })
-        expect(received(ROOT, ButtonRoot)).toMatchObject({ pendingAnnouncement: 'Saving' })
+        expect(received(ROOT, ButtonRoot)).toMatchObject({
+          props: { pendingAnnouncement: 'Saving' },
+        })
       })
     })
 
     describe('without pendingAnnouncement', () => {
       it("ui-sdk's Button receives an empty one", async () => {
         await render(Button, { props: { label: 'Button' } })
-        expect(received(ROOT, ButtonRoot)).toMatchObject({ pendingAnnouncement: '' })
+        expect(received(ROOT, ButtonRoot)).toMatchObject({ props: { pendingAnnouncement: '' } })
       })
     })
   })

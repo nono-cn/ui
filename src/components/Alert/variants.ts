@@ -3,7 +3,7 @@ import { alertDefaults } from '@/components/Alert/constants'
 import type { AlertVariant } from '@/components/Alert/types'
 
 export const alertVariants = cva(
-  'grid w-full items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm transition-opacity duration-150 data-ending-style:opacity-0',
+  'grid w-full items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm',
   {
     variants: {
       variant: {
@@ -31,8 +31,10 @@ export const alertLeadingVariants = cva(
 
 export const alertLabelVariants = cva('col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight')
 
-export const alertDescriptionVariants = cva('col-start-2 text-current/80 [&_p]:leading-relaxed')
+export const alertDescriptionVariants = cva('col-start-2 text-current/80')
 
 export const alertActionVariants = cva(
-  'col-start-3 row-span-2 row-start-1 -my-1.5 ms-2 -me-2 flex items-center gap-2 self-start',
+  'col-start-3 row-span-2 row-start-1 -my-1.5 ms-2 -me-2 flex items-center self-start empty:hidden',
 )
+
+export const alertCloseVariants = cva('flex')

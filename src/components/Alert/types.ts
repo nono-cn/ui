@@ -1,3 +1,4 @@
+import type { ChangeDetails } from '@ui-sdk/core'
 import type {
   AlertController,
   AlertFinalFocus,
@@ -19,6 +20,7 @@ export interface AlertUi {
   label?: UiResolver
   description?: UiResolver
   action?: UiResolver
+  close?: UiResolver
 }
 
 export interface AlertProps {
@@ -28,25 +30,23 @@ export interface AlertProps {
   variant?: AlertVariant
   color?: string
   closable?: boolean
-  closeButton?: ButtonProps
+  closeButton?: Omit<ButtonProps, 'onClick'>
+  defaultOpen?: boolean
   finalFocus?: AlertFinalFocus
   ui?: AlertUi
 }
 
-export interface AlertCloseDetails {
-  reason: AlertOpenChangeReason
-  event?: Event
-}
+export type AlertOpenChangeDetails = ChangeDetails<AlertOpenChangeReason>
 
 export interface AlertEmits {
-  close: [details: AlertCloseDetails]
+  openChange: [open: boolean, details: AlertOpenChangeDetails]
 }
 
-export type AlertExpose = Pick<AlertController, 'open' | 'close' | 'setOpen' | 'isOpen'>
+export type AlertExpose = AlertController
 
 export interface AlertSlots {
   icon?(): unknown
   label?(): unknown
   description?(): unknown
-  close?(props: { close: () => void }): unknown
+  close?(): unknown
 }
