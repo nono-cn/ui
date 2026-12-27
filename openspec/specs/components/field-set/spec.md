@@ -8,7 +8,7 @@ A group of related form fields under a legend and a description, which name and 
 
 ### Requirement: Base
 
-Every field set MUST be ui-sdk's `FieldSet`, a full-width column that holds its fields in ui-sdk's `FieldGroup`, a full-width column too. It MUST never be disabled: ui-sdk's `FieldSet` MUST receive `disabled` as false, whatever the field set is given.
+Every field set MUST be ui-sdk's `FieldSet`, a full-width column that holds its fields in ui-sdk's `FieldGroup`, a column too. It MUST never be disabled: ui-sdk's `FieldSet` MUST receive `disabled` as false, whatever the field set is given.
 
 #### Scenario: every field set
 
@@ -18,7 +18,7 @@ Every field set MUST be ui-sdk's `FieldSet`, a full-width column that holds its 
 - **AND** ui-sdk's `FieldSet` receives `disabled` as false, even when the field set is given `disabled`
 - **AND** it is a full-width column, with what it holds below the legend well apart (`flex w-full flex-col gap-6`)
 - **AND** it never grows wider than its container, however long its content (`min-w-0`)
-- **AND** its fields are a full-width column, a bit further apart (`flex w-full flex-col gap-7`)
+- **AND** its fields are a column, a bit further apart (`flex flex-col gap-7`)
 
 ### Requirement: Prop legend
 
