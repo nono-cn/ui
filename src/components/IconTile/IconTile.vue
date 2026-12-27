@@ -2,6 +2,7 @@
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
+import { IconTileRoot } from '@/components/IconTile/anatomy'
 import {
   iconTileDefaults,
   iconTileSizes,
@@ -10,7 +11,6 @@ import {
 import { iconTileUiExclude } from '@/components/IconTile/exclude'
 import type { IconTileProps, IconTileSlots } from '@/components/IconTile/types'
 import { iconTileVariants } from '@/components/IconTile/variants'
-import { IconTileRoot } from '@/components/IconTile/anatomy'
 import Icon from '@/components/Icon/Icon.vue'
 
 defineOptions({ inheritAttrs: false })
