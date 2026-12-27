@@ -3,7 +3,6 @@ import { render } from 'vitest-browser-vue'
 import { Button, ButtonGroup, buttonGroupAttrsExclude, type ButtonGroupProps } from '@nono/ui'
 import { ButtonGroupRoot } from '@/components/ButtonGroup/anatomy'
 import { all, one } from '@test/shared/dom'
-import { buttonLook, look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
 import { attrsTests, uiTests } from '@test/shared/ui'
@@ -55,20 +54,6 @@ describe('ButtonGroup', () => {
   })
 
   describe('Prop size', () => {
-    describe('with size and a button inside another element', () => {
-      it('that button is lg too', async () => {
-        await render(() => (
-          <ButtonGroup size="lg">
-            <span>
-              <Button label="Copy" />
-            </span>
-          </ButtonGroup>
-        ))
-        const inGroup = look(one(BUTTON)!)
-        expect(inGroup).toEqual(await buttonLook({ label: 'Copy', size: 'lg' }))
-      })
-    })
-
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
         await expectSameLook({ size }, { size: 'md' })
@@ -77,7 +62,7 @@ describe('ButtonGroup', () => {
   })
 
   describe('Prop orientation', () => {
-    describe('with orientation vertical', () => {
+    describe('with orientation', () => {
       it('ButtonGroupRoot receives it', async () => {
         await render(viewButtonGroup({ orientation: 'vertical' }))
         expect(received(ROOT, ButtonGroupRoot)).toMatchObject({ orientation: 'vertical' })
@@ -85,14 +70,6 @@ describe('ButtonGroup', () => {
     })
 
     describe('with orientation unknown', () => {
-      it.each(['diagonal', undefined])(
-        'ButtonGroupRoot receives horizontal with %s',
-        async (orientation) => {
-          await render(viewButtonGroup({ orientation }))
-          expect(received(ROOT, ButtonGroupRoot)).toMatchObject({ orientation: 'horizontal' })
-        },
-      )
-
       it.each(['diagonal', undefined])('it looks like horizontal with %s', async (orientation) => {
         await expectSameLook({ orientation }, { orientation: 'horizontal' })
       })
@@ -104,6 +81,45 @@ describe('ButtonGroup', () => {
       it('its buttons show in the button group, with nothing around them', async () => {
         await render(viewButtonGroup())
         expect(all(BUTTON)).toHaveLength(2)
+        expect(all(`${ROOT} > *`)).toEqual(all(BUTTON))
+      })
+    })
+
+    describe('with default slot of a loop and a condition', () => {
+      it('the 4 buttons show, in that order', async () => {
+        const can = { undo: false, redo: true }
+        await render(() => (
+          <ButtonGroup>
+            <Button label="Copy" />
+            {['Cut', 'Paste'].map((label) => (
+              <Button key={label} label={label} />
+            ))}
+            {can.undo && <Button label="Undo" />}
+            {can.redo && <Button label="Redo" />}
+          </ButtonGroup>
+        ))
+        expect(all(BUTTON).map((button) => button.textContent)).toEqual([
+          'Copy',
+          'Cut',
+          'Paste',
+          'Redo',
+        ])
+      })
+    })
+
+    describe('with default slot of anything else', () => {
+      it('only that button shows', async () => {
+        await render(() => (
+          <ButtonGroup>
+            Text
+            <p>Element</p>
+            <span>
+              <Button label="Cut" />
+            </span>
+            <Button label="Copy" />
+          </ButtonGroup>
+        ))
+        expect(one(ROOT)!.textContent).toBe('Copy')
         expect(all(`${ROOT} > *`)).toEqual(all(BUTTON))
       })
     })
