@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 @import '@nono/ui/styles.css';
+@import '@fontsource/geist/latin-400.css';
+@import '@fontsource/geist/latin-500.css';
+@import '@fontsource/geist/latin-700.css';
+@import '@fontsource/geist/latin-800.css';
 /* @source does not resolve aliases; an external consumer points it at node_modules/@nono/ui/dist. */
 @source '../src';
 @source '.';

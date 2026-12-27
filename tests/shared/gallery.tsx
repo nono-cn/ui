@@ -112,6 +112,7 @@ export function itLooksLikeItsReference(
     expect(height).toBeLessThanOrEqual(browserWindow.height)
     await page.viewport(width, height)
     await render(gallery)
+    await document.fonts.ready
 
     await userEvent.hover(one('[data-testid="gallery"]')!, { position: { x: 1, y: 1 } })
 

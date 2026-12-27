@@ -1,12 +1,17 @@
 @import 'tailwindcss';
 @import '@nono/ui/styles.css';
+@import '@fontsource/geist/latin-400.css';
+@import '@fontsource/geist/latin-500.css';
+@import '@fontsource/geist/latin-700.css';
+@import '@fontsource/geist/latin-800.css';
 @source '../../src';
 @source '..';
 
+/* The fonts of the test image don't have every weight. */
 :root {
   --radius: 0.5rem;
   --spacing: 0.25rem;
-  --font-body: sans-serif;
+  --font-body: 'Geist', system-ui;
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-semibold: 700;
