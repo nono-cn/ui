@@ -30,14 +30,14 @@ export const Gallery: FunctionalComponent = (_, { slots }) => (
 
 export const Row: FunctionalComponent<{ title?: string }> = (props, { slots }) => (
   <div class="flex items-center gap-3">
-    <span class="w-24 shrink-0 text-xs text-muted-foreground">{props.title}</span>
+    <span class="w-24 shrink-0 text-xs">{props.title}</span>
     {slots.default?.()}
   </div>
 )
 
 export const Section: FunctionalComponent<{ title: string }> = ({ title }, { slots }) => (
   <div class="flex flex-col gap-4">
-    <span class="border-b pb-1 text-sm font-medium text-foreground">{title}</span>
+    <span class="border-b pb-1 text-sm font-medium">{title}</span>
     {slots.default?.()}
   </div>
 )
@@ -71,7 +71,7 @@ export const Header: FunctionalComponent<{ titles: readonly string[]; wide?: boo
   <Row>
     {titles.map((title) => (
       <Cell wide={wide}>
-        <span class="text-xs text-muted-foreground">{title}</span>
+        <span class="text-xs">{title}</span>
       </Cell>
     ))}
   </Row>
@@ -81,7 +81,7 @@ Header.props = { titles: Array, wide: Boolean }
 export const ColorHeader: FunctionalComponent = () => (
   <Row>
     {galleryColors.map((color) => (
-      <span class="w-24 shrink-0 text-xs text-muted-foreground">{color}</span>
+      <span class="w-24 shrink-0 text-xs">{color}</span>
     ))}
   </Row>
 )

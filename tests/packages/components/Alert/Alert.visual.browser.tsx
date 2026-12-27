@@ -22,7 +22,7 @@ const Cases: FunctionalComponent = (_, { slots }) => (
 
 const Case: FunctionalComponent<{ title: string }> = ({ title }, { slots }) => (
   <div class="flex w-72 flex-col gap-2">
-    <span class="text-xs text-muted-foreground">{title}</span>
+    <span class="text-xs">{title}</span>
     {slots.default?.()}
   </div>
 )
