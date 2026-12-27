@@ -45,6 +45,7 @@ The alert MUST render `description` in the text column, below the label. An empt
 - **THEN** the description is `AlertDescription`, a `div` that shows Your report is up to date.
 - **AND** it sits in the text column, below the label (`col-start-2`)
 - **AND** it is at 80% of the text color (`text-current/80`)
+- **AND** a word too long for the column, like a URL, breaks instead of widening it (`min-w-0 break-words`)
 
 #### Scenario: with description empty
 
