@@ -14,7 +14,7 @@ Every label MUST be ui-sdk's `Label`, as wide as its content, with what it holds
 
 - **WHEN** the label renders, whatever its props
 - **THEN** its root is ui-sdk's `Label`
-- **AND** it is as wide as its content (`inline-flex`)
+- **AND** it is inline and as wide as its content, not stretched by a flex or grid container (`inline-flex w-fit`)
 - **AND** what it holds, like a wrapped control and its text, sits in a row, centered vertically (`items-center`)
 - **AND** what it holds is a little apart (`gap-2`)
 - **AND** its text is small (`text-sm`)

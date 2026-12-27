@@ -13,6 +13,11 @@ const LabelGallery = () => (
           Before <Label label="Email" /> after
         </p>
       </Row>
+      <Row title="in a column">
+        <div class="flex w-56 flex-col border border-dashed p-2">
+          <Label label="Email" class="border" />
+        </div>
+      </Row>
       <Row title="in muted text">
         <div class="text-muted-foreground">
           <Label label="Email" />
