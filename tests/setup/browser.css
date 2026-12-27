@@ -6,6 +6,10 @@
 /* The monospace font of the test image has no bold. */
 :root {
   --font-body: 'Liberation Mono', monospace;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 700;
+  --weight-bold: 800;
 }
 
 /* No theme color: text that only inherits its color shows in blue. */
