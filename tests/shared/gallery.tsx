@@ -22,7 +22,7 @@ export const Gallery: FunctionalComponent = (_, { slots }) => (
   <div
     data-testid="gallery"
     style={{ '--custom': customColor }}
-    class="flex w-fit flex-col gap-4 bg-background p-4 text-foreground"
+    class="flex w-fit flex-col gap-4 bg-background p-4"
   >
     {slots.default?.()}
   </div>
@@ -37,7 +37,7 @@ export const Row: FunctionalComponent<{ title?: string }> = (props, { slots }) =
 
 export const Section: FunctionalComponent<{ title: string }> = ({ title }, { slots }) => (
   <div class="flex flex-col gap-4">
-    <span class="border-b pb-1 text-sm font-medium">{title}</span>
+    <span class="border-b pb-1 text-sm font-medium text-foreground">{title}</span>
     {slots.default?.()}
   </div>
 )
