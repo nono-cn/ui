@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 import { buttonGroupDefaults } from '@/components/ButtonGroup/constants'
 import type { ButtonGroupOrientation } from '@/components/ButtonGroup/types'
 
-export const buttonGroupVariants = cva('relative *:focus-visible:z-1', {
+export const buttonGroupVariants = cva('*:focus-visible:z-1', {
   variants: {
     orientation: {
       horizontal: [
