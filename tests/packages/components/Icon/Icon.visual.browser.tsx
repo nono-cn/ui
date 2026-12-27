@@ -34,7 +34,7 @@ const IconGallery = () => (
           <Cell wide>
             <div class="flex items-center gap-2">
               <Icon name={name} />
-              <span class="text-xs text-muted-foreground">{name}</span>
+              <span class="text-xs">{name}</span>
             </div>
           </Cell>
         ))}

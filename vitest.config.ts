@@ -1,13 +1,16 @@
+import { createRequire } from 'node:module'
+import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { playwright } from '@vitest/browser-playwright'
-import type { PluginOption } from 'vite'
+import { searchForWorkspaceRoot, type PluginOption } from 'vite'
 import { defineConfig, type TestProjectInlineConfiguration } from 'vitest/config'
 import { aliases, jsx } from './aliases.ts'
 import { browserWindow, defaultViewport, viewports } from './tests/setup/viewports.ts'
 
 const browserViewport = viewports[defaultViewport]
+const geist = path.dirname(createRequire(import.meta.url).resolve('@fontsource/geist'))
 
 interface BrowserProject {
   name: string
@@ -59,6 +62,8 @@ function browserProject({
 
 export default defineConfig({
   resolve: { alias: aliases },
+  // The test image installs the packages outside the project, where Vite does not serve files.
+  server: { fs: { allow: [searchForWorkspaceRoot(process.cwd()), geist] } },
   test: {
     chaiConfig: { truncateThreshold: 0 },
     passWithNoTests: true,
