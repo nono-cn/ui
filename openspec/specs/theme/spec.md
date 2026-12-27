@@ -47,7 +47,7 @@ The tokens every component reads its sizes, type and colors from, their default 
 
 The theme MUST set the fonts, letter spacing, line height and weights:
 
-- `--font-body`, the font of all text, a monospace stack by default (ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); `--font-heading` and `--font-code` follow it by default.
+- `--font-body`, the font of all text, Geist by default, or the system font where Geist is not loaded (`'Geist', system-ui`): the package does not load it; `--font-heading` and `--font-code` follow it by default.
 - `--letter-spacing`, applied on the root, 0em by default.
 - `--line-height`, applied on the root, 1.5 by default.
 - `--heading-transform`, the text transform of headings, none by default.
@@ -56,7 +56,7 @@ The theme MUST set the fonts, letter spacing, line height and weights:
 #### Scenario: default typography
 
 - **WHEN** the theme renders with its defaults
-- **THEN** text is in the monospace stack, with a 1.5 line height and no extra letter spacing
+- **THEN** text is in Geist, or in the system font where Geist is not loaded, with a 1.5 line height and no extra letter spacing
 
 ### Requirement: Color scheme
 

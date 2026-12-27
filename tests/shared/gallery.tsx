@@ -22,7 +22,7 @@ export const Gallery: FunctionalComponent = (_, { slots }) => (
   <div
     data-testid="gallery"
     style={{ '--custom': customColor }}
-    class="flex w-fit flex-col gap-4 bg-background p-4 text-foreground"
+    class="flex w-fit flex-col gap-4 bg-background p-4"
   >
     {slots.default?.()}
   </div>
@@ -30,7 +30,7 @@ export const Gallery: FunctionalComponent = (_, { slots }) => (
 
 export const Row: FunctionalComponent<{ title?: string }> = (props, { slots }) => (
   <div class="flex items-center gap-3">
-    <span class="w-24 shrink-0 text-xs text-muted-foreground">{props.title}</span>
+    <span class="w-24 shrink-0 text-xs">{props.title}</span>
     {slots.default?.()}
   </div>
 )
@@ -71,7 +71,7 @@ export const Header: FunctionalComponent<{ titles: readonly string[]; wide?: boo
   <Row>
     {titles.map((title) => (
       <Cell wide={wide}>
-        <span class="text-xs text-muted-foreground">{title}</span>
+        <span class="text-xs">{title}</span>
       </Cell>
     ))}
   </Row>
@@ -81,7 +81,7 @@ Header.props = { titles: Array, wide: Boolean }
 export const ColorHeader: FunctionalComponent = () => (
   <Row>
     {galleryColors.map((color) => (
-      <span class="w-24 shrink-0 text-xs text-muted-foreground">{color}</span>
+      <span class="w-24 shrink-0 text-xs">{color}</span>
     ))}
   </Row>
 )
@@ -112,6 +112,7 @@ export function itLooksLikeItsReference(
     expect(height).toBeLessThanOrEqual(browserWindow.height)
     await page.viewport(width, height)
     await render(gallery)
+    await document.fonts.ready
 
     await userEvent.hover(one('[data-testid="gallery"]')!, { position: { x: 1, y: 1 } })
 
