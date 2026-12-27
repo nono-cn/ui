@@ -7,11 +7,11 @@ export const iconTileVariants = cva(
   {
     variants: {
       size: {
-        xs: 'size-6 [--icon-tile-icon-size:calc(var(--spacing)*3.5)] [--icon-tile-inset:calc(var(--spacing)*0.5)]',
-        sm: 'size-8 [--icon-tile-icon-size:calc(var(--spacing)*4)] [--icon-tile-inset:calc(var(--spacing)*0.5)]',
-        md: 'size-10 [--icon-tile-icon-size:calc(var(--spacing)*4.5)] [--icon-tile-inset:calc(var(--spacing)*0.75)]',
-        lg: 'size-12 [--icon-tile-icon-size:calc(var(--spacing)*5.5)] [--icon-tile-inset:calc(var(--spacing)*0.75)]',
-        xl: 'size-14 [--icon-tile-icon-size:calc(var(--spacing)*7)] [--icon-tile-inset:calc(var(--spacing)*1)]',
+        xs: 'size-6 [--icon-tile-icon-size:--spacing(3.5)] [--icon-tile-inset:--spacing(0.5)]',
+        sm: 'size-8 [--icon-tile-icon-size:--spacing(4)] [--icon-tile-inset:--spacing(0.5)]',
+        md: 'size-10 [--icon-tile-icon-size:--spacing(4.5)] [--icon-tile-inset:--spacing(0.75)]',
+        lg: 'size-12 [--icon-tile-icon-size:--spacing(5.5)] [--icon-tile-inset:--spacing(0.75)]',
+        xl: 'size-14 [--icon-tile-icon-size:--spacing(7)] [--icon-tile-inset:--spacing(1)]',
       } satisfies Record<IconTileSize, string>,
       variant: {
         solid: 'border-transparent bg-(--icon-tile-color) text-(--icon-tile-color-foreground)',
@@ -20,7 +20,7 @@ export const iconTileVariants = cva(
         subtle:
           'border-(--icon-tile-color-text)/20 bg-(--icon-tile-color)/10 text-(--icon-tile-color-text)',
         frame:
-          'border-border bg-muted/50 after:absolute after:inset-(--icon-tile-inset) after:-z-10 after:rounded-[calc(--theme(--radius-md)-var(--icon-tile-inset))] after:border after:border-border after:bg-card after:shadow-xs',
+          'border-border bg-muted/50 text-(--icon-tile-color-text) after:absolute after:inset-(--icon-tile-inset) after:-z-10 after:rounded-[calc(--theme(--radius-md)-var(--icon-tile-inset))] after:border after:border-border after:bg-card after:shadow-xs',
       } satisfies Record<IconTileVariant, string>,
     },
     defaultVariants: {
