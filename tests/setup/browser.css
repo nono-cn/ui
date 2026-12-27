@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 @import '@nono/ui/styles.css';
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-700.css';
-@import '@fontsource/inter/latin-800.css';
+@import '@fontsource/geist/latin-400.css';
+@import '@fontsource/geist/latin-500.css';
+@import '@fontsource/geist/latin-700.css';
+@import '@fontsource/geist/latin-800.css';
 @source '../../src';
 @source '..';
 
@@ -11,7 +11,7 @@
 :root {
   --radius: 0.5rem;
   --spacing: 0.25rem;
-  --font-body: 'Inter', sans-serif;
+  --font-body: 'Geist', system-ui;
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-semibold: 700;
