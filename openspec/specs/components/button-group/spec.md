@@ -51,7 +51,7 @@ The button group MUST lay out its buttons after `orientation`, `horizontal` or `
 - **WHEN** `orientation` is `vertical`
 - **THEN** `ButtonGroupRoot` receives it
 - **AND** it is a column as wide as its container (`flex flex-col`)
-- **AND** its buttons are as wide as it
+- **AND** its buttons are as wide as it, also one with only an icon (`*:w-full`)
 - **AND** its buttons overlap by their border (`-space-y-px`)
 - **AND** only the outer corners of the column are rounded (`*:not-first:rounded-t-none *:not-last:rounded-b-none`)
 

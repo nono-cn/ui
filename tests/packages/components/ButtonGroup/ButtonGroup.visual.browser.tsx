@@ -60,6 +60,7 @@ const ButtonGroupGallery = () => (
               <Button label="Copy" variant={variant} />
               <Button label="Cut" variant={variant} />
               <Button label="Paste" variant={variant} />
+              <Button icon="trash2" variant={variant} />
             </ButtonGroup>
           </Box>
         ))}

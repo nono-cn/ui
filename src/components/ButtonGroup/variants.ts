@@ -10,7 +10,7 @@ export const buttonGroupVariants = cva('*:focus-visible:z-1', {
         '*:not-first:rounded-s-none *:not-last:rounded-e-none',
       ],
       vertical: [
-        'flex flex-col -space-y-px',
+        'flex flex-col -space-y-px *:w-full',
         '*:not-first:rounded-t-none *:not-last:rounded-b-none',
       ],
     } satisfies Record<ButtonGroupOrientation, string[]>,
