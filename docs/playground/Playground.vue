@@ -47,12 +47,11 @@ import {
     </section>
 
     <section>
-      <h2>size over the button's own, and only buttons in the slot</h2>
+      <h2>size over the button's own</h2>
       <div>
         <ButtonGroup size="lg" aria-label="Edit">
           <Button label="Copy" size="xs" variant="outline" />
           <Button label="Paste" size="xs" variant="outline" />
-          <span>Not a button</span>
         </ButtonGroup>
       </div>
     </section>

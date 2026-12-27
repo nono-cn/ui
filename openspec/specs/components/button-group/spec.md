@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A row or column of buttons joined into one control: their borders overlap, only the outer corners stay rounded, and every button takes the group's size.
+A row or column of buttons joined into one control: their borders overlap, only the outer corners stay rounded, and every button takes the group's size. It is made for our `Button`: it neither filters nor adapts anything else in it.
 
 ## Requirements
 
@@ -61,19 +61,9 @@ The button group MUST lay out its buttons after `orientation`, `horizontal` or `
 
 ### Requirement: Slot default
 
-The `default` slot MUST render as the buttons of the group, also the ones of a loop or a condition, with nothing around them. It MUST only take our `Button`: anything else MUST NOT render, even with a button inside it.
+The `default` slot MUST render as the buttons of the group, with nothing around them.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot has buttons
 - **THEN** they show in the button group, with nothing around them
-
-#### Scenario: with default slot of a loop and a condition
-
-- **WHEN** the default slot has a button, a loop of 2 buttons, a false condition and a true one
-- **THEN** the 4 buttons show, in that order
-
-#### Scenario: with default slot of anything else
-
-- **WHEN** the default slot has text, an element and a button inside another element next to a button
-- **THEN** only that button shows

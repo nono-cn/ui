@@ -84,44 +84,5 @@ describe('ButtonGroup', () => {
         expect(all(`${ROOT} > *`)).toEqual(all(BUTTON))
       })
     })
-
-    describe('with default slot of a loop and a condition', () => {
-      it('the 4 buttons show, in that order', async () => {
-        const can = { undo: false, redo: true }
-        await render(() => (
-          <ButtonGroup>
-            <Button label="Copy" />
-            {['Cut', 'Paste'].map((label) => (
-              <Button key={label} label={label} />
-            ))}
-            {can.undo && <Button label="Undo" />}
-            {can.redo && <Button label="Redo" />}
-          </ButtonGroup>
-        ))
-        expect(all(BUTTON).map((button) => button.textContent)).toEqual([
-          'Copy',
-          'Cut',
-          'Paste',
-          'Redo',
-        ])
-      })
-    })
-
-    describe('with default slot of anything else', () => {
-      it('only that button shows', async () => {
-        await render(() => (
-          <ButtonGroup>
-            Text
-            <p>Element</p>
-            <span>
-              <Button label="Cut" />
-            </span>
-            <Button label="Copy" />
-          </ButtonGroup>
-        ))
-        expect(one(ROOT)!.textContent).toBe('Copy')
-        expect(all(`${ROOT} > *`)).toEqual(all(BUTTON))
-      })
-    })
   })
 })

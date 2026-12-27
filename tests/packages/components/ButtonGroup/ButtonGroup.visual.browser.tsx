@@ -1,7 +1,7 @@
 import { describe } from 'vitest'
 import type { FunctionalComponent } from 'vue'
 import { Button, ButtonGroup, buttonGroupOrientations, buttonGroupSizes } from '@nono/ui'
-import { Gallery, itLooksLikeItsReference, Row, Section } from '@test/shared/gallery'
+import { Gallery, itLooksLikeItsReference, Row, Section, SlotBox } from '@test/shared/gallery'
 
 const variants = ['outline', 'solid'] as const
 
@@ -68,6 +68,13 @@ const ButtonGroupGallery = () => (
             </ButtonGroup>
           </Box>
         ))}
+      </Row>
+    </Section>
+    <Section title="Slots">
+      <Row title="default">
+        <ButtonGroup>
+          <SlotBox />
+        </ButtonGroup>
       </Row>
     </Section>
   </Gallery>
