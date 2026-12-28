@@ -2,59 +2,52 @@
 
 ## Purpose
 
-A one-line text field with optional icons on either side and a button to clear it, in the variants, colors and sizes of the theme, that follows the FormField it is in.
+A one-line text field with optional icons on either side and a button to clear it, in the variants, colors and sizes of the theme. ui-sdk's `Input` and `InputGroup` hold its text and its state, and ui-sdk's `Input` ties it to the `Field` it is in.
 
 ## Requirements
 
 ### Requirement: Base
 
-Every input MUST render as a full-width group with rounded corners and a border around a native `<input>` that fills it. Its keyboard focus MUST show in its color whatever the variant.
+Every input MUST be ui-sdk's `InputGroup`, a full-width row with a border and rounded corners, around ui-sdk's `Input`, the field, which fills it. Keyboard focus in the field MUST show on the group, in the color of the input.
 
 #### Scenario: every input
 
 - **WHEN** the input renders, whatever its props
-- **THEN** it is a full-width row with rounded corners and a border, in the text color (`inline-flex w-full min-w-0 items-center rounded-md border text-foreground`)
+- **THEN** its root is ui-sdk's `InputGroup`
+- **AND** the field inside is ui-sdk's `Input`
+- **AND** it is a full-width row that can shrink (`inline-flex w-full min-w-0`)
+- **AND** what it holds is centered vertically (`items-center`)
+- **AND** it has a border and rounded corners (`rounded-md border`)
+- **AND** its text is in the text color (`text-foreground`)
 - **AND** its colors change smoothly (`transition-[color,background-color,border-color,box-shadow]`)
-- **AND** the `<input>` fills the space left by its icons, with no background or outline of its own, and its placeholder is muted (`h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground`)
-- **AND** keyboard focus in the `<input>` shows a border in the text tone and a ring in the text tone at 30% on the group (`has-[input:focus-visible]:border-(--input-color-text) has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30`)
-
-#### Scenario: with placeholder
-
-- **WHEN** `placeholder` is `Search docs` and it has no text
-- **THEN** the `<input>` shows Search docs, muted (`placeholder="Search docs"`, `placeholder:text-muted-foreground`)
+- **AND** the field fills the space its icons leave (`h-full w-full min-w-0 flex-1`)
+- **AND** the field has no background or outline of its own (`bg-transparent outline-none`)
+- **AND** its placeholder is muted (`placeholder:text-muted-foreground`)
+- **AND** keyboard focus in the field shows a border in the text tone (`has-[input:focus-visible]:border-(--input-color-text)`)
+- **AND** keyboard focus in the field shows a ring in the text tone at 30% (`has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30`)
 
 ### Requirement: Prop modelValue
 
-The input MUST take `modelValue` as its v-model and show it, and emit `update:modelValue` with its text on every change, whether the user types or clears it.
+`modelValue` MUST be passed to ui-sdk's `Input`, and the input MUST emit `update:modelValue` with the new text each time ui-sdk's `Input` does.
 
 #### Scenario: with modelValue
 
 - **WHEN** `modelValue` is `Design systems`
-- **THEN** it looks like with defaultValue
-
-#### Scenario: with modelValue and defaultValue
-
-- **WHEN** `modelValue` is `Design systems` and `defaultValue` is `Ignored`
-- **THEN** the `<input>` shows Design systems
+- **THEN** ui-sdk's `Input` receives it
 
 #### Scenario: typing updates the model
 
-- **WHEN** the user types `ab`
-- **THEN** it emits `update:modelValue` with `a`, then with `ab`
-
-#### Scenario: clearing updates the model
-
-- **WHEN** the user presses the clear button
-- **THEN** the text is emptied, and it emits `update:modelValue` with an empty text
+- **WHEN** the user types `a` in an empty input
+- **THEN** it emits `update:modelValue` with `a`
 
 ### Requirement: Prop defaultValue
 
-Without `modelValue`, the input MUST show `defaultValue`. It MUST mark its group and `<input>` as filled while it has text.
+`defaultValue` MUST be passed to ui-sdk's `Input`.
 
 #### Scenario: with defaultValue
 
 - **WHEN** `defaultValue` is `Design systems`
-- **THEN** the `<input>` shows Design systems (`value="Design systems"`), and its group and `<input>` are marked as filled (`data-filled`)
+- **THEN** ui-sdk's `Input` receives it
 
 ### Requirement: Prop variant
 
@@ -62,38 +55,42 @@ The input MUST style its border and background after `variant`: `outline`, `soft
 
 #### Scenario: with variant outline
 
-- **WHEN** `variant` is `outline` or not given
-- **THEN** it has a border in the input border color, with a tinted background in dark mode (`border-input dark:bg-input/30`)
+- **WHEN** `variant` is `outline`
+- **THEN** it has a border in the input border color (`border-input`)
+- **AND** it has no background in light mode, and the input border color at 30% in dark mode (`dark:bg-input/30`)
 
 #### Scenario: with variant soft
 
 - **WHEN** `variant` is `soft`
 - **THEN** it has no visible border (`border-transparent`)
-- **AND** its background is muted at 50%, fully muted on hover and while focused (`bg-muted/50 interactive:hover:bg-muted has-[input:focus-visible]:bg-muted`)
+- **AND** its background is muted at 50% (`bg-muted/50`)
+- **AND** its background is fully muted on keyboard focus in the field (`has-[input:focus-visible]:bg-muted`)
 
 #### Scenario: with variant subtle
 
 - **WHEN** `variant` is `subtle`
-- **THEN** it has a border in the input border color and a muted background (`border-input bg-muted`)
+- **THEN** it has a border in the input border color (`border-input`)
+- **AND** its background is muted (`bg-muted`)
 
 #### Scenario: with variant plain
 
 - **WHEN** `variant` is `plain`
-- **THEN** it has no visible border and no background (`border-transparent`)
+- **THEN** it has no visible border (`border-transparent`)
+- **AND** it has no background
 
 #### Scenario: with variant unknown
 
-- **WHEN** `variant` is not a variant, like `ghost`
+- **WHEN** `variant` is not given, or not a variant, like `ghost`
 - **THEN** it looks like outline
 
 ### Requirement: Prop color
 
-The input MUST take its color, used for focus and highlight, from the token named by `color`, primary by default, and set it on its root as `--input-color` (the fill `--<color>`), `--input-color-foreground` (`--<color>-foreground`) and `--input-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; a value that is not a token name, like a CSS color, MUST fall back to primary.
+The input MUST take its color, which shows on focus and with `highlight`, from the token named by `color`, primary by default, and set it on its root as `--input-color` (the fill `--<color>`), `--input-color-foreground` (`--<color>-foreground`) and `--input-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to primary.
 
 #### Scenario: with color primary
 
-- **WHEN** `color` is `primary` or not given
-- **THEN** `--input-color`, `--input-color-foreground` and `--input-color-text` are `--primary`, `--primary-foreground` and `--primary-text`
+- **WHEN** `color` is `primary`
+- **THEN** it uses the `--primary` tokens
 
 #### Scenario: with color neutral
 
@@ -122,196 +119,225 @@ The input MUST take its color, used for focus and highlight, from the token name
 
 #### Scenario: with color custom token
 
-- **WHEN** `color` names a token of the user's own, like `custom`
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
 - **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
-- **AND** where the theme does not define `--custom`, it is primary
 
-#### Scenario: with color not a token
+#### Scenario: with color unknown
 
-- **WHEN** `color` is a CSS color, like `#db2777`
-- **THEN** it is primary
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **THEN** it looks like primary
 
 ### Requirement: Prop size
 
-The input MUST set its height, side padding and text size, the size of its icons and clear x, and how far the clear button reaches into the end padding, after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
+The input MUST set its height, side padding and text size, the size of its icons and of the x of its clear button, and how far that button reaches into the side padding, after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size xs
 
 - **WHEN** `size` is `xs`
-- **THEN** it is the shortest, with extra small text (`h-7 px-2 text-xs`)
-- **AND** its icons and the clear x are the smallest (`[&>svg]:size-3`), and the clear button reaches into the end padding (`last:-me-1`)
+- **THEN** it is the shortest (`h-7`)
+- **AND** its side padding is the tightest (`px-2`)
+- **AND** it has extra small text (`text-xs`)
+- **AND** its icons and the x of its clear button are the smallest (`[&>svg]:size-3`)
+- **AND** its clear button, when nothing follows it, reaches into the side padding (`-me-1`)
 
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** it is short, with small text (`h-8 px-2.5 text-sm`)
-- **AND** its icons and the clear x are small (`[&>svg]:size-3.5`), and the clear button reaches into the end padding (`last:-me-1.5`)
+- **THEN** it is short (`h-8`)
+- **AND** its side padding is small (`px-2.5`)
+- **AND** it has small text (`text-sm`)
+- **AND** its icons and the x of its clear button are small (`[&>svg]:size-3.5`)
+- **AND** its clear button, when nothing follows it, reaches into the side padding (`-me-1.5`)
 
 #### Scenario: with size md
 
-- **WHEN** `size` is `md` or not given
-- **THEN** it has a medium height and base text (`h-9 px-3 text-base`)
-- **AND** its icons and the clear x are medium (`[&>svg]:size-4`), and the clear button reaches into the end padding (`last:-me-2`)
+- **WHEN** `size` is `md`
+- **THEN** it has a medium height (`h-9`)
+- **AND** its side padding is medium (`px-3`)
+- **AND** it has base text (`text-base`)
+- **AND** its icons and the x of its clear button are medium (`[&>svg]:size-4`)
+- **AND** its clear button, when nothing follows it, reaches into the side padding (`-me-2`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** it is tall, with large text (`h-10 px-3.5 text-lg`)
-- **AND** its icons and the clear x are large (`[&>svg]:size-4.5`), and the clear button reaches into the end padding (`last:-me-2.5`)
+- **THEN** it is tall (`h-10`)
+- **AND** its side padding is large (`px-3.5`)
+- **AND** it has large text (`text-lg`)
+- **AND** its icons and the x of its clear button are large (`[&>svg]:size-4.5`)
+- **AND** its clear button, when nothing follows it, reaches into the side padding (`-me-2.5`)
 
 #### Scenario: with size xl
 
 - **WHEN** `size` is `xl`
-- **THEN** it is the tallest, with extra large text (`h-11 px-4 text-xl`)
-- **AND** its icons and the clear x are the largest (`[&>svg]:size-5`), and the clear button reaches into the end padding (`last:-me-3`)
+- **THEN** it is the tallest (`h-11`)
+- **AND** its side padding is the widest (`px-4`)
+- **AND** it has extra large text (`text-xl`)
+- **AND** its icons and the x of its clear button are the largest (`[&>svg]:size-5`)
+- **AND** its clear button, when nothing follows it, reaches into the side padding (`-me-3`)
 
 #### Scenario: with size unknown
 
-- **WHEN** `size` is not a size, like `xxl`
+- **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
 
 ### Requirement: Prop icon
 
-The input MUST render `icon` in a box at its start, muted, before the text, and pressing it MUST focus the field. Without `icon` or the leading slot, there MUST be no leading box.
+The input MUST render `icon` before the field, in a leading box. Without `icon` or the leading slot, there MUST be no leading box.
 
 #### Scenario: with icon
 
 - **WHEN** `icon` is `search`
-- **THEN** the search icon shows in a box at the start, muted, with a gap before the text (`flex shrink-0 items-center pe-2 text-muted-foreground`)
-- **AND** it lets presses through to the field (`pointer-events-none shrink-0`)
+- **THEN** the search icon shows before the field, in a `span`
+- **AND** the box does not shrink (`shrink-0`)
+- **AND** the box is as tall as the input, with a little padding above and below (`self-stretch py-1`)
+- **AND** the icon is centered vertically in the box (`flex items-center`)
+- **AND** the box is a little apart from the text (`pe-2`)
+- **AND** the icon is muted (`text-muted-foreground`)
 
 #### Scenario: with icon empty
 
 - **WHEN** `icon` is empty or not given
 - **THEN** there is no leading box
 
-#### Scenario: pressing the leading icon focuses the field
-
-- **WHEN** the user presses the leading icon
-- **THEN** focus is in the field
-
 ### Requirement: Prop trailingIcon
 
-The input MUST render `trailingIcon` in a box at its end, muted, after the text, and pressing it MUST focus the field. Without `trailingIcon`, the trailing slot or a clear button, there MUST be no trailing box.
+The input MUST render `trailingIcon` after the field, in a trailing box. Without `trailingIcon`, the trailing slot or a clear button, there MUST be no trailing box.
 
 #### Scenario: with trailingIcon
 
 - **WHEN** `trailingIcon` is `chevronDown`
-- **THEN** the chevron icon shows in a box at the end, as tall as the input, muted, with a gap after the text (`flex shrink-0 items-center gap-1.5 self-stretch py-1 ps-2 text-muted-foreground`)
-- **AND** it lets presses through to the field (`pointer-events-none shrink-0`)
+- **THEN** the chevronDown icon shows after the field, in a `span`
+- **AND** the box does not shrink (`shrink-0`)
+- **AND** the box is as tall as the input, with a little padding above and below (`self-stretch py-1`)
+- **AND** what the box holds is centered vertically and a little apart (`flex items-center gap-1.5`)
+- **AND** the box is a little apart from the text (`ps-2`)
+- **AND** the icon is muted (`text-muted-foreground`)
 
 #### Scenario: with trailingIcon empty
 
 - **WHEN** `trailingIcon` is empty or not given, without a clear button
 - **THEN** there is no trailing box
 
-#### Scenario: pressing the trailing icon focuses the field
-
-- **WHEN** the user presses the trailing icon
-- **THEN** focus is in the field
-
 ### Requirement: Prop clearable
 
-When `clearable` is true, false by default, and it has text, the input MUST show a clear button in its trailing box, before the trailing icon. It MUST NOT show it while empty, disabled or read-only, and without it or a trailing icon there MUST be no trailing box. Pressing the clear button MUST return focus to the field.
+When `clearable` is true, false by default, the input MUST render ui-sdk's `InputClear`, with the x icon and named with the `clear` text of the locale, in its trailing box, before the trailing icon. The box MUST NOT render for the clear button alone while the input is empty, disabled or read-only, when ui-sdk's `InputClear` does not show.
 
 #### Scenario: with clearable
 
-- **WHEN** `clearable` is true and it has text
-- **THEN** a clear button with the x icon shows in the trailing box, named Clear (`aria-label="Clear"`)
-- **AND** it is a square as tall as the trailing box, muted, darker on hover (`inline-flex aspect-square h-full shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground interactive:hover:text-foreground`)
-- **AND** keyboard focus on it shows a ring in the text tone at 30% (`focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
+- **WHEN** `clearable` is true and the input has text
+- **THEN** the clear button is ui-sdk's `InputClear`, in the trailing box
+- **AND** it shows the x icon
+- **AND** it is named with the locale's `clear` text (`aria-label`)
+- **AND** it has a pointer cursor (`cursor-pointer`)
+- **AND** it is a square as tall as its box allows, that does not shrink (`aspect-square h-full shrink-0`)
+- **AND** it has slightly rounded corners (`rounded-sm`)
+- **AND** the x is centered in it (`inline-flex items-center justify-center`)
+- **AND** the x is muted (`text-muted-foreground`)
+- **AND** the x is in the text color on hover (`interactive:hover:text-foreground`)
+- **AND** its colors change smoothly (`transition-[color,box-shadow]`)
+- **AND** keyboard focus on it shows a ring in the text tone at 30%, with no outline (`outline-none focus-visible:ring-[3px] focus-visible:ring-(--input-color-text)/30`)
 
-#### Scenario: with clearable empty
+#### Scenario: without clearable
 
-- **WHEN** `clearable` is true and it has no text
+- **WHEN** `clearable` is false or not given, and the input has text
 - **THEN** there is no clear button and no trailing box
 
-#### Scenario: with clearable and disabled
+#### Scenario: with clearable and no text
 
-- **WHEN** `clearable` is true, it has text and `disabled` is true
-- **THEN** there is no clear button and no trailing box
-
-#### Scenario: with clearable and readOnly
-
-- **WHEN** `clearable` is true, it has text and `readOnly` is true
-- **THEN** there is no clear button and no trailing box
+- **WHEN** `clearable` is true and the input has no text
+- **THEN** there is no trailing box
 
 #### Scenario: with clearable and trailingIcon
 
-- **WHEN** `clearable` is true, it has text and `trailingIcon` is set
-- **THEN** the clear button shows before the trailing icon, in the same box
+- **WHEN** `clearable` is true, the input has text and `trailingIcon` is `chevronDown`
+- **THEN** the clear button shows before the chevronDown icon, in the same box
 
-#### Scenario: with clearable empty and trailingIcon
+#### Scenario: with clearable, trailingIcon and no text
 
-- **WHEN** `clearable` is true, it has no text and `trailingIcon` is set
-- **THEN** the trailing box shows only the trailing icon
+- **WHEN** `clearable` is true, the input has no text and `trailingIcon` is `chevronDown`
+- **THEN** the trailing box shows only the chevronDown icon
 
-#### Scenario: clearing returns focus to the field
+#### Scenario: with clearable and disabled
 
-- **WHEN** the user presses the clear button
-- **THEN** focus is in the field
+- **WHEN** `clearable` and `disabled` are true and the input has text
+- **THEN** there is no trailing box
+
+#### Scenario: with clearable and readOnly
+
+- **WHEN** `clearable` and `readOnly` are true and the input has text
+- **THEN** there is no trailing box
 
 ### Requirement: Prop highlight
 
-When `highlight` is true, false by default, the input MUST show its border in its text tone, even without focus, in place of the border of its variant.
+When `highlight` is true, false by default, the input MUST show its border in its text tone, without focus too, in place of the border of its variant.
 
 #### Scenario: with highlight
 
 - **WHEN** `highlight` is true
-- **THEN** its border is in the text tone, in place of the input border color (`border-(--input-color-text)`)
+- **THEN** its border is in the text tone (`border-(--input-color-text)`)
 
 #### Scenario: with highlight and variant plain
 
 - **WHEN** `highlight` is true and `variant` is `plain`
-- **THEN** its border is in the text tone, though plain has none
+- **THEN** its border is in the text tone, though plain has no visible one
 
 ### Requirement: Prop disabled
 
-The input MUST NOT be editable when `disabled` is true, and MUST look faded.
+`disabled` MUST be passed to ui-sdk's `Input`. While disabled, the input MUST look faded, with a not-allowed cursor on the field.
 
 #### Scenario: with disabled
 
 - **WHEN** `disabled` is true
-- **THEN** it is not editable (`disabled`), and its group and `<input>` are marked as disabled (`data-disabled`)
-- **AND** it is faded, with a not-allowed cursor on the field (`data-disabled:opacity-50`, `data-disabled:cursor-not-allowed`)
+- **THEN** ui-sdk's `Input` receives it
+- **AND** it is faded (`data-disabled:opacity-50`)
+- **AND** the field has a not-allowed cursor (`data-disabled:cursor-not-allowed`)
 
 ### Requirement: Prop readOnly
 
-The input MUST keep its text selectable but not editable when `readOnly` is true, and look like an editable input.
+`readOnly` MUST be passed to ui-sdk's `Input`.
 
 #### Scenario: with readOnly
 
 - **WHEN** `readOnly` is true
-- **THEN** its text is selectable but not editable (`readonly`), and its group and `<input>` are marked as read-only (`data-readonly`)
-- **AND** it is not faded
+- **THEN** ui-sdk's `Input` receives it
 
 ### Requirement: Prop required
 
-The input MUST need text before its form submits when `required` is true, and look like an optional input.
+`required` MUST be passed to ui-sdk's `Input`.
 
 #### Scenario: with required
 
 - **WHEN** `required` is true
-- **THEN** it needs text before its form submits (`required`), and is marked as required (`data-required`)
-- **AND** it looks like an optional input
+- **THEN** ui-sdk's `Input` receives it
 
 ### Requirement: Slot leading
 
-The `leading` slot MUST render in the leading box, in place of the icon, and the box MUST render when either the slot or `icon` is given. The text MUST start after the leading content, however wide it is.
+The `leading` slot MUST render in the leading box, in place of the icon, and the box MUST render when either the slot or `icon` is given.
 
 #### Scenario: with leading slot
 
-- **WHEN** the leading slot is given and `icon` is `search`
-- **THEN** the slot content shows in the leading box, in place of the icon, and the text starts after it
+- **WHEN** the leading slot is given, with or without `icon`
+- **THEN** the slot content shows in the leading box, in place of the icon
 
 ### Requirement: Slot trailing
 
-The `trailing` slot MUST render in the trailing box, in place of the trailing icon, and the box MUST render when either the slot or `trailingIcon` is given. The text MUST end before the trailing content, however wide it is.
+The `trailing` slot MUST render in the trailing box, in place of the trailing icon and after the clear button, and the box MUST render when either the slot or `trailingIcon` is given.
 
 #### Scenario: with trailing slot
 
-- **WHEN** the trailing slot is given and `trailingIcon` is `chevronDown`
-- **THEN** the slot content shows in the trailing box, in place of the trailing icon, and the text ends before it
+- **WHEN** the trailing slot is given, with or without `trailingIcon`
+- **THEN** the slot content shows in the trailing box, in place of the trailing icon
+
+#### Scenario: with trailing slot and clearable
+
+- **WHEN** the trailing slot is given, `clearable` is true and the input has text
+- **THEN** the slot content shows after the clear button, in the same box
+
+#### Scenario: with trailing slot of only text and clearable
+
+- **WHEN** the trailing slot is only text, like `.com`, `clearable` is true and the input has text
+- **THEN** the text shows after the clear button, without touching it
 
 ### Requirement: Slot clearIcon
 
@@ -319,50 +345,37 @@ The `clearIcon` slot MUST render in the clear button, in place of the x.
 
 #### Scenario: with clearIcon slot
 
-- **WHEN** the clearIcon slot is given while the clear button shows
-- **THEN** the slot content shows in the clear button, in place of the x, and the button keeps its name (`aria-label="Clear"`)
+- **WHEN** the clearIcon slot is given, `clearable` is true and the input has text
+- **THEN** the slot content shows in the clear button, in place of the x
 
-### Requirement: Context FormField
+### Requirement: Context Field
 
-Inside a FormField, the input MUST take its name, description, invalid state and size from the field. The field's name MUST win over its own, and its own `size` over the field's. While invalid, its border MUST be in error, with no ring; only keyboard focus MUST show a ring, in error instead of its color. The same MUST hold when `aria-invalid="true"` is given to the input outside a FormField.
+Inside a `Field`, the input MUST take the field's size unless it sets its own. While ui-sdk's `Input` is marked as invalid (`aria-invalid="true"`), by an invalid `Field` or by an attribute of its own, the input MUST show its border in the error color, over that of its variant, its highlight and its focus, and the ring of its keyboard focus in the error color.
 
-#### Scenario: in formField
+#### Scenario: in field
 
-- **WHEN** the input is in a FormField with a label and a description
-- **THEN** the input is named by the label and described by the description (`aria-labelledby`, `aria-describedby`)
+- **WHEN** the input is in a `Field` whose `size` is `xl`
+- **THEN** it looks like xl
 
-#### Scenario: in formField invalid
+#### Scenario: in field with own size
 
-- **WHEN** the FormField has an error
-- **THEN** the input shows as invalid (`aria-invalid="true"`, `data-invalid`), described by the description and the error, which shows after it
-- **AND** its border is in error, in place of its variant's and its highlight's, and there is no ring (`has-[input[aria-invalid=true]]:border-error`)
-- **AND** keyboard focus keeps the border in error and shows the ring in error at 30% (`has-[input[aria-invalid=true]:focus-visible]:ring-error/30`)
+- **WHEN** the input sets `size` `sm` in a `Field` whose `size` is `lg`
+- **THEN** it looks like sm
 
-#### Scenario: in formField invalid with highlight
+#### Scenario: in field invalid
 
-- **WHEN** the FormField has an error and `highlight` is true
-- **THEN** its border is in error, in place of the text tone
+- **WHEN** the input is in a `Field` with `invalid` true
+- **THEN** its border is in the error color (`has-[input[aria-invalid=true]]:border-error`)
+- **AND** it has no ring without focus
+- **AND** keyboard focus in the field keeps the border in the error color
+- **AND** keyboard focus in the field shows a ring in the error color at 30% (`has-[input[aria-invalid=true]:focus-visible]:ring-error/30`)
+
+#### Scenario: in field invalid with highlight
+
+- **WHEN** the input has `highlight` true, in a `Field` with `invalid` true
+- **THEN** its border is in the error color, in place of the text tone
 
 #### Scenario: with aria-invalid
 
-- **WHEN** `aria-invalid="true"` is given to the input outside a FormField
-- **THEN** it looks like an input in an invalid FormField
-
-#### Scenario: in formField size
-
-- **WHEN** the FormField's size is `xl`
-- **THEN** the input is xl
-
-#### Scenario: in formField size with own size
-
-- **WHEN** the FormField's size is `lg` and the input's `size` is `sm`
-- **THEN** the input is sm
-
-### Requirement: Behavior localization
-
-The input MUST name its clear button with the `clear` message of the current locale.
-
-#### Scenario: clear button is named from the locale
-
-- **WHEN** the clear button shows under a locale whose `clear` message is Borrar
-- **THEN** it is named Borrar (`aria-label="Borrar"`)
+- **WHEN** `aria-invalid="true"` is given to the input, outside a `Field`
+- **THEN** it looks like an input in an invalid `Field`
