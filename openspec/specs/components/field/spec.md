@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A form control with its label, hint, description and error message, stacked in a column, that passes its name and size to the control inside it. ui-sdk's `Field` ties them together, so screen readers read them with the control, and decides when the browser's own validation shows.
+A form control with its label, hint, description and error messages, stacked in a column, that passes its name and size to the control inside it. ui-sdk's `Field` ties them together, so screen readers read them with the control, and decides when the browser's own validation shows.
 
 ## Requirements
 
@@ -27,9 +27,7 @@ The field MUST show `label` in a header row above the control, in ui-sdk's `Fiel
 - **THEN** the label is ui-sdk's `FieldLabel`, which shows Email
 - **AND** it is in a header, the first thing in the field
 - **AND** its text can't be selected (`select-none`)
-- **AND** what the header holds sits in a row, centered vertically and a little apart (`flex items-center gap-2`)
 - **AND** the label is semibold, in the text color (`font-semibold text-foreground`)
-- **AND** what the label holds, like an icon and a text from its slot, sits in a row, centered vertically and a little apart (`flex items-center gap-2`)
 
 #### Scenario: with label empty
 
@@ -63,6 +61,7 @@ The field MUST show `hint` at the end of the header row, with or without a label
 - **AND** the control is not described by it (`aria-describedby`)
 - **AND** it is at the end of the row (`ms-auto`)
 - **AND** it is muted (`text-muted-foreground`)
+- **AND** what the header holds sits in a row, centered vertically and a little apart (`flex items-center gap-2`)
 
 #### Scenario: with hint and label empty
 
@@ -75,69 +74,74 @@ The field MUST show `hint` at the end of the header row, with or without a label
 - **WHEN** `hint` is empty or not given, with a label
 - **THEN** the header shows only the label
 
-### Requirement: Prop error
+### Requirement: Prop invalid
 
-The field MUST tell ui-sdk's `Field` whether it is invalid after `error`: true with a text or `true`, false with an empty text or `false`, and nothing when `error` is not given, which leaves it to the browser's validation. It MUST render ui-sdk's `FieldError` last, under the control and the description, which shows while the field is invalid. Its text MUST be `error` when it is a text that is not empty, else the message ui-sdk's `FieldError` gives, the browser's own. Without any text, the error MUST take no space.
+`invalid` MUST be passed to ui-sdk's `Field`, and MUST NOT count as `false` when it is not given, which leaves it to the browser's validation.
 
-#### Scenario: with error
+#### Scenario: with invalid
 
-- **WHEN** `error` is `Enter a valid email.`
-- **THEN** ui-sdk's `Field` receives `invalid` as true
-- **AND** the error is ui-sdk's `FieldError`, which shows Enter a valid email.
+- **WHEN** `invalid` is true
+- **THEN** ui-sdk's `Field` receives it
+
+#### Scenario: with invalid not given
+
+- **WHEN** `invalid` is not given
+- **THEN** ui-sdk's `Field` receives no `invalid`
+
+### Requirement: Prop errors
+
+The field MUST render one ui-sdk `FieldError` per error in `errors`, in their order and last in the field, under the control and the description. Each MUST show the `message` of its error and receive its `match`. An error with an empty `message` MUST count as not given. Without errors, the field MUST render one `FieldError` with no `match`, which shows the message ui-sdk's `FieldError` gives, the browser's own, and takes no space without it.
+
+#### Scenario: with errors
+
+- **WHEN** `errors` has one error, whose `message` is `Enter a valid email.`, in an invalid field
+- **THEN** the error is ui-sdk's `FieldError`, which shows Enter a valid email.
 - **AND** it is under the control
 - **AND** it is in the error color (`text-error`)
 
-#### Scenario: with error and description
+#### Scenario: with several errors
 
-- **WHEN** `error` is a text and `description` is set
+- **WHEN** `errors` has two errors, in an invalid field
+- **THEN** both show, in their order
+
+#### Scenario: with errors and description
+
+- **WHEN** `errors` has an error and `description` is set, in an invalid field
 - **THEN** both show, the error after the description
 
-#### Scenario: with error over the browser's message
+#### Scenario: with errors and match
 
-- **WHEN** `error` is `Enter a valid email.` and the browser finds the control invalid too, like an empty `required` one
-- **THEN** the error shows Enter a valid email., not the browser's message
+- **WHEN** an error has `match` as true
+- **THEN** its `FieldError` receives it
 
-#### Scenario: with error true
+#### Scenario: with errors over the browser's message
 
-- **WHEN** `error` is `true` and the browser finds no problem in the control
-- **THEN** ui-sdk's `Field` receives `invalid` as true
-- **AND** the error has no text and takes no space (`empty:hidden`)
+- **WHEN** `errors` has an error, in an invalid field, and the browser finds the control invalid too, like an empty `required` one
+- **THEN** the error shows its `message`, not the browser's
 
-#### Scenario: with error true and a browser's message
+#### Scenario: with errors and an empty message
 
-- **WHEN** `error` is `true` and the browser finds the control invalid, like an empty `required` one
-- **THEN** the error shows the browser's message
+- **WHEN** `errors` has an error with a `message` and another with an empty one, in an invalid field
+- **THEN** only the one with a `message` shows
 
-#### Scenario: with error empty
+#### Scenario: with errors empty
 
-- **WHEN** `error` is an empty text or `false`
-- **THEN** ui-sdk's `Field` receives `invalid` as false
+- **WHEN** `errors` is empty, not given or has only errors with an empty `message`, in an invalid field, and the browser finds the control invalid, like an empty `required` one
+- **THEN** there is one error, which shows the browser's message
 
-#### Scenario: with error not given
+#### Scenario: with errors empty and no browser's message
 
-- **WHEN** `error` is not given
-- **THEN** ui-sdk's `Field` receives no `invalid`
+- **WHEN** `errors` is empty or not given, in an invalid field, and the browser finds no problem in the control
+- **THEN** the error has no text and takes no space (`empty:hidden`)
 
 ### Requirement: Prop name
 
-`name` MUST be passed to ui-sdk's `Field`, an empty one as not given. The native control the field ties as it renders (`Slot default`) MUST take it over its own `name`, and MUST keep its own when the field has none.
+`name` MUST be passed to ui-sdk's `Field`.
 
 #### Scenario: with name
 
 - **WHEN** `name` is `email`
 - **THEN** ui-sdk's `Field` receives it
-- **AND** a native control in the default slot takes it (`name="email"`)
-
-#### Scenario: with name and the control's own name
-
-- **WHEN** `name` is `email` and the native control's own is `contact`
-- **THEN** the control has the field's (`name="email"`)
-
-#### Scenario: with name empty and the control's own name
-
-- **WHEN** `name` is empty or not given, and the native control's own is `contact`
-- **THEN** ui-sdk's `Field` receives no `name`
-- **AND** the control keeps its own (`name="contact"`)
 
 ### Requirement: Prop disabled
 
@@ -150,7 +154,7 @@ The field MUST tell ui-sdk's `Field` whether it is invalid after `error`: true w
 
 ### Requirement: Prop size
 
-The field MUST set the text size of its label, hint, description and error after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default, and MUST give it to the controls of this library inside it that have a `size`. An unknown size MUST fall back to md.
+The field MUST set the text size of its label, hint, description and errors after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default, and MUST give it to the controls of this library inside it that have a `size`. An unknown size MUST fall back to md.
 
 #### Scenario: with size xs
 
@@ -189,35 +193,13 @@ The field MUST set the text size of its label, hint, description and error after
 
 ### Requirement: Slot default
 
-The `default` slot MUST render as the control of the field, in a container between the header and the description. The first native `input`, `select`, `textarea` or `button` directly in the slot, not a hidden input, MUST take what ui-sdk's `useFieldControl` gives a control as it renders, in the server's HTML too, and keep its own attributes, listeners and template ref. Anything else MUST render as given.
+The `default` slot MUST render as the control of the field, in a container between the header and the description.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with a label and a description
 - **THEN** the slot content shows in a container, between the header and the description
 - **AND** the container is the reference for what is positioned inside it (`relative`)
-
-#### Scenario: with default slot of a native control
-
-- **WHEN** the default slot is an `input`, a `select`, a `textarea` or a `button`, in a field with a label, a description and an error
-- **THEN** the server's HTML already ties it to the field: it has the id the label points at (`id`), the label, the description and the error it is read with (`aria-labelledby`, `aria-describedby`), and it is marked invalid (`aria-invalid="true"`)
-- **AND** it keeps its own attributes and listeners, like `title` and `onClick`
-
-#### Scenario: with default slot of a native control with a template ref
-
-- **WHEN** the default slot is an `input` with a template ref (`ref`)
-- **THEN** the ref receives the input
-
-#### Scenario: with default slot of several native controls
-
-- **WHEN** the default slot is a hidden input (`type="hidden"`) followed by two text inputs, each with its own `name`, in a field with a `name`
-- **THEN** in the server's HTML only the first text input is tied to the field
-- **AND** the hidden input and the second text input keep their own `name`
-
-#### Scenario: with default slot of a native control inside another element
-
-- **WHEN** the default slot is an `input` inside a `div`
-- **THEN** the server's HTML has it as given, with nothing from the field
 
 ### Requirement: Slot label
 
@@ -227,6 +209,7 @@ The `label` slot MUST render in the label, in place of `label`. The label MUST r
 
 - **WHEN** the label slot is given, with or without `label`
 - **THEN** the slot content shows in the label, in place of its text
+- **AND** what the label holds, like an icon and a text, sits in a row, centered vertically and a little apart (`flex items-center gap-2`)
 
 ### Requirement: Slot hint
 
@@ -248,17 +231,17 @@ The `description` slot MUST render in the description, in place of `description`
 
 ### Requirement: Slot error
 
-The `error` slot MUST render in the error, in place of its text, only while the error shows, and receive in `message` the text it replaces.
+The `error` slot MUST render in each error, in place of its text, only while that error shows, and receive in `message` the text it replaces.
 
 #### Scenario: with error slot
 
-- **WHEN** the error slot is given and `error` is `Enter a valid email.`
-- **THEN** the slot content shows in the error, in place of its text
-- **AND** it receives `message`, `Enter a valid email.`
+- **WHEN** the error slot is given and `errors` has two errors, in an invalid field
+- **THEN** the slot content shows in each error, in place of its text
+- **AND** it receives the `message` of each
 
 #### Scenario: with error slot and a browser's message
 
-- **WHEN** the error slot is given, `error` is `true` and the browser finds the control invalid, like an empty `required` one
+- **WHEN** the error slot is given without `errors`, in an invalid field, and the browser finds the control invalid, like an empty `required` one
 - **THEN** it receives the browser's message in `message`
 
 #### Scenario: with error slot and no error

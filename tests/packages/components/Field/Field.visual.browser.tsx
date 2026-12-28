@@ -4,9 +4,11 @@ import { Field, fieldSizes, Icon } from '@nono/ui'
 import { Gallery, itLooksLikeItsReference, Row, Section, SlotBox } from '@test/shared/gallery'
 
 const label = 'Email'
+const longLabel = 'Email address where we send every single receipt'
 const hint = 'Optional'
 const description = 'We only use it to send receipts.'
-const error = 'Enter a valid email.'
+const errors = [{ message: 'Enter a valid email.' }]
+const severalErrors = [...errors, { message: 'It is already taken.' }]
 
 const control = () => (
   <input class="block h-9 w-full border bg-background px-2 text-sm" placeholder="ada@example.com" />
@@ -24,7 +26,7 @@ const FieldGallery = () => (
           <Row title="as wide as the box, parts apart">
             <Box>
               <div class="flex flex-col items-start">
-                <Field label={label} hint={hint} description={description} error={error}>
+                <Field label={label} hint={hint} description={description} invalid errors={errors}>
                   {{ default: control }}
                 </Field>
               </div>
@@ -42,11 +44,9 @@ const FieldGallery = () => (
               <Field label={label}>{{ default: control }}</Field>
             </Box>
           </Row>
-          <Row title="long label with hint">
+          <Row title="long label">
             <Box>
-              <Field label="Email address where we send every receipt" hint={hint}>
-                {{ default: control }}
-              </Field>
+              <Field label={longLabel}>{{ default: control }}</Field>
             </Box>
           </Row>
         </Section>
@@ -65,28 +65,44 @@ const FieldGallery = () => (
               </Field>
             </Box>
           </Row>
+          <Row title="with long label">
+            <Box>
+              <Field label={longLabel} hint={hint}>
+                {{ default: control }}
+              </Field>
+            </Box>
+          </Row>
           <Row title="without label">
             <Box>
               <Field hint={hint}>{{ default: control }}</Field>
             </Box>
           </Row>
         </Section>
-        <Section title="Error">
+        <Section title="Errors">
           <Row title="error">
             <Box>
-              <Field error={error}>{{ default: control }}</Field>
-            </Box>
-          </Row>
-          <Row title="with description">
-            <Box>
-              <Field description={description} error={error}>
+              <Field invalid errors={errors}>
                 {{ default: control }}
               </Field>
             </Box>
           </Row>
-          <Row title="true takes no space">
+          <Row title="several">
             <Box>
-              <Field error={true}>{{ default: control }}</Field>
+              <Field invalid errors={severalErrors}>
+                {{ default: control }}
+              </Field>
+            </Box>
+          </Row>
+          <Row title="with description">
+            <Box>
+              <Field description={description} invalid errors={errors}>
+                {{ default: control }}
+              </Field>
+            </Box>
+          </Row>
+          <Row title="no text takes no space">
+            <Box>
+              <Field invalid>{{ default: control }}</Field>
             </Box>
           </Row>
         </Section>
@@ -100,7 +116,8 @@ const FieldGallery = () => (
                   label={label}
                   hint={hint}
                   description={description}
-                  error={error}
+                  invalid
+                  errors={errors}
                   size={size}
                 >
                   {{ default: control }}
@@ -155,7 +172,7 @@ const FieldGallery = () => (
           </Row>
           <Row title="error">
             <Box>
-              <Field label={label} error={true}>
+              <Field label={label} invalid>
                 {{ default: control, error: () => <SlotBox full /> }}
               </Field>
             </Box>

@@ -1,10 +1,9 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { createSSRApp, h, ref, type VNodeChild } from 'vue'
-import { renderToString } from 'vue/server-renderer'
+import { ref } from 'vue'
 import { FieldDescription, FieldError, FieldLabel, Field as FieldRoot } from '@ui-sdk/vue/field'
-import { Field, fieldUiExclude, Input, type FieldProps } from '@nono/ui'
-import { one } from '@test/shared/dom'
+import { Field, fieldUiExclude, Input, type FieldErrorItem, type FieldProps } from '@nono/ui'
+import { all, one } from '@test/shared/dom'
 import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
@@ -23,16 +22,17 @@ const INPUT = '[data-ui="input-root"]'
 const label = 'Email'
 const hint = 'Optional'
 const description = 'We only use it to send receipts.'
-const error = 'Enter a valid email.'
+const errors = [{ message: 'Enter a valid email.' }]
+const severalErrors = [...errors, { message: 'It is already taken.' }]
 
 const viewField = (props: Record<string, unknown> = {}) => (
-  <Field label={label} hint={hint} description={description} error={error} {...props}>
+  <Field label={label} hint={hint} description={description} invalid errors={errors} {...props}>
     <input />
   </Field>
 )
 
 const viewTexts = (props: Record<string, unknown>) => (
-  <Field label={label} hint={hint} description={description} error={error} {...props} />
+  <Field label={label} hint={hint} description={description} invalid errors={errors} {...props} />
 )
 
 const viewRequired = (props: FieldProps) => (
@@ -41,14 +41,9 @@ const viewRequired = (props: FieldProps) => (
   </Field>
 )
 
-const browserMessage = () => (one(CONTROL) as HTMLInputElement).validationMessage
+const texts = (selector: string) => all(selector).map((node) => node.textContent)
 
-// ui-sdk also ties a native control once it is in the page: only the server's HTML shows what we do.
-const serverHtml = async (view: () => VNodeChild) => {
-  const container = document.createElement('div')
-  container.innerHTML = await renderToString(createSSRApp({ render: view }))
-  return container
-}
+const browserMessage = () => (one(CONTROL) as HTMLInputElement).validationMessage
 
 describe('Field', () => {
   describe('Ui', () => {
@@ -180,19 +175,31 @@ describe('Field', () => {
     })
   })
 
-  describe('Prop error', () => {
-    describe('with error', () => {
-      beforeEach(async () => {
-        await render(Field, { props: { error } })
-      })
-
-      it("ui-sdk's Field receives invalid as true", () => {
+  describe('Prop invalid', () => {
+    describe('with invalid', () => {
+      it("ui-sdk's Field receives it", async () => {
+        await render(Field, { props: { invalid: true } })
         expect(received(ROOT, FieldRoot)).toMatchObject({ props: { invalid: true } })
+      })
+    })
+
+    describe('with invalid not given', () => {
+      it("ui-sdk's Field receives no invalid", async () => {
+        await render(Field)
+        expect(received(ROOT, FieldRoot)!.props.invalid).toBeUndefined()
+      })
+    })
+  })
+
+  describe('Prop errors', () => {
+    describe('with errors', () => {
+      beforeEach(async () => {
+        await render(Field, { props: { invalid: true, errors } })
       })
 
       it("the error is ui-sdk's FieldError, which shows Enter a valid email.", () => {
         expect(received(ERROR, FieldError)).toBeDefined()
-        expect(one(ERROR)!.textContent).toBe('Enter a valid email.')
+        expect(texts(ERROR)).toEqual(['Enter a valid email.'])
       })
 
       it('it is under the control', () => {
@@ -200,64 +207,71 @@ describe('Field', () => {
       })
     })
 
-    describe('with error and description', () => {
+    describe('with several errors', () => {
+      it('both show, in their order', async () => {
+        await render(Field, { props: { invalid: true, errors: severalErrors } })
+        expect(texts(ERROR)).toEqual(['Enter a valid email.', 'It is already taken.'])
+      })
+    })
+
+    describe('with errors and description', () => {
       it('both show, the error after the description', async () => {
-        await render(Field, { props: { error, description } })
+        await render(Field, { props: { invalid: true, errors, description } })
         expect([...one(ROOT)!.children]).toEqual([one(CONTAINER), one(DESCRIPTION), one(ERROR)])
       })
     })
 
-    describe("with error over the browser's message", () => {
-      it("the error shows Enter a valid email., not the browser's message", async () => {
-        const value = ref<string | boolean>(true)
-        await render(() => viewRequired({ error: value.value }))
+    describe('with errors and match', () => {
+      it('its FieldError receives it', async () => {
+        await render(Field, { props: { errors: [{ ...errors[0], match: true }] } })
+        expect(received(ERROR, FieldError)).toMatchObject({ props: { match: true } })
+      })
+    })
+
+    describe("with errors over the browser's message", () => {
+      it("the error shows its message, not the browser's", async () => {
+        const given = ref<FieldErrorItem[]>([])
+        await render(() => viewRequired({ invalid: true, errors: given.value }))
         expect(browserMessage()).not.toBe('')
-        await expect.poll(() => one(ERROR)?.textContent).toBe(browserMessage())
+        await expect.poll(() => texts(ERROR)).toEqual([browserMessage()])
 
-        value.value = error
+        given.value = errors
 
-        await expect.poll(() => one(ERROR)?.textContent).toBe('Enter a valid email.')
+        await expect.poll(() => texts(ERROR)).toEqual(['Enter a valid email.'])
       })
     })
 
-    describe('with error true', () => {
-      beforeEach(async () => {
-        await render(() => (
-          <Field error={true}>
-            <input />
-          </Field>
-        ))
-      })
-
-      it("ui-sdk's Field receives invalid as true", () => {
-        expect(received(ROOT, FieldRoot)).toMatchObject({ props: { invalid: true } })
-      })
-
-      it('the error has no text', () => {
-        expect(one(ERROR)!.textContent).toBe('')
+    describe('with errors and an empty message', () => {
+      it('only the one with a message shows', async () => {
+        await render(Field, { props: { invalid: true, errors: [{ message: '' }, ...errors] } })
+        expect(texts(ERROR)).toEqual(['Enter a valid email.'])
       })
     })
 
-    describe("with error true and a browser's message", () => {
-      it("the error shows the browser's message", async () => {
-        await render(() => viewRequired({ error: true }))
+    describe('with errors empty', () => {
+      it.each<{ value?: FieldErrorItem[] }>([
+        { value: [] },
+        { value: undefined },
+        { value: [{ message: '' }, { message: '' }] },
+      ])("there is one error, which shows the browser's message, with %j", async ({ value }) => {
+        await render(() => viewRequired({ invalid: true, errors: value }))
         expect(browserMessage()).not.toBe('')
-        await expect.poll(() => one(ERROR)?.textContent).toBe(browserMessage())
+        await expect.poll(() => texts(ERROR)).toEqual([browserMessage()])
       })
     })
 
-    describe('with error empty', () => {
-      it.each(['', false])("ui-sdk's Field receives invalid as false with %j", async (value) => {
-        await render(Field, { props: { error: value } })
-        expect(received(ROOT, FieldRoot)).toMatchObject({ props: { invalid: false } })
-      })
-    })
-
-    describe('with error not given', () => {
-      it("ui-sdk's Field receives no invalid", async () => {
-        await render(Field)
-        expect(received(ROOT, FieldRoot)!.props.invalid).toBeUndefined()
-      })
+    describe("with errors empty and no browser's message", () => {
+      it.each<{ value?: FieldErrorItem[] }>([{ value: [] }, { value: undefined }])(
+        'the error has no text with %j',
+        async ({ value }) => {
+          await render(() => (
+            <Field invalid errors={value}>
+              <input />
+            </Field>
+          ))
+          expect(texts(ERROR)).toEqual([''])
+        },
+      )
     })
   })
 
@@ -266,44 +280,6 @@ describe('Field', () => {
       it("ui-sdk's Field receives it", async () => {
         await render(Field, { props: { name: 'email' } })
         expect(received(ROOT, FieldRoot)).toMatchObject({ props: { name: 'email' } })
-      })
-
-      it('a native control in the default slot takes it', async () => {
-        const html = await serverHtml(() => (
-          <Field name="email">
-            <input />
-          </Field>
-        ))
-        expect(html.querySelector('input')).toHaveAttribute('name', 'email')
-      })
-    })
-
-    describe("with name and the control's own name", () => {
-      it("the control has the field's", async () => {
-        await render(() => (
-          <Field name="email">
-            <input data-testid="control" name="contact" />
-          </Field>
-        ))
-        expect(one(CONTROL)).toHaveAttribute('name', 'email')
-      })
-    })
-
-    describe("with name empty and the control's own name", () => {
-      const viewContact = (name?: string) => (
-        <Field name={name}>
-          <input data-testid="control" name="contact" />
-        </Field>
-      )
-
-      it.each(['', undefined])("ui-sdk's Field receives no name with %j", async (name) => {
-        await render(() => viewContact(name))
-        expect(received(ROOT, FieldRoot)!.props.name).toBeUndefined()
-      })
-
-      it.each(['', undefined])('the control keeps its own with %j', async (name) => {
-        await render(() => viewContact(name))
-        expect(one(CONTROL)).toHaveAttribute('name', 'contact')
       })
     })
   })
@@ -351,100 +327,6 @@ describe('Field', () => {
         ))
         expect(one(CONTAINER)!.innerHTML).toBe('<b>Slot</b>')
         expect([...one(ROOT)!.children]).toEqual([one(HEADER), one(CONTAINER), one(DESCRIPTION)])
-      })
-    })
-
-    describe.each(['input', 'select', 'textarea', 'button'])(
-      'with default slot of a native control: %s',
-      (tag) => {
-        const onClick = vi.fn()
-
-        const view = () => (
-          <Field label={label} description={description} error={error}>
-            {{ default: () => h(tag, { 'data-testid': 'control', title: 'own-title', onClick }) }}
-          </Field>
-        )
-
-        beforeEach(() => {
-          onClick.mockClear()
-        })
-
-        it("the server's HTML already ties it to the field", async () => {
-          const html = await serverHtml(view)
-          const control = html.querySelector(CONTROL)!
-          const labelNode = html.querySelector<HTMLLabelElement>(LABEL)!
-          const descriptionId = html.querySelector(DESCRIPTION)!.id
-          const errorId = html.querySelector(ERROR)!.id
-
-          expect(control.id).not.toBe('')
-          expect(control.id).toBe(labelNode.htmlFor)
-          expect(control).toHaveAttribute('aria-labelledby', labelNode.id)
-          expect(control).toHaveAttribute('aria-describedby', `${descriptionId} ${errorId}`)
-          expect(control).toHaveAttribute('aria-invalid', 'true')
-        })
-
-        it('it keeps its own attributes and listeners', async () => {
-          await render(view)
-          expect(one(CONTROL)).toHaveAttribute('title', 'own-title')
-
-          const control = one(CONTROL) as HTMLElement
-          control.click()
-
-          expect(onClick).toHaveBeenCalledTimes(1)
-        })
-      },
-    )
-
-    describe('with default slot of a native control with a template ref', () => {
-      it('the ref receives the input', async () => {
-        const control = ref<HTMLInputElement>()
-        await render(() => (
-          <Field label={label}>
-            <input data-testid="control" ref={control} />
-          </Field>
-        ))
-        expect(control.value).toBe(one(CONTROL))
-      })
-    })
-
-    describe('with default slot of several native controls', () => {
-      let inputs: HTMLInputElement[]
-
-      beforeEach(async () => {
-        const html = await serverHtml(() => (
-          <Field label={label} name="email">
-            <input type="hidden" name="token" />
-            <input name="first" />
-            <input name="second" />
-          </Field>
-        ))
-        inputs = [...html.querySelectorAll('input')]
-      })
-
-      it('only the first text input is tied to the field', () => {
-        expect(inputs.map((input) => input.hasAttribute('aria-labelledby'))).toEqual([
-          false,
-          true,
-          false,
-        ])
-      })
-
-      it('the hidden input and the second text input keep their own name', () => {
-        expect(inputs[0]).toHaveAttribute('name', 'token')
-        expect(inputs[2]).toHaveAttribute('name', 'second')
-      })
-    })
-
-    describe('with default slot of a native control inside another element', () => {
-      it("the server's HTML has it as given, with nothing from the field", async () => {
-        const html = await serverHtml(() => (
-          <Field label={label} name="email">
-            <div data-testid="control">
-              <input name="contact" />
-            </div>
-          </Field>
-        ))
-        expect(html.querySelector(CONTROL)!.innerHTML).toBe('<input name="contact">')
       })
     })
   })
@@ -506,21 +388,22 @@ describe('Field', () => {
 
     describe('with error slot', () => {
       beforeEach(async () => {
-        await render(() => viewErrorSlot({ error }))
+        await render(() => viewErrorSlot({ invalid: true, errors: severalErrors }))
       })
 
-      it('the slot content shows in the error, in place of its text', () => {
-        expect(one(ERROR)!.innerHTML).toBe('<b data-testid="slot">Slot</b>')
+      it('the slot content shows in each error, in place of its text', () => {
+        const slot = '<b data-testid="slot">Slot</b>'
+        expect(all(ERROR).map((node) => node.innerHTML)).toEqual([slot, slot])
       })
 
-      it('it receives message, Enter a valid email.', () => {
-        expect(messages.at(-1)).toBe('Enter a valid email.')
+      it('it receives the message of each', () => {
+        expect([...new Set(messages)]).toEqual(['Enter a valid email.', 'It is already taken.'])
       })
     })
 
     describe("with error slot and a browser's message", () => {
       it("it receives the browser's message in message", async () => {
-        await render(() => viewErrorSlot({ error: true }))
+        await render(() => viewErrorSlot({ invalid: true }))
         expect(browserMessage()).not.toBe('')
         await expect.poll(() => messages.at(-1)).toBe(browserMessage())
       })
@@ -528,7 +411,7 @@ describe('Field', () => {
 
     describe('with error slot and no error', () => {
       it('the slot content does not show', async () => {
-        await render(() => viewErrorSlot({ error: '' }))
+        await render(() => viewErrorSlot({ errors }))
         expect(one(ROOT)).not.toBeNull()
         expect(one('[data-testid="slot"]')).toBeNull()
       })

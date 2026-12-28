@@ -3,6 +3,7 @@ import { computed, inject, provide, toValue, type InjectionKey, type MaybeRefOrG
 import type { FieldSize } from '@/components/Field/types'
 
 export interface FieldContext {
+  name: () => string | undefined
   size: () => FieldSize
 }
 

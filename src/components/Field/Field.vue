@@ -6,8 +6,7 @@ import { provideField } from '@/composables/useFormFieldControl'
 import { useUi } from '@/composables/useUi'
 import { fieldDefaults, fieldSizes } from '@/components/Field/constants'
 import { fieldUiExclude } from '@/components/Field/exclude'
-import FieldNativeControl from '@/components/Field/FieldNativeControl'
-import type { FieldProps, FieldSlots } from '@/components/Field/types'
+import type { FieldErrorItem, FieldProps, FieldSlots } from '@/components/Field/types'
 import {
   fieldContainerVariants,
   fieldDescriptionVariants,
@@ -21,7 +20,7 @@ import {
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<FieldProps>(), {
-  error: undefined,
+  invalid: undefined,
   disabled: undefined,
   size: fieldDefaults.size,
 })
@@ -30,13 +29,15 @@ const slots = defineSlots<FieldSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, fieldSizes, fieldDefaults.size))
-const errorMessage = computed(() => (typeof props.error === 'string' ? props.error : ''))
-const invalid = computed(() => (props.error === undefined ? undefined : Boolean(props.error)))
+const errorItems = computed<FieldErrorItem[]>(() => {
+  const given = props.errors?.filter((error) => error.message) ?? []
+  return given.length ? given : [{ message: '' }]
+})
 const hasLabel = () => Boolean(props.label || slots.label)
 const hasHint = () => Boolean(props.hint || slots.hint)
 const hasDescription = () => Boolean(props.description || slots.description)
 
-provideField({ size: () => size.value })
+provideField({ name: () => props.name, size: () => size.value })
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -44,9 +45,9 @@ const rootProps = computed(() => ({
     ui: props.ui?.root?.(),
     exclude: fieldUiExclude.root,
   }),
-  name: props.name || undefined,
+  name: props.name,
   disabled: props.disabled,
-  invalid: invalid.value,
+  invalid: props.invalid,
 }))
 
 const headerProps = computed(() =>
@@ -109,15 +110,21 @@ const errorProps = computed(() =>
       </span>
     </div>
     <div data-ui="field-container" v-bind="containerProps">
-      <FieldNativeControl :content="slots.default" />
+      <slot />
     </div>
     <FieldDescription v-if="hasDescription()" data-ui="field-description" v-bind="descriptionProps">
       <slot name="description">{{ description }}</slot>
     </FieldDescription>
-    <FieldError data-ui="field-error" v-bind="errorProps">
-      <template #default="{ state: errorState }">
-        <slot name="error" :message="errorMessage || errorState.message">
-          {{ errorMessage || errorState.message }}
+    <FieldError
+      v-for="(error, index) in errorItems"
+      :key="index"
+      data-ui="field-error"
+      v-bind="errorProps"
+      :match="error.match"
+    >
+      <template #default="{ state }">
+        <slot name="error" :message="error.message || state.message">
+          {{ error.message || state.message }}
         </slot>
       </template>
     </FieldError>

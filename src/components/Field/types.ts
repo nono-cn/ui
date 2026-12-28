@@ -1,7 +1,13 @@
+import type { ValidityKey } from '@ui-sdk/core/field'
 import type { fieldSizes } from '@/components/Field/constants'
 import type { UiResolver } from '@/composables/useUi'
 
 export type FieldSize = (typeof fieldSizes)[number]
+
+export interface FieldErrorItem {
+  message: string
+  match?: boolean | ValidityKey
+}
 
 export interface FieldUi {
   root?: UiResolver
@@ -17,7 +23,8 @@ export interface FieldProps {
   label?: string
   description?: string
   hint?: string
-  error?: string | boolean
+  invalid?: boolean
+  errors?: FieldErrorItem[]
   name?: string
   disabled?: boolean
   size?: FieldSize

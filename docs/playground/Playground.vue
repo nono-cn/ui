@@ -17,6 +17,7 @@ const description = ref('We only use it to send receipts.')
 const error = ref('')
 const size = ref<FieldSize>('md')
 const disabled = ref(false)
+const invalid = ref(false)
 const labelSlot = ref(false)
 const hintSlot = ref(false)
 const descriptionSlot = ref(false)
@@ -53,6 +54,9 @@ const plans = [
           <input v-model="disabled" type="checkbox" /> disabled
         </label>
         <label class="flex items-center gap-2">
+          <input v-model="invalid" type="checkbox" /> invalid
+        </label>
+        <label class="flex items-center gap-2">
           <input v-model="labelSlot" type="checkbox" /> label slot
         </label>
         <label class="flex items-center gap-2">
@@ -72,7 +76,8 @@ const plans = [
           :label="label"
           :hint="hint"
           :description="description"
-          :error="error"
+          :invalid="invalid || undefined"
+          :errors="[{ message: error }]"
           :size="size"
           :disabled="disabled"
         >
@@ -94,7 +99,8 @@ const plans = [
             label="Password"
             hint="Required"
             description="At least 12 characters."
-            error="Too short."
+            invalid
+            :errors="[{ message: 'Too short.' }]"
             :size="option"
           >
             <Password />
@@ -102,8 +108,12 @@ const plans = [
         </section>
 
         <section>
-          <h3>error true</h3>
-          <Field label="Username" :error="true">
+          <h3>several errors</h3>
+          <Field
+            label="Username"
+            invalid
+            :errors="[{ message: 'Too short.' }, { message: 'Use only letters.' }]"
+          >
             <Input />
           </Field>
         </section>
@@ -112,6 +122,23 @@ const plans = [
           <h3>the browser's validation, after a submit</h3>
           <form class="flex flex-col items-start gap-3" @submit.prevent>
             <Field label="Work email" name="work-email">
+              <input type="email" required />
+            </Field>
+            <button class="rounded border px-3 py-1 text-sm">Send</button>
+          </form>
+        </section>
+
+        <section>
+          <h3>own messages for the browser's validation, after a submit</h3>
+          <form class="flex flex-col items-start gap-3" @submit.prevent>
+            <Field
+              label="Billing email"
+              name="billing-email"
+              :errors="[
+                { match: 'valueMissing', message: 'Enter your email.' },
+                { match: 'typeMismatch', message: 'Enter an email like ada@example.com.' },
+              ]"
+            >
               <Input type="email" required />
             </Field>
             <button class="rounded border px-3 py-1 text-sm">Send</button>
