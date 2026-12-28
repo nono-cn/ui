@@ -65,7 +65,10 @@ describe('Field', () => {
   })
 
   describe('Reactivity', () => {
-    reactivityTests({ render: viewField, changes: { name: ['email', 'contact'] } })
+    reactivityTests({
+      render: viewField,
+      changes: { name: ['email', 'contact'], disabled: [false, true] },
+    })
 
     reactivityTests({
       render: (props) => (
@@ -287,13 +290,29 @@ describe('Field', () => {
     })
 
     describe("with name empty and the control's own name", () => {
-      it('the control keeps its own', async () => {
-        await render(() => (
-          <Field>
-            <input data-testid="control" name="contact" />
-          </Field>
-        ))
+      const viewContact = (name?: string) => (
+        <Field name={name}>
+          <input data-testid="control" name="contact" />
+        </Field>
+      )
+
+      it.each(['', undefined])("ui-sdk's Field receives no name with %j", async (name) => {
+        await render(() => viewContact(name))
+        expect(received(ROOT, FieldRoot)!.props.name).toBeUndefined()
+      })
+
+      it.each(['', undefined])('the control keeps its own with %j', async (name) => {
+        await render(() => viewContact(name))
         expect(one(CONTROL)).toHaveAttribute('name', 'contact')
+      })
+    })
+  })
+
+  describe('Prop disabled', () => {
+    describe('with disabled', () => {
+      it("ui-sdk's Field receives it", async () => {
+        await render(Field, { props: { disabled: true } })
+        expect(received(ROOT, FieldRoot)).toMatchObject({ props: { disabled: true } })
       })
     })
   })

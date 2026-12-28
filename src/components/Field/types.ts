@@ -19,6 +19,7 @@ export interface FieldProps {
   hint?: string
   error?: string | boolean
   name?: string
+  disabled?: boolean
   size?: FieldSize
   ui?: FieldUi
 }

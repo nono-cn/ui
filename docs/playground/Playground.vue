@@ -16,6 +16,7 @@ const hint = ref('Optional')
 const description = ref('We only use it to send receipts.')
 const error = ref('')
 const size = ref<FieldSize>('md')
+const disabled = ref(false)
 const labelSlot = ref(false)
 const hintSlot = ref(false)
 const descriptionSlot = ref(false)
@@ -49,6 +50,9 @@ const plans = [
           </select>
         </label>
         <label class="flex items-center gap-2">
+          <input v-model="disabled" type="checkbox" /> disabled
+        </label>
+        <label class="flex items-center gap-2">
           <input v-model="labelSlot" type="checkbox" /> label slot
         </label>
         <label class="flex items-center gap-2">
@@ -70,6 +74,7 @@ const plans = [
           :description="description"
           :error="error"
           :size="size"
+          :disabled="disabled"
         >
           <Input placeholder="ada@example.com" />
           <template v-if="labelSlot" #label>Label slot</template>

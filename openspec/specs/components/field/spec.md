@@ -120,7 +120,7 @@ The field MUST tell ui-sdk's `Field` whether it is invalid after `error`: true w
 
 ### Requirement: Prop name
 
-`name` MUST be passed to ui-sdk's `Field`. The native control the field ties as it renders (`Slot default`) MUST take it over its own `name`, and MUST keep its own when the field has none.
+`name` MUST be passed to ui-sdk's `Field`, an empty one as not given. The native control the field ties as it renders (`Slot default`) MUST take it over its own `name`, and MUST keep its own when the field has none.
 
 #### Scenario: with name
 
@@ -135,8 +135,18 @@ The field MUST tell ui-sdk's `Field` whether it is invalid after `error`: true w
 
 #### Scenario: with name empty and the control's own name
 
-- **WHEN** `name` is not given and the native control's own is `contact`
-- **THEN** the control keeps its own (`name="contact"`)
+- **WHEN** `name` is empty or not given, and the native control's own is `contact`
+- **THEN** ui-sdk's `Field` receives no `name`
+- **AND** the control keeps its own (`name="contact"`)
+
+### Requirement: Prop disabled
+
+`disabled` MUST be passed to ui-sdk's `Field`.
+
+#### Scenario: with disabled
+
+- **WHEN** `disabled` is true
+- **THEN** ui-sdk's `Field` receives it
 
 ### Requirement: Prop size
 

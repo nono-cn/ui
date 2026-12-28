@@ -22,6 +22,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<FieldProps>(), {
   error: undefined,
+  disabled: undefined,
   size: fieldDefaults.size,
 })
 
@@ -43,7 +44,8 @@ const rootProps = computed(() => ({
     ui: props.ui?.root?.(),
     exclude: fieldUiExclude.root,
   }),
-  name: props.name,
+  name: props.name || undefined,
+  disabled: props.disabled,
   invalid: invalid.value,
 }))
 
