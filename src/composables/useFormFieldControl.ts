@@ -1,9 +1,10 @@
 import { useFieldControl } from '@ui-sdk/vue/field'
 import { computed, inject, provide, toValue, type InjectionKey, type MaybeRefOrGetter } from 'vue'
-import type { FormFieldSize } from '@/components/FormField/types'
+import type { FieldSize } from '@/components/Field/types'
 
-export interface FormFieldContext {
-  size: () => FormFieldSize
+export interface FieldContext {
+  name: () => string | undefined
+  size: () => FieldSize
 }
 
 export interface FormFieldControlOptions {
@@ -11,18 +12,18 @@ export interface FormFieldControlOptions {
   name?: MaybeRefOrGetter<string | undefined>
 }
 
-const formFieldKey: InjectionKey<FormFieldContext> = Symbol('form-field')
+const fieldKey: InjectionKey<FieldContext> = Symbol('field')
 
-export function provideFormField(context: FormFieldContext) {
-  provide(formFieldKey, context)
+export function provideField(context: FieldContext) {
+  provide(fieldKey, context)
 }
 
 export function useFormFieldControl(options: FormFieldControlOptions = {}) {
-  const formField = inject(formFieldKey, null)
+  const context = inject(fieldKey, null)
   const field = useFieldControl()
 
   return {
-    size: computed<string | undefined>(() => toValue(options.size) ?? formField?.size()),
+    size: computed<string | undefined>(() => toValue(options.size) ?? context?.size()),
     name: computed(() => field?.name() ?? toValue(options.name)),
     attrs: (own: Record<string, unknown> = {}) => (field ? field.props(own) : own),
   }
