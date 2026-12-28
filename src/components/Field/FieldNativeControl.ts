@@ -7,7 +7,7 @@ const isNativeControl = (node: VNode) =>
   typeof node.type === 'string' && controlTags.includes(node.type) && node.props?.type !== 'hidden'
 
 export default defineComponent({
-  name: 'FormFieldNativeControl',
+  name: 'FieldNativeControl',
   inheritAttrs: false,
   props: {
     content: { type: Function as PropType<() => unknown>, default: undefined },
@@ -16,7 +16,7 @@ export default defineComponent({
     const control = useFormFieldControl()
 
     function withField(node: VNode) {
-      const own = { ...node.props }
+      const own: Record<string, unknown> = { ...node.props, ref: undefined }
       const { ref, ...attrs } = control.attrs({
         ...own,
         name: control.name.value ?? own.name,

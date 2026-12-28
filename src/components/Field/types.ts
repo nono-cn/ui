@@ -1,9 +1,9 @@
-import type { formFieldSizes } from '@/components/FormField/constants'
+import type { fieldSizes } from '@/components/Field/constants'
 import type { UiResolver } from '@/composables/useUi'
 
-export type FormFieldSize = (typeof formFieldSizes)[number]
+export type FieldSize = (typeof fieldSizes)[number]
 
-export interface FormFieldUi {
+export interface FieldUi {
   root?: UiResolver
   header?: UiResolver
   label?: UiResolver
@@ -13,17 +13,17 @@ export interface FormFieldUi {
   error?: UiResolver
 }
 
-export interface FormFieldProps {
+export interface FieldProps {
   label?: string
   description?: string
   hint?: string
   error?: string | boolean
   name?: string
-  size?: FormFieldSize
-  ui?: FormFieldUi
+  size?: FieldSize
+  ui?: FieldUi
 }
 
-export interface FormFieldSlots {
+export interface FieldSlots {
   default?(): unknown
   label?(): unknown
   hint?(): unknown
