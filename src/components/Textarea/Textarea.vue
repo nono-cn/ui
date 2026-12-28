@@ -32,10 +32,7 @@ const props = withDefaults(defineProps<TextareaProps>(), {
 
 const emit = defineEmits<TextareaEmits>()
 const attrs = useAttrs()
-const formField = useFormFieldControl({
-  size: () => props.size,
-  name: () => attrs.name as string | undefined,
-})
+const formField = useFormFieldControl({ size: () => props.size })
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -62,7 +59,6 @@ const rootProps = computed(() => ({
   disabled: props.disabled,
   readOnly: props.readOnly,
   required: props.required,
-  name: formField.name.value,
   submitShortcut: props.submitShortcut,
   onSubmit: props.onSubmit,
 }))

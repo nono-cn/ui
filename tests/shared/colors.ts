@@ -1,11 +1,12 @@
 import { expect } from 'vitest'
 
+// Read on the element itself: a child of a textarea is not rendered, so its computed color is empty.
 const colorOf = (element: Element, variable: string) => {
-  const probe = document.createElement('span')
-  probe.style.color = `var(${variable})`
-  element.append(probe)
-  const color = getComputedStyle(probe).color
-  probe.remove()
+  const { style } = element as HTMLElement
+  const previous = style.color
+  style.color = `var(${variable})`
+  const { color } = getComputedStyle(element)
+  style.color = previous
   return color
 }
 
