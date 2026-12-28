@@ -3,118 +3,147 @@ import { ref } from 'vue'
 import {
   Field,
   Input,
-  Password,
-  RadioGroup,
-  Slider,
-  Textarea,
   fieldSizes,
-  type FieldSize,
+  inputSizes,
+  inputVariantNames,
+  type InputSize,
+  type InputVariant,
 } from '@nono/ui'
 
-const label = ref('Email')
-const hint = ref('Optional')
-const description = ref('We only use it to send receipts.')
-const error = ref('')
-const size = ref<FieldSize>('md')
+const colors = ['primary', 'neutral', 'info', 'success', 'warning', 'error']
+
+const value = ref('Design systems')
+const variant = ref<InputVariant>('outline')
+const color = ref('primary')
+const size = ref<InputSize>('md')
+const icon = ref(true)
+const trailingIcon = ref(false)
+const clearable = ref(true)
+const highlight = ref(false)
 const disabled = ref(false)
-const invalid = ref(false)
-const labelSlot = ref(false)
-const hintSlot = ref(false)
-const descriptionSlot = ref(false)
-const errorSlot = ref(false)
+const readOnly = ref(false)
+const required = ref(false)
+const leadingSlot = ref(false)
+const trailingSlot = ref(false)
+const clearIconSlot = ref(false)
 
-const texts = { label, hint, description, error }
-
-const plans = [
-  { value: 'free', label: 'Free' },
-  { value: 'pro', label: 'Pro' },
-]
+const toggles = {
+  icon,
+  trailingIcon,
+  clearable,
+  highlight,
+  disabled,
+  readOnly,
+  required,
+  'leading slot': leadingSlot,
+  'trailing slot': trailingSlot,
+  'clearIcon slot': clearIconSlot,
+}
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-4xl flex-col gap-10 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Field</h1>
+    <h1 class="text-2xl font-semibold">Input</h1>
 
     <section>
       <h2>props</h2>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <label v-for="(text, name) in texts" :key="name" class="flex items-center gap-2">
-          {{ name }}
-          <input v-model="text.value" class="rounded border bg-background px-2 py-1" />
+        <label class="flex items-center gap-2">
+          variant
+          <select v-model="variant" class="rounded border bg-background px-2 py-1">
+            <option v-for="option in inputVariantNames" :key="option">{{ option }}</option>
+          </select>
+        </label>
+        <label class="flex items-center gap-2">
+          color
+          <select v-model="color" class="rounded border bg-background px-2 py-1">
+            <option v-for="option in colors" :key="option">{{ option }}</option>
+          </select>
         </label>
         <label class="flex items-center gap-2">
           size
           <select v-model="size" class="rounded border bg-background px-2 py-1">
-            <option v-for="option in fieldSizes" :key="option">{{ option }}</option>
+            <option v-for="option in inputSizes" :key="option">{{ option }}</option>
           </select>
         </label>
-        <label class="flex items-center gap-2">
-          <input v-model="disabled" type="checkbox" /> disabled
-        </label>
-        <label class="flex items-center gap-2">
-          <input v-model="invalid" type="checkbox" /> invalid
-        </label>
-        <label class="flex items-center gap-2">
-          <input v-model="labelSlot" type="checkbox" /> label slot
-        </label>
-        <label class="flex items-center gap-2">
-          <input v-model="hintSlot" type="checkbox" /> hint slot
-        </label>
-        <label class="flex items-center gap-2">
-          <input v-model="descriptionSlot" type="checkbox" /> description slot
-        </label>
-        <label class="flex items-center gap-2">
-          <input v-model="errorSlot" type="checkbox" /> error slot
+        <label v-for="(toggle, name) in toggles" :key="name" class="flex items-center gap-2">
+          <input v-model="toggle.value" type="checkbox" /> {{ name }}
         </label>
       </div>
-      <div class="flex justify-center rounded-lg border border-dashed p-10">
-        <Field
-          class="max-w-sm"
-          name="email"
-          :label="label"
-          :hint="hint"
-          :description="description"
-          :invalid="invalid || undefined"
-          :errors="[{ message: error }]"
+      <div class="flex flex-col items-center gap-3 rounded-lg border border-dashed p-10">
+        <Input
+          v-model="value"
+          aria-label="Search"
+          placeholder="Search docs"
+          :variant="variant"
+          :color="color"
           :size="size"
+          :icon="icon ? 'search' : undefined"
+          :trailing-icon="trailingIcon ? 'chevronDown' : undefined"
+          :clearable="clearable"
+          :highlight="highlight"
           :disabled="disabled"
+          :read-only="readOnly"
+          :required="required"
         >
-          <Input placeholder="ada@example.com" />
-          <template v-if="labelSlot" #label>Label slot</template>
-          <template v-if="hintSlot" #hint>Hint slot</template>
-          <template v-if="descriptionSlot" #description>Description slot</template>
-          <template v-if="errorSlot" #error="{ message }">Error slot: {{ message }}</template>
-        </Field>
+          <template v-if="leadingSlot" #leading>https://</template>
+          <template v-if="trailingSlot" #trailing>.com</template>
+          <template v-if="clearIconSlot" #clearIcon>C</template>
+        </Input>
+        <p class="text-sm text-muted-foreground">modelValue: {{ value }}</p>
       </div>
     </section>
 
     <section>
-      <h2>examples</h2>
+      <h2>variants</h2>
+      <div class="grid items-start gap-x-12 gap-y-6 md:grid-cols-2">
+        <section v-for="option in inputVariantNames" :key="option">
+          <h3>{{ option }}</h3>
+          <Input :variant="option" :aria-label="option" placeholder="Search docs" icon="search" />
+        </section>
+      </div>
+    </section>
+
+    <section>
+      <h2>colors, with highlight</h2>
+      <div class="grid items-start gap-x-12 gap-y-6 md:grid-cols-2">
+        <section v-for="option in colors" :key="option">
+          <h3>{{ option }}</h3>
+          <Input :color="option" :aria-label="option" highlight default-value="Design systems" />
+        </section>
+      </div>
+    </section>
+
+    <section>
+      <h2>in a Field</h2>
       <div class="grid items-start gap-x-12 gap-y-10 md:grid-cols-2">
         <section v-for="option in fieldSizes" :key="option">
-          <h3>size {{ option }}</h3>
-          <Field
-            label="Password"
-            hint="Required"
-            description="At least 12 characters."
-            invalid
-            :errors="[{ message: 'Too short.' }]"
-            :size="option"
-          >
-            <Password />
+          <h3>the field's size, {{ option }}</h3>
+          <Field label="Email" description="We only use it to send receipts." :size="option">
+            <Input icon="search" clearable default-value="ada@example.com" />
           </Field>
         </section>
 
         <section>
-          <h3>several errors</h3>
-          <Field
-            label="Username"
-            invalid
-            :errors="[{ message: 'Too short.' }, { message: 'Use only letters.' }]"
-          >
-            <Input />
+          <h3>its own size, sm, in an lg field</h3>
+          <Field label="Email" size="lg">
+            <Input size="sm" placeholder="ada@example.com" />
+          </Field>
+        </section>
+
+        <section>
+          <h3>invalid</h3>
+          <Field label="Email" invalid :errors="[{ message: 'Enter a valid email.' }]">
+            <Input default-value="ada@" clearable />
+          </Field>
+        </section>
+
+        <section>
+          <h3>disabled</h3>
+          <Field label="Email" disabled>
+            <Input default-value="ada@example.com" clearable />
           </Field>
         </section>
 
@@ -122,58 +151,10 @@ const plans = [
           <h3>the browser's validation, after a submit</h3>
           <form class="flex flex-col items-start gap-3" @submit.prevent>
             <Field label="Work email" name="work-email">
-              <input type="email" required />
-            </Field>
-            <button class="rounded border px-3 py-1 text-sm">Send</button>
-          </form>
-        </section>
-
-        <section>
-          <h3>own messages for the browser's validation, after a submit</h3>
-          <form class="flex flex-col items-start gap-3" @submit.prevent>
-            <Field
-              label="Billing email"
-              name="billing-email"
-              :errors="[
-                { match: 'valueMissing', message: 'Enter your email.' },
-                { match: 'typeMismatch', message: 'Enter an email like ada@example.com.' },
-              ]"
-            >
               <Input type="email" required />
             </Field>
             <button class="rounded border px-3 py-1 text-sm">Send</button>
           </form>
-        </section>
-
-        <section>
-          <h3>a native control</h3>
-          <Field label="Country" name="country" description="Where you pay taxes.">
-            <select class="w-full rounded border bg-background px-2 py-1">
-              <option>Spain</option>
-              <option>Portugal</option>
-            </select>
-          </Field>
-        </section>
-
-        <section>
-          <h3>a textarea</h3>
-          <Field label="Bio" hint="Optional">
-            <Textarea />
-          </Field>
-        </section>
-
-        <section>
-          <h3>a radio group</h3>
-          <Field label="Plan" description="You can change it later.">
-            <RadioGroup :items="plans" default-value="pro" />
-          </Field>
-        </section>
-
-        <section>
-          <h3>a slider</h3>
-          <Field label="Volume" hint="75%">
-            <Slider :default-value="75" />
-          </Field>
         </section>
       </div>
     </section>

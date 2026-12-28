@@ -21,7 +21,7 @@ export const inputRootVariants = cva(
       } satisfies Record<InputSize, string>,
       variant: {
         outline: 'border-input dark:bg-input/30',
-        soft: 'border-transparent bg-muted/50 interactive:hover:bg-muted has-[input:focus-visible]:bg-muted',
+        soft: 'border-transparent bg-muted/50 has-[input:focus-visible]:bg-muted',
         subtle: 'border-input bg-muted',
         plain: 'border-transparent',
       } satisfies Record<InputVariant, string>,
@@ -42,18 +42,21 @@ export const inputVariants = cva(
   'h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground data-disabled:cursor-not-allowed',
 )
 
-export const inputLeadingVariants = cva('flex shrink-0 items-center pe-2 text-muted-foreground', {
-  variants: {
-    size: {
-      xs: '[&>svg]:size-3',
-      sm: '[&>svg]:size-3.5',
-      md: '[&>svg]:size-4',
-      lg: '[&>svg]:size-4.5',
-      xl: '[&>svg]:size-5',
-    } satisfies Record<InputSize, string>,
+export const inputLeadingVariants = cva(
+  'flex shrink-0 items-center self-stretch py-1 pe-2 text-muted-foreground',
+  {
+    variants: {
+      size: {
+        xs: '[&>svg]:size-3',
+        sm: '[&>svg]:size-3.5',
+        md: '[&>svg]:size-4',
+        lg: '[&>svg]:size-4.5',
+        xl: '[&>svg]:size-5',
+      } satisfies Record<InputSize, string>,
+    },
+    defaultVariants: { size: inputDefaults.size },
   },
-  defaultVariants: { size: inputDefaults.size },
-})
+)
 
 export const inputTrailingVariants = cva(
   'flex shrink-0 items-center gap-1.5 self-stretch py-1 ps-2 text-muted-foreground',
@@ -71,8 +74,6 @@ export const inputTrailingVariants = cva(
   },
 )
 
-export const inputIconVariants = cva('pointer-events-none shrink-0')
-
 export const inputClearVariants = cva(
   [
     'inline-flex aspect-square h-full shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground',
@@ -82,13 +83,21 @@ export const inputClearVariants = cva(
   {
     variants: {
       size: {
-        xs: 'last:-me-1 [&>svg]:size-3',
-        sm: 'last:-me-1.5 [&>svg]:size-3.5',
-        md: 'last:-me-2 [&>svg]:size-4',
-        lg: 'last:-me-2.5 [&>svg]:size-4.5',
-        xl: 'last:-me-3 [&>svg]:size-5',
+        xs: '[&>svg]:size-3',
+        sm: '[&>svg]:size-3.5',
+        md: '[&>svg]:size-4',
+        lg: '[&>svg]:size-4.5',
+        xl: '[&>svg]:size-5',
       } satisfies Record<InputSize, string>,
+      atEnd: { true: '', false: '' },
     },
-    defaultVariants: { size: inputDefaults.size },
+    compoundVariants: [
+      { atEnd: true, size: 'xs', class: '-me-1' },
+      { atEnd: true, size: 'sm', class: '-me-1.5' },
+      { atEnd: true, size: 'md', class: '-me-2' },
+      { atEnd: true, size: 'lg', class: '-me-2.5' },
+      { atEnd: true, size: 'xl', class: '-me-3' },
+    ],
+    defaultVariants: { size: inputDefaults.size, atEnd: false },
   },
 )
