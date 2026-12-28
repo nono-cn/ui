@@ -4,7 +4,7 @@ import type { TextareaSize, TextareaVariant } from '@/components/Textarea/types'
 
 export const textareaVariants = cva(
   [
-    'flex w-full min-w-0 rounded-md border bg-transparent text-foreground',
+    'block w-full min-w-0 rounded-md border bg-transparent text-foreground',
     'placeholder:text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none',
     'focus-visible:border-(--textarea-color-text) focus-visible:ring-[3px] focus-visible:ring-(--textarea-color-text)/30',
     'aria-invalid:border-error aria-invalid:focus-visible:ring-error/30',
@@ -20,14 +20,14 @@ export const textareaVariants = cva(
         xl: 'min-h-24 px-4 py-3 text-xl',
       } satisfies Record<TextareaSize, string>,
       variant: {
-        outline: 'border-input shadow-xs',
-        soft: 'border-transparent bg-muted/50 interactive:hover:bg-muted focus-visible:bg-muted',
+        outline: 'border-input dark:bg-input/30',
+        soft: 'border-transparent bg-muted/50 focus-visible:bg-muted',
         subtle: 'border-input bg-muted',
         plain: 'border-transparent',
       } satisfies Record<TextareaVariant, string>,
       autoResize: {
-        true: 'max-h-80 resize-none',
-        false: 'resize-y',
+        true: 'resize-none',
+        false: '',
       },
       highlight: {
         true: 'border-(--textarea-color-text)',

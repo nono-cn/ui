@@ -12,4 +12,3 @@ export type {
   TextareaUi,
   TextareaVariant,
 } from '@/components/Textarea/types'
-export { textareaVariants } from '@/components/Textarea/variants'
