@@ -9,7 +9,7 @@ import {
 import { FieldSet, fieldSetAttrsExclude, type FieldSetProps } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
-import { expectStyle, spacing, text, weight } from '@test/shared/styles'
+import { expectStyle, leading, spacing, text, weight } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="field-set-root"]'
@@ -124,7 +124,7 @@ describe('FieldSet', () => {
       })
 
       it('its lines are tight', () => {
-        expectStyle(LEGEND, { lineHeight: 'var(--leading-tight)' })
+        expectStyle(LEGEND, { lineHeight: leading('tight') })
       })
 
       it('it is semibold', () => {
