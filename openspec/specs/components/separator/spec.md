@@ -18,13 +18,14 @@ Every separator MUST be ui-sdk's `Separator`, a line that centers what it holds 
 
 ### Requirement: Prop label
 
-The separator MUST show `label` over its line, on the page background. Without `label` or the default slot, there MUST be no label.
+The separator MUST show `label` over its line, on the page background and in front of what is next to the separator. Without `label` or the default slot, there MUST be no label.
 
 #### Scenario: with label
 
 - **WHEN** `label` is `or`
 - **THEN** the label is a `span` that shows or
-- **AND** it sits over the line, on the page background (`relative bg-background`)
+- **AND** it covers the line behind it with the page background (`bg-background`)
+- **AND** it stays in front of what is next to the separator (`relative`)
 - **AND** it has some side padding (`px-2`)
 - **AND** it is small muted text (`text-sm text-muted-foreground`)
 - **AND** it is on one line (`whitespace-nowrap`)
@@ -48,7 +49,8 @@ The separator MUST run its line after `orientation`, `horizontal` or `vertical`,
 
 - **WHEN** `orientation` is `vertical`
 - **THEN** ui-sdk's `Separator` receives it
-- **AND** it takes the full height of its container or its row (`min-h-full self-stretch`)
+- **AND** it is as tall as its container (`min-h-full`)
+- **AND** it is as tall as its row (`self-stretch`)
 - **AND** it is laid out as a column (`flex-col`)
 - **AND** its line is its left border
 

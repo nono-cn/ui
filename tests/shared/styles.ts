@@ -1,4 +1,5 @@
 import { expect } from 'vitest'
+import type { ThemeColor } from '@nono/ui'
 import { one } from '@test/shared/dom'
 
 type Styles = Partial<Record<keyof CSSStyleDeclaration & string, string>>
@@ -24,14 +25,38 @@ export const text = (size: 'xs' | 'sm' | 'base' | 'lg' | 'xl') => `var(--text-${
 
 export const weight = (name: 'normal' | 'medium' | 'semibold' | 'bold') => `var(--weight-${name})`
 
+export const leading = (name: 'tight' | 'snug' | 'normal' | 'relaxed' | 'loose') =>
+  `var(--leading-${name})`
+
+type ColorName =
+  | 'background'
+  | 'foreground'
+  | 'card'
+  | 'card-foreground'
+  | 'popover'
+  | 'popover-foreground'
+  | 'muted'
+  | 'muted-foreground'
+  | 'accent'
+  | 'accent-foreground'
+  | 'overlay'
+  | 'border'
+  | 'input'
+  | 'ring'
+  | ThemeColor
+  | `${ThemeColor}-foreground`
+
+// Only the theme's colors: a component's own is written as it is, var(--button-color).
+export const color = (name: ColorName) => `var(--${name})`
+
 export const alpha = (variable: string, percentage: number) =>
   `color-mix(in oklab, var(${variable}) ${percentage}%, transparent)`
 
 const cssName = (property: string) =>
   property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 
-function read(element: Element, properties: string[]) {
-  const style = getComputedStyle(element)
+function read(element: Element, properties: string[], pseudo?: string) {
+  const style = getComputedStyle(element, pseudo)
   return Object.fromEntries(
     properties.map((property) => [
       property,
@@ -44,14 +69,44 @@ function read(element: Element, properties: string[]) {
   )
 }
 
+function applyInline(element: HTMLElement, styles: Styles) {
+  const own = element.getAttribute('style')
+  for (const [property, value] of Object.entries(styles)) {
+    element.style.setProperty(cssName(property), value, 'important')
+  }
+  return () => {
+    if (own === null) element.removeAttribute('style')
+    else element.setAttribute('style', own)
+  }
+}
+
+// A pseudo-element has no style attribute.
+function applyRule(selector: string, styles: Styles) {
+  const sheet = document.createElement('style')
+  const lines = Object.entries(styles).map(
+    ([property, value]) => `${cssName(property)}: ${value} !important;`,
+  )
+  sheet.textContent = `${selector} { ${lines.join(' ')} }`
+  document.head.append(sheet)
+  return () => sheet.remove()
+}
+
 // For values toHaveStyle can't resolve, like var() or 100%: the browser resolves them on the node itself.
+// The selector may end in ::before, ::after or ::placeholder.
 export function expectStyle(selector: string, styles: Styles) {
-  const element = one(selector) as HTMLElement
+  const [node, pseudo] = selector.split(/(?=::)/)
+  const element = one(node!) as HTMLElement
   expect(element, selector).not.toBeNull()
+  if (pseudo === '::before' || pseudo === '::after') {
+    const { content } = getComputedStyle(element, pseudo)
+    expect(content, `content of ${selector}`).not.toMatch(/^(none|normal|)$/)
+  }
+  if (pseudo === '::placeholder') {
+    expect(element.getAttribute('placeholder'), `placeholder of ${node}`).toBeTruthy()
+  }
 
   const properties = Object.keys(styles)
-  const actual = read(element, properties)
-  const own = element.getAttribute('style')
+  const actual = read(element, properties, pseudo)
 
   for (const [property, value] of Object.entries(styles)) {
     expect(CSS.supports(cssName(property), value), `${property}: ${value} is valid`).toBe(true)
@@ -62,17 +117,28 @@ export function expectStyle(selector: string, styles: Styles) {
     }
   }
 
-  for (const [property, value] of Object.entries(styles)) {
-    element.style.setProperty(cssName(property), value, 'important')
-  }
-  const expected = read(element, properties)
-  if (own === null) element.removeAttribute('style')
-  else element.setAttribute('style', own)
+  const restore = pseudo ? applyRule(selector, styles) : applyInline(element, styles)
+  const expected = read(element, properties, pseudo)
+  restore()
 
   expect(actual, `${selector} has ${JSON.stringify(styles)}`).toEqual(expected)
 }
 
-const boxOf = (selector: string) => {
+// Puts the node in a column, which stretches it: elsewhere an inline node fits its content anyway.
+export function expectFitWidth(selector: string) {
+  const column = 'display: flex; flex-direction: column; width: 20rem'
+  one(selector)!.parentElement!.setAttribute('style', column)
+  expectStyle(selector, { width: 'fit-content' })
+}
+
+// Puts the node in a column that does not stretch it: elsewhere a block fills its container anyway.
+export function expectFullWidth(selector: string) {
+  const column = 'display: flex; flex-direction: column; align-items: start; width: 20rem'
+  one(selector)!.parentElement!.setAttribute('style', column)
+  expectStyle(selector, { width: '100%' })
+}
+
+export const boxOf = (selector: string) => {
   const element = one(selector)
   expect(element, selector).not.toBeNull()
   return element!.getBoundingClientRect()
@@ -85,6 +151,10 @@ export function expectCenteredRow(container: string, nodes: string[]) {
   const left = Math.min(...boxes.map((box) => box.left)) - outer.left
   const right = outer.right - Math.max(...boxes.map((box) => box.right))
   expect(left, `space at the left and right in ${container}`).toBeCloseTo(right, 1)
+
+  // Nodes stretched from top to bottom look centered anyway: one must be shorter or taller.
+  const tops = boxes.map((box) => Math.abs(box.top - outer.top))
+  expect(Math.max(...tops), `space above some node in ${container}`).toBeGreaterThan(0)
   boxes.forEach((box, index) => {
     const above = box.top - outer.top
     const below = outer.bottom - box.bottom
