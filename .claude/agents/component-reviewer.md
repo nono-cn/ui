@@ -33,9 +33,11 @@ Don't edit `src/`: report its bugs and dead code with file, line and the change 
 
 ## 3. Write the tests
 
-Follow the `component-tests` skill, for the spec test, the anatomy one when the component has its own `anatomy.ts` and it gives something, and the visual one. Write them from the scenarios, not from the code. For a reported bug, write the test for what the component should do and say in the report that it will fail until it is fixed. Where the right behavior is the user's to decide, write no test and say so.
+Follow the `component-tests` skill, for the spec test, with a check for every line about the look, and the anatomy one when the component has its own `anatomy.ts` and it gives something. Write them from the scenarios, not from the code. For a reported bug, write the test for what the component should do and say in the report that it will fail until it is fixed. Where the right behavior is the user's to decide, write no test and say so.
 
 When tests already exist, edit only what has to change instead of rewriting the file, and remove the ones whose scenario is gone.
+
+When the component still has a gallery (`<Component>.visual.browser.tsx`), go through its cases as the skill says, then delete it with its screenshots. Never write a new one.
 
 ## Limits
 
@@ -46,4 +48,4 @@ Don't run tests, lint, typecheck, Docker or `npm run check`. Don't commit.
 1. Bugs and dead code in `src/`, most serious first, with file and line. If there are none, say so.
 2. What you changed in the spec, and why.
 3. Decisions that are the user's.
-4. The tests you wrote, any scenario left without one, and the commands to run them, including the one for new screenshots when the gallery changed.
+4. The tests you wrote, any scenario or line left without one, and the commands to run them. If you deleted a gallery, the cases you added to the spec and the ones you left out on purpose.
