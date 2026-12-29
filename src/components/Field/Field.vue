@@ -37,7 +37,7 @@ const hasLabel = () => Boolean(props.label || slots.label)
 const hasHint = () => Boolean(props.hint || slots.hint)
 const hasDescription = () => Boolean(props.description || slots.description)
 
-provideField({ name: () => props.name, size: () => size.value })
+provideField({ size: () => size.value })
 
 const rootProps = computed(() => ({
   ...useUi({
