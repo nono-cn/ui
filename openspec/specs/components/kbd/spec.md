@@ -129,19 +129,22 @@ The kbd MUST set its height, minimum width and text size after `size`: `sm`, `md
 #### Scenario: with size sm
 
 - **WHEN** `size` is `sm`
-- **THEN** it is the smallest, at least as wide as it is tall (`h-4 min-w-4`)
-- **AND** it has tiny text (`text-[0.625rem]`)
+- **THEN** it is the smallest (`h-4`)
+- **AND** it is at least as wide as it is tall (`min-w-4`)
+- **AND** it has the tiniest text (`text-[0.625rem]`)
 
 #### Scenario: with size md
 
 - **WHEN** `size` is `md`
-- **THEN** it is medium, at least as wide as it is tall (`h-5 min-w-5`)
+- **THEN** it is medium (`h-5`)
+- **AND** it is at least as wide as it is tall (`min-w-5`)
 - **AND** it has tiny text (`text-[0.6875rem]`)
 
 #### Scenario: with size lg
 
 - **WHEN** `size` is `lg`
-- **THEN** it is the largest, at least as wide as it is tall (`h-6 min-w-6`)
+- **THEN** it is the largest (`h-6`)
+- **AND** it is at least as wide as it is tall (`min-w-6`)
 - **AND** it has extra small text (`text-xs`)
 
 #### Scenario: with size unknown

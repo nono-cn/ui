@@ -1,11 +1,20 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { defineComponent } from 'vue'
-import { Kbd, useShortcut, type KbdState } from '@nono/ui'
-import { expectFill } from '@test/shared/colors'
+import { Kbd, themeColors, useShortcut, type KbdSize, type KbdState } from '@nono/ui'
+import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { kbdText } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
+import {
+  alpha,
+  expectCenteredRow,
+  expectStyle,
+  radius,
+  spacing,
+  text,
+  weight,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="kbd-root"]'
@@ -19,6 +28,35 @@ const hintText = async (shortcut: string) => {
   })
   return (await render(Hint)).container.textContent
 }
+
+type Line = [fact: string, styles: Parameters<typeof expectStyle>[1]]
+
+const sizes: { size: KbdSize; lines: Line[] }[] = [
+  {
+    size: 'sm',
+    lines: [
+      ['it is the smallest', { height: spacing(4) }],
+      ['it is at least as wide as it is tall', { minWidth: spacing(4) }],
+      ['it has the tiniest text', { fontSize: '0.625rem' }],
+    ],
+  },
+  {
+    size: 'md',
+    lines: [
+      ['it is medium', { height: spacing(5) }],
+      ['it is at least as wide as it is tall', { minWidth: spacing(5) }],
+      ['it has tiny text', { fontSize: '0.6875rem' }],
+    ],
+  },
+  {
+    size: 'lg',
+    lines: [
+      ['it is the largest', { height: spacing(6) }],
+      ['it is at least as wide as it is tall', { minWidth: spacing(6) }],
+      ['it has extra small text', { fontSize: text('xs') }],
+    ],
+  },
+]
 
 describe('Kbd', () => {
   describe('Ui', () => {
@@ -36,7 +74,7 @@ describe('Kbd', () => {
   describe('Base', () => {
     describe('every kbd', () => {
       beforeEach(async () => {
-        await render(Kbd)
+        await render(() => <Kbd>{{ default: () => <b>Slot</b> }}</Kbd>)
       })
 
       it('it is a kbd', () => {
@@ -45,6 +83,58 @@ describe('Kbd', () => {
 
       it('page translators leave its text as it is', () => {
         expect(one(ROOT)).toHaveAttribute('translate', 'no')
+      })
+
+      it('it sits in a line of text', () => {
+        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
+      })
+
+      it('it is as wide as its content', () => {
+        const column = 'display: flex; flex-direction: column; width: 20rem'
+        one(ROOT)!.parentElement!.setAttribute('style', column)
+        expectStyle(ROOT, { width: 'fit-content' })
+      })
+
+      it('it does not shrink', () => {
+        expect(one(ROOT)).toHaveStyle({ flexShrink: '0' })
+      })
+
+      it('it centers its content', () => {
+        const root = one(ROOT) as HTMLElement
+        root.style.width = '10rem'
+        root.style.height = '10rem'
+        expectCenteredRow(ROOT, [`${ROOT} > b`])
+      })
+
+      it('it sets the nodes it holds a little apart', () => {
+        expectStyle(ROOT, { gap: spacing(1) })
+      })
+
+      it('it has a small side padding', () => {
+        expectStyle(ROOT, { paddingInline: spacing(1) })
+      })
+
+      it('it has a border and rounded corners', () => {
+        expect(one(ROOT)).toHaveStyle({ borderStyle: 'solid', borderWidth: '1px' })
+        expectStyle(ROOT, { borderRadius: radius('md') })
+      })
+
+      it('its text stays on one line', () => {
+        expect(one(ROOT)).toHaveStyle({ whiteSpace: 'nowrap' })
+      })
+
+      it('its text is in the code font', () => {
+        // The code font is the body font by default: only another one tells them apart.
+        one(ROOT)!.parentElement!.setAttribute('style', '--font-code: serif')
+        expect(one(ROOT)).toHaveStyle({ fontFamily: 'serif' })
+      })
+
+      it('its text is medium weight', () => {
+        expectStyle(ROOT, { fontWeight: weight('medium') })
+      })
+
+      it('its text is uppercase', () => {
+        expect(one(ROOT)).toHaveStyle({ textTransform: 'uppercase' })
       })
     })
   })
@@ -68,6 +158,78 @@ describe('Kbd', () => {
   })
 
   describe('Prop variant', () => {
+    describe('with variant solid', () => {
+      beforeEach(async () => {
+        await render(viewKbd({ variant: 'solid' }))
+      })
+
+      it('it has no visible border', () => {
+        expect(one(ROOT)).toHaveStyle({ borderColor: 'rgba(0, 0, 0, 0)' })
+      })
+
+      it('it is filled with the color', () => {
+        expectStyle(ROOT, { backgroundColor: 'var(--kbd-color)' })
+      })
+
+      it("its text is in the color's foreground", () => {
+        expectStyle(ROOT, { color: 'var(--kbd-color-foreground)' })
+      })
+    })
+
+    describe('with variant outline', () => {
+      beforeEach(async () => {
+        await render(viewKbd({ variant: 'outline' }))
+      })
+
+      it('it has a border in the text tone at 40%', () => {
+        expectStyle(ROOT, { borderColor: alpha('--kbd-color-text', 40) })
+      })
+
+      it('it has no background', () => {
+        expect(one(ROOT)).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' })
+      })
+
+      it('its text is in the text tone', () => {
+        expectStyle(ROOT, { color: 'var(--kbd-color-text)' })
+      })
+    })
+
+    describe('with variant soft', () => {
+      beforeEach(async () => {
+        await render(viewKbd({ variant: 'soft' }))
+      })
+
+      it('it has no visible border', () => {
+        expect(one(ROOT)).toHaveStyle({ borderColor: 'rgba(0, 0, 0, 0)' })
+      })
+
+      it('its background is the color at 10%', () => {
+        expectStyle(ROOT, { backgroundColor: alpha('--kbd-color', 10) })
+      })
+
+      it('its text is in the text tone', () => {
+        expectStyle(ROOT, { color: 'var(--kbd-color-text)' })
+      })
+    })
+
+    describe('with variant subtle', () => {
+      beforeEach(async () => {
+        await render(viewKbd({ variant: 'subtle' }))
+      })
+
+      it('it has a border in the text tone at 20%', () => {
+        expectStyle(ROOT, { borderColor: alpha('--kbd-color-text', 20) })
+      })
+
+      it('its background is the color at 10%', () => {
+        expectStyle(ROOT, { backgroundColor: alpha('--kbd-color', 10) })
+      })
+
+      it('its text is in the text tone', () => {
+        expectStyle(ROOT, { color: 'var(--kbd-color-text)' })
+      })
+    })
+
     describe('with variant unknown', () => {
       it.each(['ghost', undefined])('it looks like subtle with %s', async (variant) => {
         const unknown = (await render(viewKbd({ variant }))).container
@@ -78,6 +240,20 @@ describe('Kbd', () => {
   })
 
   describe('Prop color', () => {
+    describe.each(themeColors)('with color %s', (color) => {
+      it(`it uses the --${color} tokens`, async () => {
+        await render(viewKbd({ color }))
+        expectTokens(one(ROOT)!, 'kbd', color)
+      })
+    })
+
+    describe('with color custom token', () => {
+      it('it uses --custom, --custom-foreground and --custom-text', async () => {
+        await render(() => <div style={customTokens}>{viewKbd({ color: 'custom' })}</div>)
+        expectTokens(one(ROOT)!, 'kbd', 'custom')
+      })
+    })
+
     describe('with color unknown', () => {
       it.each([undefined, '', '#db2777', 'missing'])(
         'it looks like neutral with %j',
@@ -90,6 +266,13 @@ describe('Kbd', () => {
   })
 
   describe('Prop size', () => {
+    describe.each(sizes)('with size $size', ({ size, lines }) => {
+      it.each(lines)('%s', async (_, styles) => {
+        await render(viewKbd({ size }))
+        expectStyle(ROOT, styles)
+      })
+    })
+
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
         const unknown = (await render(viewKbd({ size }))).container
