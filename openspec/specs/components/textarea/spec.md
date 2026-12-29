@@ -16,7 +16,6 @@ Every textarea MUST be ui-sdk's `Textarea`, a full-width box with a border and r
 - **THEN** its root is ui-sdk's `Textarea`
 - **AND** its rows are set to three (`rows="3"`)
 - **AND** it is a full-width block (`block w-full`)
-- **AND** it can shrink in a row (`min-w-0`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
 - **AND** its text is in the text color (`text-foreground`)
 - **AND** its placeholder is muted (`placeholder:text-muted-foreground`)

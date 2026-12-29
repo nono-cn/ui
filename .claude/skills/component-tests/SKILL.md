@@ -200,6 +200,7 @@ The spec says how the component looks and the spec test checks it, line by line.
 - **No helper per property:** write one only for what has to be computed or measured. A scale of the theme gets a function that gives its value (`radius`), and a variable of the component is written as it is (`var(--button-color-text)`).
 - **The test sets the state** its line names before checking: `data-force` and `forceStates()` for hover, focus and press, a prop, a click. Tests run with reduced motion: `setMotion('no-preference')` turns it on until the test ends.
 - **A utility for a descendant** (`[&_svg]:size-4`) is checked on the descendant.
+- **A pseudo-element** is checked with `expectStyle` too, its selector ending in `::before`, `::after` or `::placeholder`: ``expectStyle(`${ROOT}::after`, { inset: spacing(1) })``.
 - **`dark:`** needs one test in light and one in dark, with `data-color-scheme` on the root element. Without `dark:` in its utilities, a line is tested in one scheme only.
 - **Colors:** each `with color <token>` with `expectTokens`.
 - **A position is measured**, not read from `align-items`: `expectCenteredRow` in a box wider than its content, `expectSquare`, or `getBoundingClientRect()`. The nodes must leave some space, or it always passes.

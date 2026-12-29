@@ -93,7 +93,7 @@ describe('Textarea', () => {
   describe('Base', () => {
     describe('every textarea', () => {
       beforeEach(async () => {
-        await render(viewTextarea())
+        await render(viewTextarea({ placeholder: 'Write a message' }))
       })
 
       it("its root is ui-sdk's Textarea", () => {
@@ -109,12 +109,6 @@ describe('Textarea', () => {
         expectStyle(ROOT, { width: '100%' })
       })
 
-      it('it can shrink in a row', () => {
-        // Outside a row, the browser gives 0px for a minimum width that is not set too.
-        one(ROOT)!.parentElement!.style.display = 'flex'
-        expect(one(ROOT)).toHaveStyle({ minWidth: '0px' })
-      })
-
       it('it has a border and rounded corners', () => {
         expect(one(ROOT)).toHaveStyle({ borderStyle: 'solid', borderWidth: '1px' })
         expectStyle(ROOT, { borderRadius: radius('md') })
@@ -125,11 +119,7 @@ describe('Textarea', () => {
       })
 
       it('its placeholder is muted', () => {
-        const root = one(ROOT) as HTMLElement
-        root.setAttribute('placeholder', 'Email')
-        const { color } = getComputedStyle(root, '::placeholder')
-        root.style.color = 'var(--muted-foreground)'
-        expect(color).toBe(getComputedStyle(root).color)
+        expectStyle(`${ROOT}::placeholder`, { color: 'var(--muted-foreground)' })
       })
 
       it('its colors change smoothly', () => {
