@@ -9,7 +9,7 @@ import {
 import { FieldSet, fieldSetAttrsExclude, type FieldSetProps } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
-import { expectStyle, leading, spacing, text, weight } from '@test/shared/styles'
+import { color, expectStyle, leading, spacing, text, weight } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="field-set-root"]'
@@ -132,7 +132,7 @@ describe('FieldSet', () => {
       })
 
       it('it is in the foreground color', () => {
-        expectStyle(LEGEND, { color: 'var(--foreground)' })
+        expectStyle(LEGEND, { color: color('foreground') })
       })
     })
 
@@ -186,7 +186,7 @@ describe('FieldSet', () => {
       })
 
       it('it is in the muted color', () => {
-        expectStyle(DESCRIPTION, { color: 'var(--muted-foreground)' })
+        expectStyle(DESCRIPTION, { color: color('muted-foreground') })
       })
     })
 

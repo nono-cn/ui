@@ -16,6 +16,7 @@ import { received } from '@test/shared/received'
 import {
   alpha,
   expectCenteredRow,
+  expectFitWidth,
   expectSameSize,
   expectStyle,
   radius,
@@ -118,9 +119,7 @@ describe('Badge', () => {
       })
 
       it('it is as wide as its content', () => {
-        const column = 'display: flex; flex-direction: column; width: 20rem'
-        one(ROOT)!.parentElement!.setAttribute('style', column)
-        expectStyle(ROOT, { width: 'fit-content' })
+        expectFitWidth(ROOT)
       })
 
       it.each(badgeSizes)(

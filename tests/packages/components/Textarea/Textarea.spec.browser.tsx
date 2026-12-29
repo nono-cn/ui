@@ -9,7 +9,7 @@ import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
 import { forceStates } from '@test/shared/states'
-import { alpha, expectStyle, radius, spacing, text } from '@test/shared/styles'
+import { alpha, color, expectStyle, radius, spacing, text } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="textarea-root"]'
@@ -115,11 +115,11 @@ describe('Textarea', () => {
       })
 
       it('its text is in the text color', () => {
-        expectStyle(ROOT, { color: 'var(--foreground)' })
+        expectStyle(ROOT, { color: color('foreground') })
       })
 
       it('its placeholder is muted', () => {
-        expectStyle(`${ROOT}::placeholder`, { color: 'var(--muted-foreground)' })
+        expectStyle(`${ROOT}::placeholder`, { color: color('muted-foreground') })
       })
 
       it('its colors change smoothly', () => {
@@ -182,7 +182,7 @@ describe('Textarea', () => {
       })
 
       it('it has a border in the input border color', () => {
-        expectStyle(ROOT, { borderColor: 'var(--input)' })
+        expectStyle(ROOT, { borderColor: color('input') })
       })
 
       it('it has no background in light mode', () => {
@@ -212,7 +212,7 @@ describe('Textarea', () => {
 
       it('its background is fully muted on keyboard focus', async () => {
         await focus()
-        expectStyle(ROOT, { backgroundColor: 'var(--muted)' })
+        expectStyle(ROOT, { backgroundColor: color('muted') })
       })
     })
 
@@ -222,11 +222,11 @@ describe('Textarea', () => {
       })
 
       it('it has a border in the input border color', () => {
-        expectStyle(ROOT, { borderColor: 'var(--input)' })
+        expectStyle(ROOT, { borderColor: color('input') })
       })
 
       it('its background is muted', () => {
-        expectStyle(ROOT, { backgroundColor: 'var(--muted)' })
+        expectStyle(ROOT, { backgroundColor: color('muted') })
       })
     })
 
@@ -461,7 +461,7 @@ describe('Textarea', () => {
       })
 
       it('its border is in the error color', () => {
-        expectStyle(ROOT, { borderColor: 'var(--error)' })
+        expectStyle(ROOT, { borderColor: color('error') })
       })
 
       it('it has no ring without focus', () => {
@@ -470,7 +470,7 @@ describe('Textarea', () => {
 
       it('keyboard focus keeps the border in the error color', async () => {
         await focus()
-        expectStyle(ROOT, { borderColor: 'var(--error)' })
+        expectStyle(ROOT, { borderColor: color('error') })
       })
 
       it('keyboard focus shows a ring in the error color at 30%', async () => {
@@ -486,18 +486,18 @@ describe('Textarea', () => {
             <Textarea highlight />
           </Field>
         ))
-        expectStyle(ROOT, { borderColor: 'var(--error)' })
+        expectStyle(ROOT, { borderColor: color('error') })
       })
     })
 
     describe('with aria-invalid', () => {
       it('it looks like a textarea in an invalid Field', async () => {
         await render(viewTextarea({ 'aria-invalid': 'true' }))
-        expectStyle(ROOT, { borderColor: 'var(--error)' })
+        expectStyle(ROOT, { borderColor: color('error') })
         expect(one(ROOT)).toHaveStyle({ boxShadow: 'none' })
         await focus()
         expectStyle(ROOT, {
-          borderColor: 'var(--error)',
+          borderColor: color('error'),
           boxShadow: `0 0 0 3px ${alpha('--error', 30)}`,
         })
       })

@@ -4,7 +4,15 @@ import { Label as LabelRoot } from '@ui-sdk/vue/label'
 import { Label, type LabelProps } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
-import { expectCenteredRow, expectStyle, spacing, text, weight } from '@test/shared/styles'
+import {
+  color,
+  expectCenteredRow,
+  expectFitWidth,
+  expectStyle,
+  spacing,
+  text,
+  weight,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="label-root"]'
@@ -39,13 +47,9 @@ describe('Label', () => {
         expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
       })
 
-      it.each(['flex; flex-direction: column', 'grid'])(
-        'it is as wide as its content, not stretched by a container with display: %s',
-        (display) => {
-          one(ROOT)!.parentElement!.setAttribute('style', `display: ${display}; width: 20rem`)
-          expectStyle(ROOT, { width: 'fit-content' })
-        },
-      )
+      it('it is as wide as its content, not stretched by its container', () => {
+        expectFitWidth(ROOT)
+      })
 
       it('what it holds sits in a row, centered vertically', () => {
         ;(one(ROOT) as HTMLElement).style.height = '10rem'
@@ -65,7 +69,7 @@ describe('Label', () => {
       })
 
       it('its text is in the text color', () => {
-        expectStyle(ROOT, { color: 'var(--foreground)' })
+        expectStyle(ROOT, { color: color('foreground') })
       })
     })
   })
