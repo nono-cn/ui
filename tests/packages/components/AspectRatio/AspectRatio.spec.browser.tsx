@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { AspectRatio } from '@nono/ui'
 import { one } from '@test/shared/dom'
-import { expectCovers, expectSquare, expectStyle } from '@test/shared/styles'
+import { boxOf, expectCovers, expectSquare, expectStyle } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="aspect-ratio-root"]'
@@ -10,7 +10,7 @@ const ROOT = '[data-ui="aspect-ratio-root"]'
 const viewAspectRatio = (props: Record<string, unknown> = {}) => <AspectRatio {...props} />
 
 const expectRatio = (selector: string, ratio: number) => {
-  const { width, height } = one(selector)!.getBoundingClientRect()
+  const { width, height } = boxOf(selector)
   expect(width / height, `width / height of ${selector}`).toBeCloseTo(ratio, 2)
 }
 

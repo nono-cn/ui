@@ -131,7 +131,14 @@ export function expectFitWidth(selector: string) {
   expectStyle(selector, { width: 'fit-content' })
 }
 
-const boxOf = (selector: string) => {
+// Puts the node in a column that does not stretch it: elsewhere a block fills its container anyway.
+export function expectFullWidth(selector: string) {
+  const column = 'display: flex; flex-direction: column; align-items: start; width: 20rem'
+  one(selector)!.parentElement!.setAttribute('style', column)
+  expectStyle(selector, { width: '100%' })
+}
+
+export const boxOf = (selector: string) => {
   const element = one(selector)
   expect(element, selector).not.toBeNull()
   return element!.getBoundingClientRect()
@@ -145,9 +152,9 @@ export function expectCenteredRow(container: string, nodes: string[]) {
   const right = outer.right - Math.max(...boxes.map((box) => box.right))
   expect(left, `space at the left and right in ${container}`).toBeCloseTo(right, 1)
 
-  // Nodes stretched from top to bottom leave no space, centered or not.
-  const highest = Math.max(...boxes.map((box) => box.top)) - outer.top
-  expect(highest, `space above some node in ${container}`).toBeGreaterThan(0)
+  // Nodes stretched from top to bottom look centered anyway: one must be shorter or taller.
+  const tops = boxes.map((box) => Math.abs(box.top - outer.top))
+  expect(Math.max(...tops), `space above some node in ${container}`).toBeGreaterThan(0)
   boxes.forEach((box, index) => {
     const above = box.top - outer.top
     const below = outer.bottom - box.bottom
