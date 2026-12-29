@@ -1,4 +1,5 @@
 import { expect } from 'vitest'
+import type { ThemeColor } from '@nono/ui'
 import { one } from '@test/shared/dom'
 
 type Styles = Partial<Record<keyof CSSStyleDeclaration & string, string>>
@@ -26,6 +27,27 @@ export const weight = (name: 'normal' | 'medium' | 'semibold' | 'bold') => `var(
 
 export const leading = (name: 'tight' | 'snug' | 'normal' | 'relaxed' | 'loose') =>
   `var(--leading-${name})`
+
+type ColorName =
+  | 'background'
+  | 'foreground'
+  | 'card'
+  | 'card-foreground'
+  | 'popover'
+  | 'popover-foreground'
+  | 'muted'
+  | 'muted-foreground'
+  | 'accent'
+  | 'accent-foreground'
+  | 'overlay'
+  | 'border'
+  | 'input'
+  | 'ring'
+  | ThemeColor
+  | `${ThemeColor}-foreground`
+
+// Only the theme's colors: a component's own is written as it is, var(--button-color).
+export const color = (name: ColorName) => `var(--${name})`
 
 export const alpha = (variable: string, percentage: number) =>
   `color-mix(in oklab, var(${variable}) ${percentage}%, transparent)`
@@ -102,6 +124,13 @@ export function expectStyle(selector: string, styles: Styles) {
   expect(actual, `${selector} has ${JSON.stringify(styles)}`).toEqual(expected)
 }
 
+// Puts the node in a column, which stretches it: elsewhere an inline node fits its content anyway.
+export function expectFitWidth(selector: string) {
+  const column = 'display: flex; flex-direction: column; width: 20rem'
+  one(selector)!.parentElement!.setAttribute('style', column)
+  expectStyle(selector, { width: 'fit-content' })
+}
+
 const boxOf = (selector: string) => {
   const element = one(selector)
   expect(element, selector).not.toBeNull()
@@ -115,6 +144,10 @@ export function expectCenteredRow(container: string, nodes: string[]) {
   const left = Math.min(...boxes.map((box) => box.left)) - outer.left
   const right = outer.right - Math.max(...boxes.map((box) => box.right))
   expect(left, `space at the left and right in ${container}`).toBeCloseTo(right, 1)
+
+  // Nodes stretched from top to bottom leave no space, centered or not.
+  const highest = Math.max(...boxes.map((box) => box.top)) - outer.top
+  expect(highest, `space above some node in ${container}`).toBeGreaterThan(0)
   boxes.forEach((box, index) => {
     const above = box.top - outer.top
     const below = outer.bottom - box.bottom

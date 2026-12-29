@@ -16,6 +16,7 @@ import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
 import {
+  color,
   expectCenteredRow,
   expectSameSize,
   expectStyle,
@@ -211,7 +212,7 @@ describe('Chip', () => {
       })
 
       it('the indicator has a ring in the page background', () => {
-        expectStyle(INDICATOR, { boxShadow: '0 0 0 2px var(--background)' })
+        expectStyle(INDICATOR, { boxShadow: `0 0 0 2px ${color('background')}` })
       })
     })
   })
