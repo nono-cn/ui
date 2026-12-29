@@ -8,17 +8,18 @@ An icon centered in a square tile with rounded corners, in the variants, colors 
 
 ### Requirement: Base
 
-Every icon tile MUST render as a square box with a border and rounded corners that centers its content and does not shrink. It MUST be centered in its line of text, and its content MUST NOT be selectable.
+Every icon tile MUST render as a `span` in a line of text, centered in it: a box with a border and rounded corners that centers its content and does not shrink. Its content MUST NOT be selectable.
 
 #### Scenario: every icon tile
 
 - **WHEN** the icon tile renders, whatever its props
-- **THEN** its root is `IconTileRoot`, a `span`
-- **AND** its content cannot be selected (`select-none`)
-- **AND** it is an inline box that centers its content (`inline-flex items-center justify-center`)
-- **AND** it is centered in its line of text (`align-middle`)
+- **THEN** it is a `span`
+- **AND** it sits in a line of text (`inline-flex`)
+- **AND** it is centered in its line (`align-middle`)
 - **AND** it does not shrink (`shrink-0`)
+- **AND** it centers its content (`items-center justify-center`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
+- **AND** its content cannot be selected (`select-none`)
 
 ### Requirement: Prop icon
 
@@ -74,7 +75,8 @@ The icon tile MUST style its border, its background and the color of its content
 - **AND** its background is muted at 50% (`bg-muted/50`)
 - **AND** its content is in the text tone (`text-(--icon-tile-color-text)`)
 - **AND** an inner tile sits inside its edges (`relative` on the tile, `after:absolute after:inset-(--icon-tile-inset)`)
-- **AND** the inner tile is behind the content and over the tile's background (`isolate` on the tile, `after:-z-10`)
+- **AND** the inner tile is behind the content (`after:-z-10`)
+- **AND** the inner tile is over the tile's background, not behind it (`isolate` on the tile)
 - **AND** the inner tile is in the card color (`after:bg-card`)
 - **AND** the inner tile has a border in the border color (`after:border after:border-border`)
 - **AND** the inner tile has a light shadow (`after:shadow-xs`)

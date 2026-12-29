@@ -30,8 +30,8 @@ export const alpha = (variable: string, percentage: number) =>
 const cssName = (property: string) =>
   property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 
-function read(element: Element, properties: string[]) {
-  const style = getComputedStyle(element)
+function read(element: Element, properties: string[], pseudo?: string) {
+  const style = getComputedStyle(element, pseudo)
   return Object.fromEntries(
     properties.map((property) => [
       property,
@@ -44,14 +44,41 @@ function read(element: Element, properties: string[]) {
   )
 }
 
+function applyInline(element: HTMLElement, styles: Styles) {
+  const own = element.getAttribute('style')
+  for (const [property, value] of Object.entries(styles)) {
+    element.style.setProperty(cssName(property), value, 'important')
+  }
+  return () => {
+    if (own === null) element.removeAttribute('style')
+    else element.setAttribute('style', own)
+  }
+}
+
+// A pseudo-element has no style attribute.
+function applyRule(selector: string, styles: Styles) {
+  const sheet = document.createElement('style')
+  const lines = Object.entries(styles).map(
+    ([property, value]) => `${cssName(property)}: ${value} !important;`,
+  )
+  sheet.textContent = `${selector} { ${lines.join(' ')} }`
+  document.head.append(sheet)
+  return () => sheet.remove()
+}
+
 // For values toHaveStyle can't resolve, like var() or 100%: the browser resolves them on the node itself.
+// The selector may end in ::before or ::after.
 export function expectStyle(selector: string, styles: Styles) {
-  const element = one(selector) as HTMLElement
+  const [node, pseudo] = selector.split(/(?=::)/)
+  const element = one(node!) as HTMLElement
   expect(element, selector).not.toBeNull()
+  if (pseudo) {
+    const { content } = getComputedStyle(element, pseudo)
+    expect(content, `content of ${selector}`).not.toMatch(/^(none|normal|)$/)
+  }
 
   const properties = Object.keys(styles)
-  const actual = read(element, properties)
-  const own = element.getAttribute('style')
+  const actual = read(element, properties, pseudo)
 
   for (const [property, value] of Object.entries(styles)) {
     expect(CSS.supports(cssName(property), value), `${property}: ${value} is valid`).toBe(true)
@@ -62,12 +89,9 @@ export function expectStyle(selector: string, styles: Styles) {
     }
   }
 
-  for (const [property, value] of Object.entries(styles)) {
-    element.style.setProperty(cssName(property), value, 'important')
-  }
-  const expected = read(element, properties)
-  if (own === null) element.removeAttribute('style')
-  else element.setAttribute('style', own)
+  const restore = pseudo ? applyRule(selector, styles) : applyInline(element, styles)
+  const expected = read(element, properties, pseudo)
+  restore()
 
   expect(actual, `${selector} has ${JSON.stringify(styles)}`).toEqual(expected)
 }
