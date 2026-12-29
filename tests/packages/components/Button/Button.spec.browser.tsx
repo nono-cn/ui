@@ -19,6 +19,7 @@ import { forceStates, type ForcedState } from '@test/shared/states'
 import {
   alpha,
   expectCenteredRow,
+  expectFullWidth,
   expectSameSize,
   expectSquare,
   expectStyle,
@@ -563,7 +564,7 @@ describe('Button', () => {
     describe('with block', () => {
       it('it is full width', async () => {
         await render(Button, { props: { label: 'Button', block: true } })
-        expectStyle(ROOT, { width: '100%' })
+        expectFullWidth(ROOT)
       })
     })
   })

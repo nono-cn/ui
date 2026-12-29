@@ -2,11 +2,28 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { ref } from 'vue'
 import { FieldDescription, FieldError, FieldLabel, Field as FieldRoot } from '@ui-sdk/vue/field'
-import { Field, fieldUiExclude, Input, type FieldErrorItem, type FieldProps } from '@nono/ui'
+import {
+  Field,
+  fieldUiExclude,
+  Input,
+  type FieldErrorItem,
+  type FieldProps,
+  type FieldSize,
+} from '@nono/ui'
 import { all, one } from '@test/shared/dom'
 import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
+import {
+  boxOf,
+  color,
+  expectCenteredRow,
+  expectFullWidth,
+  expectStyle,
+  spacing,
+  text,
+  weight,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="field-root"]'
@@ -45,6 +62,14 @@ const texts = (selector: string) => all(selector).map((node) => node.textContent
 
 const browserMessage = () => (one(CONTROL) as HTMLInputElement).validationMessage
 
+const sizes: { size: FieldSize; fact: string; fontSize: string }[] = [
+  { size: 'xs', fact: 'its texts are extra small', fontSize: text('xs') },
+  { size: 'sm', fact: 'its texts are extra small', fontSize: text('xs') },
+  { size: 'md', fact: 'its texts are small', fontSize: text('sm') },
+  { size: 'lg', fact: 'its texts are small', fontSize: text('sm') },
+  { size: 'xl', fact: 'its texts are base size', fontSize: text('base') },
+]
+
 describe('Field', () => {
   describe('Ui', () => {
     uiTests({
@@ -61,11 +86,6 @@ describe('Field', () => {
 
   describe('Reactivity', () => {
     reactivityTests({
-      render: viewField,
-      changes: { name: ['email', 'contact'], disabled: [false, true] },
-    })
-
-    reactivityTests({
       render: (props) => (
         <Field {...props}>
           <Input />
@@ -77,9 +97,21 @@ describe('Field', () => {
 
   describe('Base', () => {
     describe('every field', () => {
-      it("its root is ui-sdk's Field", async () => {
-        await render(Field)
+      beforeEach(async () => {
+        await render(viewField())
+      })
+
+      it("its root is ui-sdk's Field", () => {
         expect(received(ROOT, FieldRoot)).toBeDefined()
+      })
+
+      it('it is a full-width column', () => {
+        expect(one(ROOT)).toHaveStyle({ display: 'grid' })
+        expectFullWidth(ROOT)
+      })
+
+      it('what it holds is a little apart', () => {
+        expectStyle(ROOT, { gap: spacing(1.5) })
       })
     })
   })
@@ -95,13 +127,22 @@ describe('Field', () => {
         expect(one(LABEL)!.textContent).toBe('Email')
       })
 
-      it('it is in a header, the first thing in the field', () => {
+      it('it is in a header, a div that is the first thing in the field', () => {
+        expect(one(HEADER)!.tagName).toBe('DIV')
         expect(one(LABEL)!.parentElement).toBe(one(HEADER))
         expect(one(ROOT)!.firstElementChild).toBe(one(HEADER))
       })
 
       it("its text can't be selected", () => {
-        expect(getComputedStyle(one(LABEL)!).userSelect).toBe('none')
+        expect(one(LABEL)).toHaveStyle({ userSelect: 'none' })
+      })
+
+      it('it is semibold', () => {
+        expectStyle(LABEL, { fontWeight: weight('semibold') })
+      })
+
+      it('it is in the foreground color', () => {
+        expectStyle(LABEL, { color: color('foreground') })
       })
     })
 
@@ -129,6 +170,10 @@ describe('Field', () => {
       it('it is under the control', () => {
         expect(one(CONTAINER)!.nextElementSibling).toBe(one(DESCRIPTION))
       })
+
+      it('it is muted', () => {
+        expectStyle(DESCRIPTION, { color: color('muted-foreground') })
+      })
     })
 
     describe('with description empty', () => {
@@ -150,13 +195,28 @@ describe('Field', () => {
         ))
       })
 
-      it('the header shows Optional after the label', () => {
+      it('the header shows Optional after the label, in a span', () => {
         expect([...one(HEADER)!.children]).toEqual([one(LABEL), one(HINT)])
+        expect(one(HINT)!.tagName).toBe('SPAN')
         expect(one(HINT)!.textContent).toBe('Optional')
       })
 
       it('the control is not described by it', () => {
         expect(one(CONTROL)).not.toHaveAccessibleDescription()
+      })
+
+      it('it is at the end of the row', () => {
+        expect(boxOf(HINT).right).toBeCloseTo(boxOf(HEADER).right, 1)
+      })
+
+      it('it is muted', () => {
+        expectStyle(HINT, { color: color('muted-foreground') })
+      })
+
+      it('what the header holds sits in a row, centered vertically and a little apart', () => {
+        ;(one(HEADER) as HTMLElement).style.height = '10rem'
+        expectCenteredRow(HEADER, [LABEL, HINT])
+        expectStyle(HEADER, { gap: spacing(2) })
       })
     })
 
@@ -164,6 +224,12 @@ describe('Field', () => {
       it.each(['', undefined])('the header shows only the hint with label %j', async (value) => {
         await render(Field, { props: { hint, label: value } })
         expect([...one(HEADER)!.children]).toEqual([one(HINT)])
+      })
+
+      it('the hint is still at the end of the row', async () => {
+        await render(Field, { props: { hint } })
+        expect(boxOf(HINT).left).toBeGreaterThan(boxOf(HEADER).left)
+        expect(boxOf(HINT).right).toBeCloseTo(boxOf(HEADER).right, 1)
       })
     })
 
@@ -204,6 +270,10 @@ describe('Field', () => {
 
       it('it is under the control', () => {
         expect(one(CONTAINER)!.nextElementSibling).toBe(one(ERROR))
+      })
+
+      it('it is in the error color', () => {
+        expectStyle(ERROR, { color: color('error') })
       })
     })
 
@@ -258,11 +328,17 @@ describe('Field', () => {
         expect(browserMessage()).not.toBe('')
         await expect.poll(() => texts(ERROR)).toEqual([browserMessage()])
       })
+
+      it('its FieldError receives no match', async () => {
+        await render(() => viewRequired({ invalid: true }))
+        expect(received(ERROR, FieldError)).toBeDefined()
+        expect(received(ERROR, FieldError)!.props.match).toBeUndefined()
+      })
     })
 
     describe("with errors empty and no browser's message", () => {
       it.each<{ value?: FieldErrorItem[] }>([{ value: [] }, { value: undefined }])(
-        'the error has no text with %j',
+        'the error has no text and takes no space with %j',
         async ({ value }) => {
           await render(() => (
             <Field invalid errors={value}>
@@ -270,6 +346,7 @@ describe('Field', () => {
             </Field>
           ))
           expect(texts(ERROR)).toEqual([''])
+          expect(one(ERROR)).toHaveStyle({ display: 'none' })
         },
       )
     })
@@ -294,6 +371,15 @@ describe('Field', () => {
   })
 
   describe('Prop size', () => {
+    describe.each(sizes)('with size $size', ({ size, fact, fontSize }) => {
+      it(fact, async () => {
+        await render(viewField({ size }))
+        for (const selector of [LABEL, HINT, DESCRIPTION, ERROR]) {
+          expectStyle(selector, { fontSize })
+        }
+      })
+    })
+
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
         const unknown = (await render(viewTexts({ size }))).container
@@ -319,14 +405,20 @@ describe('Field', () => {
 
   describe('Slot default', () => {
     describe('with default slot', () => {
-      it('the slot content shows in a container, between the header and the description', async () => {
+      it('the slot content shows in a container, a div between the header and the description', async () => {
         await render(() => (
           <Field label={label} description={description}>
             <b>Slot</b>
           </Field>
         ))
         expect(one(CONTAINER)!.innerHTML).toBe('<b>Slot</b>')
+        expect(one(CONTAINER)!.tagName).toBe('DIV')
         expect([...one(ROOT)!.children]).toEqual([one(HEADER), one(CONTAINER), one(DESCRIPTION)])
+      })
+
+      it('the container is the reference for what is positioned inside it', async () => {
+        await render(viewField())
+        expect(one(CONTAINER)).toHaveStyle({ position: 'relative' })
       })
     })
   })
@@ -340,6 +432,13 @@ describe('Field', () => {
           expect(one(LABEL)!.innerHTML).toBe('<b>Slot</b>')
         },
       )
+
+      it('what the label holds sits in a row, centered vertically and a little apart', async () => {
+        await render(() => <Field>{{ label: () => [<b>Icon</b>, <span>Email</span>] }}</Field>)
+        ;(one(LABEL) as HTMLElement).style.height = '10rem'
+        expectCenteredRow(LABEL, [`${LABEL} > b`, `${LABEL} > span`])
+        expectStyle(LABEL, { gap: spacing(2) })
+      })
     })
   })
 
@@ -370,10 +469,12 @@ describe('Field', () => {
   describe('Slot error', () => {
     let messages: string[]
 
-    const viewErrorSlot = (props: FieldProps) => (
+    const slot = '<b data-testid="slot">Slot</b>'
+
+    const viewErrorSlot = (props: FieldProps, required = true) => (
       <Field {...props}>
         {{
-          default: () => <input data-testid="control" required />,
+          default: () => <input data-testid="control" required={required} />,
           error: ({ message }: { message: string }) => {
             messages.push(message)
             return <b data-testid="slot">Slot</b>
@@ -392,7 +493,6 @@ describe('Field', () => {
       })
 
       it('the slot content shows in each error, in place of its text', () => {
-        const slot = '<b data-testid="slot">Slot</b>'
         expect(all(ERROR).map((node) => node.innerHTML)).toEqual([slot, slot])
       })
 
@@ -406,6 +506,22 @@ describe('Field', () => {
         await render(() => viewErrorSlot({ invalid: true }))
         expect(browserMessage()).not.toBe('')
         await expect.poll(() => messages.at(-1)).toBe(browserMessage())
+      })
+    })
+
+    describe('with error slot and no message', () => {
+      beforeEach(async () => {
+        await render(() => viewErrorSlot({ invalid: true }, false))
+      })
+
+      it('the slot content shows in the error', () => {
+        expect(all(ERROR).map((node) => node.innerHTML)).toEqual([slot])
+        expect(one(ERROR)).toBeVisible()
+      })
+
+      it('it receives an empty message', () => {
+        expect(browserMessage()).toBe('')
+        expect(messages.at(-1)).toBe('')
       })
     })
 
