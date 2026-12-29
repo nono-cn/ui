@@ -6,16 +6,6 @@ The single part of a button group: a root announced as a group, marked with the 
 
 ## Requirements
 
-### Requirement: Base
-
-The root MUST always be a group and mark its orientation.
-
-#### Scenario: every button group
-
-- **WHEN** the root renders, whatever its options
-- **THEN** it is a group (`role="group"`)
-- **AND** it is marked with its orientation (`data-orientation`)
-
 ### Requirement: Prop orientation
 
 The root MUST be marked with `orientation`, horizontal by default.
@@ -29,3 +19,12 @@ The root MUST be marked with `orientation`, horizontal by default.
 
 - **WHEN** `orientation` is not given
 - **THEN** the root is marked as horizontal (`data-orientation="horizontal"`)
+
+### Requirement: Part root
+
+The root MUST always be a group.
+
+#### Scenario: every root part
+
+- **WHEN** the root renders, whatever its props
+- **THEN** it is a group (`role="group"`)
