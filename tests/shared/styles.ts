@@ -6,7 +6,7 @@ type Styles = Partial<Record<keyof CSSStyleDeclaration & string, string>>
 
 export const spacing = (steps: number) => `calc(var(--spacing) * ${steps})`
 
-// Written in full: Tailwind only defines the radius variables whose name it finds in the code.
+// Written in full: Tailwind only defines the radius and shadow variables whose name it finds in the code.
 const radii = {
   xs: 'var(--radius-xs)',
   sm: 'var(--radius-sm)',
@@ -20,6 +20,15 @@ const radii = {
 }
 
 export const radius = (size: keyof typeof radii) => radii[size]
+
+const shadows = {
+  xs: 'var(--shadow-xs)',
+  sm: 'var(--shadow-sm)',
+  md: 'var(--shadow-md)',
+  lg: 'var(--shadow-lg)',
+}
+
+export const shadow = (size: keyof typeof shadows) => shadows[size]
 
 export const text = (size: 'xs' | 'sm' | 'base' | 'lg' | 'xl') => `var(--text-${size})`
 

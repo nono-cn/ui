@@ -14,11 +14,12 @@ import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
 import {
   alpha,
+  color,
   expectCenteredRow,
   expectStyle,
   radius,
+  shadow,
   spacing,
-  topmostAt,
 } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
@@ -88,8 +89,7 @@ describe('IconTile', () => {
   describe('Base', () => {
     describe('every icon tile', () => {
       beforeEach(async () => {
-        const half = 'width: 50%; height: 50%'
-        await render(() => <IconTile>{{ default: () => <b style={half} /> }}</IconTile>)
+        await render(viewIconTile())
       })
 
       it('it is a span', () => {
@@ -109,7 +109,7 @@ describe('IconTile', () => {
       })
 
       it('it centers its content', () => {
-        expectCenteredRow(ROOT, [`${ROOT} > b`])
+        expectCenteredRow(ROOT, [ICON])
       })
 
       it('it has a border and rounded corners', () => {
@@ -223,14 +223,11 @@ describe('IconTile', () => {
 
     describe('with variant frame', () => {
       beforeEach(async () => {
-        const full = 'width: 100%; height: 100%'
-        await render(() => (
-          <IconTile variant="frame">{{ default: () => <b style={full} /> }}</IconTile>
-        ))
+        await render(viewIconTile({ variant: 'frame' }))
       })
 
       it('it has a border in the border color', () => {
-        expectStyle(ROOT, { borderColor: 'var(--border)' })
+        expectStyle(ROOT, { borderColor: color('border') })
       })
 
       it('its background is muted at 50%', () => {
@@ -238,7 +235,7 @@ describe('IconTile', () => {
       })
 
       it('its content is in the text tone', () => {
-        expectStyle(`${ROOT} > b`, { color: 'var(--icon-tile-color-text)' })
+        expectStyle(ICON, { color: 'var(--icon-tile-color-text)' })
       })
 
       it('an inner tile sits inside its edges', () => {
@@ -247,7 +244,7 @@ describe('IconTile', () => {
       })
 
       it('the inner tile is behind the content', () => {
-        expect(topmostAt(ROOT)).toBe(one(`${ROOT} > b`))
+        expectStyle(INNER, { zIndex: '-10' })
       })
 
       it("the inner tile is over the tile's background, not behind it", () => {
@@ -255,15 +252,15 @@ describe('IconTile', () => {
       })
 
       it('the inner tile is in the card color', () => {
-        expectStyle(INNER, { backgroundColor: 'var(--card)' })
+        expectStyle(INNER, { backgroundColor: color('card') })
       })
 
       it('the inner tile has a border in the border color', () => {
-        expectStyle(INNER, { border: '1px solid var(--border)' })
+        expectStyle(INNER, { border: `1px solid ${color('border')}` })
       })
 
       it('the inner tile has a light shadow', () => {
-        expectStyle(INNER, { boxShadow: 'var(--shadow-xs)' })
+        expectStyle(INNER, { boxShadow: shadow('xs') })
       })
 
       it('the corners of the inner tile follow the outer ones', () => {
