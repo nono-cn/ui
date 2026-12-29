@@ -1,9 +1,18 @@
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { Label as LabelRoot } from '@ui-sdk/vue/label'
 import { Label, type LabelProps } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
+import {
+  color,
+  expectCenteredRow,
+  expectFitWidth,
+  expectStyle,
+  spacing,
+  text,
+  weight,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="label-root"]'
@@ -21,9 +30,46 @@ describe('Label', () => {
 
   describe('Base', () => {
     describe('every label', () => {
-      it("its root is ui-sdk's Label", async () => {
-        await render(Label)
+      beforeEach(async () => {
+        await render(() => (
+          <Label>
+            <input type="checkbox" />
+            <span>Email</span>
+          </Label>
+        ))
+      })
+
+      it("its root is ui-sdk's Label", () => {
         expect(received(ROOT, LabelRoot)).toBeDefined()
+      })
+
+      it('it sits in a line of text', () => {
+        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
+      })
+
+      it('it is as wide as its content, not stretched by its container', () => {
+        expectFitWidth(ROOT)
+      })
+
+      it('what it holds sits in a row, centered vertically', () => {
+        ;(one(ROOT) as HTMLElement).style.height = '10rem'
+        expectCenteredRow(ROOT, [`${ROOT} > input`, `${ROOT} > span`])
+      })
+
+      it('what it holds is a little apart', () => {
+        expectStyle(ROOT, { gap: spacing(2) })
+      })
+
+      it('its text is small', () => {
+        expectStyle(ROOT, { fontSize: text('sm') })
+      })
+
+      it('its text is semibold', () => {
+        expectStyle(ROOT, { fontWeight: weight('semibold') })
+      })
+
+      it('its text is in the text color', () => {
+        expectStyle(ROOT, { color: color('foreground') })
       })
     })
   })

@@ -15,7 +15,7 @@ Every textarea MUST be ui-sdk's `Textarea`, a full-width box with a border and r
 - **WHEN** the textarea renders, whatever its props
 - **THEN** its root is ui-sdk's `Textarea`
 - **AND** its rows are set to three (`rows="3"`)
-- **AND** it is a full-width block that can shrink (`block w-full min-w-0`)
+- **AND** it is a full-width block (`block w-full`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
 - **AND** its text is in the text color (`text-foreground`)
 - **AND** its placeholder is muted (`placeholder:text-muted-foreground`)
@@ -178,6 +178,11 @@ The textarea MUST set its minimum height, its padding and its text size after `s
 - **THEN** ui-sdk's `Textarea` receives it
 - **AND** it has no resize handle (`resize-none`)
 
+#### Scenario: without autoResize
+
+- **WHEN** `autoResize` is false or not given
+- **THEN** it keeps the resize handle of the browser
+
 ### Requirement: Prop highlight
 
 When `highlight` is true, false by default, the textarea MUST show its border in its text tone, without focus too, in place of the border of its variant.
@@ -205,12 +210,17 @@ When `highlight` is true, false by default, the textarea MUST show its border in
 
 ### Requirement: Prop readOnly
 
-`readOnly` MUST be passed to ui-sdk's `Textarea`.
+`readOnly` MUST be passed to ui-sdk's `Textarea`, and MUST NOT count as `false` when it is not given, which leaves it to the native `readonly` attribute.
 
 #### Scenario: with readOnly
 
 - **WHEN** `readOnly` is true
 - **THEN** ui-sdk's `Textarea` receives it
+
+#### Scenario: with readOnly not given
+
+- **WHEN** `readOnly` is not given
+- **THEN** ui-sdk's `Textarea` receives no `readOnly`
 
 ### Requirement: Prop required
 
@@ -246,7 +256,7 @@ When `highlight` is true, false by default, the textarea MUST show its border in
 
 ### Requirement: Context Field
 
-Inside a `Field`, the textarea MUST take the field's size unless it sets its own. While ui-sdk's `Textarea` is marked as invalid (`aria-invalid="true"`), by an invalid `Field` or by an attribute of its own, the textarea MUST show its border in the error color, over that of its variant, its highlight and its focus, and the ring of its keyboard focus in the error color.
+Inside a `Field`, the textarea MUST take the field's size unless it sets its own. While its `Field` marks ui-sdk's `Textarea` as disabled (`data-disabled`), the textarea MUST look like one with `disabled`. While ui-sdk's `Textarea` is marked as invalid (`aria-invalid="true"`), by an invalid `Field` or by an attribute of its own, the textarea MUST show its border in the error color, over that of its variant, its highlight and its focus, and the ring of its keyboard focus in the error color.
 
 #### Scenario: in field
 
@@ -257,6 +267,11 @@ Inside a `Field`, the textarea MUST take the field's size unless it sets its own
 
 - **WHEN** the textarea sets `size` `sm` in a `Field` whose `size` is `lg`
 - **THEN** it looks like sm
+
+#### Scenario: in field disabled
+
+- **WHEN** the textarea is in a `Field` with `disabled` true
+- **THEN** it looks like a textarea with `disabled`
 
 #### Scenario: in field invalid
 
