@@ -43,7 +43,7 @@ The button group MUST lay out its buttons after `orientation`, `horizontal` or `
 #### Scenario: with orientation horizontal
 
 - **WHEN** `orientation` is `horizontal`
-- **THEN** its buttons sit in a row (`inline-flex`)
+- **THEN** its buttons sit in a row
 - **AND** its buttons overlap by their border (`-space-x-px`)
 - **AND** only the outer corners of the row are rounded, also from right to left (`*:not-first:rounded-s-none *:not-last:rounded-e-none`)
 

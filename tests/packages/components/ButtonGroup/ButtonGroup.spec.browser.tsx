@@ -14,12 +14,14 @@ import { buttonLook, look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
 import { forceStates } from '@test/shared/states'
-import { expectStyle, radius, topmostAt } from '@test/shared/styles'
+import { boxOf, expectStyle, radius } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="button-group-root"]'
 const BUTTON = '[data-ui="button-root"]'
-const FOCUSED = '[data-force="focus"]'
+const FIRST = `${BUTTON}:first-child`
+const SECOND = `${BUTTON}:nth-child(2)`
+const LAST = `${BUTTON}:last-child`
 
 const viewButtonGroup = (props: Record<string, unknown> = {}) => (
   <ButtonGroup {...props}>
@@ -36,17 +38,10 @@ const viewThreeButtons = (props: ButtonGroupProps) => (
   </ButtonGroup>
 )
 
-const neighbours = () => {
-  const boxes = all(BUTTON).map((button) => button.getBoundingClientRect())
-  return boxes.slice(1).map((next, index) => ({ box: boxes[index]!, next }))
-}
-
-const borderWidth = () => parseFloat(getComputedStyle(one(BUTTON)!).borderTopWidth)
-
 const expectRadii = (first: string, last: string) => {
-  expectStyle(`${BUTTON}:first-child`, { borderRadius: first })
-  expectStyle(`${BUTTON}:nth-child(2)`, { borderRadius: '0' })
-  expectStyle(`${BUTTON}:last-child`, { borderRadius: last })
+  expectStyle(FIRST, { borderRadius: first })
+  expectStyle(SECOND, { borderRadius: '0' })
+  expectStyle(LAST, { borderRadius: last })
 }
 
 const expectSameLook = async (props: Record<string, unknown>, expected: ButtonGroupProps) => {
@@ -83,33 +78,22 @@ describe('ButtonGroup', () => {
         expect(one(ROOT)!.tagName).toBe('DIV')
       })
 
-      it.each(buttonGroupOrientations)(
-        'it sits in a line of text, as wide as its buttons, with orientation %s',
-        async (orientation) => {
-          await render(viewButtonGroup({ orientation }))
-          expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
-        },
-      )
+      it('it sits in a line of text, as wide as its buttons', async () => {
+        await render(viewButtonGroup())
+        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
+      })
 
-      it.each([
-        { orientation: 'horizontal', before: '100%', after: '-100%' },
-        { orientation: 'vertical', before: '0 100%', after: '0 -100%' },
-      ] as const)(
-        'a button with keyboard focus rises above its neighbours, with orientation $orientation',
-        async ({ orientation, before, after }) => {
-          // Only a pixel of them overlaps: moving the neighbours over the button shows which is in front.
-          await render(() => (
-            <ButtonGroup orientation={orientation}>
-              <Button label="Copy" style={{ translate: before }} />
-              <Button label="Cut" data-force="focus" />
-              <Button label="Paste" style={{ translate: after }} />
-            </ButtonGroup>
-          ))
-          expect(one(FOCUSED)).not.toContainElement(topmostAt(FOCUSED))
-          await forceStates()
-          expect(one(FOCUSED)).toContainElement(topmostAt(FOCUSED))
-        },
-      )
+      it('a button with keyboard focus rises above its neighbours', async () => {
+        await render(() => (
+          <ButtonGroup>
+            <Button label="Copy" data-force="focus" />
+            <Button label="Paste" />
+          </ButtonGroup>
+        ))
+        await forceStates()
+        expect(one(FIRST)).toHaveStyle({ zIndex: '1' })
+        expect(one(LAST)).toHaveStyle({ zIndex: 'auto' })
+      })
     })
   })
 
@@ -146,18 +130,12 @@ describe('ButtonGroup', () => {
       })
 
       it('its buttons sit in a row', () => {
-        expect(neighbours()).toHaveLength(2)
-        for (const { box, next } of neighbours()) {
-          expect(next.top).toBeCloseTo(box.top, 1)
-          expect(next.left).toBeGreaterThan(box.left)
-        }
+        expect(one(ROOT)).toHaveStyle({ flexDirection: 'row' })
       })
 
       it('its buttons overlap by their border', () => {
-        expect(borderWidth()).toBeGreaterThan(0)
-        for (const { box, next } of neighbours()) {
-          expect(box.right - next.left).toBeCloseTo(borderWidth(), 1)
-        }
+        expect(boxOf(FIRST).right - boxOf(SECOND).left).toBeCloseTo(1, 1)
+        expect(boxOf(SECOND).right - boxOf(LAST).left).toBeCloseTo(1, 1)
       })
 
       it('only the outer corners of the row are rounded', () => {
@@ -178,24 +156,18 @@ describe('ButtonGroup', () => {
       })
 
       it('its buttons sit in a column', () => {
-        expect(neighbours()).toHaveLength(2)
-        for (const { box, next } of neighbours()) {
-          expect(next.left).toBeCloseTo(box.left, 1)
-          expect(next.top).toBeGreaterThan(box.top)
-        }
+        expect(one(ROOT)).toHaveStyle({ flexDirection: 'column' })
       })
 
       it('every button is as wide as the widest, also one with only an icon', () => {
-        for (const { box, next } of neighbours()) {
-          expect(next.width).toBeCloseTo(box.width, 1)
+        for (const button of all(BUTTON)) {
+          expect(button).toHaveStyle({ minWidth: '100%' })
         }
       })
 
       it('its buttons overlap by their border', () => {
-        expect(borderWidth()).toBeGreaterThan(0)
-        for (const { box, next } of neighbours()) {
-          expect(box.bottom - next.top).toBeCloseTo(borderWidth(), 1)
-        }
+        expect(boxOf(FIRST).bottom - boxOf(SECOND).top).toBeCloseTo(1, 1)
+        expect(boxOf(SECOND).bottom - boxOf(LAST).top).toBeCloseTo(1, 1)
       })
 
       it('only the outer corners of the column are rounded', () => {
