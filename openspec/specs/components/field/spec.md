@@ -25,9 +25,10 @@ The field MUST show `label` in a header row above the control, in ui-sdk's `Fiel
 
 - **WHEN** `label` is `Email`
 - **THEN** the label is ui-sdk's `FieldLabel`, which shows Email
-- **AND** it is in a header, the first thing in the field
+- **AND** it is in a header, a `div` that is the first thing in the field
 - **AND** its text can't be selected (`select-none`)
-- **AND** the label is semibold, in the text color (`font-semibold text-foreground`)
+- **AND** it is semibold (`font-semibold`)
+- **AND** it is in the foreground color (`text-foreground`)
 
 #### Scenario: with label empty
 
@@ -57,7 +58,7 @@ The field MUST show `hint` at the end of the header row, with or without a label
 #### Scenario: with hint
 
 - **WHEN** `hint` is `Optional`, with a label
-- **THEN** the header shows Optional after the label
+- **THEN** the header shows Optional after the label, in a `span`
 - **AND** the control is not described by it (`aria-describedby`)
 - **AND** it is at the end of the row (`ms-auto`)
 - **AND** it is muted (`text-muted-foreground`)
@@ -128,6 +129,7 @@ The field MUST render one ui-sdk `FieldError` per error in `errors`, in their or
 
 - **WHEN** `errors` is empty, not given or has only errors with an empty `message`, in an invalid field, and the browser finds the control invalid, like an empty `required` one
 - **THEN** there is one error, which shows the browser's message
+- **AND** its `FieldError` receives no `match`
 
 #### Scenario: with errors empty and no browser's message
 
@@ -198,7 +200,7 @@ The `default` slot MUST render as the control of the field, in a container betwe
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with a label and a description
-- **THEN** the slot content shows in a container, between the header and the description
+- **THEN** the slot content shows in a container, a `div` between the header and the description
 - **AND** the container is the reference for what is positioned inside it (`relative`)
 
 ### Requirement: Slot label
@@ -231,7 +233,7 @@ The `description` slot MUST render in the description, in place of `description`
 
 ### Requirement: Slot error
 
-The `error` slot MUST render in each error, in place of its text, only while that error shows, and receive in `message` the text it replaces.
+The `error` slot MUST render in each error, in place of its text and even when it has none, only while that error shows, and receive in `message` the text it replaces.
 
 #### Scenario: with error slot
 
@@ -243,6 +245,12 @@ The `error` slot MUST render in each error, in place of its text, only while tha
 
 - **WHEN** the error slot is given without `errors`, in an invalid field, and the browser finds the control invalid, like an empty `required` one
 - **THEN** it receives the browser's message in `message`
+
+#### Scenario: with error slot and no message
+
+- **WHEN** the error slot is given without `errors`, in an invalid field, and the browser finds no problem in the control
+- **THEN** the slot content shows in the error
+- **AND** it receives an empty `message`
 
 #### Scenario: with error slot and no error
 
