@@ -96,3 +96,18 @@ export function expectSquare(selector: string) {
   const { width, height } = boxOf(selector)
   expect(width, `width and height of ${selector}`).toBeCloseTo(height, 1)
 }
+
+// Reads the computed size: the rectangle of a node that spins is bigger than the node.
+export function expectSameSize(selector: string, other: string) {
+  const [size, otherSize] = [selector, other].map((name) => {
+    const element = one(name)
+    expect(element, name).not.toBeNull()
+    return getComputedStyle(element!)
+  })
+  for (const side of ['width', 'height'] as const) {
+    expect(parseFloat(size![side]), `${side} of ${selector}`).toBeCloseTo(
+      parseFloat(otherSize![side]),
+      1,
+    )
+  }
+}
