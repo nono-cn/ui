@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { mount } from '@ui-sdk/core/testing'
 import { buttonGroup } from '@/components/ButtonGroup/anatomy'
 
@@ -9,22 +9,6 @@ describe('ButtonGroup anatomy', () => {
 
   afterEach(() => {
     view.unmount()
-  })
-
-  describe('Base', () => {
-    describe('every button group', () => {
-      beforeEach(() => {
-        view = mount(buttonGroup, {}, markup)
-      })
-
-      it('it is a group', () => {
-        expect(view.root).toHaveAttribute('role', 'group')
-      })
-
-      it('it is marked with its orientation', () => {
-        expect(view.root).toHaveAttribute('data-orientation')
-      })
-    })
   })
 
   describe('Prop orientation', () => {
@@ -39,6 +23,15 @@ describe('ButtonGroup anatomy', () => {
       it('the root is marked as horizontal', () => {
         view = mount(buttonGroup, {}, markup)
         expect(view.root).toHaveAttribute('data-orientation', 'horizontal')
+      })
+    })
+  })
+
+  describe('Part root', () => {
+    describe('every root part', () => {
+      it('it is a group', () => {
+        view = mount(buttonGroup, {}, markup)
+        expect(view.root).toHaveAttribute('role', 'group')
       })
     })
   })
