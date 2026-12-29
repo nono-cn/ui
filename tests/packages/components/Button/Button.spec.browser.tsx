@@ -19,6 +19,7 @@ import { forceStates, type ForcedState } from '@test/shared/states'
 import {
   alpha,
   expectCenteredRow,
+  expectSameSize,
   expectSquare,
   expectStyle,
   radius,
@@ -486,7 +487,8 @@ describe('Button', () => {
   describe('Prop icon', () => {
     describe('with icon', () => {
       beforeEach(async () => {
-        await render(Button, { props: { icon: 'heart', label: 'Button' } })
+        // Not md: an icon is already as big as its box there, even without filling it.
+        await render(Button, { props: { icon: 'heart', label: 'Button', size: 'xl' } })
       })
 
       it('the heart icon shows before the label, in a span', async () => {
@@ -506,7 +508,7 @@ describe('Button', () => {
       })
 
       it('the icon fills the box', () => {
-        expectStyle(ICON, { width: '100%', height: '100%' })
+        expectSameSize(ICON, LEADING)
       })
     })
 
@@ -521,7 +523,9 @@ describe('Button', () => {
   describe('Prop trailingIcon', () => {
     describe('with trailingIcon', () => {
       beforeEach(async () => {
-        await render(Button, { props: { trailingIcon: 'chevronDown', label: 'Button' } })
+        await render(Button, {
+          props: { trailingIcon: 'chevronDown', label: 'Button', size: 'xl' },
+        })
       })
 
       it('the chevron icon shows after the label, in a span', async () => {
@@ -541,7 +545,7 @@ describe('Button', () => {
       })
 
       it('the icon fills the box', () => {
-        expectStyle(TRAILING_ICON, { width: '100%', height: '100%' })
+        expectSameSize(TRAILING_ICON, TRAILING)
       })
     })
 
@@ -663,7 +667,7 @@ describe('Button', () => {
 
     describe('with onClick returning a promise', () => {
       beforeEach(async () => {
-        await render(Button, { props: { label: 'Button', onClick: never } })
+        await render(Button, { props: { label: 'Button', onClick: never, size: 'xl' } })
         await pressUntilPending()
       })
 
@@ -685,7 +689,7 @@ describe('Button', () => {
       })
 
       it('the spinner fills the box', () => {
-        expectStyle(LOADING_ICON, { width: '100%', height: '100%' })
+        expectSameSize(LOADING_ICON, LEADING)
       })
 
       it.each<ForcedState>(['hover', 'active'])(
