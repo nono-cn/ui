@@ -24,6 +24,9 @@ export const text = (size: 'xs' | 'sm' | 'base' | 'lg' | 'xl') => `var(--text-${
 
 export const weight = (name: 'normal' | 'medium' | 'semibold' | 'bold') => `var(--weight-${name})`
 
+export const leading = (name: 'tight' | 'snug' | 'normal' | 'relaxed' | 'loose') =>
+  `var(--leading-${name})`
+
 export const alpha = (variable: string, percentage: number) =>
   `color-mix(in oklab, var(${variable}) ${percentage}%, transparent)`
 
