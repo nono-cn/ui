@@ -9,9 +9,9 @@ const ROOT = '[data-ui="aspect-ratio-root"]'
 
 const viewAspectRatio = (props: Record<string, unknown> = {}) => <AspectRatio {...props} />
 
-const ratioOf = (selector: string) => {
+const expectRatio = (selector: string, ratio: number) => {
   const { width, height } = one(selector)!.getBoundingClientRect()
-  return width / height
+  expect(width / height, `width / height of ${selector}`).toBeCloseTo(ratio, 2)
 }
 
 const expectLooksLike1 = async (ratio: unknown) => {
@@ -47,7 +47,7 @@ describe('AspectRatio', () => {
             <b style="display: block; height: 200px" />
           </AspectRatio>
         ))
-        expect(ratioOf(ROOT)).toBeCloseTo(16 / 9, 2)
+        expectRatio(ROOT, 16 / 9)
         expect(one(ROOT)).toHaveStyle({ overflow: 'visible' })
       })
 
@@ -58,7 +58,7 @@ describe('AspectRatio', () => {
             <div style="height: 200px" />
           </div>
         ))
-        expect(ratioOf(ROOT)).toBeCloseTo(16 / 9, 2)
+        expectRatio(ROOT, 16 / 9)
       })
 
       it('it does not shrink in a flex container', async () => {
@@ -96,7 +96,7 @@ describe('AspectRatio', () => {
       })
 
       it('its height is 9/16 of its width', () => {
-        expect(ratioOf(ROOT)).toBeCloseTo(16 / 9, 2)
+        expectRatio(ROOT, 16 / 9)
       })
     })
 
