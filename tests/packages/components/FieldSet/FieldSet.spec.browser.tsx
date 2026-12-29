@@ -9,6 +9,7 @@ import {
 import { FieldSet, fieldSetAttrsExclude, type FieldSetProps } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
+import { expectStyle, leading, spacing, text, weight } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="field-set-root"]'
@@ -58,6 +59,40 @@ describe('FieldSet', () => {
         await render(viewFieldSet(props))
         expect(received(ROOT, FieldSetRoot)).toMatchObject({ props: { disabled: false } })
       })
+
+      it('it is as wide as its container', async () => {
+        await render(FieldSet)
+        const column = 'display: flex; flex-direction: column; align-items: start; width: 20rem'
+        one(ROOT)!.parentElement!.setAttribute('style', column)
+        expectStyle(ROOT, { width: '100%' })
+      })
+
+      it('it never grows wider than its container, however long its content', async () => {
+        await render(() => (
+          <div style="width: 10rem">
+            <FieldSet>
+              <div style="width: 20rem" />
+            </FieldSet>
+          </div>
+        ))
+        const container = one(ROOT)!.parentElement!
+        expect(one(ROOT)!.getBoundingClientRect().width).toBeCloseTo(
+          container.getBoundingClientRect().width,
+          1,
+        )
+      })
+
+      it('what it holds below the legend is a column, well apart', async () => {
+        await render(FieldSet)
+        expect(one(ROOT)).toHaveStyle({ display: 'flex', flexDirection: 'column' })
+        expectStyle(ROOT, { rowGap: spacing(6) })
+      })
+
+      it('its fields are a column, a bit further apart', async () => {
+        await render(FieldSet)
+        expect(one(GROUP)).toHaveStyle({ display: 'flex', flexDirection: 'column' })
+        expectStyle(GROUP, { rowGap: spacing(7) })
+      })
     })
   })
 
@@ -75,6 +110,30 @@ describe('FieldSet', () => {
       it('it is the first thing in the field set', () => {
         expect(one(ROOT)!.firstElementChild).toBe(one(LEGEND))
       })
+
+      it('it is as wide as the field set, so that its slot can fill the line', () => {
+        expectStyle(LEGEND, { width: '100%' })
+      })
+
+      it('it is apart from what follows', () => {
+        expectStyle(LEGEND, { marginBottom: spacing(3) })
+      })
+
+      it('it has base text', () => {
+        expectStyle(LEGEND, { fontSize: text('base') })
+      })
+
+      it('its lines are tight', () => {
+        expectStyle(LEGEND, { lineHeight: leading('tight') })
+      })
+
+      it('it is semibold', () => {
+        expectStyle(LEGEND, { fontWeight: weight('semibold') })
+      })
+
+      it('it is in the foreground color', () => {
+        expectStyle(LEGEND, { color: 'var(--foreground)' })
+      })
     })
 
     describe('with legend empty', () => {
@@ -86,19 +145,48 @@ describe('FieldSet', () => {
     })
 
     describe('with legend and description', () => {
-      it('the description shows right under the legend', async () => {
+      beforeEach(async () => {
         await render(FieldSet, { props: { legend, description } })
+      })
+
+      it('the description shows right under the legend', () => {
         expect(one(LEGEND)!.nextElementSibling).toBe(one(DESCRIPTION))
+      })
+
+      it('it pulls up toward the legend that comes right before it', () => {
+        expectStyle(DESCRIPTION, { marginTop: spacing(-1.5) })
       })
     })
   })
 
   describe('Prop description', () => {
     describe('with description', () => {
-      it("the description is ui-sdk's FieldDescription, which shows Where we send your order.", async () => {
+      beforeEach(async () => {
         await render(FieldSet, { props: { description } })
+      })
+
+      it("the description is ui-sdk's FieldDescription, which shows Where we send your order.", () => {
         expect(received(DESCRIPTION, FieldDescription)).toBeDefined()
         expect(one(DESCRIPTION)!.textContent).toBe('Where we send your order.')
+      })
+
+      it('it shows right above the fields', () => {
+        expect(one(DESCRIPTION)!.nextElementSibling).toBe(one(GROUP))
+      })
+
+      it('it starts at the top of the field set, with no pull up', () => {
+        expect(one(DESCRIPTION)!.getBoundingClientRect().top).toBeCloseTo(
+          one(ROOT)!.getBoundingClientRect().top,
+          1,
+        )
+      })
+
+      it('it has small text', () => {
+        expectStyle(DESCRIPTION, { fontSize: text('sm') })
+      })
+
+      it('it is in the muted color', () => {
+        expectStyle(DESCRIPTION, { color: 'var(--muted-foreground)' })
       })
     })
 
@@ -113,14 +201,13 @@ describe('FieldSet', () => {
 
   describe('Slot default', () => {
     describe('with default slot', () => {
-      it('the slot content shows as the fields, below the legend and the description', async () => {
+      it('the slot content shows in the field group, with nothing around it', async () => {
         await render(() => (
-          <FieldSet legend={legend} description={description}>
+          <FieldSet>
             <b>Slot</b>
           </FieldSet>
         ))
         expect(one(GROUP)!.innerHTML).toBe('<b>Slot</b>')
-        expect([...one(ROOT)!.children]).toEqual([one(LEGEND), one(DESCRIPTION), one(GROUP)])
       })
     })
   })

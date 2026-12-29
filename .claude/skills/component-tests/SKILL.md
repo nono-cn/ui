@@ -51,7 +51,7 @@ What goes in them:
   - `uiTests` and `attrsTests` from `@test/shared/ui`, `reactivityTests` from `@test/shared/reactivity`.
   - DOM helpers from `@test/shared/dom`: `one` and `all` query the whole document (a node may render outside the container), `focused(selector)` tells whether that node has focus, `announced()` reads the polite live regions.
   - Colors from `@test/shared/colors`: `expectTokens(root, prefix, token)` checks that `--<prefix>-color`, its `-foreground` and its `-text` give the same colors as the token's, `expectFill(root, prefix, token)` only the fill. Both compare resolved colors, never a value of the theme. `customTokens` is the style of a parent that defines `--custom`.
-  - The look from `@test/shared/styles`: `expectStyle(selector, styles)`, with `spacing(steps)`, `radius(size)`, `text(size)`, `weight(name)` and `alpha(variable, percentage)` to write its values, `expectCenteredRow(container, nodes)`, `expectSquare(selector)`, `expectSameSize(selector, other)`, `expectCovers(selector, other)` and `topmostAt(selector)` (see **How it looks**).
+  - The look from `@test/shared/styles`: `expectStyle(selector, styles)`, with `spacing(steps)`, `radius(size)`, `text(size)`, `weight(name)`, `leading(name)` and `alpha(variable, percentage)` to write its values, `expectCenteredRow(container, nodes)`, `expectSquare(selector)`, `expectSameSize(selector, other)`, `expectCovers(selector, other)` and `topmostAt(selector)` (see **How it looks**).
   - States from `@test/shared/states`: `forceStates()` and `setMotion(value)` (see **How it looks**).
   - Comparisons from `@test/shared/looks`: `look(element)` (its `class` and `style`), `buttonLook(props)`, `iconMarkup(name)` and `kbdText(shortcut)`, to compare a component with another render of it (a Button in a group with one alone). Not for an inner component: that is `received`.
 - A helper two specs need goes in `tests/shared/`, one file per topic, never copied.
@@ -200,6 +200,7 @@ The spec says how the component looks and the spec test checks it, line by line.
 - **No helper per property:** write one only for what has to be computed or measured. A scale of the theme gets a function that gives its value (`radius`), and a variable of the component is written as it is (`var(--button-color-text)`).
 - **The test sets the state** its line names before checking: `data-force` and `forceStates()` for hover, focus and press, a prop, a click. Tests run with reduced motion: `setMotion('no-preference')` turns it on until the test ends.
 - **A utility for a descendant** (`[&_svg]:size-4`) is checked on the descendant.
+- **A pseudo-element** is checked with `expectStyle` too, its selector ending in `::before`, `::after` or `::placeholder`: ``expectStyle(`${ROOT}::after`, { inset: spacing(1) })``.
 - **`dark:`** needs one test in light and one in dark, with `data-color-scheme` on the root element. Without `dark:` in its utilities, a line is tested in one scheme only.
 - **Colors:** each `with color <token>` with `expectTokens`.
 - **A position is measured**, not read from `align-items`: `expectCenteredRow` in a box wider than its content, `expectSquare`, or `getBoundingClientRect()`. The nodes must leave some space, or it always passes.
