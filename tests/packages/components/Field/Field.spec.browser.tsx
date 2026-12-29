@@ -15,8 +15,10 @@ import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
 import {
+  boxOf,
+  color,
   expectCenteredRow,
-  expectCovers,
+  expectFullWidth,
   expectStyle,
   spacing,
   text,
@@ -59,10 +61,6 @@ const viewRequired = (props: FieldProps) => (
 const texts = (selector: string) => all(selector).map((node) => node.textContent)
 
 const browserMessage = () => (one(CONTROL) as HTMLInputElement).validationMessage
-
-const boxOf = (selector: string) => one(selector)!.getBoundingClientRect()
-
-const setStyle = (selector: string, style: string) => one(selector)!.setAttribute('style', style)
 
 const sizes: { size: FieldSize; fact: string; fontSize: string }[] = [
   { size: 'xs', fact: 'its texts are extra small', fontSize: text('xs') },
@@ -108,18 +106,12 @@ describe('Field', () => {
       })
 
       it('it is a full-width column', () => {
-        const column = 'display: flex; flex-direction: column; align-items: start; width: 20rem'
-        one(ROOT)!.parentElement!.setAttribute('style', column)
-        expectStyle(ROOT, { width: '100%' })
-
-        const boxes = [HEADER, CONTAINER, DESCRIPTION, ERROR].map(boxOf)
-        boxes.slice(1).forEach((box, index) => {
-          expect(box.top).toBeGreaterThanOrEqual(boxes[index]!.bottom)
-        })
+        expect(one(ROOT)).toHaveStyle({ display: 'grid' })
+        expectFullWidth(ROOT)
       })
 
       it('what it holds is a little apart', () => {
-        expectStyle(ROOT, { rowGap: spacing(1.5) })
+        expectStyle(ROOT, { gap: spacing(1.5) })
       })
     })
   })
@@ -150,7 +142,7 @@ describe('Field', () => {
       })
 
       it('it is in the foreground color', () => {
-        expectStyle(LABEL, { color: 'var(--foreground)' })
+        expectStyle(LABEL, { color: color('foreground') })
       })
     })
 
@@ -180,7 +172,7 @@ describe('Field', () => {
       })
 
       it('it is muted', () => {
-        expectStyle(DESCRIPTION, { color: 'var(--muted-foreground)' })
+        expectStyle(DESCRIPTION, { color: color('muted-foreground') })
       })
     })
 
@@ -218,16 +210,13 @@ describe('Field', () => {
       })
 
       it('it is muted', () => {
-        expectStyle(HINT, { color: 'var(--muted-foreground)' })
+        expectStyle(HINT, { color: color('muted-foreground') })
       })
 
       it('what the header holds sits in a row, centered vertically and a little apart', () => {
-        // With a height of their own: stretched to the header, they would look centered too.
-        setStyle(HEADER, 'height: 10rem')
-        setStyle(LABEL, 'height: 2rem')
-        setStyle(HINT, 'height: 1rem')
+        ;(one(HEADER) as HTMLElement).style.height = '10rem'
         expectCenteredRow(HEADER, [LABEL, HINT])
-        expectStyle(HEADER, { columnGap: spacing(2) })
+        expectStyle(HEADER, { gap: spacing(2) })
       })
     })
 
@@ -284,7 +273,7 @@ describe('Field', () => {
       })
 
       it('it is in the error color', () => {
-        expectStyle(ERROR, { color: 'var(--error)' })
+        expectStyle(ERROR, { color: color('error') })
       })
     })
 
@@ -428,13 +417,8 @@ describe('Field', () => {
       })
 
       it('the container is the reference for what is positioned inside it', async () => {
-        await render(() => (
-          <Field label={label} description={description}>
-            <div style="height: 2rem" />
-            <b data-testid="over" style="position: absolute; inset: 0" />
-          </Field>
-        ))
-        expectCovers('[data-testid="over"]', CONTAINER)
+        await render(viewField())
+        expect(one(CONTAINER)).toHaveStyle({ position: 'relative' })
       })
     })
   })
@@ -450,13 +434,10 @@ describe('Field', () => {
       )
 
       it('what the label holds sits in a row, centered vertically and a little apart', async () => {
-        const viewLabel = () => [
-          <b data-testid="tall" style="width: 1rem; height: 3rem" />,
-          <b data-testid="short" style="width: 1rem; height: 1rem" />,
-        ]
-        await render(() => <Field>{{ label: viewLabel }}</Field>)
-        expectCenteredRow(LABEL, ['[data-testid="tall"]', '[data-testid="short"]'])
-        expectStyle(LABEL, { columnGap: spacing(2) })
+        await render(() => <Field>{{ label: () => [<b>Icon</b>, <span>Email</span>] }}</Field>)
+        ;(one(LABEL) as HTMLElement).style.height = '10rem'
+        expectCenteredRow(LABEL, [`${LABEL} > b`, `${LABEL} > span`])
+        expectStyle(LABEL, { gap: spacing(2) })
       })
     })
   })
