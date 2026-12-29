@@ -15,13 +15,14 @@ Every input MUST be ui-sdk's `InputGroup`, a full-width row with a border and ro
 - **WHEN** the input renders, whatever its props
 - **THEN** its root is ui-sdk's `InputGroup`
 - **AND** the field inside is ui-sdk's `Input`
-- **AND** it is a full-width row that can shrink (`inline-flex w-full min-w-0`)
-- **AND** what it holds is centered vertically (`items-center`)
+- **AND** it is a full-width row (`inline-flex w-full`)
+- **AND** it can shrink (`min-w-0`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
 - **AND** its text is in the text color (`text-foreground`)
 - **AND** its colors change smoothly (`transition-[color,background-color,border-color,box-shadow]`)
 - **AND** the field fills the space its icons leave (`h-full w-full min-w-0 flex-1`)
-- **AND** the field has no background or outline of its own (`bg-transparent outline-none`)
+- **AND** the field has no background of its own (`bg-transparent`)
+- **AND** the field has no outline of its own on focus (`outline-none`)
 - **AND** its placeholder is muted (`placeholder:text-muted-foreground`)
 - **AND** keyboard focus in the field shows a border in the text tone (`has-[input:focus-visible]:border-(--input-color-text)`)
 - **AND** keyboard focus in the field shows a ring in the text tone at 30% (`has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30`)
@@ -57,7 +58,8 @@ The input MUST style its border and background after `variant`: `outline`, `soft
 
 - **WHEN** `variant` is `outline`
 - **THEN** it has a border in the input border color (`border-input`)
-- **AND** it has no background in light mode, and the input border color at 30% in dark mode (`dark:bg-input/30`)
+- **AND** it has no background in light mode
+- **AND** its background is the input border color at 30% in dark mode (`dark:bg-input/30`)
 
 #### Scenario: with variant soft
 
@@ -210,7 +212,7 @@ The input MUST render `trailingIcon` after the field, in a trailing box. Without
 - **THEN** the chevronDown icon shows after the field, in a `span`
 - **AND** the box does not shrink (`shrink-0`)
 - **AND** the box is as tall as the input, with a little padding above and below (`self-stretch py-1`)
-- **AND** what the box holds is centered vertically and a little apart (`flex items-center gap-1.5`)
+- **AND** the icon is centered vertically in the box (`flex items-center`)
 - **AND** the box is a little apart from the text (`ps-2`)
 - **AND** the icon is muted (`text-muted-foreground`)
 
@@ -252,6 +254,8 @@ When `clearable` is true, false by default, the input MUST render ui-sdk's `Inpu
 
 - **WHEN** `clearable` is true, the input has text and `trailingIcon` is `chevronDown`
 - **THEN** the clear button shows before the chevronDown icon, in the same box
+- **AND** they are a little apart (`gap-1.5`)
+- **AND** the clear button does not reach into the side padding
 
 #### Scenario: with clearable, trailingIcon and no text
 
@@ -295,12 +299,17 @@ When `highlight` is true, false by default, the input MUST show its border in it
 
 ### Requirement: Prop readOnly
 
-`readOnly` MUST be passed to ui-sdk's `Input`.
+`readOnly` MUST be passed to ui-sdk's `Input`, and MUST NOT reach it as false when it is not given.
 
 #### Scenario: with readOnly
 
 - **WHEN** `readOnly` is true
 - **THEN** ui-sdk's `Input` receives it
+
+#### Scenario: with readOnly not given
+
+- **WHEN** `readOnly` is not given
+- **THEN** ui-sdk's `Input` receives no `readOnly`
 
 ### Requirement: Prop required
 

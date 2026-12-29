@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
 import { defineComponent } from 'vue'
@@ -10,14 +10,26 @@ import {
   Input,
   inputUiExclude,
   provideLocale,
+  themeColors,
   type IconName,
   type InputProps,
+  type InputSize,
 } from '@nono/ui'
-import { expectFill } from '@test/shared/colors'
+import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
+import { forceStates, type ForcedState } from '@test/shared/states'
+import {
+  alpha,
+  expectCenteredRow,
+  expectSquare,
+  expectStyle,
+  radius,
+  spacing,
+  text,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="input-root"]'
@@ -52,6 +64,10 @@ const clearShows = async () => {
   await expect.poll(() => one(CLEAR)).not.toBeNull()
 }
 
+const marked = async () => {
+  await expect.poll(() => one(INPUT)!.getAttribute('aria-invalid')).toBe('true')
+}
+
 const settled = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 const filled = async () => {
@@ -60,6 +76,80 @@ const filled = async () => {
 }
 
 const rootLook = (container: Element) => look(container.querySelector(ROOT)!)
+
+const force = async (selector: string, state: ForcedState) => {
+  one(selector)!.setAttribute('data-force', state)
+  await forceStates()
+}
+
+const expectAsTallAsTheInput = (selector: string) => {
+  expect(one(selector)!.getBoundingClientRect().height).toBeCloseTo(one(ROOT)!.clientHeight, 1)
+}
+
+// The space that separates a box from the text would make the icon look off center.
+const withoutPadding = (selector: string) => {
+  one(selector)!.setAttribute('style', 'padding: 0')
+}
+
+type Line = [fact: string, styles: Parameters<typeof expectStyle>[1]]
+
+const sizes: {
+  size: InputSize
+  lines: Line[]
+  icons: [fact: string, side: string]
+  reach: string
+}[] = [
+  {
+    size: 'xs',
+    lines: [
+      ['it is the shortest', { height: spacing(7) }],
+      ['its side padding is the tightest', { paddingInline: spacing(2) }],
+      ['it has extra small text', { fontSize: text('xs') }],
+    ],
+    icons: ['its icons and the x of its clear button are the smallest', spacing(3)],
+    reach: spacing(-1),
+  },
+  {
+    size: 'sm',
+    lines: [
+      ['it is short', { height: spacing(8) }],
+      ['its side padding is small', { paddingInline: spacing(2.5) }],
+      ['it has small text', { fontSize: text('sm') }],
+    ],
+    icons: ['its icons and the x of its clear button are small', spacing(3.5)],
+    reach: spacing(-1.5),
+  },
+  {
+    size: 'md',
+    lines: [
+      ['it has a medium height', { height: spacing(9) }],
+      ['its side padding is medium', { paddingInline: spacing(3) }],
+      ['it has base text', { fontSize: text('base') }],
+    ],
+    icons: ['its icons and the x of its clear button are medium', spacing(4)],
+    reach: spacing(-2),
+  },
+  {
+    size: 'lg',
+    lines: [
+      ['it is tall', { height: spacing(10) }],
+      ['its side padding is large', { paddingInline: spacing(3.5) }],
+      ['it has large text', { fontSize: text('lg') }],
+    ],
+    icons: ['its icons and the x of its clear button are large', spacing(4.5)],
+    reach: spacing(-2.5),
+  },
+  {
+    size: 'xl',
+    lines: [
+      ['it is the tallest', { height: spacing(11) }],
+      ['its side padding is the widest', { paddingInline: spacing(4) }],
+      ['it has extra large text', { fontSize: text('xl') }],
+    ],
+    icons: ['its icons and the x of its clear button are the largest', spacing(5)],
+    reach: spacing(-3),
+  },
+]
 
 describe('Input', () => {
   describe('Ui', () => {
@@ -90,7 +180,7 @@ describe('Input', () => {
   describe('Base', () => {
     describe('every input', () => {
       beforeEach(async () => {
-        await render(Input)
+        await render(viewIcons())
       })
 
       it("its root is ui-sdk's InputGroup", () => {
@@ -102,8 +192,66 @@ describe('Input', () => {
         expect(one(ROOT)).toContainElement(one(INPUT) as HTMLElement)
       })
 
+      it('it is a full-width row', () => {
+        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
+        expectStyle(ROOT, { width: '100%' })
+      })
+
+      it('it can shrink', () => {
+        // Outside a flex container the browser says 0px even without it.
+        one(ROOT)!.parentElement!.setAttribute('style', 'display: flex')
+        expect(one(ROOT)).toHaveStyle({ minWidth: '0px' })
+      })
+
+      it('it has a border and rounded corners', () => {
+        expect(one(ROOT)).toHaveStyle({ borderStyle: 'solid', borderWidth: '1px' })
+        expectStyle(ROOT, { borderRadius: radius('md') })
+      })
+
+      it('its text is in the text color', () => {
+        expectStyle(ROOT, { color: 'var(--foreground)' })
+      })
+
       it('its colors change smoothly', () => {
-        expect(one(ROOT)).toHaveClass('transition-[color,background-color,border-color,box-shadow]')
+        expect(one(ROOT)).toHaveStyle({
+          transitionProperty: 'color, background-color, border-color, box-shadow',
+        })
+      })
+
+      it.each(['20rem', '6rem'])(
+        'the field fills the space its icons leave in a box of %s',
+        (width) => {
+          one(ROOT)!.parentElement!.setAttribute('style', `width: ${width}`)
+          expectCenteredRow(ROOT, [LEADING, INPUT, TRAILING])
+          expectAsTallAsTheInput(INPUT)
+        },
+      )
+
+      it('the field has no background of its own', () => {
+        expect(one(INPUT)).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' })
+      })
+
+      it('the field has no outline of its own on focus', async () => {
+        await force(INPUT, 'focus')
+        expect(one(INPUT)).toHaveStyle({ outlineStyle: 'none' })
+      })
+
+      it('its placeholder is muted', () => {
+        const field = one(INPUT) as HTMLElement
+        field.setAttribute('placeholder', 'Email')
+        const { color } = getComputedStyle(field, '::placeholder')
+        field.style.color = 'var(--muted-foreground)'
+        expect(color).toBe(getComputedStyle(field).color)
+      })
+
+      it('keyboard focus in the field shows a border in the text tone', async () => {
+        await force(INPUT, 'focus')
+        expectStyle(ROOT, { borderColor: 'var(--input-color-text)' })
+      })
+
+      it('keyboard focus in the field shows a ring in the text tone at 30%', async () => {
+        await force(INPUT, 'focus')
+        expectStyle(ROOT, { boxShadow: `0 0 0 3px ${alpha('--input-color-text', 30)}` })
       })
     })
   })
@@ -143,6 +291,77 @@ describe('Input', () => {
   })
 
   describe('Prop variant', () => {
+    describe('with variant outline', () => {
+      beforeEach(async () => {
+        await render(viewInput({ variant: 'outline' }))
+      })
+
+      afterEach(() => {
+        document.documentElement.removeAttribute('data-color-scheme')
+      })
+
+      it('it has a border in the input border color', () => {
+        expectStyle(ROOT, { borderColor: 'var(--input)' })
+      })
+
+      it('it has no background in light mode', () => {
+        document.documentElement.setAttribute('data-color-scheme', 'light')
+        expect(one(ROOT)).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' })
+      })
+
+      it('its background is the input border color at 30% in dark mode', () => {
+        document.documentElement.setAttribute('data-color-scheme', 'dark')
+        expectStyle(ROOT, { backgroundColor: alpha('--input', 30) })
+      })
+    })
+
+    describe('with variant soft', () => {
+      beforeEach(async () => {
+        await render(viewInput({ variant: 'soft' }))
+      })
+
+      it('it has no visible border', () => {
+        expect(one(ROOT)).toHaveStyle({ borderColor: 'rgba(0, 0, 0, 0)' })
+      })
+
+      it('its background is muted at 50%', () => {
+        expectStyle(ROOT, { backgroundColor: alpha('--muted', 50) })
+      })
+
+      it('its background is fully muted on keyboard focus in the field', async () => {
+        await force(INPUT, 'focus')
+        expectStyle(ROOT, { backgroundColor: 'var(--muted)' })
+      })
+    })
+
+    describe('with variant subtle', () => {
+      beforeEach(async () => {
+        await render(viewInput({ variant: 'subtle' }))
+      })
+
+      it('it has a border in the input border color', () => {
+        expectStyle(ROOT, { borderColor: 'var(--input)' })
+      })
+
+      it('its background is muted', () => {
+        expectStyle(ROOT, { backgroundColor: 'var(--muted)' })
+      })
+    })
+
+    describe('with variant plain', () => {
+      beforeEach(async () => {
+        await render(viewInput({ variant: 'plain' }))
+      })
+
+      it('it has no visible border', () => {
+        expect(one(ROOT)).toHaveStyle({ borderColor: 'rgba(0, 0, 0, 0)' })
+      })
+
+      it('it has no background', () => {
+        expect(one(ROOT)).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' })
+      })
+    })
+
     describe('with variant unknown', () => {
       it.each(['ghost', undefined])('it looks like outline with %s', async (variant) => {
         const unknown = (await render(viewIcons({ variant }))).container
@@ -153,6 +372,20 @@ describe('Input', () => {
   })
 
   describe('Prop color', () => {
+    describe.each(themeColors)('with color %s', (color) => {
+      it(`it uses the --${color} tokens`, async () => {
+        await render(Input, { props: { color } })
+        expectTokens(one(ROOT)!, 'input', color)
+      })
+    })
+
+    describe('with color custom token', () => {
+      it('it uses --custom, --custom-foreground and --custom-text', async () => {
+        await render(() => <div style={customTokens}>{viewInput({ color: 'custom' })}</div>)
+        expectTokens(one(ROOT)!, 'input', 'custom')
+      })
+    })
+
     describe('with color unknown', () => {
       it.each([undefined, '', '#db2777', 'missing'])(
         'it looks like primary with %j',
@@ -165,6 +398,27 @@ describe('Input', () => {
   })
 
   describe('Prop size', () => {
+    describe.each(sizes)('with size $size', ({ size, lines, icons: [iconsFact, side], reach }) => {
+      it.each(lines)('%s', async (_, styles) => {
+        await render(Input, { props: { size } })
+        expectStyle(ROOT, styles)
+      })
+
+      it(iconsFact, async () => {
+        await render(viewInput({ size }))
+        await clearShows()
+        for (const icon of [ICON, TRAILING_ICON, CLEAR_ICON]) {
+          expectStyle(icon, { width: side, height: side })
+        }
+      })
+
+      it('its clear button, when nothing follows it, reaches into the side padding', async () => {
+        await render(Input, { props: { size, defaultValue, clearable: true } })
+        await clearShows()
+        expectStyle(CLEAR, { marginInlineEnd: reach })
+      })
+    })
+
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
         const unknown = (await render(viewIcons({ size }))).container
@@ -176,12 +430,37 @@ describe('Input', () => {
 
   describe('Prop icon', () => {
     describe('with icon', () => {
-      it('the search icon shows before the field, in a span', async () => {
+      beforeEach(async () => {
         await render(Input, { props: { icon: 'search' } })
+      })
+
+      it('the search icon shows before the field, in a span', () => {
         expect(one(LEADING)!.tagName).toBe('SPAN')
         expect(one(LEADING)!.nextElementSibling).toBe(one(INPUT))
         expect(one(LEADING)).toContainElement(one(ICON) as HTMLElement)
         expect(received(ICON, Icon)).toMatchObject({ props: { name: 'search' } })
+      })
+
+      it('the box does not shrink', () => {
+        expect(one(LEADING)).toHaveStyle({ flexShrink: '0' })
+      })
+
+      it('the box is as tall as the input, with a little padding above and below', () => {
+        expectAsTallAsTheInput(LEADING)
+        expectStyle(LEADING, { paddingBlock: spacing(1) })
+      })
+
+      it('the icon is centered vertically in the box', () => {
+        withoutPadding(LEADING)
+        expectCenteredRow(LEADING, [ICON])
+      })
+
+      it('the box is a little apart from the text', () => {
+        expectStyle(LEADING, { paddingInlineEnd: spacing(2) })
+      })
+
+      it('the icon is muted', () => {
+        expectStyle(ICON, { color: 'var(--muted-foreground)' })
       })
     })
 
@@ -196,12 +475,37 @@ describe('Input', () => {
 
   describe('Prop trailingIcon', () => {
     describe('with trailingIcon', () => {
-      it('the chevronDown icon shows after the field, in a span', async () => {
+      beforeEach(async () => {
         await render(Input, { props: { trailingIcon: 'chevronDown' } })
+      })
+
+      it('the chevronDown icon shows after the field, in a span', () => {
         expect(one(TRAILING)!.tagName).toBe('SPAN')
         expect(one(TRAILING)!.previousElementSibling).toBe(one(INPUT))
         expect(one(TRAILING)).toContainElement(one(TRAILING_ICON) as HTMLElement)
         expect(received(TRAILING_ICON, Icon)).toMatchObject({ props: { name: 'chevronDown' } })
+      })
+
+      it('the box does not shrink', () => {
+        expect(one(TRAILING)).toHaveStyle({ flexShrink: '0' })
+      })
+
+      it('the box is as tall as the input, with a little padding above and below', () => {
+        expectAsTallAsTheInput(TRAILING)
+        expectStyle(TRAILING, { paddingBlock: spacing(1) })
+      })
+
+      it('the icon is centered vertically in the box', () => {
+        withoutPadding(TRAILING)
+        expectCenteredRow(TRAILING, [TRAILING_ICON])
+      })
+
+      it('the box is a little apart from the text', () => {
+        expectStyle(TRAILING, { paddingInlineStart: spacing(2) })
+      })
+
+      it('the icon is muted', () => {
+        expectStyle(TRAILING_ICON, { color: 'var(--muted-foreground)' })
       })
     })
 
@@ -240,11 +544,40 @@ describe('Input', () => {
       })
 
       it('it has a pointer cursor', () => {
-        expect(getComputedStyle(one(CLEAR)!).cursor).toBe('pointer')
+        expect(one(CLEAR)).toHaveStyle({ cursor: 'pointer' })
+      })
+
+      it('it is a square as tall as its box allows, that does not shrink', () => {
+        expectSquare(CLEAR)
+        expectStyle(CLEAR, { height: '100%' })
+        expect(one(CLEAR)).toHaveStyle({ flexShrink: '0' })
+      })
+
+      it('it has slightly rounded corners', () => {
+        expectStyle(CLEAR, { borderRadius: radius('sm') })
+      })
+
+      it('the x is centered in it', () => {
+        expectCenteredRow(CLEAR, [CLEAR_ICON])
+      })
+
+      it('the x is muted', () => {
+        expectStyle(CLEAR_ICON, { color: 'var(--muted-foreground)' })
+      })
+
+      it('the x is in the text color on hover', async () => {
+        await force(CLEAR, 'hover')
+        expectStyle(CLEAR_ICON, { color: 'var(--foreground)' })
       })
 
       it('its colors change smoothly', () => {
-        expect(one(CLEAR)).toHaveClass('transition-[color,box-shadow]')
+        expect(one(CLEAR)).toHaveStyle({ transitionProperty: 'color, box-shadow' })
+      })
+
+      it('keyboard focus on it shows a ring in the text tone at 30%, with no outline', async () => {
+        await force(CLEAR, 'focus')
+        expect(one(CLEAR)).toHaveStyle({ outlineStyle: 'none' })
+        expectStyle(CLEAR, { boxShadow: `0 0 0 3px ${alpha('--input-color-text', 30)}` })
       })
     })
 
@@ -270,13 +603,24 @@ describe('Input', () => {
     })
 
     describe('with clearable and trailingIcon', () => {
-      it('the clear button shows before the chevronDown icon, in the same box', async () => {
+      beforeEach(async () => {
         await render(Input, {
           props: { defaultValue, clearable: true, trailingIcon: 'chevronDown' },
         })
         await clearShows()
+      })
+
+      it('the clear button shows before the chevronDown icon, in the same box', () => {
         expect(one(TRAILING_ICON)).not.toBeNull()
         expect([...one(TRAILING)!.children]).toEqual([one(CLEAR), one(TRAILING_ICON)])
+      })
+
+      it('they are a little apart', () => {
+        expectStyle(TRAILING, { gap: spacing(1.5) })
+      })
+
+      it('the clear button does not reach into the side padding', () => {
+        expect(one(CLEAR)).toHaveStyle({ marginInlineEnd: '0px' })
       })
     })
 
@@ -306,6 +650,22 @@ describe('Input', () => {
     })
   })
 
+  describe('Prop highlight', () => {
+    describe('with highlight', () => {
+      it('its border is in the text tone', async () => {
+        await render(Input, { props: { highlight: true } })
+        expectStyle(ROOT, { borderColor: 'var(--input-color-text)' })
+      })
+    })
+
+    describe('with highlight and variant plain', () => {
+      it('its border is in the text tone, though plain has no visible one', async () => {
+        await render(Input, { props: { highlight: true, variant: 'plain' } })
+        expectStyle(ROOT, { borderColor: 'var(--input-color-text)' })
+      })
+    })
+  })
+
   describe('Prop disabled', () => {
     describe('with disabled', () => {
       beforeEach(async () => {
@@ -316,8 +676,13 @@ describe('Input', () => {
         expect(received(INPUT, InputRoot)).toMatchObject({ props: { disabled: true } })
       })
 
+      it('it is faded', async () => {
+        await expect.poll(() => one(ROOT)!.hasAttribute('data-disabled')).toBe(true)
+        expect(one(ROOT)).toHaveStyle({ opacity: '0.5' })
+      })
+
       it('the field has a not-allowed cursor', () => {
-        expect(getComputedStyle(one(INPUT)!).cursor).toBe('not-allowed')
+        expect(one(INPUT)).toHaveStyle({ cursor: 'not-allowed' })
       })
     })
   })
@@ -327,6 +692,13 @@ describe('Input', () => {
       it("ui-sdk's Input receives it", async () => {
         await render(Input, { props: { readOnly: true } })
         expect(received(INPUT, InputRoot)).toMatchObject({ props: { readOnly: true } })
+      })
+    })
+
+    describe('with readOnly not given', () => {
+      it("ui-sdk's Input receives no readOnly", async () => {
+        await render(Input)
+        expect(received(INPUT, InputRoot)!.props.readOnly).toBeUndefined()
       })
     })
   })
@@ -377,6 +749,23 @@ describe('Input', () => {
         expect([...one(TRAILING)!.children]).toEqual([one(CLEAR), one(SLOT)])
       })
     })
+
+    describe('with trailing slot of only text and clearable', () => {
+      it('the text shows after the clear button, without touching it', async () => {
+        await render(() => (
+          <Input defaultValue={defaultValue} clearable>
+            {{ trailing: () => '.com' }}
+          </Input>
+        ))
+        await clearShows()
+        const nodes = [...one(TRAILING)!.childNodes]
+        const range = document.createRange()
+        range.selectNodeContents(nodes.find(({ nodeValue }) => nodeValue === '.com')!)
+        expect(range.getBoundingClientRect().left).toBeGreaterThan(
+          one(CLEAR)!.getBoundingClientRect().right,
+        )
+      })
+    })
   })
 
   describe('Slot clearIcon', () => {
@@ -420,6 +809,58 @@ describe('Input', () => {
           ))
         ).container
         expect(rootLook(inside)).toEqual(rootLook(alone))
+      })
+    })
+
+    describe('in field invalid', () => {
+      beforeEach(async () => {
+        await render(() => (
+          <Field invalid>
+            <Input />
+          </Field>
+        ))
+        await marked()
+      })
+
+      it('its border is in the error color', () => {
+        expectStyle(ROOT, { borderColor: 'var(--error)' })
+      })
+
+      it('it has no ring without focus', () => {
+        expect(one(ROOT)).toHaveStyle({ boxShadow: 'none' })
+      })
+
+      it('keyboard focus in the field keeps the border in the error color', async () => {
+        await force(INPUT, 'focus')
+        expectStyle(ROOT, { borderColor: 'var(--error)' })
+      })
+
+      it('keyboard focus in the field shows a ring in the error color at 30%', async () => {
+        await force(INPUT, 'focus')
+        expectStyle(ROOT, { boxShadow: `0 0 0 3px ${alpha('--error', 30)}` })
+      })
+    })
+
+    describe('in field invalid with highlight', () => {
+      it('its border is in the error color, in place of the text tone', async () => {
+        await render(() => (
+          <Field invalid>
+            <Input highlight />
+          </Field>
+        ))
+        await marked()
+        expectStyle(ROOT, { borderColor: 'var(--error)' })
+      })
+    })
+
+    describe('with aria-invalid', () => {
+      it('it looks like an input in an invalid Field', async () => {
+        await render(() => <Input aria-invalid="true" />)
+        await force(INPUT, 'focus')
+        expectStyle(ROOT, {
+          borderColor: 'var(--error)',
+          boxShadow: `0 0 0 3px ${alpha('--error', 30)}`,
+        })
       })
     })
   })
