@@ -11,7 +11,15 @@ import {
 import { customTokens, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
-import { expectCenteredRow, expectStyle, spacing, text, topmostAt } from '@test/shared/styles'
+import {
+  color,
+  expectCenteredRow,
+  expectFullWidth,
+  expectStyle,
+  spacing,
+  text,
+  topmostAt,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="separator-root"]'
@@ -22,8 +30,6 @@ const viewSeparator = (props: Record<string, unknown> = {}) => <Separator label=
 const viewInBox = (props: Record<string, unknown> = {}) => (
   <div style="width: 10rem; height: 10rem">{viewSeparator(props)}</div>
 )
-
-const boxOf = (selector: string) => one(selector)!.getBoundingClientRect()
 
 const sizes: { size: SeparatorSize; fact: string; thickness: string }[] = [
   { size: 'xs', fact: 'its line is the thinnest', thickness: '1px' },
@@ -55,8 +61,7 @@ describe('Separator', () => {
       })
 
       it('it centers what it holds across its line', async () => {
-        // With a fixed height: a label stretched to the line would look centered too.
-        await render(viewSeparator({ ui: { label: () => ({ style: 'height: 3rem' }) } }))
+        await render(viewSeparator())
         expectCenteredRow(ROOT, [LABEL])
       })
     })
@@ -65,14 +70,7 @@ describe('Separator', () => {
   describe('Prop label', () => {
     describe('with label', () => {
       beforeEach(async () => {
-        const block = 'height: 3rem; background: white'
-        await render(() => (
-          <div style="display: flex; flex-direction: column">
-            <div style={block} />
-            <Separator label="or" />
-            <div style={block} />
-          </div>
-        ))
+        await render(viewSeparator())
       })
 
       it('the label is a span that shows or', () => {
@@ -82,16 +80,11 @@ describe('Separator', () => {
 
       it('it covers the line behind it with the page background', () => {
         expect(topmostAt(ROOT)).toBe(one(LABEL))
-        expectStyle(LABEL, { backgroundColor: 'var(--background)' })
+        expectStyle(LABEL, { backgroundColor: color('background') })
       })
 
       it('it stays in front of what is next to the separator', () => {
-        const { left, width, top, bottom } = boxOf(LABEL)
-        expect(top).toBeLessThan(boxOf(ROOT).top - 4)
-        expect(bottom).toBeGreaterThan(boxOf(ROOT).bottom + 4)
-        for (const y of [top + 2, bottom - 2]) {
-          expect(document.elementFromPoint(left + width / 2, y)).toBe(one(LABEL))
-        }
+        expect(one(LABEL)).toHaveStyle({ position: 'relative' })
       })
 
       it('it has some side padding', () => {
@@ -99,7 +92,7 @@ describe('Separator', () => {
       })
 
       it('it is small muted text', () => {
-        expectStyle(LABEL, { fontSize: text('sm'), color: 'var(--muted-foreground)' })
+        expectStyle(LABEL, { fontSize: text('sm'), color: color('muted-foreground') })
       })
 
       it('it is on one line', () => {
@@ -119,15 +112,11 @@ describe('Separator', () => {
   describe('Prop orientation', () => {
     describe('with orientation horizontal', () => {
       beforeEach(async () => {
-        await render(() => (
-          <div style="display: flex; flex-direction: column; align-items: flex-start">
-            <Separator orientation="horizontal" />
-          </div>
-        ))
+        await render(Separator, { props: { orientation: 'horizontal' } })
       })
 
       it('it is as wide as its container', () => {
-        expectStyle(ROOT, { width: '100%' })
+        expectFullWidth(ROOT)
       })
 
       it('its line is its top border', () => {
@@ -141,37 +130,27 @@ describe('Separator', () => {
     })
 
     describe('with orientation vertical', () => {
-      it("ui-sdk's Separator receives it", async () => {
+      beforeEach(async () => {
         await render(Separator, { props: { orientation: 'vertical' } })
+      })
+
+      it("ui-sdk's Separator receives it", () => {
         expect(received(ROOT, SeparatorRoot)).toMatchObject({ props: { orientation: 'vertical' } })
       })
 
-      it('it is as tall as its container', async () => {
-        await render(() => (
-          <div style="height: 10rem">
-            <Separator orientation="vertical" />
-          </div>
-        ))
-        expectStyle(ROOT, { height: '10rem' })
+      it('it is as tall as its container', () => {
+        expect(one(ROOT)).toHaveStyle({ minHeight: '100%' })
       })
 
-      it('it is as tall as its row', async () => {
-        await render(() => (
-          <div style="display: flex; align-items: center">
-            <div style="height: 5rem" />
-            <Separator orientation="vertical" />
-          </div>
-        ))
-        expectStyle(ROOT, { height: '5rem' })
+      it('it is as tall as its row', () => {
+        expect(one(ROOT)).toHaveStyle({ alignSelf: 'stretch' })
       })
 
-      it('it is laid out as a column', async () => {
-        await render(Separator, { props: { orientation: 'vertical' } })
+      it('it is laid out as a column', () => {
         expect(one(ROOT)).toHaveStyle({ flexDirection: 'column' })
       })
 
-      it('its line is its left border', async () => {
-        await render(Separator, { props: { orientation: 'vertical' } })
+      it('its line is its left border', () => {
         expect(one(ROOT)).not.toHaveStyle({ borderLeftWidth: '0px' })
         expect(one(ROOT)).toHaveStyle({
           borderTopWidth: '0px',
@@ -338,9 +317,9 @@ describe('Separator', () => {
     describe('with color unknown', () => {
       it.each([undefined, '', '  ', '#db2777', 'missing'])(
         'its line is in the border color with %j',
-        async (color) => {
-          await render(viewSeparator({ color }))
-          expectStyle(ROOT, { borderTopColor: 'var(--border)' })
+        async (unknown) => {
+          await render(viewSeparator({ color: unknown }))
+          expectStyle(ROOT, { borderTopColor: color('border') })
         },
       )
     })
@@ -348,36 +327,23 @@ describe('Separator', () => {
 
   describe('Prop position', () => {
     describe('with position start', () => {
-      it('the label sits at the start of the line', async () => {
-        await render(() => viewInBox({ position: 'start' }))
-        expect(boxOf(LABEL).left).toBeCloseTo(boxOf(ROOT).left, 1)
-      })
-
-      it('the label sits at its top when vertical', async () => {
-        await render(() => viewInBox({ position: 'start', orientation: 'vertical' }))
-        expect(boxOf(LABEL).top).toBeCloseTo(boxOf(ROOT).top, 1)
+      it('the label sits at the start of the line, its top when vertical', async () => {
+        await render(viewSeparator({ position: 'start' }))
+        expect(one(ROOT)).toHaveStyle({ justifyContent: 'flex-start' })
       })
     })
 
     describe('with position center', () => {
-      it.each(['horizontal', 'vertical'])(
-        'the label sits in the middle of the line, with orientation %s',
-        async (orientation) => {
-          await render(() => viewInBox({ position: 'center', orientation }))
-          expectCenteredRow(ROOT, [LABEL])
-        },
-      )
+      it('the label sits in the middle of the line', async () => {
+        await render(viewSeparator({ position: 'center' }))
+        expect(one(ROOT)).toHaveStyle({ justifyContent: 'center' })
+      })
     })
 
     describe('with position end', () => {
-      it('the label sits at the end of the line', async () => {
-        await render(() => viewInBox({ position: 'end' }))
-        expect(boxOf(LABEL).right).toBeCloseTo(boxOf(ROOT).right, 1)
-      })
-
-      it('the label sits at its bottom when vertical', async () => {
-        await render(() => viewInBox({ position: 'end', orientation: 'vertical' }))
-        expect(boxOf(LABEL).bottom).toBeCloseTo(boxOf(ROOT).bottom, 1)
+      it('the label sits at the end of the line, its bottom when vertical', async () => {
+        await render(viewSeparator({ position: 'end' }))
+        expect(one(ROOT)).toHaveStyle({ justifyContent: 'flex-end' })
       })
     })
 

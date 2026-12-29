@@ -9,7 +9,16 @@ import {
 import { FieldSet, fieldSetAttrsExclude, type FieldSetProps } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
-import { color, expectStyle, leading, spacing, text, weight } from '@test/shared/styles'
+import {
+  boxOf,
+  color,
+  expectFullWidth,
+  expectStyle,
+  leading,
+  spacing,
+  text,
+  weight,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="field-set-root"]'
@@ -62,9 +71,7 @@ describe('FieldSet', () => {
 
       it('it is as wide as its container', async () => {
         await render(FieldSet)
-        const column = 'display: flex; flex-direction: column; align-items: start; width: 20rem'
-        one(ROOT)!.parentElement!.setAttribute('style', column)
-        expectStyle(ROOT, { width: '100%' })
+        expectFullWidth(ROOT)
       })
 
       it('it never grows wider than its container, however long its content', async () => {
@@ -112,7 +119,7 @@ describe('FieldSet', () => {
       })
 
       it('it is as wide as the field set, so that its slot can fill the line', () => {
-        expectStyle(LEGEND, { width: '100%' })
+        expectFullWidth(LEGEND)
       })
 
       it('it is apart from what follows', () => {
@@ -175,10 +182,7 @@ describe('FieldSet', () => {
       })
 
       it('it starts at the top of the field set, with no pull up', () => {
-        expect(one(DESCRIPTION)!.getBoundingClientRect().top).toBeCloseTo(
-          one(ROOT)!.getBoundingClientRect().top,
-          1,
-        )
+        expect(boxOf(DESCRIPTION).top).toBeCloseTo(boxOf(ROOT).top, 1)
       })
 
       it('it has small text', () => {

@@ -9,7 +9,15 @@ import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
 import { forceStates } from '@test/shared/states'
-import { alpha, color, expectStyle, radius, spacing, text } from '@test/shared/styles'
+import {
+  alpha,
+  color,
+  expectFullWidth,
+  expectStyle,
+  radius,
+  spacing,
+  text,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="textarea-root"]'
@@ -106,7 +114,7 @@ describe('Textarea', () => {
 
       it('it is a full-width block', () => {
         expect(one(ROOT)).toHaveStyle({ display: 'block' })
-        expectStyle(ROOT, { width: '100%' })
+        expectFullWidth(ROOT)
       })
 
       it('it has a border and rounded corners', () => {
