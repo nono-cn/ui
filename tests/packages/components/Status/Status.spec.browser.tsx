@@ -1,9 +1,26 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { iconAttrsExclude, Status, statusAttrsExclude, type IconName } from '@nono/ui'
-import { expectFill } from '@test/shared/colors'
+import {
+  Icon,
+  iconAttrsExclude,
+  Status,
+  statusAttrsExclude,
+  themeColors,
+  type IconName,
+  type StatusSize,
+} from '@nono/ui'
+import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
-import { iconMarkup } from '@test/shared/looks'
+import { received } from '@test/shared/received'
+import { setMotion } from '@test/shared/states'
+import {
+  expectCenteredRow,
+  expectCovers,
+  expectStyle,
+  radius,
+  spacing,
+  topmostAt,
+} from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="status-root"]'
@@ -11,6 +28,14 @@ const PING = '[data-ui="status-ping"]'
 const ICON = '[data-ui="status-icon"]'
 
 const viewStatus = (props: Record<string, unknown> = {}) => <Status pulse icon="check" {...props} />
+
+const sizes: { size: StatusSize; fact: string; side: string }[] = [
+  { size: 'xs', fact: 'the dot is the smallest', side: spacing(1.5) },
+  { size: 'sm', fact: 'the dot is small', side: spacing(2) },
+  { size: 'md', fact: 'the dot is medium', side: spacing(2.5) },
+  { size: 'lg', fact: 'the dot is large', side: spacing(3) },
+  { size: 'xl', fact: 'the dot is the largest', side: spacing(3.5) },
+]
 
 describe('Status', () => {
   describe('Ui', () => {
@@ -28,14 +53,56 @@ describe('Status', () => {
 
   describe('Base', () => {
     describe('every status', () => {
-      it('it is a span', async () => {
-        await render(Status)
+      beforeEach(async () => {
+        const half = 'width: 50%; height: 50%'
+        await render(() => <Status>{{ default: () => <b style={half} /> }}</Status>)
+      })
+
+      it('it is a span', () => {
         expect(one(ROOT)!.tagName).toBe('SPAN')
+      })
+
+      it('it sits in a line of text', () => {
+        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
+      })
+
+      it('it does not shrink', () => {
+        expect(one(ROOT)).toHaveStyle({ flexShrink: '0' })
+      })
+
+      it('it centers its content', () => {
+        expectCenteredRow(ROOT, [`${ROOT} > b`])
+      })
+
+      it('it is round', () => {
+        expectStyle(ROOT, { borderRadius: radius('full') })
+      })
+
+      it('it is filled with the color', () => {
+        expectStyle(ROOT, { backgroundColor: 'var(--status-color)' })
+      })
+
+      it("its content is in the color's foreground", () => {
+        expectStyle(`${ROOT} > b`, { color: 'var(--status-color-foreground)' })
       })
     })
   })
 
   describe('Prop color', () => {
+    describe.each(themeColors)('with color %s', (color) => {
+      it(`it uses the --${color} tokens`, async () => {
+        await render(viewStatus({ color }))
+        expectTokens(one(ROOT)!, 'status', color)
+      })
+    })
+
+    describe('with color custom token', () => {
+      it('it uses --custom, --custom-foreground and --custom-text', async () => {
+        await render(() => <div style={customTokens}>{viewStatus({ color: 'custom' })}</div>)
+        expectTokens(one(ROOT)!, 'status', 'custom')
+      })
+    })
+
     describe('with color unknown', () => {
       it.each([undefined, '', '#db2777', 'missing'])(
         'it looks like neutral with %j',
@@ -48,6 +115,13 @@ describe('Status', () => {
   })
 
   describe('Prop size', () => {
+    describe.each(sizes)('with size $size', ({ size, fact, side }) => {
+      it(fact, async () => {
+        await render(viewStatus({ size }))
+        expectStyle(ROOT, { width: side, height: side })
+      })
+    })
+
     describe('with size unknown', () => {
       it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
         const unknown = (await render(viewStatus({ size }))).container
@@ -68,8 +142,46 @@ describe('Status', () => {
         expect(one(ROOT)).toContainElement(one(PING) as HTMLElement)
       })
 
-      it('it grows and fades, staying still when the user prefers reduced motion', () => {
-        expect(one(PING)).toHaveClass('motion-safe:animate-ping')
+      it('it grows and fades', async () => {
+        await setMotion('no-preference')
+        expect(one(PING)).toHaveStyle({ animationName: 'ping' })
+      })
+
+      it('it stays still when the user prefers reduced motion', async () => {
+        await setMotion('reduce')
+        expect(one(PING)).toHaveStyle({ animationName: 'none' })
+      })
+
+      it('it covers the dot', () => {
+        expectCovers(PING, ROOT)
+      })
+
+      it('it is over the fill of the dot, not behind it', () => {
+        expect(topmostAt(ROOT)).toBe(one(PING))
+      })
+
+      it('it is round', () => {
+        expectStyle(PING, { borderRadius: radius('full') })
+      })
+
+      it('it is in the color at 75%', () => {
+        expectStyle(PING, { backgroundColor: 'var(--status-color)' })
+        expect(one(PING)).toHaveStyle({ opacity: '0.75' })
+      })
+    })
+
+    describe('with pulse and content', () => {
+      it('the ring stays behind the icon', async () => {
+        await render(Status, { props: { pulse: true, icon: 'check' } })
+        expect(one(PING)).not.toBeNull()
+        expect(one(ICON)).toContainElement(topmostAt(ROOT))
+      })
+
+      it('the ring stays behind the slot content', async () => {
+        const full = 'width: 100%; height: 100%'
+        await render(() => <Status pulse>{{ default: () => <b style={full} /> }}</Status>)
+        expect(one(PING)).not.toBeNull()
+        expect(topmostAt(ROOT)).toBe(one(`${ROOT} > b`))
       })
     })
 
@@ -84,10 +196,17 @@ describe('Status', () => {
 
   describe('Prop icon', () => {
     describe('with icon', () => {
-      it('the check icon shows inside the dot', async () => {
+      beforeEach(async () => {
         await render(Status, { props: { icon: 'check' } })
+      })
+
+      it('the check icon shows inside the dot', () => {
         expect(one(ROOT)).toContainElement(one(ICON) as HTMLElement)
-        expect(one(ICON)!.innerHTML).toBe(await iconMarkup('check'))
+        expect(received(ICON, Icon)).toMatchObject({ props: { name: 'check' } })
+      })
+
+      it('it is 80% of the size of the dot', () => {
+        expectStyle(ICON, { width: '80%', height: '80%' })
       })
     })
 
