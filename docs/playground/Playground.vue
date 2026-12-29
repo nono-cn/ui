@@ -1,24 +1,51 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Status, statusSizes, themeColors, type StatusSize } from '@nono/ui'
+import {
+  Field,
+  Textarea,
+  textareaSizes,
+  textareaVariantNames,
+  themeColors,
+  type TextareaSize,
+  type TextareaVariant,
+} from '@nono/ui'
 
-const color = ref('success')
-const size = ref<StatusSize>('xl')
-const pulse = ref(true)
-const icon = ref(false)
+const text = ref('Design systems')
+const variant = ref<TextareaVariant>('outline')
+const color = ref('primary')
+const size = ref<TextareaSize>('md')
+const autoResize = ref(false)
+const highlight = ref(false)
+const disabled = ref(false)
+const readOnly = ref(false)
+const invalid = ref(false)
 
-const toggles = { pulse, icon }
+const toggles = { autoResize, highlight, disabled, readOnly, invalid }
+
+const message = ref('')
+const sent = ref<string[]>([])
+
+const send = (value: string) => {
+  sent.value.push(value)
+  message.value = ''
+}
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-4xl flex-col gap-10 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Status</h1>
+    <h1 class="text-2xl font-semibold">Textarea</h1>
 
     <section>
       <h2>props</h2>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        <label class="flex items-center gap-2">
+          variant
+          <select v-model="variant" class="rounded border bg-background px-2 py-1">
+            <option v-for="option in textareaVariantNames" :key="option">{{ option }}</option>
+          </select>
+        </label>
         <label class="flex items-center gap-2">
           color
           <select v-model="color" class="rounded border bg-background px-2 py-1">
@@ -28,88 +55,97 @@ const toggles = { pulse, icon }
         <label class="flex items-center gap-2">
           size
           <select v-model="size" class="rounded border bg-background px-2 py-1">
-            <option v-for="option in statusSizes" :key="option">{{ option }}</option>
+            <option v-for="option in textareaSizes" :key="option">{{ option }}</option>
           </select>
         </label>
         <label v-for="(toggle, name) in toggles" :key="name" class="flex items-center gap-2">
           <input v-model="toggle.value" type="checkbox" /> {{ name }}
         </label>
       </div>
-      <div class="flex justify-center rounded-lg border border-dashed p-10">
-        <Status :color="color" :size="size" :pulse="pulse" :icon="icon ? 'check' : undefined" />
+      <div class="rounded-lg border border-dashed p-10">
+        <Textarea
+          v-model="text"
+          aria-label="Example"
+          placeholder="Write a message"
+          :variant="variant"
+          :color="color"
+          :size="size"
+          :auto-resize="autoResize"
+          :highlight="highlight"
+          :disabled="disabled"
+          :read-only="readOnly"
+          :aria-invalid="invalid ? 'true' : undefined"
+        />
+      </div>
+      <p class="text-sm text-muted-foreground">modelValue: {{ JSON.stringify(text) }}</p>
+    </section>
+
+    <section>
+      <h2>variants</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <Textarea
+          v-for="option in textareaVariantNames"
+          :key="option"
+          :variant="option"
+          :placeholder="option"
+          :aria-label="option"
+        />
       </div>
     </section>
 
     <section>
-      <h2>colors</h2>
-      <section>
-        <h3>dot</h3>
-        <div class="flex flex-wrap items-center gap-6 text-sm">
-          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
-            <Status :color="name" size="xl" /> {{ name }}
-          </span>
-        </div>
-      </section>
-      <section>
-        <h3>icon</h3>
-        <div class="flex flex-wrap items-center gap-6 text-sm">
-          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
-            <Status :color="name" size="xl" icon="check" /> {{ name }}
-          </span>
-        </div>
-      </section>
-      <section>
-        <h3>pulse</h3>
-        <div class="flex flex-wrap items-center gap-6 text-sm">
-          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
-            <Status :color="name" size="xl" pulse /> {{ name }}
-          </span>
-        </div>
-      </section>
+      <h2>colors, with highlight</h2>
+      <div class="grid grid-cols-3 gap-4">
+        <Textarea
+          v-for="name in themeColors"
+          :key="name"
+          :color="name"
+          :default-value="name"
+          :aria-label="name"
+          highlight
+        />
+      </div>
     </section>
 
     <section>
       <h2>sizes</h2>
-      <div class="flex flex-wrap items-center gap-6 text-sm">
-        <span v-for="option in statusSizes" :key="option" class="flex items-center gap-2">
-          <Status :size="option" />
-          <Status :size="option" icon="check" />
-          {{ option }}
-        </span>
+      <Textarea
+        v-for="option in textareaSizes"
+        :key="option"
+        :size="option"
+        :default-value="option"
+        :aria-label="option"
+      />
+    </section>
+
+    <section>
+      <h2>in a row, it shrinks</h2>
+      <div class="flex w-64 items-center gap-3 rounded-lg border border-dashed p-2 text-sm">
+        <Textarea default-value="Ada Lovelace, team lead" aria-label="In a row" />
+        <span class="shrink-0">Ada Lovelace</span>
       </div>
     </section>
 
     <section>
-      <h2>in a line of text</h2>
-      <p class="text-sm">Ada Lovelace <Status color="success" /> Online</p>
-    </section>
-
-    <section>
-      <h2>in a narrow row, it does not shrink</h2>
-      <div class="flex w-56 items-center gap-3 rounded-lg border border-dashed p-2 text-sm">
-        <Status color="success" size="xl" />
-        <span class="min-w-0 truncate">Ada Lovelace, team lead of the design system</span>
+      <h2>in a Field</h2>
+      <div class="grid grid-cols-3 gap-4">
+        <Field size="xl"><Textarea default-value="size xl" aria-label="size xl" /></Field>
+        <Field disabled><Textarea default-value="disabled" aria-label="disabled" /></Field>
+        <Field invalid><Textarea default-value="invalid" aria-label="invalid" /></Field>
       </div>
     </section>
 
     <section>
-      <h2>slot</h2>
-      <div class="flex items-center gap-6">
-        <Status color="warning" size="xl"><span class="size-1.5 bg-current" /></Status>
-        <Status color="error" size="xl" pulse>
-          <span class="size-1.5 rounded-full bg-current" />
-        </Status>
-      </div>
-    </section>
-
-    <section>
-      <h2>for screen readers</h2>
-      <div class="flex items-center gap-6 text-sm">
-        <span class="flex items-center gap-2">
-          <Status color="success" aria-label="Online" /> an image named "Online"
-        </span>
-        <span class="flex items-center gap-2"><Status color="success" /> hidden</span>
-      </div>
+      <h2>onSubmit, with Enter</h2>
+      <Textarea
+        v-model="message"
+        auto-resize
+        submit-shortcut="enter"
+        placeholder="Press Enter to send, Shift+Enter for a new line"
+        aria-label="Message"
+        :on-submit="send"
+      />
+      <p class="text-sm text-muted-foreground">sent: {{ JSON.stringify(sent) }}</p>
     </section>
   </main>
 </template>

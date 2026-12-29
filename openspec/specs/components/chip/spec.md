@@ -8,16 +8,18 @@ A dot or a small badge over a corner of its content, to flag it or count somethi
 
 ### Requirement: Base
 
-Every chip MUST render as a box as big as its content, as the positioning context of its indicator. It MUST keep that size in a flex or grid container that stretches its items, so the indicator stays on the corner of the content. The indicator MUST be a round `span` over the content, in the color, set off from it by a ring in the page background.
+Every chip MUST render as a box in a line of text, as big as its content and the positioning context of its indicator. It MUST keep that size in a flex or grid container that stretches its items, so the indicator stays on the corner of the content. The indicator MUST be a round `span` over the content, in the color, set off from it by a ring in the page background.
 
 #### Scenario: every chip
 
 - **WHEN** the chip renders, whatever its props
 - **THEN** its root is `ChipRoot`, a `div`
-- **AND** it is an inline box as big as its content, not stretched by a flex or grid container (`inline-flex size-fit`)
+- **AND** it sits in a line of text (`inline-flex`)
+- **AND** it is as big as its content, not stretched by a flex or grid container (`size-fit`)
 - **AND** it is a positioning context for the indicator (`relative`)
 - **AND** the indicator is `ChipIndicator`, a `span`
-- **AND** the indicator is round and placed over the content (`absolute rounded-full`)
+- **AND** the indicator is placed over the content (`absolute`)
+- **AND** the indicator is round (`rounded-full`)
 - **AND** the indicator is filled with the color (`bg-(--chip-color)`)
 - **AND** the indicator has a ring in the page background (`ring-2 ring-background`)
 
@@ -90,7 +92,7 @@ The chip MUST take its color from the token named by `color`, primary by default
 
 #### Scenario: with color unknown
 
-- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or `#db2777`
 - **THEN** it looks like primary
 
 ### Requirement: Prop size
@@ -238,12 +240,17 @@ The chip MUST place its indicator over the corner of its content given by `posit
 
 ### Requirement: Prop show
 
-`show` MUST be passed to `ChipRoot`.
+`show`, true by default, MUST be passed to `ChipRoot`.
 
 #### Scenario: with show
 
-- **WHEN** `show` is set
+- **WHEN** `show` is false
 - **THEN** `ChipRoot` receives it
+
+#### Scenario: with show not given
+
+- **WHEN** `show` is not given
+- **THEN** `ChipRoot` receives `true`
 
 ### Requirement: Prop inset
 
@@ -269,10 +276,11 @@ The chip MUST place its indicator inside the corner given by `position`, against
 - **WHEN** `inset` is true and `position` is `bottom-left`
 - **THEN** the indicator sits inside the bottom-left corner of the content (`bottom-0 left-0`)
 
-#### Scenario: with inset and text
+#### Scenario: with inset, position and text
 
-- **WHEN** `inset` is true and `text` is `99+`
-- **THEN** the badge stays inside the corner and grows over the content
+- **WHEN** `inset` is true, `position` is any of its values and `text` is `99+`
+- **THEN** the badge stays inside the corner, against its edges, as the dot does
+- **AND** it grows over the content
 
 #### Scenario: without inset
 
