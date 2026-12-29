@@ -1,115 +1,146 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Status, statusSizes, themeColors, type StatusSize } from '@nono/ui'
+import {
+  Button,
+  ButtonGroup,
+  buttonGroupOrientations,
+  buttonGroupSizes,
+  buttonVariantNames,
+  type ButtonGroupOrientation,
+  type ButtonGroupSize,
+  type ButtonVariant,
+} from '@nono/ui'
 
-const color = ref('success')
-const size = ref<StatusSize>('xl')
-const pulse = ref(true)
-const icon = ref(false)
-
-const toggles = { pulse, icon }
+const size = ref<ButtonGroupSize>('md')
+const orientation = ref<ButtonGroupOrientation>('horizontal')
+const variant = ref<ButtonVariant>('outline')
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-4xl flex-col gap-10 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Status</h1>
+    <h1 class="text-2xl font-semibold">ButtonGroup</h1>
 
     <section>
       <h2>props</h2>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <label class="flex items-center gap-2">
-          color
-          <select v-model="color" class="rounded border bg-background px-2 py-1">
-            <option v-for="option in themeColors" :key="option">{{ option }}</option>
-          </select>
-        </label>
-        <label class="flex items-center gap-2">
+      <div
+        class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm [&_label]:flex [&_label]:items-center [&_label]:gap-2 [&_select]:rounded [&_select]:border [&_select]:bg-background [&_select]:px-2 [&_select]:py-1"
+      >
+        <label>
           size
-          <select v-model="size" class="rounded border bg-background px-2 py-1">
-            <option v-for="option in statusSizes" :key="option">{{ option }}</option>
+          <select v-model="size">
+            <option v-for="name in buttonGroupSizes" :key="name">{{ name }}</option>
           </select>
         </label>
-        <label v-for="(toggle, name) in toggles" :key="name" class="flex items-center gap-2">
-          <input v-model="toggle.value" type="checkbox" /> {{ name }}
+        <label>
+          orientation
+          <select v-model="orientation">
+            <option v-for="name in buttonGroupOrientations" :key="name">{{ name }}</option>
+          </select>
+        </label>
+        <label>
+          variant of its buttons
+          <select v-model="variant">
+            <option v-for="name in buttonVariantNames" :key="name">{{ name }}</option>
+          </select>
         </label>
       </div>
-      <div class="flex justify-center rounded-lg border border-dashed p-10">
-        <Status :color="color" :size="size" :pulse="pulse" :icon="icon ? 'check' : undefined" />
+      <div class="flex h-56 items-center justify-center rounded-lg border border-dashed p-6">
+        <ButtonGroup :size="size" :orientation="orientation">
+          <Button label="Copy" :variant="variant" />
+          <Button label="Paste as text" :variant="variant" />
+          <Button icon="trash2" aria-label="Delete" :variant="variant" />
+        </ButtonGroup>
       </div>
     </section>
 
     <section>
-      <h2>colors</h2>
-      <section>
-        <h3>dot</h3>
-        <div class="flex flex-wrap items-center gap-6 text-sm">
-          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
-            <Status :color="name" size="xl" /> {{ name }}
-          </span>
-        </div>
-      </section>
-      <section>
-        <h3>icon</h3>
-        <div class="flex flex-wrap items-center gap-6 text-sm">
-          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
-            <Status :color="name" size="xl" icon="check" /> {{ name }}
-          </span>
-        </div>
-      </section>
-      <section>
-        <h3>pulse</h3>
-        <div class="flex flex-wrap items-center gap-6 text-sm">
-          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
-            <Status :color="name" size="xl" pulse /> {{ name }}
-          </span>
-        </div>
-      </section>
+      <h2>every button takes the size of the group</h2>
+      <div class="flex flex-wrap items-end gap-6">
+        <section v-for="name in buttonGroupSizes" :key="name">
+          <h3>{{ name }}</h3>
+          <ButtonGroup :size="name">
+            <Button label="Copy" variant="outline" size="xl" />
+            <Button label="Paste" variant="outline" size="xs" />
+          </ButtonGroup>
+        </section>
+      </div>
     </section>
 
-    <section>
-      <h2>sizes</h2>
-      <div class="flex flex-wrap items-center gap-6 text-sm">
-        <span v-for="option in statusSizes" :key="option" class="flex items-center gap-2">
-          <Status :size="option" />
-          <Status :size="option" icon="check" />
-          {{ option }}
-        </span>
+    <section style="--radius: 0.75rem">
+      <h2>only the outer corners are rounded (here with a --radius of 0.75rem)</h2>
+      <div class="grid grid-cols-4 items-start gap-6">
+        <section class="items-start">
+          <h3>horizontal</h3>
+          <ButtonGroup>
+            <Button label="One" variant="outline" />
+            <Button label="Two" variant="outline" />
+            <Button label="Three" variant="outline" />
+          </ButtonGroup>
+        </section>
+        <section class="items-start">
+          <h3>from right to left</h3>
+          <ButtonGroup dir="rtl">
+            <Button label="One" variant="outline" />
+            <Button label="Two" variant="outline" />
+            <Button label="Three" variant="outline" />
+          </ButtonGroup>
+        </section>
+        <section class="items-start">
+          <h3>vertical</h3>
+          <ButtonGroup orientation="vertical">
+            <Button label="One" variant="outline" />
+            <Button label="Two" variant="outline" />
+            <Button label="Three" variant="outline" />
+          </ButtonGroup>
+        </section>
+        <section class="items-start">
+          <h3>a single button, all of them</h3>
+          <ButtonGroup>
+            <Button label="Alone" variant="outline" />
+          </ButtonGroup>
+        </section>
       </div>
     </section>
 
     <section>
-      <h2>in a line of text</h2>
-      <p class="text-sm">Ada Lovelace <Status color="success" /> Online</p>
-    </section>
-
-    <section>
-      <h2>in a narrow row, it does not shrink</h2>
-      <div class="flex w-56 items-center gap-3 rounded-lg border border-dashed p-2 text-sm">
-        <Status color="success" size="xl" />
-        <span class="min-w-0 truncate">Ada Lovelace, team lead of the design system</span>
+      <h2>vertical: every button as wide as the widest, also one with only an icon</h2>
+      <div>
+        <ButtonGroup orientation="vertical">
+          <Button label="Copy" variant="outline" />
+          <Button label="Paste without its format" variant="outline" />
+          <Button icon="trash2" aria-label="Delete" variant="outline" />
+        </ButtonGroup>
       </div>
     </section>
 
     <section>
-      <h2>slot</h2>
-      <div class="flex items-center gap-6">
-        <Status color="warning" size="xl"><span class="size-1.5 bg-current" /></Status>
-        <Status color="error" size="xl" pulse>
-          <span class="size-1.5 rounded-full bg-current" />
-        </Status>
+      <h2>focus: go through them with Tab, the ring is not covered by the next button</h2>
+      <div class="flex items-start gap-10">
+        <ButtonGroup>
+          <Button label="Copy" />
+          <Button label="Cut" />
+          <Button label="Paste" />
+        </ButtonGroup>
+        <ButtonGroup orientation="vertical">
+          <Button label="Copy" />
+          <Button label="Cut" />
+          <Button label="Paste" />
+        </ButtonGroup>
       </div>
     </section>
 
     <section>
-      <h2>for screen readers</h2>
-      <div class="flex items-center gap-6 text-sm">
-        <span class="flex items-center gap-2">
-          <Status color="success" aria-label="Online" /> an image named "Online"
-        </span>
-        <span class="flex items-center gap-2"><Status color="success" /> hidden</span>
-      </div>
+      <h2>in a line of text, as wide as its buttons</h2>
+      <p>
+        Pick
+        <ButtonGroup size="xs">
+          <Button label="Yes" variant="outline" />
+          <Button label="No" variant="outline" />
+        </ButtonGroup>
+        to go on
+      </p>
     </section>
   </main>
 </template>

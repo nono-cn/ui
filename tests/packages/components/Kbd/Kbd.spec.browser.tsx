@@ -9,6 +9,7 @@ import { reactivityTests } from '@test/shared/reactivity'
 import {
   alpha,
   expectCenteredRow,
+  expectFitWidth,
   expectStyle,
   radius,
   spacing,
@@ -90,9 +91,7 @@ describe('Kbd', () => {
       })
 
       it('it is as wide as its content', () => {
-        const column = 'display: flex; flex-direction: column; width: 20rem'
-        one(ROOT)!.parentElement!.setAttribute('style', column)
-        expectStyle(ROOT, { width: 'fit-content' })
+        expectFitWidth(ROOT)
       })
 
       it('it does not shrink', () => {

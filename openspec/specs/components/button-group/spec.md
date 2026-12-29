@@ -8,12 +8,13 @@ A row or column of buttons joined into one control: their borders overlap, only 
 
 ### Requirement: Base
 
-Every button group MUST render as a `div`, with a focused button above its neighbours.
+Every button group MUST render as a `div` that sits in a line of text, as wide as its buttons, with a focused button above its neighbours.
 
 #### Scenario: every button group
 
 - **WHEN** the button group renders, whatever its props
 - **THEN** it is a `div`
+- **AND** it sits in a line of text, as wide as its buttons (`inline-flex`)
 - **AND** a button with keyboard focus rises above its neighbours, so its ring is not covered (`*:focus-visible:z-1`)
 
 ### Requirement: Prop size
@@ -32,7 +33,7 @@ The button group MUST give every button inside it its `size`: `xs`, `sm`, `md`, 
 
 ### Requirement: Prop orientation
 
-The button group MUST lay out its buttons after `orientation`, `horizontal` or `vertical`, horizontal by default, and pass it to `ButtonGroupRoot`. A horizontal group MUST be a row as wide as its buttons. A vertical group MUST be a column as wide as its widest button, with the others as wide as it, also one with only an icon. In both, the borders of neighbouring buttons MUST overlap and only the outer corners of the group MUST be rounded. An unknown orientation MUST fall back to horizontal.
+The button group MUST lay out its buttons after `orientation`, `horizontal` or `vertical`, horizontal by default, and pass it to `ButtonGroupRoot`. A horizontal group MUST be a row. A vertical group MUST be a column with every button as wide as the widest, also one with only an icon. In both, the borders of neighbouring buttons MUST overlap and only the outer corners of the group MUST be rounded. An unknown orientation MUST fall back to horizontal.
 
 #### Scenario: with orientation
 
@@ -42,15 +43,15 @@ The button group MUST lay out its buttons after `orientation`, `horizontal` or `
 #### Scenario: with orientation horizontal
 
 - **WHEN** `orientation` is `horizontal`
-- **THEN** it is a row as wide as its buttons (`inline-flex`)
+- **THEN** its buttons sit in a row
 - **AND** its buttons overlap by their border (`-space-x-px`)
-- **AND** only the outer corners of the row are rounded (`*:not-first:rounded-s-none *:not-last:rounded-e-none`)
+- **AND** only the outer corners of the row are rounded, also from right to left (`*:not-first:rounded-s-none *:not-last:rounded-e-none`)
 
 #### Scenario: with orientation vertical
 
 - **WHEN** `orientation` is `vertical`
-- **THEN** it is a column as wide as its widest button (`inline-flex flex-col`)
-- **AND** its other buttons are as wide as it, also one with only an icon (`*:min-w-full`)
+- **THEN** its buttons sit in a column (`flex-col`)
+- **AND** every button is as wide as the widest, also one with only an icon (`*:min-w-full`)
 - **AND** its buttons overlap by their border (`-space-y-px`)
 - **AND** only the outer corners of the column are rounded (`*:not-first:rounded-t-none *:not-last:rounded-b-none`)
 
@@ -61,9 +62,14 @@ The button group MUST lay out its buttons after `orientation`, `horizontal` or `
 
 ### Requirement: Slot default
 
-The `default` slot MUST render as the buttons of the group, with nothing around them.
+The `default` slot MUST render as the buttons of the group, with nothing around them. A single button MUST keep all its corners rounded.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot has buttons
 - **THEN** they show in the button group, with nothing around them
+
+#### Scenario: with default slot and one button
+
+- **WHEN** the default slot has a single button
+- **THEN** all its corners stay rounded (`*:not-first` and `*:not-last` leave it out)

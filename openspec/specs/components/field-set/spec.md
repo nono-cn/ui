@@ -8,7 +8,7 @@ A group of related form fields under a legend and a description, which name and 
 
 ### Requirement: Base
 
-Every field set MUST be ui-sdk's `FieldSet`, a full-width column that holds its fields in ui-sdk's `FieldGroup`, a column too. It MUST never be disabled: ui-sdk's `FieldSet` MUST receive `disabled` as false, whatever the field set is given.
+Every field set MUST be ui-sdk's `FieldSet`, a column as wide as its container that holds its fields in ui-sdk's `FieldGroup`, a column too. It MUST never be disabled: ui-sdk's `FieldSet` MUST receive `disabled` as false, whatever the field set is given.
 
 #### Scenario: every field set
 
@@ -16,13 +16,14 @@ Every field set MUST be ui-sdk's `FieldSet`, a full-width column that holds its 
 - **THEN** its root is ui-sdk's `FieldSet`
 - **AND** its fields sit in ui-sdk's `FieldGroup`, inside it
 - **AND** ui-sdk's `FieldSet` receives `disabled` as false, even when the field set is given `disabled`
-- **AND** it is a full-width column, with what it holds below the legend well apart (`flex w-full flex-col gap-6`)
+- **AND** it is as wide as its container (`w-full`)
 - **AND** it never grows wider than its container, however long its content (`min-w-0`)
+- **AND** what it holds below the legend is a column, well apart (`flex flex-col gap-6`)
 - **AND** its fields are a column, a bit further apart (`flex flex-col gap-7`)
 
 ### Requirement: Prop legend
 
-The field set MUST show `legend` at its top, in ui-sdk's `FieldLegend`. An empty or missing `legend` MUST render no legend. When both are set, the description MUST show right under the legend, closer to it than the legend is to the rest.
+The field set MUST show `legend` at its top, in ui-sdk's `FieldLegend`. Without `legend` or the legend slot, there MUST be no legend. When both are set, the description MUST show right under the legend, closer to it than the legend is to the rest.
 
 #### Scenario: with legend
 
@@ -31,7 +32,10 @@ The field set MUST show `legend` at its top, in ui-sdk's `FieldLegend`. An empty
 - **AND** it is the first thing in the field set
 - **AND** it is as wide as the field set, so that its slot can fill the line (`w-full`)
 - **AND** it is apart from what follows (`mb-3`)
-- **AND** it is base size and semibold weight, with a tight line height, in the foreground color (`text-base leading-tight font-semibold text-foreground`)
+- **AND** it has base text (`text-base`)
+- **AND** its lines are tight (`leading-tight`)
+- **AND** it is semibold (`font-semibold`)
+- **AND** it is in the foreground color (`text-foreground`)
 
 #### Scenario: with legend empty
 
@@ -46,13 +50,16 @@ The field set MUST show `legend` at its top, in ui-sdk's `FieldLegend`. An empty
 
 ### Requirement: Prop description
 
-The field set MUST show `description` above its fields, in ui-sdk's `FieldDescription`. An empty or missing `description` MUST render no description.
+The field set MUST show `description` above its fields, in ui-sdk's `FieldDescription`. Without `description` or the description slot, there MUST be no description. With no legend, it MUST start at the top of the field set.
 
 #### Scenario: with description
 
-- **WHEN** `description` is `Where we send your order.`
+- **WHEN** `description` is `Where we send your order.` and there is no legend
 - **THEN** the description is ui-sdk's `FieldDescription`, which shows Where we send your order.
-- **AND** it is small muted text (`text-sm text-muted-foreground`)
+- **AND** it shows right above the fields
+- **AND** it starts at the top of the field set, with no pull up
+- **AND** it has small text (`text-sm`)
+- **AND** it is in the muted color (`text-muted-foreground`)
 
 #### Scenario: with description empty
 
@@ -61,12 +68,12 @@ The field set MUST show `description` above its fields, in ui-sdk's `FieldDescri
 
 ### Requirement: Slot default
 
-The `default` slot MUST render as the fields of the group, below its legend and description.
+The `default` slot MUST render as the fields of the group.
 
 #### Scenario: with default slot
 
-- **WHEN** the default slot is given, with a legend and a description
-- **THEN** the slot content shows as the fields, below the legend and the description
+- **WHEN** the default slot is given
+- **THEN** the slot content shows in the field group, with nothing around it
 
 ### Requirement: Slot legend
 
