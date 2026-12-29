@@ -1,3 +1,4 @@
+import { onTestFinished } from 'vitest'
 import { cdp } from 'vitest/browser'
 
 export type ForcedState = 'hover' | 'focus' | 'active'
@@ -46,4 +47,17 @@ export async function forceStates(attribute = 'data-force') {
       forcedPseudoClasses: pseudoClasses[state],
     })
   }
+}
+
+// Tests run with reduced motion (vitest.config.ts): it goes back to it when the test ends.
+export async function setMotion(value: 'no-preference' | 'reduce') {
+  const session = cdp() as unknown as ProtocolSession
+  const emulate = (motion: string) =>
+    session.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: motion }],
+    })
+  onTestFinished(async () => {
+    await emulate('reduce')
+  })
+  await emulate(value)
 }

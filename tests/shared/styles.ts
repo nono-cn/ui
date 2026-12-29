@@ -92,6 +92,21 @@ export function expectCenteredRow(container: string, nodes: string[]) {
   })
 }
 
+// Checks that both nodes take the same place on the page, whichever is in front.
+export function expectCovers(selector: string, other: string) {
+  const box = boxOf(selector)
+  const otherBox = boxOf(other)
+  for (const side of ['left', 'top', 'right', 'bottom'] as const) {
+    expect(box[side], `${side} of ${selector}`).toBeCloseTo(otherBox[side], 1)
+  }
+}
+
+// The element in front at the center of the node: itself, one inside it or one that hides it.
+export function topmostAt(selector: string) {
+  const { left, top, width, height } = boxOf(selector)
+  return document.elementFromPoint(left + width / 2, top + height / 2) as HTMLElement
+}
+
 export function expectSquare(selector: string) {
   const { width, height } = boxOf(selector)
   expect(width, `width and height of ${selector}`).toBeCloseTo(height, 1)

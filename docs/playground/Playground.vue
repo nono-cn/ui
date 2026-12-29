@@ -1,41 +1,24 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import {
-  Kbd,
-  kbdSizes,
-  kbdVariantNames,
-  themeColors,
-  type KbdSize,
-  type KbdVariant,
-} from '@nono/ui'
+import { Status, statusSizes, themeColors, type StatusSize } from '@nono/ui'
 
-const shortcut = ref('mod+k')
-const variant = ref<KbdVariant>('subtle')
-const color = ref('neutral')
-const size = ref<KbdSize>('md')
+const color = ref('success')
+const size = ref<StatusSize>('xl')
+const pulse = ref(true)
+const icon = ref(false)
 
-const shortcuts = ['k', 'mod+k', 'mod+shift+k', 'escape', 'enter', 'arrowup']
+const toggles = { pulse, icon }
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-4xl flex-col gap-10 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Kbd</h1>
+    <h1 class="text-2xl font-semibold">Status</h1>
 
     <section>
       <h2>props</h2>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <label class="flex items-center gap-2">
-          shortcut
-          <input v-model="shortcut" class="rounded border bg-background px-2 py-1" />
-        </label>
-        <label class="flex items-center gap-2">
-          variant
-          <select v-model="variant" class="rounded border bg-background px-2 py-1">
-            <option v-for="option in kbdVariantNames" :key="option">{{ option }}</option>
-          </select>
-        </label>
         <label class="flex items-center gap-2">
           color
           <select v-model="color" class="rounded border bg-background px-2 py-1">
@@ -45,56 +28,87 @@ const shortcuts = ['k', 'mod+k', 'mod+shift+k', 'escape', 'enter', 'arrowup']
         <label class="flex items-center gap-2">
           size
           <select v-model="size" class="rounded border bg-background px-2 py-1">
-            <option v-for="option in kbdSizes" :key="option">{{ option }}</option>
+            <option v-for="option in statusSizes" :key="option">{{ option }}</option>
           </select>
+        </label>
+        <label v-for="(toggle, name) in toggles" :key="name" class="flex items-center gap-2">
+          <input v-model="toggle.value" type="checkbox" /> {{ name }}
         </label>
       </div>
       <div class="flex justify-center rounded-lg border border-dashed p-10">
-        <Kbd :shortcut="shortcut" :variant="variant" :color="color" :size="size" />
+        <Status :color="color" :size="size" :pulse="pulse" :icon="icon ? 'check' : undefined" />
       </div>
     </section>
 
     <section>
-      <h2>variants and colors</h2>
-      <section v-for="option in kbdVariantNames" :key="option">
-        <h3>{{ option }}</h3>
-        <div class="flex flex-wrap items-center gap-3">
-          <Kbd v-for="name in themeColors" :key="name" :variant="option" :color="name">
-            {{ name }}
-          </Kbd>
+      <h2>colors</h2>
+      <section>
+        <h3>dot</h3>
+        <div class="flex flex-wrap items-center gap-6 text-sm">
+          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
+            <Status :color="name" size="xl" /> {{ name }}
+          </span>
+        </div>
+      </section>
+      <section>
+        <h3>icon</h3>
+        <div class="flex flex-wrap items-center gap-6 text-sm">
+          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
+            <Status :color="name" size="xl" icon="check" /> {{ name }}
+          </span>
+        </div>
+      </section>
+      <section>
+        <h3>pulse</h3>
+        <div class="flex flex-wrap items-center gap-6 text-sm">
+          <span v-for="name in themeColors" :key="name" class="flex items-center gap-2">
+            <Status :color="name" size="xl" pulse /> {{ name }}
+          </span>
         </div>
       </section>
     </section>
 
     <section>
       <h2>sizes</h2>
-      <section v-for="option in kbdSizes" :key="option">
-        <h3>{{ option }}</h3>
-        <div class="flex flex-wrap items-center gap-3">
-          <Kbd v-for="keys in shortcuts" :key="keys" :shortcut="keys" :size="option" />
-        </div>
-      </section>
+      <div class="flex flex-wrap items-center gap-6 text-sm">
+        <span v-for="option in statusSizes" :key="option" class="flex items-center gap-2">
+          <Status :size="option" />
+          <Status :size="option" icon="check" />
+          {{ option }}
+        </span>
+      </div>
     </section>
 
     <section>
       <h2>in a line of text</h2>
-      <p class="text-sm">Press <Kbd shortcut="mod+k" /> to search</p>
+      <p class="text-sm">Ada Lovelace <Status color="success" /> Online</p>
     </section>
 
     <section>
       <h2>in a narrow row, it does not shrink</h2>
-      <div class="flex w-56 items-center gap-2 rounded-lg border border-dashed p-2 text-sm">
-        <span>Search in every project of the team</span>
-        <Kbd shortcut="mod+shift+k" />
+      <div class="flex w-56 items-center gap-3 rounded-lg border border-dashed p-2 text-sm">
+        <Status color="success" size="xl" />
+        <span class="min-w-0 truncate">Ada Lovelace, team lead of the design system</span>
       </div>
     </section>
 
     <section>
       <h2>slot</h2>
-      <div class="flex flex-wrap items-center gap-3">
-        <Kbd>Space</Kbd>
-        <Kbd><span>Ctrl</span><span>K</span></Kbd>
-        <Kbd v-slot="{ text }" shortcut="mod+k">Press {{ text }}</Kbd>
+      <div class="flex items-center gap-6">
+        <Status color="warning" size="xl"><span class="size-1.5 bg-current" /></Status>
+        <Status color="error" size="xl" pulse>
+          <span class="size-1.5 rounded-full bg-current" />
+        </Status>
+      </div>
+    </section>
+
+    <section>
+      <h2>for screen readers</h2>
+      <div class="flex items-center gap-6 text-sm">
+        <span class="flex items-center gap-2">
+          <Status color="success" aria-label="Online" /> an image named "Online"
+        </span>
+        <span class="flex items-center gap-2"><Status color="success" /> hidden</span>
       </div>
     </section>
   </main>

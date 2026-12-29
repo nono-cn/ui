@@ -8,15 +8,16 @@ A round dot that tells a state at a glance, with an optional ping ring and an ic
 
 ### Requirement: Base
 
-Every status MUST render as a span, a round dot filled with its color that centers what it holds and does not shrink.
+Every status MUST render as a `span` in a line of text: a round dot filled with its color, that centers what it holds and does not shrink.
 
 #### Scenario: every status
 
 - **WHEN** the status renders, whatever its props
 - **THEN** it is a `span`
+- **AND** it sits in a line of text (`inline-flex`)
 - **AND** it does not shrink (`shrink-0`)
+- **AND** it centers its content (`items-center justify-center`)
 - **AND** it is round (`rounded-full`)
-- **AND** it is an inline box that centers its content (`inline-flex items-center justify-center`)
 - **AND** it is filled with the color (`bg-(--status-color)`)
 - **AND** its content is in the color's foreground (`text-(--status-color-foreground)`)
 
@@ -61,7 +62,7 @@ The status MUST take its color from the token named by `color`, neutral by defau
 
 #### Scenario: with color unknown
 
-- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or `#db2777`
 - **THEN** it looks like neutral
 
 ### Requirement: Prop size
@@ -106,7 +107,8 @@ The status MUST show a ping ring over its dot and behind its content, in its col
 
 - **WHEN** `pulse` is true
 - **THEN** there is a ping ring inside the dot, a `span`
-- **AND** it grows and fades, staying still when the user prefers reduced motion (`motion-safe:animate-ping`)
+- **AND** it grows and fades (`animate-ping`)
+- **AND** it stays still when the user prefers reduced motion (`motion-safe:animate-ping`)
 - **AND** it covers the dot (`relative` on the dot, `absolute inset-0` on the ring)
 - **AND** it is over the fill of the dot, not behind it (`isolate` on the dot)
 - **AND** it is round (`rounded-full`)
