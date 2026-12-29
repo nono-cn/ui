@@ -119,7 +119,7 @@ const closeProps = computed(() =>
 )
 
 const closeButtonProps = computed(() => ({
-  'aria-label': t('close'),
+  ...(props.closeButton?.label ? {} : { 'aria-label': t('close') }),
   class: 'rounded-full',
   size: 'xs' as const,
   variant: variant.value,
