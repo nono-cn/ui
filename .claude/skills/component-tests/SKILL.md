@@ -14,7 +14,7 @@ Each behavior is tested once, where it lives. A test checks what our code does: 
 | A prop, emit or exposed member the component only hands to ui-sdk | `<Component>.spec.browser.tsx`        | That it is handed over, once |
 | What the `.vue` does                                              | `<Component>.spec.browser.tsx`        | Every scenario               |
 | What its own `anatomy.ts` does                                    | `<Component>.anatomy.spec.browser.ts` | Every scenario               |
-| How it looks                                                      | `<Component>.visual.browser.tsx`      | Every case                   |
+| How it looks                                                      | `<Component>.spec.browser.tsx`        | Every line                   |
 
 **Handed to ui-sdk:** check what its component receives, not what it does with it. `disabled` reaches ui-sdk's `Button`; the `disabled` attribute, the tab order and the presses it ignores are ui-sdk's.
 
@@ -34,11 +34,11 @@ Before writing a test, say which scenario of the spec it covers. If none, the sc
 
 ## 2. Files and imports
 
-Up to three files per component, in `tests/packages/components/<Component>/`:
+Up to two files per component, in `tests/packages/components/<Component>/`:
 
 - `<Component>.spec.browser.tsx`: the component. Button is the reference; the ones written before it still test what ui-sdk does, and change when their component is reviewed.
 - `<Component>.anatomy.spec.browser.ts`: its `anatomy.ts`, only when it gives something (a role, an attribute, state, keys). One whose slots are all empty (`slot({})`) has none.
-- `<Component>.visual.browser.tsx`: what a screenshot shows (see **How it looks**).
+- Some components still have a `<Component>.visual.browser.tsx`, a gallery with screenshots. Never add one (see **Galleries**).
 
 What goes in them:
 
@@ -50,7 +50,8 @@ What goes in them:
   - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
   - `uiTests` and `attrsTests` from `@test/shared/ui`, `reactivityTests` from `@test/shared/reactivity`.
   - DOM helpers from `@test/shared/dom`: `one` and `all` query the whole document (a node may render outside the container), `focused(selector)` tells whether that node has focus, `announced()` reads the polite live regions.
-  - Colors from `@test/shared/colors`: `expectTokens(root, prefix, token)` checks that `--<prefix>-color`, its `-foreground` and its `-text` give the same colors as the token's, `expectFill(root, prefix, token)` only the fill. Both compare resolved colors, never a value of the theme.
+  - Colors from `@test/shared/colors`: `expectTokens(root, prefix, token)` checks that `--<prefix>-color`, its `-foreground` and its `-text` give the same colors as the token's, `expectFill(root, prefix, token)` only the fill. Both compare resolved colors, never a value of the theme. `customTokens` is the style of a parent that defines `--custom`.
+  - The look from `@test/shared/styles`: `expectStyle(selector, styles)`, with `spacing(steps)`, `radius(size)`, `text(size)`, `weight(name)` and `alpha(variable, percentage)` to write its values, `expectCenteredRow(container, nodes)` and `expectSquare(selector)` (see **How it looks**).
   - Comparisons from `@test/shared/looks`: `look(element)` (its `class` and `style`), `buttonLook(props)`, `iconMarkup(name)` and `kbdText(shortcut)`, to compare a component with another render of it (a Button in a group with one alone). Not for an inner component: that is `received`.
 - A helper two specs need goes in `tests/shared/`, one file per topic, never copied.
 
@@ -106,7 +107,7 @@ Every component with tests has a spec, `openspec/specs/components/<component>/sp
 
 The `THEN` and `AND` lines are short facts the test checks.
 
-- **One concept per `THEN` or `AND` line.** Never mix what the component is (element, attributes, role, behavior) with how it looks. Lines the spec test checks come first, then the ones the screenshot shows.
+- **One concept per `THEN` or `AND` line.** Never mix what the component is (element, attributes, role, behavior) with how it looks. What it is comes first, then how it looks.
 - **A role only when the component writes it**, not the implicit one of its element.
 - **Plain words followed by the Tailwind utilities that give it**, never px, as `openspec/config.yaml` says: ``it has a light shadow (`shadow-xs`)``, `there is no clear button`.
 - **Attributes with meaning in parentheses**: ``it is marked as filled (`data-filled`)``, ``it shows as invalid (`aria-invalid="true"`)``. Theme tokens too (`--input-color-text`).
@@ -188,23 +189,33 @@ Following a prop that changes after mounting is what every component does, so th
 
 ### How it looks
 
-**What a screenshot shows goes to the visual test, not to the spec test:** colors, borders, spacing, sizes, typography, shadows, positions, layout, and the hover, focus and press styles of the gallery. Those scenarios, and their lines, are covered by the gallery and have no `it`.
+The spec says how the component looks and the spec test checks it, line by line. Button is the reference; the components whose spec test has no lines about the look get them when they are reviewed again.
 
-- **One gallery per component** with every case: variants, colors with a custom token column, sizes, positions and states, each with a title. The slots go in a `Slots` section, each filled with a `SlotBox` that shows where its content sits (`small` or `wide` when it fits better); that it replaces the node is checked in the spec test. `itLooksLikeItsReference(name, Gallery)` from `@test/shared/gallery` takes its light and dark screenshots; `Gallery`, `Section`, `Row`, `Cell`, `SlotBox` and `ColorHeader` come from there too. A component with no look of its own, like Time, has no gallery.
-- **In sections:** every row goes inside a `Section`. `Base` comes first, with the cases that belong to no prop (in a line of text, does not shrink, a long label), then one section per topic that applies, named after it: `Color`, `Size`, `Icons`, `Block`. No catch-all like `Other`. A gallery without sections is not finished: when reviewing one, organize it.
-- **Variant, color and state together:** one section per variant (`Variant solid`), with the colors as columns and the states as rows (default, hover, press, focus, disabled, pending), never the variants and their states in one list. Button is the reference. A gallery that gets too tall puts its sections in two columns instead of raising the window's height.
-- **A class that only acts when space is short** (`shrink-0`, `min-w-0`, `overflow-hidden`) gets a case that needs it, a narrow flex box or a label that doesn't fit, so the image changes without it. Only in situations the component is meant for: never force a size its spec rules out (a `w-40` on a badge as wide as its content). It has no `toHaveClass` in the spec test.
-- **States:** mark the element with `data-force="hover"`, `focus` or `active` and pass `forced`, which forces them and checks that a style changed.
-- **Screenshots** only compare on Linux: `npm run test:docker`; a new reference with `npm run test:docker -- --update=new`. Look at every new image before keeping it.
+**Every line about the look has an `it`:**
 
-**The spec test keeps** elements, roles, `aria-*`, `data-*`, what renders and where, events, keyboard, focus, fallbacks of unknown values, reactivity, `ui` and attrs, and the CSS a still photo can't show (cursor, transitions, `select-none`, animations):
+- **CSS, not classes:** check the property and the value the browser applies, whatever class gives them. A class can be there and another style override it.
+- **`toHaveStyle`** for a plain value: `expect(one(ROOT)).toHaveStyle({ cursor: 'pointer' })`, `{ whiteSpace: 'nowrap' }`, `{ opacity: '0.5' }`. No color is `rgba(0, 0, 0, 0)`.
+- **`expectStyle`** for a value `toHaveStyle` can't resolve, a variable or a percentage: `expectStyle(ROOT, { borderRadius: radius('md') })` for `rounded-md`, `{ paddingInline: spacing(4) }` for `px-4`, `{ backgroundColor: alpha('--button-color', 90) }` for `bg-(--button-color)/90`. Never write the px or the color a variable gives: they follow the theme of the tests (`tests/setup/browser.css`).
+- **No helper per property:** write one only for what has to be computed or measured. A scale of the theme gets a function that gives its value (`radius`), and a variable of the component is written as it is (`var(--button-color-text)`).
+- **The test sets the state** its line names before checking: `data-force` and `forceStates()` for hover, focus and press, a prop, a click.
+- **A utility for a descendant** (`[&_svg]:size-4`) is checked on the descendant.
+- **`dark:`** needs one test in light and one in dark, with `data-color-scheme` on the root element. Without `dark:` in its utilities, a line is tested in one scheme only.
+- **Colors:** each `with color <token>` with `expectTokens`.
+- **A position is measured**, not read from `align-items`: `expectCenteredRow` in a box wider than its content, `expectSquare`, or `getBoundingClientRect()`. The nodes must leave some space, or it always passes.
+- **Something looks wrong and every test passes:** the spec lacks a line. Add it with its test, then fix the component.
+
+**Galleries** are on their way out. A component keeps its own until its lines about the look are tested:
+
+- **When reviewing it,** go through the cases of its gallery first: one that no line of the spec states gets its line and its test, or is left out on purpose and said so in the report. Then delete the `.visual.browser.tsx` and its `__screenshots__`.
+- **While it has one,** a change in its look needs new references. Screenshots only compare on Linux: `npm run test:docker`; a new reference with `npm run test:docker -- --update=new`. Look at every new image before keeping it.
+
+**The rest of the spec test:** elements, roles, `aria-*`, `data-*`, what renders and where, events, keyboard, focus, fallbacks of unknown values, reactivity, `ui` and attrs:
 
 - **An unknown value** (`variant`, `size`) looks like the default: compare the `innerHTML` of both renders.
-- **An unknown color** is the exception: one `it.each([undefined, '', '#db2777', 'missing'])` that checks the fill with `expectFill(root, prefix, <default>)`. Not the `innerHTML`: only the browser knows that the theme has no `--missing`, so its HTML differs from the default's. The known colors and `custom` are only in the gallery.
-- **Classes:** `toHaveClass` with the utilities the scenario names, on the node by `data-ui`.
-- **The cursor and `select-none`:** what the browser applies, `expect(getComputedStyle(one(ROOT)!).cursor).toBe('not-allowed')` and `expect(getComputedStyle(one(ROOT)!).userSelect).toBe('none')`, not the class: another class may override it, or its variant may not match.
+- **An unknown color** is the exception: one `it.each([undefined, '', '#db2777', 'missing'])` that checks the fill with `expectFill(root, prefix, <default>)`. Not the `innerHTML`: only the browser knows that the theme has no `--missing`, so its HTML differs from the default's.
+- **Transitions and animations:** `toHaveStyle` with `transitionProperty` or `animationName`; not the duration, since the tests run them at 0s.
 - **Attributes:** `toHaveAttribute`, and `toHaveAccessibleName` or `toHaveAccessibleDescription` for what names the node.
-- **An inner component of ours** (Button, Icon) is checked with `received`: that it is that component, and the props and attrs it gets from this one, `expect(received(CLOSE, Button)).toMatchObject({ props: { icon: 'x' }, attrs: { 'aria-label': 'close-message' } })`. An event is checked by making it happen. What it does with them is in its own spec, and how it looks inside this one is in the gallery.
+- **An inner component of ours** (Button, Icon) is checked with `received`: that it is that component, and the props and attrs it gets from this one, `expect(received(CLOSE, Button)).toMatchObject({ props: { icon: 'x' }, attrs: { 'aria-label': 'close-message' } })`. An event is checked by making it happen. What it does with them is in its own spec.
 - **Order and nesting:** `nextElementSibling`, `children` and `toContainElement`.
 - **Layout that classes don't prove** (centered in a box, covering it): compare `getBoundingClientRect()`.
 - **The top layer:** `closest(':popover-open')`, since ui-sdk may show a host around the node.

@@ -1,0 +1,98 @@
+import { expect } from 'vitest'
+import { one } from '@test/shared/dom'
+
+type Styles = Partial<Record<keyof CSSStyleDeclaration & string, string>>
+
+export const spacing = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+// Written in full: Tailwind only defines the radius variables whose name it finds in the code.
+const radii = {
+  xs: 'var(--radius-xs)',
+  sm: 'var(--radius-sm)',
+  md: 'var(--radius-md)',
+  lg: 'var(--radius-lg)',
+  xl: 'var(--radius-xl)',
+  '2xl': 'var(--radius-2xl)',
+  '3xl': 'var(--radius-3xl)',
+  '4xl': 'var(--radius-4xl)',
+  full: 'var(--radius-full)',
+}
+
+export const radius = (size: keyof typeof radii) => radii[size]
+
+export const text = (size: 'xs' | 'sm' | 'base' | 'lg' | 'xl') => `var(--text-${size})`
+
+export const weight = (name: 'normal' | 'medium' | 'semibold' | 'bold') => `var(--weight-${name})`
+
+export const alpha = (variable: string, percentage: number) =>
+  `color-mix(in oklab, var(${variable}) ${percentage}%, transparent)`
+
+const cssName = (property: string) =>
+  property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
+
+function read(element: Element, properties: string[]) {
+  const style = getComputedStyle(element)
+  return Object.fromEntries(
+    properties.map((property) => [
+      property,
+      // Tailwind fills the shadows a node does not have with transparent ones.
+      style
+        .getPropertyValue(cssName(property))
+        .replace(/rgba\(0, 0, 0, 0\)( 0px){4}(, )?/g, '')
+        .replace(/, $/, ''),
+    ]),
+  )
+}
+
+// For values toHaveStyle can't resolve, like var() or 100%: the browser resolves them on the node itself.
+export function expectStyle(selector: string, styles: Styles) {
+  const element = one(selector) as HTMLElement
+  expect(element, selector).not.toBeNull()
+
+  const properties = Object.keys(styles)
+  const actual = read(element, properties)
+  const own = element.getAttribute('style')
+
+  for (const [property, value] of Object.entries(styles)) {
+    expect(CSS.supports(cssName(property), value), `${property}: ${value} is valid`).toBe(true)
+    expect(actual[property], `${property} has a value`).not.toBe('')
+    for (const [, variable] of value.matchAll(/var\((--[\w-]+)\)/g)) {
+      const defined = getComputedStyle(element).getPropertyValue(variable!)
+      expect(defined, `${variable} is defined`).not.toBe('')
+    }
+  }
+
+  for (const [property, value] of Object.entries(styles)) {
+    element.style.setProperty(cssName(property), value, 'important')
+  }
+  const expected = read(element, properties)
+  if (own === null) element.removeAttribute('style')
+  else element.setAttribute('style', own)
+
+  expect(actual, `${selector} has ${JSON.stringify(styles)}`).toEqual(expected)
+}
+
+const boxOf = (selector: string) => {
+  const element = one(selector)
+  expect(element, selector).not.toBeNull()
+  return element!.getBoundingClientRect()
+}
+
+// Checks that the nodes, side by side, leave the same space at both sides, and each one above and below.
+export function expectCenteredRow(container: string, nodes: string[]) {
+  const outer = boxOf(container)
+  const boxes = nodes.map(boxOf)
+  const left = Math.min(...boxes.map((box) => box.left)) - outer.left
+  const right = outer.right - Math.max(...boxes.map((box) => box.right))
+  expect(left, `space at the left and right in ${container}`).toBeCloseTo(right, 1)
+  boxes.forEach((box, index) => {
+    const above = box.top - outer.top
+    const below = outer.bottom - box.bottom
+    expect(above, `space above and below ${nodes[index]}`).toBeCloseTo(below, 1)
+  })
+}
+
+export function expectSquare(selector: string) {
+  const { width, height } = boxOf(selector)
+  expect(width, `width and height of ${selector}`).toBeCloseTo(height, 1)
+}
