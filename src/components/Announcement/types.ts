@@ -15,7 +15,6 @@ export interface AnnouncementUi {
   badge?: UiResolver
   icon?: UiResolver
   label?: UiResolver
-  trailing?: UiResolver
 }
 
 export interface AnnouncementProps {
@@ -30,7 +29,6 @@ export interface AnnouncementProps {
 }
 
 export interface AnnouncementSlots {
-  default?(): unknown
-  leading?(): unknown
-  trailing?(): unknown
+  label?(): unknown
+  badge?(): unknown
 }

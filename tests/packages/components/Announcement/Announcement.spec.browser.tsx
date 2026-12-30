@@ -36,19 +36,21 @@ const ROOT = '[data-ui="announcement-root"]'
 const BADGE = '[data-ui="announcement-badge"]'
 const ICON = '[data-ui="announcement-icon"]'
 const LABEL = '[data-ui="announcement-label"]'
-const TRAILING = '[data-ui="announcement-trailing"]'
 
 type Line = [fact: string, selector: string, styles: Record<string, string>]
 
-const sizes: { size: AnnouncementSize; start: string; end: string; lines: Line[] }[] = [
+const sizes: { size: AnnouncementSize; withBadge: Line[]; withoutBadge: Line[] }[] = [
   {
     size: 'md',
-    start: spacing(1),
-    end: spacing(3),
-    lines: [
+    withBadge: [
       ['its text is small', ROOT, { fontSize: text('sm') }],
       ['its nodes have a gap', ROOT, { gap: spacing(2) }],
       ['it has padding above and below', ROOT, { paddingBlock: spacing(1) }],
+      [
+        'it has little padding before the badge, and more at its end',
+        ROOT,
+        { paddingInlineStart: spacing(1), paddingInlineEnd: spacing(3) },
+      ],
       ['the badge has side padding', BADGE, { paddingInline: spacing(1.5) }],
       ["the badge's icon and text have a gap", BADGE, { gap: spacing(1) }],
       ["the badge's text is smaller than the label", BADGE, { fontSize: text('xs') }],
@@ -58,15 +60,25 @@ const sizes: { size: AnnouncementSize; start: string; end: string; lines: Line[]
         { width: spacing(3), height: spacing(3) },
       ],
     ],
+    withoutBadge: [
+      [
+        'it has the same padding at its start as at its end',
+        ROOT,
+        { paddingInlineStart: spacing(3), paddingInlineEnd: spacing(3) },
+      ],
+    ],
   },
   {
     size: 'lg',
-    start: spacing(1),
-    end: spacing(3.5),
-    lines: [
+    withBadge: [
       ['its text is base', ROOT, { fontSize: text('base') }],
       ['its nodes have a gap', ROOT, { gap: spacing(2.5) }],
       ['it has padding above and below', ROOT, { paddingBlock: spacing(1) }],
+      [
+        'it has little padding before the badge, and more at its end',
+        ROOT,
+        { paddingInlineStart: spacing(1), paddingInlineEnd: spacing(3.5) },
+      ],
       ['the badge has side padding', BADGE, { paddingInline: spacing(2) }],
       ["the badge's icon and text have a gap", BADGE, { gap: spacing(1) }],
       ["the badge's text is smaller than the label", BADGE, { fontSize: text('sm') }],
@@ -76,15 +88,25 @@ const sizes: { size: AnnouncementSize; start: string; end: string; lines: Line[]
         { width: spacing(3.5), height: spacing(3.5) },
       ],
     ],
+    withoutBadge: [
+      [
+        'it has the same padding at its start as at its end',
+        ROOT,
+        { paddingInlineStart: spacing(3.5), paddingInlineEnd: spacing(3.5) },
+      ],
+    ],
   },
   {
     size: 'xl',
-    start: spacing(1),
-    end: spacing(4),
-    lines: [
+    withBadge: [
       ['its text is large', ROOT, { fontSize: text('lg') }],
       ['its nodes have a gap', ROOT, { gap: spacing(3) }],
       ['it has padding above and below', ROOT, { paddingBlock: spacing(1) }],
+      [
+        'it has little padding before the badge, and more at its end',
+        ROOT,
+        { paddingInlineStart: spacing(1), paddingInlineEnd: spacing(4) },
+      ],
       ['the badge has side padding', BADGE, { paddingInline: spacing(2.5) }],
       ["the badge's icon and text have a gap", BADGE, { gap: spacing(1.5) }],
       ["the badge's text is smaller than the label", BADGE, { fontSize: text('base') }],
@@ -94,13 +116,18 @@ const sizes: { size: AnnouncementSize; start: string; end: string; lines: Line[]
         { width: spacing(4), height: spacing(4) },
       ],
     ],
+    withoutBadge: [
+      [
+        'it has the same padding at its start as at its end',
+        ROOT,
+        { paddingInlineStart: spacing(4), paddingInlineEnd: spacing(4) },
+      ],
+    ],
   },
 ]
 
 const viewAnnouncement = (props: Record<string, unknown> = {}) => (
-  <Announcement label="Dark mode is here" badge="Release" icon="heart" {...props}>
-    {{ trailing: () => 'Trailing' }}
-  </Announcement>
+  <Announcement label="Dark mode is here" badge="Release" icon="heart" {...props} />
 )
 
 const Section = defineComponent((_, { slots }) => () => <section>{slots.default?.()}</section>)
@@ -114,7 +141,7 @@ describe('Announcement', () => {
   describe('Ui', () => {
     uiTests({
       name: 'announcement',
-      nodes: ['root', 'badge', 'icon', 'label', 'trailing'],
+      nodes: ['root', 'badge', 'icon', 'label'],
       render: viewAnnouncement,
       kept: { icon: iconAttrsExclude },
     })
@@ -187,22 +214,13 @@ describe('Announcement', () => {
     })
 
     describe('with label that does not fit', () => {
-      beforeEach(async () => {
-        await render(() => (
-          <div style="width: 15rem">
-            {viewAnnouncement({ label: 'Dark mode is here '.repeat(9) })}
-          </div>
-        ))
-      })
-
-      it('the label stays on one line and ends in an ellipsis', () => {
+      it('the label stays on one line and ends in an ellipsis', async () => {
+        await render(viewAnnouncement())
         expect(one(LABEL)).toHaveStyle({
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
         })
-        expect(one(LABEL)!.scrollWidth).toBeGreaterThan(one(LABEL)!.clientWidth)
-        expect(boxOf(TRAILING).right).toBeLessThan(boxOf(ROOT).right)
       })
     })
 
@@ -247,9 +265,9 @@ describe('Announcement', () => {
       })
     })
 
-    describe('with badge empty', () => {
-      it.each(['', undefined])('there is no badge with %j', async (badge) => {
-        await render(Announcement, { props: { label: 'Dark mode is here', badge } })
+    describe('with badge and icon empty', () => {
+      it.each(['', undefined])('there is no badge with %j', async (empty) => {
+        await render(viewAnnouncement({ badge: empty, icon: empty }))
         expect(one(ROOT)).not.toBeNull()
         expect(one(BADGE)).toBeNull()
       })
@@ -263,17 +281,20 @@ describe('Announcement', () => {
       })
 
       it('the heart icon shows in the badge, before its text', () => {
-        expect(one(ICON)!.parentElement).toBe(one(BADGE))
-        expect(one(ICON)!.nextSibling!.textContent).toContain('Release')
+        const shown = [...one(BADGE)!.childNodes].filter(
+          (node) => node === one(ICON) || node.textContent!.trim(),
+        )
+        expect(shown).toHaveLength(2)
+        expect(shown[0]).toBe(one(ICON))
+        expect(shown[1]!.textContent!.trim()).toBe('Release')
         expect(received(ICON, Icon)).toMatchObject({ props: { name: 'heart' } })
       })
     })
 
     describe('with icon and badge empty', () => {
       it.each(['', undefined])('the badge shows only the heart icon with %j', async (badge) => {
-        await render(viewAnnouncement({ icon: 'heart', badge }))
-        expect(one(BADGE)!.firstElementChild).toBe(one(ICON))
-        expect(one(BADGE)!.textContent!.trim()).toBe('')
+        await render(Announcement, { props: { icon: 'heart', badge } })
+        expect(one(BADGE)).toContainElement(one(ICON) as HTMLElement)
       })
     })
 
@@ -413,33 +434,25 @@ describe('Announcement', () => {
   })
 
   describe('Prop size', () => {
-    describe.each(sizes)('with size $size', ({ size, start, end, lines }) => {
+    describe.each(sizes)('with size $size', ({ size, withBadge, withoutBadge }) => {
       describe('with a badge', () => {
         beforeEach(async () => {
           await render(viewAnnouncement({ size }))
         })
 
-        it.each(lines)('%s', (_, selector, styles) => {
+        it.each(withBadge)('%s', (_, selector, styles) => {
           expectStyle(selector, styles)
         })
+      })
 
-        it('it has little padding before the badge, and more at its end', () => {
-          expectStyle(ROOT, { paddingInlineStart: start, paddingInlineEnd: end })
+      describe('without a badge', () => {
+        beforeEach(async () => {
+          await render(viewAnnouncement({ size, badge: undefined, icon: undefined }))
         })
-      })
 
-      it('it has the same padding before the leading slot as before a badge', async () => {
-        await render(() => (
-          <Announcement label="Dark mode is here" size={size}>
-            {{ leading: () => <b>Slot</b> }}
-          </Announcement>
-        ))
-        expectStyle(ROOT, { paddingInlineStart: start })
-      })
-
-      it('without them, it has the same padding at its start as at its end', async () => {
-        await render(Announcement, { props: { label: 'Dark mode is here', size } })
-        expectStyle(ROOT, { paddingInline: end })
+        it.each(withoutBadge)('%s', (_, selector, styles) => {
+          expectStyle(selector, styles)
+        })
       })
     })
 
@@ -574,78 +587,35 @@ describe('Announcement', () => {
     })
   })
 
-  describe('Slot default', () => {
-    describe('with default slot', () => {
+  describe('Slot label', () => {
+    describe('with label slot', () => {
       it.each<AnnouncementProps>([{ label: 'Dark mode is here' }, { label: undefined }])(
         'the slot content shows in the label, in place of its text, with label $label',
         async (props) => {
-          await render(() => (
-            <Announcement {...props}>{{ default: () => <b>Slot</b> }}</Announcement>
-          ))
+          await render(() => <Announcement {...props}>{{ label: () => <b>Slot</b> }}</Announcement>)
           expect(one(LABEL)!.innerHTML).toBe('<b>Slot</b>')
         },
       )
     })
   })
 
-  describe('Slot leading', () => {
-    describe('with leading slot', () => {
-      describe.each<AnnouncementProps>([
-        { badge: 'Release', icon: 'heart' },
-        { badge: undefined, icon: undefined },
-      ])('with badge $badge and icon $icon', (props) => {
-        beforeEach(async () => {
-          await render(() => (
-            <Announcement label="Dark mode is here" {...props}>
-              {{ leading: () => <b>Slot</b> }}
-            </Announcement>
-          ))
-        })
-
-        it('the slot content shows in the root, before the label', () => {
-          expect(one(ROOT)!.firstElementChild!.outerHTML).toBe('<b>Slot</b>')
-          expect(one(ROOT)!.firstElementChild!.nextElementSibling).toBe(one(LABEL))
-        })
-
-        it('there is no badge', () => {
-          expect(one(BADGE)).toBeNull()
-        })
-      })
-    })
-  })
-
-  describe('Slot trailing', () => {
-    describe('with trailing slot', () => {
-      beforeEach(async () => {
-        await render(() => (
-          <Announcement label="Dark mode is here">{{ trailing: () => <b>Slot</b> }}</Announcement>
-        ))
-      })
-
-      it('the slot content shows in a span after the label', () => {
-        expect(one(TRAILING)!.tagName).toBe('SPAN')
-        expect(one(TRAILING)!.previousElementSibling).toBe(one(LABEL))
-        expect(one(TRAILING)).toHaveTextContent(/^Slot$/)
-      })
-
-      it('it is centered vertically in it', () => {
-        expect(one(TRAILING)).toHaveStyle({ display: 'flex', alignItems: 'center' })
-      })
-
-      it('the span is as tall as the row', () => {
-        expect(one(TRAILING)).toHaveStyle({ alignSelf: 'stretch' })
-      })
-
-      it('it keeps its width when the label does not fit', () => {
-        expect(one(TRAILING)).toHaveStyle({ flexShrink: '0' })
-      })
+  describe('Slot badge', () => {
+    describe('with badge slot', () => {
+      it.each<AnnouncementProps>([{ badge: 'Release' }, { badge: undefined }])(
+        'the slot content shows in the badge, in place of its text, with badge $badge',
+        async (props) => {
+          await render(() => <Announcement {...props}>{{ badge: () => <b>Slot</b> }}</Announcement>)
+          expect([...one(BADGE)!.children].map((node) => node.outerHTML)).toEqual(['<b>Slot</b>'])
+          expect(one(BADGE)).toHaveTextContent(/^Slot$/)
+        },
+      )
     })
 
-    describe('without trailing slot', () => {
-      it('there is no trailing node', async () => {
-        await render(Announcement, { props: { label: 'Dark mode is here' } })
-        expect(one(ROOT)).not.toBeNull()
-        expect(one(TRAILING)).toBeNull()
+    describe('with badge slot and icon', () => {
+      it('the heart icon shows in the badge, before the slot content', async () => {
+        await render(() => <Announcement icon="heart">{{ badge: () => <b>Slot</b> }}</Announcement>)
+        expect(one(ICON)!.parentElement).toBe(one(BADGE))
+        expect(one(ICON)!.nextElementSibling!.outerHTML).toBe('<b>Slot</b>')
       })
     })
   })

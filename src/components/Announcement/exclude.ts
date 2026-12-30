@@ -12,5 +12,4 @@ export const announcementUiExclude = {
   badge: propsOf(AnnouncementBadge),
   icon: propsOf(Icon),
   label: propsOf(AnnouncementTitle),
-  trailing: [],
 } satisfies Record<keyof AnnouncementUi, readonly string[]>

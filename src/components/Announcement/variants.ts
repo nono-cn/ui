@@ -16,7 +16,7 @@ export const announcementVariants = cva(
         lg: 'gap-2.5 py-1 pe-3.5 text-base',
         xl: 'gap-3 py-1 pe-4 text-lg',
       } satisfies Record<AnnouncementSize, string>,
-      leading: {
+      badge: {
         true: '',
         false: '',
       },
@@ -27,11 +27,11 @@ export const announcementVariants = cva(
         ['lg', 'ps-1', 'ps-3.5'],
         ['xl', 'ps-1', 'ps-4'],
       ] satisfies [AnnouncementSize, string, string][]
-    ).flatMap(([size, withLeading, withoutLeading]) => [
-      { size, leading: true, class: withLeading },
-      { size, leading: false, class: withoutLeading },
+    ).flatMap(([size, withBadge, withoutBadge]) => [
+      { size, badge: true, class: withBadge },
+      { size, badge: false, class: withoutBadge },
     ]),
-    defaultVariants: { size: announcementDefaults.size, leading: false },
+    defaultVariants: { size: announcementDefaults.size, badge: false },
   },
 )
 
@@ -70,6 +70,4 @@ export const announcementIconVariants = cva('', {
   defaultVariants: { size: announcementDefaults.size },
 })
 
-export const announcementLabelVariants = cva('min-w-0 truncate font-semibold')
-
-export const announcementTrailingVariants = cva('flex shrink-0 items-center self-stretch')
+export const announcementLabelVariants = cva('truncate font-semibold')

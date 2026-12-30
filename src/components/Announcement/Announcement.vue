@@ -18,7 +18,6 @@ import {
   announcementBadgeVariants,
   announcementIconVariants,
   announcementLabelVariants,
-  announcementTrailingVariants,
   announcementVariants,
 } from '@/components/Announcement/variants'
 import Children from '@/components/Children/Children'
@@ -37,17 +36,14 @@ const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, announcementSizes, announcementDefaults.size))
 
-const hasBadge = () => Boolean(props.badge || props.icon)
-const hasLabel = () => Boolean(props.label || slots.default)
+const hasBadge = () => Boolean(props.badge || props.icon || slots.badge)
+const hasLabel = () => Boolean(props.label || slots.label)
 
 const rootProps = () =>
   useUi({
     base: [
       {
-        class: announcementVariants({
-          size: size.value,
-          leading: hasBadge() || Boolean(slots.leading),
-        }),
+        class: announcementVariants({ size: size.value, badge: hasBadge() }),
         style: getColorVariables(props.color, 'announcement', announcementDefaults.color),
         ...(props.as && { role: '' }),
       },
@@ -86,14 +82,6 @@ const labelProps = computed(() =>
     exclude: announcementUiExclude.label,
   }),
 )
-
-const trailingProps = computed(() =>
-  useUi({
-    base: { class: announcementTrailingVariants() },
-    ui: props.ui?.trailing?.(),
-    exclude: announcementUiExclude.trailing,
-  }),
-)
 </script>
 
 <template>
@@ -102,18 +90,13 @@ const trailingProps = computed(() =>
       <Children :as="as || announcementDefaults.as" :children="children" v-bind="rootAttrs" />
     </template>
     <template #default>
-      <slot name="leading">
-        <AnnouncementBadge v-if="hasBadge()" data-ui="announcement-badge" v-bind="badgeProps">
-          <Icon v-if="icon" data-ui="announcement-icon" v-bind="iconProps" />
-          {{ badge }}
-        </AnnouncementBadge>
-      </slot>
+      <AnnouncementBadge v-if="hasBadge()" data-ui="announcement-badge" v-bind="badgeProps">
+        <Icon v-if="icon" data-ui="announcement-icon" v-bind="iconProps" />
+        <slot name="badge">{{ badge }}</slot>
+      </AnnouncementBadge>
       <AnnouncementTitle v-if="hasLabel()" data-ui="announcement-label" v-bind="labelProps">
-        <slot>{{ label }}</slot>
+        <slot name="label">{{ label }}</slot>
       </AnnouncementTitle>
-      <span v-if="slots.trailing" data-ui="announcement-trailing" v-bind="trailingProps">
-        <slot name="trailing" />
-      </span>
     </template>
   </AnnouncementRoot>
 </template>

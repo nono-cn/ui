@@ -4,16 +4,12 @@ import {
   Announcement,
   announcementSizes,
   announcementVariantNames,
-  Avatar,
   Status,
-  Icon,
   themeColors,
-  Button,
   type AnnouncementSize,
   type AnnouncementVariant,
   type IconName,
 } from '@nono/ui'
-import AvatarGroup from '@/components/AvatarGroup/AvatarGroup.vue'
 
 const icons: (IconName | '')[] = ['', 'star', 'info', 'success', 'warning', 'error']
 const elements = ['div', 'a', 'button']
@@ -105,9 +101,7 @@ const as = ref('div')
       <h2>size</h2>
       <div v-for="name in announcementSizes" :key="name" class="flex flex-wrap items-center gap-3">
         <h3 class="w-8">{{ name }}</h3>
-        <Announcement badge="Release" icon="star" label="v2.1.0 adds dark mode" :size="name">
-          <template #trailing>3 days</template>
-        </Announcement>
+        <Announcement badge="Release" icon="star" label="v2.1.0 adds dark mode" :size="name" />
         <Announcement icon="star" label="Only an icon" :size="name" />
         <Announcement label="No badge" :size="name" />
       </div>
@@ -125,24 +119,24 @@ const as = ref('div')
     <section>
       <h2>as</h2>
       <h3>a link, a button, a disabled button</h3>
-      <Announcement as="a" href="#logs" badge="Deployed" color="success" label="See the logs">
-        <template #trailing><Icon name="chevronRight" size="sm" /></template>
-      </Announcement>
+      <Announcement as="a" href="#logs" badge="Deployed" color="success" label="See the logs" />
       <Announcement as="button" type="button" badge="New" label="Take the tour" />
       <Announcement as="button" type="button" disabled badge="New" label="Take the tour" />
     </section>
 
     <section>
       <h2>slots</h2>
-      <h3>leading, in place of the badge</h3>
-      <Announcement label="Ada joined the team">
-        <template #leading><Avatar text="AL" size="xs" /></template>
+      <h3>label</h3>
+      <Announcement badge="Beta">
+        <template #label>Try the <u>new editor</u></template>
       </Announcement>
-      <h3>default, in place of the label</h3>
-      <Announcement badge="Beta">Try the <b>new editor</b></Announcement>
-      <h3>trailing</h3>
-      <Announcement badge="Trial" color="warning" variant="soft" label="Your trial ends soon">
-        <template #trailing><span class="text-muted-foreground">3 days</span></template>
+      <h3>badge</h3>
+      <Announcement variant="outline" color="neutral" label="The keynote has started">
+        <template #badge><Status size="sm" color="error" pulse /> Live</template>
+      </Announcement>
+      <h3>badge, with icon</h3>
+      <Announcement icon="star" label="v2.1.0 adds dark mode">
+        <template #badge>Release <u>2.1</u></template>
       </Announcement>
     </section>
 
@@ -154,10 +148,7 @@ const as = ref('div')
           color="info"
           size="md"
           label="The dashboard will be read-only on Sunday from 02:00 to 04:00"
-        >
-          <template #trailing> <Button size="xs">a</Button> </template>
-          <template #leading> <Status color="error" pulse></Status></template>
-        </Announcement>
+        />
       </div>
     </section>
   </main>
