@@ -7,7 +7,7 @@ import type {
   BubbleVariant,
 } from '@/components/Bubble/types'
 
-export const bubbleVariants = cva('flex w-fit max-w-[80%] flex-col', {
+export const bubbleVariants = cva('isolate flex w-fit max-w-[80%] flex-col', {
   variants: {
     align: {
       start: 'me-auto items-start',

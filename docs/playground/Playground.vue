@@ -1,51 +1,49 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import {
-  Announcement,
-  announcementSizes,
-  announcementVariantNames,
-  Status,
+  Bubble,
+  bubbleAligns,
+  bubbleReactionsAligns,
+  bubbleReactionsSides,
+  bubbleVariantNames,
+  Button,
+  Icon,
   themeColors,
-  type AnnouncementSize,
-  type AnnouncementVariant,
-  type IconName,
+  type BubbleAlign,
+  type BubbleReactionsAlign,
+  type BubbleReactionsSide,
+  type BubbleVariant,
 } from '@nono/ui'
 
-const icons: (IconName | '')[] = ['', 'star', 'info', 'success', 'warning', 'error']
 const elements = ['div', 'a', 'button']
+const longText = 'I left a few comments in the report. Please check them before Friday.'
 
-const label = ref('v2.1.0 adds dark mode')
-const badge = ref('Release')
-const icon = ref<IconName | ''>('')
-const variant = ref<AnnouncementVariant>('solid')
+const text = ref('See you at noon')
+const variant = ref<BubbleVariant>('soft')
 const color = ref('primary')
-const size = ref<AnnouncementSize>('md')
+const align = ref<BubbleAlign>('start')
+const reactions = ref(true)
+const reactionsSide = ref<BubbleReactionsSide>('bottom')
+const reactionsAlign = ref<BubbleReactionsAlign>('end')
 const as = ref('div')
 </script>
 
 <template>
   <main
-    class="docs-preview mx-auto flex max-w-4xl flex-col gap-10 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:items-start [&_section]:gap-4"
+    class="docs-preview mx-auto flex max-w-4xl flex-col gap-10 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Announcement</h1>
+    <h1 class="text-2xl font-semibold">Bubble</h1>
 
     <section>
       <h2>props</h2>
       <div
-        class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm [&_input]:rounded [&_input]:border [&_input]:bg-background [&_input]:px-2 [&_input]:py-1 [&_label]:flex [&_label]:items-center [&_label]:gap-2 [&_select]:rounded [&_select]:border [&_select]:bg-background [&_select]:px-2 [&_select]:py-1"
+        class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm [&_input:not([type])]:rounded [&_input:not([type])]:border [&_input:not([type])]:bg-background [&_input:not([type])]:px-2 [&_input:not([type])]:py-1 [&_label]:flex [&_label]:items-center [&_label]:gap-2 [&_select]:rounded [&_select]:border [&_select]:bg-background [&_select]:px-2 [&_select]:py-1"
       >
-        <label>label <input v-model="label" /></label>
-        <label>badge <input v-model="badge" /></label>
-        <label>
-          icon
-          <select v-model="icon">
-            <option v-for="name in icons" :key="name">{{ name }}</option>
-          </select>
-        </label>
+        <label>text <input v-model="text" /></label>
         <label>
           variant
           <select v-model="variant">
-            <option v-for="name in announcementVariantNames" :key="name">{{ name }}</option>
+            <option v-for="name in bubbleVariantNames" :key="name">{{ name }}</option>
           </select>
         </label>
         <label>
@@ -55,9 +53,9 @@ const as = ref('div')
           </select>
         </label>
         <label>
-          size
-          <select v-model="size">
-            <option v-for="name in announcementSizes" :key="name">{{ name }}</option>
+          align
+          <select v-model="align">
+            <option v-for="name in bubbleAligns" :key="name">{{ name }}</option>
           </select>
         </label>
         <label>
@@ -66,90 +64,139 @@ const as = ref('div')
             <option v-for="name in elements" :key="name">{{ name }}</option>
           </select>
         </label>
+        <label><input v-model="reactions" type="checkbox" /> reactions</label>
+        <label>
+          reactionsSide
+          <select v-model="reactionsSide">
+            <option v-for="name in bubbleReactionsSides" :key="name">{{ name }}</option>
+          </select>
+        </label>
+        <label>
+          reactionsAlign
+          <select v-model="reactionsAlign">
+            <option v-for="name in bubbleReactionsAligns" :key="name">{{ name }}</option>
+          </select>
+        </label>
       </div>
-      <div class="flex w-full justify-center rounded-lg border border-dashed p-10">
-        <Announcement
-          :label="label"
-          :badge="badge"
-          :icon="icon || undefined"
+      <div class="rounded-lg border border-dashed p-10">
+        <Bubble
+          :text="text"
           :variant="variant"
           :color="color"
-          :size="size"
-          :as="as === 'div' ? undefined : as"
-          :href="as === 'a' ? '#release' : undefined"
-        />
+          :align="align"
+          :reactions-side="reactionsSide"
+          :reactions-align="reactionsAlign"
+          :as="as"
+          :href="as === 'a' ? '#report' : undefined"
+        >
+          <template v-if="reactions" #reactions><Icon name="heart" size="xs" /> 2</template>
+        </Bubble>
       </div>
     </section>
 
     <section>
-      <h2>variant and color</h2>
-      <div v-for="name in announcementVariantNames" :key="name" class="flex flex-wrap gap-3">
-        <h3 class="w-full">{{ name }}</h3>
-        <Announcement
-          v-for="token in themeColors"
-          :key="token"
-          :badge="token"
-          label="News"
-          icon="star"
-          :variant="name"
-          :color="token"
-        />
+      <h2>variant and color: as a button, to try hover, press and focus</h2>
+      <div v-for="name in bubbleVariantNames" :key="name" class="flex items-center gap-4">
+        <h3 class="w-16">{{ name }}</h3>
+        <div v-for="token in themeColors" :key="token" class="flex-1">
+          <Bubble as="button" type="button" :text="token" :variant="name" :color="token" />
+        </div>
       </div>
     </section>
 
     <section>
-      <h2>size</h2>
-      <div v-for="name in announcementSizes" :key="name" class="flex flex-wrap items-center gap-3">
-        <h3 class="w-8">{{ name }}</h3>
-        <Announcement badge="Release" icon="star" label="v2.1.0 adds dark mode" :size="name" />
-        <Announcement icon="star" label="Only an icon" :size="name" />
-        <Announcement label="No badge" :size="name" />
+      <h2>in its row</h2>
+      <div class="grid grid-cols-3 items-start gap-6">
+        <section>
+          <h3>up to 80% of the row</h3>
+          <div class="border border-dashed p-2"><Bubble :text="longText" /></div>
+        </section>
+        <section>
+          <h3>a long word wraps</h3>
+          <div class="w-40 border border-dashed p-2">
+            <Bubble text="Donaudampfschifffahrtsgesellschaft" />
+          </div>
+        </section>
+        <section>
+          <h3>align, in a column that centers</h3>
+          <div class="flex flex-col items-center gap-2 border border-dashed p-2">
+            <Bubble v-for="name in bubbleAligns" :key="name" :text="name" :align="name" />
+          </div>
+        </section>
       </div>
     </section>
 
     <section>
-      <h2>badge</h2>
-      <h3>text, icon and text, only an icon, none</h3>
-      <Announcement badge="Release" label="v2.1.0 adds dark mode" />
-      <Announcement badge="Release" icon="star" label="v2.1.0 adds dark mode" />
-      <Announcement icon="star" label="v2.1.0 adds dark mode" />
-      <Announcement label="v2.1.0 adds dark mode" />
+      <h2>reactions</h2>
+      <div class="grid grid-cols-4 items-start gap-6">
+        <template v-for="side in bubbleReactionsSides" :key="side">
+          <section v-for="end in bubbleReactionsAligns" :key="end">
+            <h3>{{ side }}, {{ end }}</h3>
+            <div class="border border-dashed p-2">
+              <Bubble
+                text="Thank you, Ada"
+                variant="solid"
+                :reactions-side="side"
+                :reactions-align="end"
+              >
+                <template #reactions><Icon name="heart" size="xs" /> 2</template>
+              </Bubble>
+            </div>
+          </section>
+        </template>
+      </div>
+      <div class="grid grid-cols-3 items-start gap-6">
+        <section>
+          <h3>wider than the content</h3>
+          <div class="flex flex-col gap-4 border border-dashed p-2">
+            <Bubble
+              v-for="name in bubbleAligns"
+              :key="name"
+              text="Ok"
+              variant="solid"
+              :align="name"
+            >
+              <template #reactions>Seen by Ada and Grace</template>
+            </Bubble>
+          </div>
+        </section>
+        <section>
+          <h3>a button</h3>
+          <div class="border border-dashed p-2">
+            <Bubble text="See you at noon" variant="solid">
+              <template #reactions>
+                <Button label="Retry" size="xs" variant="plain" class="rounded-full" />
+              </template>
+            </Bubble>
+          </div>
+        </section>
+        <section>
+          <h3>under what covers the bubble</h3>
+          <div class="relative border border-dashed p-2">
+            <Bubble text="See you at noon" variant="solid">
+              <template #reactions><Icon name="heart" size="xs" /> 2</template>
+            </Bubble>
+            <div
+              class="absolute inset-y-0 start-24 end-0 z-1 grid place-items-center border bg-background text-sm"
+            >
+              z-1
+            </div>
+          </div>
+        </section>
+      </div>
     </section>
 
     <section>
       <h2>as</h2>
       <h3>a link, a button, a disabled button</h3>
-      <Announcement as="a" href="#logs" badge="Deployed" color="success" label="See the logs" />
-      <Announcement as="button" type="button" badge="New" label="Take the tour" />
-      <Announcement as="button" type="button" disabled badge="New" label="Take the tour" />
+      <Bubble as="a" href="#report" text="Open the report" />
+      <Bubble as="button" type="button" text="Yes, send it" variant="outline" />
+      <Bubble as="button" type="button" disabled text="Yes, send it" variant="outline" />
     </section>
 
     <section>
-      <h2>slots</h2>
-      <h3>label</h3>
-      <Announcement badge="Beta">
-        <template #label>Try the <u>new editor</u></template>
-      </Announcement>
-      <h3>badge</h3>
-      <Announcement variant="outline" color="neutral" label="The keynote has started">
-        <template #badge><Status size="sm" color="error" pulse /> Live</template>
-      </Announcement>
-      <h3>badge, with icon</h3>
-      <Announcement icon="star" label="v2.1.0 adds dark mode">
-        <template #badge>Release <u>2.1</u></template>
-      </Announcement>
-    </section>
-
-    <section>
-      <h2>a label that does not fit</h2>
-      <div class="w-72 border border-dashed p-2">
-        <Announcement
-          badge="Maintenance"
-          color="info"
-          size="md"
-          label="The dashboard will be read-only on Sunday from 02:00 to 04:00"
-        />
-      </div>
+      <h2>default slot</h2>
+      <Bubble variant="subtle">See you at <b>noon</b>, in the <u>main office</u></Bubble>
     </section>
   </main>
 </template>
