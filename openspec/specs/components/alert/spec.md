@@ -14,21 +14,29 @@ Every alert MUST render, while open, as `AlertRoot`, a full-width box with a bor
 
 - **WHEN** the alert is open, whatever its props
 - **THEN** its root is `AlertRoot`, a `div`
-- **AND** it is a full-width box with a border, rounded corners and padding (`w-full rounded-lg border px-4 py-3`)
+- **AND** it is full width (`w-full`)
+- **AND** it has a border and rounded corners (`rounded-lg border`)
+- **AND** it has padding, wider at the sides (`px-4 py-3`)
 - **AND** its text is small (`text-sm`)
-- **AND** its content sits in a grid aligned to the top, with a small gap between its rows (`grid items-start gap-y-0.5`)
+- **AND** its content sits in a grid, aligned to the top (`grid items-start`)
+- **AND** its columns are the icon, the text and the close button (`grid-cols-[auto_1fr_auto]`)
+- **AND** there is a small gap between its rows (`gap-y-0.5`)
 
 ### Requirement: Prop label
 
-The alert MUST render `label` in the text column. An empty or missing `label` MUST render no label.
+The alert MUST render `label` in the text column, on one line that ends in an ellipsis when it does not fit. An empty or missing `label` MUST render no label.
 
 #### Scenario: with label
 
 - **WHEN** `label` is `Heads up!`
 - **THEN** the label is `AlertTitle`, a `div` that shows Heads up!
 - **AND** it sits in the text column (`col-start-2`)
-- **AND** it is medium weight with tight letter spacing (`font-medium tracking-tight`)
-- **AND** it is cut to one line, with a minimum height (`line-clamp-1 min-h-4`)
+- **AND** its text is medium weight (`font-medium`)
+
+#### Scenario: with label that does not fit
+
+- **WHEN** `label` is longer than the text column
+- **THEN** the label stays on one line and ends in an ellipsis (`truncate`)
 
 #### Scenario: with label empty
 
@@ -54,21 +62,22 @@ The alert MUST render `description` in the text column, below the label. An empt
 
 ### Requirement: Prop icon
 
-The alert MUST render `icon` at its start, in a column of its own. Without an icon, that column MUST collapse, so the text starts at the padding.
+The alert MUST render `icon` at its start, before the text. An empty or missing `icon` MUST render no icon.
 
 #### Scenario: with icon
 
 - **WHEN** `icon` is `info`
 - **THEN** the info icon shows in a `span` before the text
-- **AND** its columns are the icon, the text and the close button, with a gap between them (`grid-cols-[calc(var(--spacing)*4)_1fr_auto] gap-x-3`)
-- **AND** the icon fills a small box, centered in it (`flex size-4 items-center justify-center [&>svg]:size-full`)
+- **AND** the box of the icon is small (`size-4`)
+- **AND** it is set apart from the text (`me-3`)
+- **AND** the icon is centered in the box (`flex items-center justify-center`)
+- **AND** the icon fills the box (`[&>svg]:size-full`)
 - **AND** the box is nudged down to line up with the label (`translate-y-0.5`)
 
 #### Scenario: with icon empty
 
 - **WHEN** `icon` is empty or not given
 - **THEN** there is no icon
-- **AND** its column collapses, with no gap (`grid-cols-[0_1fr_auto]`)
 
 ### Requirement: Prop variant
 
@@ -160,7 +169,7 @@ The alert MUST take its color from the token named by `color`, primary by defaul
 
 #### Scenario: with color unknown
 
-- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or `#db2777`
 - **THEN** it looks like primary
 
 #### Scenario: with color and closable
@@ -170,28 +179,34 @@ The alert MUST take its color from the token named by `color`, primary by defaul
 
 ### Requirement: Prop closable
 
-The alert MUST render a close box in its last column only while `closable` is true, false by default. The box MUST hold the close button: `AlertClose`, rendered as an extra small, round Button with the x icon, named with the `close` text of the locale. The button MUST take the props in `closeButton` over its own.
+The alert MUST render a close box in its last column only while `closable` is true, false by default. The box MUST hold the close button: `AlertClose`, rendered as an extra small, round Button with the x icon, named with the `close` text of the locale. The button MUST take the props in `closeButton` over its own, and a `label` in them MUST name it in place of that text.
 
 #### Scenario: with closable
 
 - **WHEN** `closable` is true
-- **THEN** the close box is a `span` inside `AlertAction`, a `div`
+- **THEN** the close box is a `span` after the text
 - **AND** the close button is `AlertClose`, inside that box
 - **AND** it is an extra small, round Button with only the x icon (size `xs`, `rounded-full`)
 - **AND** it is named with the locale's `close` text (`aria-label`)
-- **AND** `AlertAction` sits in the last column, at the top, across the rows of the label and the description (`col-start-3 row-span-2 row-start-1 self-start`)
-- **AND** it is set apart from the text, and reaches into the padding around it (`ms-2 -me-2 -my-1.5`)
+- **AND** the close box sits in the last column, at the top (`col-start-3 row-start-1`)
+- **AND** with a label and a description, it spans both rows, so a taller close button does not push them apart (`row-span-2`)
+- **AND** it is set apart from the text (`ms-2`)
+- **AND** it reaches into the padding around it (`-me-2 -my-1.5`)
 
 #### Scenario: without closable
 
 - **WHEN** `closable` is false or not given
 - **THEN** there is no close box
-- **AND** `AlertAction` is empty and takes no space (`empty:hidden`)
 
 #### Scenario: with closable and closeButton
 
 - **WHEN** `closable` is true and `closeButton` is `{ icon: 'check', variant: 'solid', color: 'neutral', size: 'sm' }`
 - **THEN** the close button takes those props over its own: it has the check icon, and is solid, neutral and small
+
+#### Scenario: with closable and closeButton label
+
+- **WHEN** `closable` is true and `closeButton` is `{ label: 'Dismiss' }`
+- **THEN** the close button is named Dismiss, not with the locale's `close` text
 
 ### Requirement: Prop defaultOpen
 
@@ -220,15 +235,14 @@ The alert MUST emit `openChange` when `AlertRoot` does, with the same values.
 - **WHEN** `AlertRoot` emits `openChange`
 - **THEN** the alert emits it once, with the same values
 
-### Requirement: Slot icon
+### Requirement: Slot leading
 
-The `icon` slot MUST render in the icon's box, in place of `icon`. The box MUST render when either is given.
+The `leading` slot MUST render in the icon's box, in place of `icon`. The box MUST render when either is given.
 
-#### Scenario: with icon slot
+#### Scenario: with leading slot
 
-- **WHEN** the icon slot is given, with or without `icon`
+- **WHEN** the leading slot is given, with or without `icon`
 - **THEN** the slot content shows in the icon's box, in place of the icon
-- **AND** its columns are the ones it has with `icon`
 
 ### Requirement: Slot label
 
@@ -256,6 +270,7 @@ The `close` slot MUST render in the close box, in place of the close button, onl
 
 - **WHEN** the close slot is given and `closable` is true
 - **THEN** only its first element shows in the close box, in place of the close button
+- **AND** the close box is as big as that element, with no space around it (`flex`)
 - **AND** pressing it closes the alert
 
 #### Scenario: with close slot without closable

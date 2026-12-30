@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The parts of an alert: a root that shows while the alert is open, its title, description and action, and a button that closes it. The alert holds by itself whether it is open; the `controller` it is given, made with `createAlertController`, opens, closes and focuses it from outside, through the methods it exposes.
+The parts of an alert: a root that shows while the alert is open, its title and description, and a button that closes it. The alert holds by itself whether it is open; the `controller` it is given, made with `createAlertController`, opens, closes and focuses it from outside, through the methods it exposes.
 
 ## Requirements
 
