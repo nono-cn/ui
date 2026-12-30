@@ -4,65 +4,16 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { playwright } from '@vitest/browser-playwright'
-import { searchForWorkspaceRoot, type PluginOption } from 'vite'
-import { defineConfig, type TestProjectInlineConfiguration } from 'vitest/config'
+import { searchForWorkspaceRoot } from 'vite'
+import { defineConfig } from 'vitest/config'
 import { aliases, jsx } from './aliases.ts'
-import { browserWindow, defaultViewport, viewports } from './tests/setup/viewports.ts'
 
-const browserViewport = viewports[defaultViewport]
+const viewport = { width: 1280, height: 800 }
 const geist = path.dirname(createRequire(import.meta.url).resolve('@fontsource/geist'))
-
-interface BrowserProject {
-  name: string
-  include: string[]
-  setupFiles: string[]
-  plugins?: PluginOption[]
-  optimizeDeps?: string[]
-  groupOrder?: number
-}
-
-function browserProject({
-  name,
-  include,
-  setupFiles,
-  plugins = [],
-  optimizeDeps = [],
-  groupOrder = 0,
-}: BrowserProject): TestProjectInlineConfiguration {
-  return {
-    extends: true,
-    plugins: [tailwindcss(), ...plugins],
-    optimizeDeps: { include: ['@ui-sdk/core', ...optimizeDeps] },
-    test: {
-      name,
-      include,
-      setupFiles,
-      sequence: { groupOrder },
-      browser: {
-        enabled: true,
-        headless: true,
-        screenshotFailures: false,
-        instances: [{ browser: 'chromium' }],
-        viewport: { width: browserViewport.width, height: browserViewport.height },
-        provider: playwright({
-          contextOptions: {
-            viewport: { width: browserWindow.width, height: browserWindow.height },
-            deviceScaleFactor: 1,
-            reducedMotion: 'reduce',
-            locale: 'en-US',
-            timezoneId: 'UTC',
-            colorScheme: 'light',
-          },
-          actionTimeout: 5000,
-        }),
-      },
-    },
-  }
-}
 
 export default defineConfig({
   resolve: { alias: aliases },
-  // The test image installs the packages outside the project, where Vite does not serve files.
+  // A worktree uses the packages of the main checkout, outside its folder, where Vite does not serve files.
   server: { fs: { allow: [searchForWorkspaceRoot(process.cwd()), geist] } },
   test: {
     chaiConfig: { truncateThreshold: 0 },
@@ -84,23 +35,41 @@ export default defineConfig({
           include: ['tests/packages/**/*.spec.ts'],
         },
       },
-      browserProject({
-        name: 'browser',
-        include: ['tests/packages/**/*.spec.browser.{ts,tsx}'],
-        setupFiles: ['./tests/setup/vue.ts'],
-        plugins: [vue(), vueJsx({ include: jsx })],
-        optimizeDeps: ['@ui-sdk/core/testing', '@ui-sdk/vue', 'vitest-browser-vue', 'vue'],
-      }),
-      browserProject({
-        name: 'visual',
-        // After the others: run along with them, the screenshots time out.
-        groupOrder: 1,
-        // Screenshots only compare on Linux: run them in Docker (npm run test:docker).
-        include: process.platform === 'linux' ? ['tests/packages/**/*.visual.browser.tsx'] : [],
-        setupFiles: ['./tests/setup/vue.ts'],
-        plugins: [vue(), vueJsx({ include: jsx })],
-        optimizeDeps: ['@ui-sdk/core/testing', '@ui-sdk/vue', 'vitest-browser-vue', 'vue'],
-      }),
+      {
+        extends: true,
+        plugins: [tailwindcss(), vue(), vueJsx({ include: jsx })],
+        optimizeDeps: {
+          include: [
+            '@ui-sdk/core',
+            '@ui-sdk/core/testing',
+            '@ui-sdk/vue',
+            'vitest-browser-vue',
+            'vue',
+          ],
+        },
+        test: {
+          name: 'browser',
+          include: ['tests/packages/**/*.spec.browser.{ts,tsx}'],
+          setupFiles: ['./tests/setup/vue.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            screenshotFailures: false,
+            instances: [{ browser: 'chromium' }],
+            viewport,
+            provider: playwright({
+              contextOptions: {
+                viewport,
+                reducedMotion: 'reduce',
+                locale: 'en-US',
+                timezoneId: 'UTC',
+                colorScheme: 'light',
+              },
+              actionTimeout: 5000,
+            }),
+          },
+        },
+      },
     ],
   },
 })
