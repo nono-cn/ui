@@ -12,7 +12,7 @@ import type {
   AlertSlots,
 } from '@/components/Alert/types'
 import {
-  alertActionVariants,
+  alertCloseButtonVariants,
   alertCloseVariants,
   alertDescriptionVariants,
   alertLabelVariants,
@@ -22,7 +22,6 @@ import {
 import Button from '@/components/Button/Button.vue'
 import Children from '@/components/Children/Children'
 import {
-  AlertAction,
   AlertClose,
   AlertDescription,
   AlertRoot,
@@ -48,17 +47,17 @@ const attrs = useAttrs()
 const { t } = useLocale()
 
 const variant = computed(() => oneOf(props.variant, alertVariantNames, alertDefaults.variant))
-const hasIcon = () => Boolean(props.icon || slots.icon)
+const hasLeading = () => Boolean(props.icon || slots.leading)
 const hasLabel = () => Boolean(props.label || slots.label)
 const hasDescription = () => Boolean(props.description || slots.description)
 
 const controller = createAlertController()
 
-const rootProps = () => ({
+const rootProps = computed(() => ({
   ...useUi({
     base: [
       {
-        class: alertVariants({ variant: variant.value, icon: hasIcon() }),
+        class: alertVariants({ variant: variant.value }),
         style: getColorVariables(props.color, 'alert', alertDefaults.color),
       },
       attrs,
@@ -71,7 +70,7 @@ const rootProps = () => ({
   controller,
   onOpenChange: (open: boolean, details: AlertOpenChangeDetails) =>
     emit('openChange', open, details),
-})
+}))
 
 const leadingProps = computed(() =>
   useUi({
@@ -102,25 +101,16 @@ const descriptionProps = computed(() =>
   }),
 )
 
-const actionProps = computed(() =>
+const closeProps = () =>
   useUi({
-    base: { class: alertActionVariants() },
-    ui: props.ui?.action?.(),
-    exclude: alertUiExclude.action,
-  }),
-)
-
-const closeProps = computed(() =>
-  useUi({
-    base: { class: alertCloseVariants() },
+    base: { class: alertCloseVariants({ twoRows: hasLabel() && hasDescription() }) },
     ui: props.ui?.close?.(),
     exclude: alertUiExclude.close,
-  }),
-)
+  })
 
 const closeButtonProps = computed(() => ({
-  'aria-label': t('close'),
-  class: 'rounded-full',
+  class: alertCloseButtonVariants(),
+  ...(props.closeButton?.label ? {} : { 'aria-label': t('close') }),
   size: 'xs' as const,
   variant: variant.value,
   color: props.color,
@@ -137,9 +127,9 @@ defineExpose<AlertExpose>({
 </script>
 
 <template>
-  <AlertRoot data-ui="alert-root" v-bind="rootProps()">
-    <span v-if="hasIcon()" data-ui="alert-leading" v-bind="leadingProps">
-      <slot name="icon">
+  <AlertRoot data-ui="alert-root" v-bind="rootProps">
+    <span v-if="hasLeading()" data-ui="alert-leading" v-bind="leadingProps">
+      <slot name="leading">
         <Icon v-if="icon" data-ui="alert-icon" v-bind="iconProps" />
       </slot>
     </span>
@@ -149,18 +139,16 @@ defineExpose<AlertExpose>({
     <AlertDescription v-if="hasDescription()" data-ui="alert-description" v-bind="descriptionProps">
       <slot name="description">{{ description }}</slot>
     </AlertDescription>
-    <AlertAction data-ui="alert-action" v-bind="actionProps">
-      <span v-if="closable" data-ui="alert-close" v-bind="closeProps">
-        <AlertClose>
-          <template #render="{ props: partAttrs }">
-            <Children as-child v-bind="partAttrs">
-              <slot name="close">
-                <Button data-ui="alert-close-button" v-bind="closeButtonProps" />
-              </slot>
-            </Children>
-          </template>
-        </AlertClose>
-      </span>
-    </AlertAction>
+    <span v-if="closable" data-ui="alert-close" v-bind="closeProps()">
+      <AlertClose>
+        <template #render="{ props: partAttrs }">
+          <Children as-child v-bind="partAttrs">
+            <slot name="close">
+              <Button data-ui="alert-close-button" v-bind="closeButtonProps" />
+            </slot>
+          </Children>
+        </template>
+      </AlertClose>
+    </span>
   </AlertRoot>
 </template>

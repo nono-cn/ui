@@ -19,7 +19,6 @@ export interface AlertUi {
   icon?: UiResolver
   label?: UiResolver
   description?: UiResolver
-  action?: UiResolver
   close?: UiResolver
 }
 
@@ -45,7 +44,7 @@ export interface AlertEmits {
 export type AlertExpose = AlertController
 
 export interface AlertSlots {
-  icon?(): unknown
+  leading?(): unknown
   label?(): unknown
   description?(): unknown
   close?(): unknown

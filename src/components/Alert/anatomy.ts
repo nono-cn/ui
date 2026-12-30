@@ -76,7 +76,6 @@ export const alert = definePrimitive({
     }),
     title: slot({}),
     description: slot({}),
-    action: slot({}),
     close: slot({
       attrs: () => ({ type: 'button' }),
       press: ({ api }, event) => api.close({ reason: 'close-press', event }),
@@ -89,14 +88,12 @@ const parts = createParts(alert, {
   root: 'div',
   title: 'div',
   description: 'div',
-  action: 'div',
   close: 'button',
 })
 
 const AlertRoot = parts.Root
 const AlertTitle = parts.Title
 const AlertDescription = parts.Description
-const AlertAction = parts.Action
 const AlertClose = parts.Close
 
-export { AlertRoot, AlertTitle, AlertDescription, AlertAction, AlertClose }
+export { AlertRoot, AlertTitle, AlertDescription, AlertClose }

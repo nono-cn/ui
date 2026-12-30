@@ -3,7 +3,7 @@ import { alertDefaults } from '@/components/Alert/constants'
 import type { AlertVariant } from '@/components/Alert/types'
 
 export const alertVariants = cva(
-  'grid w-full items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm',
+  'grid w-full grid-cols-[auto_1fr_auto] items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm',
   {
     variants: {
       variant: {
@@ -13,28 +13,29 @@ export const alertVariants = cva(
         subtle: 'border-(--alert-color-text)/20 bg-(--alert-color)/10 text-(--alert-color-text)',
         soft: 'border-transparent bg-(--alert-color)/10 text-(--alert-color-text)',
       } satisfies Record<AlertVariant, string>,
-      icon: {
-        true: 'grid-cols-[calc(var(--spacing)*4)_1fr_auto] gap-x-3',
-        false: 'grid-cols-[0_1fr_auto]',
-      },
     },
     defaultVariants: {
       variant: alertDefaults.variant,
-      icon: false,
     },
   },
 )
 
 export const alertLeadingVariants = cva(
-  'flex size-4 translate-y-0.5 items-center justify-center [&>svg]:size-full',
+  'me-3 flex size-4 translate-y-0.5 items-center justify-center [&>svg]:size-full',
 )
 
-export const alertLabelVariants = cva('col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight')
+export const alertLabelVariants = cva('col-start-2 truncate font-medium')
 
 export const alertDescriptionVariants = cva('col-start-2 min-w-0 text-current/80 break-words')
 
-export const alertActionVariants = cva(
-  'col-start-3 row-span-2 row-start-1 -my-1.5 ms-2 -me-2 flex items-center self-start empty:hidden',
-)
+export const alertCloseVariants = cva('col-start-3 row-start-1 -my-1.5 ms-2 -me-2 flex', {
+  variants: {
+    twoRows: {
+      true: 'row-span-2',
+      false: '',
+    },
+  },
+  defaultVariants: { twoRows: false },
+})
 
-export const alertCloseVariants = cva('flex')
+export const alertCloseButtonVariants = cva('rounded-full')
