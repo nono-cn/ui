@@ -4,7 +4,7 @@ import type { InputSize, InputVariant } from '@/components/Input/types'
 
 export const inputRootVariants = cva(
   [
-    'inline-flex w-full min-w-0 items-center rounded-md border text-foreground',
+    'inline-flex w-full rounded-md border text-foreground',
     'transition-[color,background-color,border-color,box-shadow]',
     'has-[input:focus-visible]:border-(--input-color-text) has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-(--input-color-text)/30',
     'has-[input[aria-invalid=true]]:border-error has-[input[aria-invalid=true]:focus-visible]:ring-error/30',
