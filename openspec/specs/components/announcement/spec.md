@@ -17,11 +17,10 @@ Every announcement MUST render as a neutral box in a line of text, as wide as it
 - **AND** it sits in a line of text (`inline-flex`)
 - **AND** it is as wide as its content (`w-fit`)
 - **AND** it is never wider than its container (`max-w-full`)
-- **AND** its nodes sit in a row with a gap, centered vertically (`items-center gap-2`)
-- **AND** it has a border, rounded corners and a light shadow (`rounded-lg border border-border shadow-xs`)
+- **AND** its nodes sit in a row, centered vertically (`items-center`)
+- **AND** it has a border and fully rounded corners (`rounded-full border border-border`)
 - **AND** it has the page background and text (`bg-background text-foreground`)
-- **AND** its text is small and aligned to the start (`text-sm text-start`)
-- **AND** it has padding above, below and at its end (`py-1 pe-3`)
+- **AND** its text is aligned to the start (`text-start`)
 
 ### Requirement: Prop label
 
@@ -31,12 +30,12 @@ The announcement MUST render `label` as its title, on one line that ends in an e
 
 - **WHEN** `label` is `Dark mode is here`
 - **THEN** the label is `AnnouncementTitle`, a `span` that shows Dark mode is here
+- **AND** its text is semibold (`font-semibold`)
 
 #### Scenario: with label that does not fit
 
 - **WHEN** `label` is longer than the space the container leaves
 - **THEN** the label stays on one line and ends in an ellipsis (`min-w-0 truncate`)
-- **AND** the badge and the trailing content keep their width (`shrink-0`)
 
 #### Scenario: with label empty
 
@@ -45,23 +44,21 @@ The announcement MUST render `label` as its title, on one line that ends in an e
 
 ### Requirement: Prop badge
 
-The announcement MUST render `badge` as the text of a badge before the label. Without `badge`, `icon` or the leading slot, there MUST be no badge, and the padding at the start MUST match the one at the end.
+The announcement MUST render `badge` as the text of a badge before the label, as tall as it. Without `badge`, `icon` or the leading slot, there MUST be no badge.
 
 #### Scenario: with badge
 
 - **WHEN** `badge` is `Release` and `label` is given
 - **THEN** the badge is `AnnouncementBadge`, a `span` before the label that shows Release
-- **AND** it has a border and slightly rounded corners (`rounded-sm border`)
-- **AND** it has side padding, and the same height with a text as with only an icon (`min-h-5 px-1.5`)
-- **AND** its icon and text sit in a row with a small gap, centered vertically (`flex items-center gap-1`)
-- **AND** its text is extra small, medium weight and on one line (`text-xs font-medium whitespace-nowrap`)
-- **AND** the announcement has little padding before it (`ps-1`)
+- **AND** it has a border and fully rounded corners (`rounded-full border`)
+- **AND** its icon and text sit in a row, centered vertically (`flex items-center`)
+- **AND** its text is medium weight and on one line (`font-medium whitespace-nowrap`)
+- **AND** it is as tall as the label (`self-stretch`)
 
 #### Scenario: with badge empty
 
 - **WHEN** `badge` is empty or not given, without `icon` or the leading slot
 - **THEN** there is no badge
-- **AND** the announcement has the same padding at its start as at its end (`ps-3`)
 
 ### Requirement: Prop icon
 
@@ -71,7 +68,6 @@ The announcement MUST render `icon` in the badge, before its text. The badge MUS
 
 - **WHEN** `icon` is `heart` and `badge` is `Release`
 - **THEN** the heart icon shows in the badge, before its text
-- **AND** it is small (`size-3.5`)
 
 #### Scenario: with icon and badge empty
 
@@ -171,6 +167,57 @@ The announcement MUST take the color of its badge from the token named by `color
 - **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or `#db2777`
 - **THEN** it looks like primary
 
+### Requirement: Prop size
+
+The announcement MUST set its text size, padding and gap, and the text, padding, gap and icon of its badge, after `size`: `md`, `lg` or `xl`, md by default. Its padding at the start MUST be small before a badge or the leading slot, and match the one at the end without them. What the leading and trailing slots hold MUST keep its own size. An unknown size MUST fall back to md.
+
+#### Scenario: with size md
+
+- **WHEN** `size` is `md`
+- **THEN** its text is small (`text-sm`)
+- **AND** its nodes have a gap (`gap-2`)
+- **AND** it has padding above and below (`py-1`)
+- **AND** it has little padding before the badge, and more at its end (`ps-1 pe-3`)
+- **AND** it has the same padding before the leading slot as before a badge (`ps-1`)
+- **AND** without them, it has the same padding at its start as at its end (`ps-3`)
+- **AND** the badge has side padding (`px-1.5`)
+- **AND** the badge's icon and text have a gap (`gap-1`)
+- **AND** the badge's text is smaller than the label (`text-xs`)
+- **AND** the icon is as tall as the badge's font size (`size-3`)
+
+#### Scenario: with size lg
+
+- **WHEN** `size` is `lg`
+- **THEN** its text is base (`text-base`)
+- **AND** its nodes have a gap (`gap-2.5`)
+- **AND** it has padding above and below (`py-1`)
+- **AND** it has little padding before the badge, and more at its end (`ps-1 pe-3.5`)
+- **AND** it has the same padding before the leading slot as before a badge (`ps-1`)
+- **AND** without them, it has the same padding at its start as at its end (`ps-3.5`)
+- **AND** the badge has side padding (`px-2`)
+- **AND** the badge's icon and text have a gap (`gap-1`)
+- **AND** the badge's text is smaller than the label (`text-sm`)
+- **AND** the icon is as tall as the badge's font size (`size-3.5`)
+
+#### Scenario: with size xl
+
+- **WHEN** `size` is `xl`
+- **THEN** its text is large (`text-lg`)
+- **AND** its nodes have a gap (`gap-3`)
+- **AND** it has padding above and below (`py-1`)
+- **AND** it has little padding before the badge, and more at its end (`ps-1 pe-4`)
+- **AND** it has the same padding before the leading slot as before a badge (`ps-1`)
+- **AND** without them, it has the same padding at its start as at its end (`ps-4`)
+- **AND** the badge has side padding (`px-2.5`)
+- **AND** the badge's icon and text have a gap (`gap-1.5`)
+- **AND** the badge's text is smaller than the label (`text-base`)
+- **AND** the icon is as tall as the badge's font size (`size-4`)
+
+#### Scenario: with size unknown
+
+- **WHEN** `size` is not given, or not a size, like `xxl`
+- **THEN** it looks like md
+
 ### Requirement: Prop as
 
 The announcement MUST render its root as the element or component named by `as`, native or your own, a `div` by default. With `as`, `AnnouncementRoot` MUST receive an empty `role` unless one is given. Where the root can be pressed, a link with an `href` or an enabled button, it MUST show it. One that is `disabled` or `aria-disabled` MUST look disabled and MUST NOT look pressable.
@@ -232,7 +279,6 @@ The `leading` slot MUST render in place of the whole badge, before the label, wi
 - **WHEN** the leading slot is given, with or without `badge` and `icon`
 - **THEN** the slot content shows in the root, before the label
 - **AND** there is no badge
-- **AND** the announcement has little padding before it (`ps-1`)
 
 ### Requirement: Slot trailing
 
@@ -243,6 +289,8 @@ The `trailing` slot MUST render after the label, in a node that MUST render only
 - **WHEN** the trailing slot is given
 - **THEN** the slot content shows in a `span` after the label
 - **AND** it is centered vertically in it (`flex items-center`)
+- **AND** the `span` is as tall as the row (`self-stretch`)
+- **AND** it keeps its width when the label does not fit (`shrink-0`)
 
 #### Scenario: without trailing slot
 

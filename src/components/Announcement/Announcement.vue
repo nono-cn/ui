@@ -7,7 +7,11 @@ import {
   AnnouncementRoot,
   AnnouncementTitle,
 } from '@/components/Announcement/anatomy'
-import { announcementDefaults, announcementVariantNames } from '@/components/Announcement/constants'
+import {
+  announcementDefaults,
+  announcementSizes,
+  announcementVariantNames,
+} from '@/components/Announcement/constants'
 import { announcementUiExclude } from '@/components/Announcement/exclude'
 import type { AnnouncementProps, AnnouncementSlots } from '@/components/Announcement/types'
 import {
@@ -25,10 +29,13 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<AnnouncementProps>(), {
   variant: announcementDefaults.variant,
   color: announcementDefaults.color,
+  size: announcementDefaults.size,
 })
 
 const slots = defineSlots<AnnouncementSlots>()
 const attrs = useAttrs()
+
+const size = computed(() => oneOf(props.size, announcementSizes, announcementDefaults.size))
 
 const hasBadge = () => Boolean(props.badge || props.icon)
 const hasLabel = () => Boolean(props.label || slots.default)
@@ -37,7 +44,10 @@ const rootProps = () =>
   useUi({
     base: [
       {
-        class: announcementVariants({ leading: hasBadge() || Boolean(slots.leading) }),
+        class: announcementVariants({
+          size: size.value,
+          leading: hasBadge() || Boolean(slots.leading),
+        }),
         style: getColorVariables(props.color, 'announcement', announcementDefaults.color),
         ...(props.as && { role: '' }),
       },
@@ -51,6 +61,7 @@ const badgeProps = computed(() =>
   useUi({
     base: {
       class: announcementBadgeVariants({
+        size: size.value,
         variant: oneOf(props.variant, announcementVariantNames, announcementDefaults.variant),
       }),
     },
@@ -61,7 +72,7 @@ const badgeProps = computed(() =>
 
 const iconProps = computed(() => ({
   ...useUi({
-    base: { class: announcementIconVariants() },
+    base: { class: announcementIconVariants({ size: size.value }) },
     ui: props.ui?.icon?.(),
     exclude: announcementUiExclude.icon,
   }),

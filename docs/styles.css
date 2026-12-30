@@ -10,6 +10,7 @@
 
 :root {
   --radius: 0rem;
+  --line-height: 1.75;
   --primary: light-dark(#000000, #ffffff);
 }
 

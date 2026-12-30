@@ -2,13 +2,18 @@
 import { ref } from 'vue'
 import {
   Announcement,
+  announcementSizes,
   announcementVariantNames,
   Avatar,
+  Status,
   Icon,
   themeColors,
+  Button,
+  type AnnouncementSize,
   type AnnouncementVariant,
   type IconName,
 } from '@nono/ui'
+import AvatarGroup from '@/components/AvatarGroup/AvatarGroup.vue'
 
 const icons: (IconName | '')[] = ['', 'star', 'info', 'success', 'warning', 'error']
 const elements = ['div', 'a', 'button']
@@ -18,6 +23,7 @@ const badge = ref('Release')
 const icon = ref<IconName | ''>('')
 const variant = ref<AnnouncementVariant>('solid')
 const color = ref('primary')
+const size = ref<AnnouncementSize>('md')
 const as = ref('div')
 </script>
 
@@ -53,6 +59,12 @@ const as = ref('div')
           </select>
         </label>
         <label>
+          size
+          <select v-model="size">
+            <option v-for="name in announcementSizes" :key="name">{{ name }}</option>
+          </select>
+        </label>
+        <label>
           as
           <select v-model="as">
             <option v-for="name in elements" :key="name">{{ name }}</option>
@@ -66,6 +78,7 @@ const as = ref('div')
           :icon="icon || undefined"
           :variant="variant"
           :color="color"
+          :size="size"
           :as="as === 'div' ? undefined : as"
           :href="as === 'a' ? '#release' : undefined"
         />
@@ -85,6 +98,18 @@ const as = ref('div')
           :variant="name"
           :color="token"
         />
+      </div>
+    </section>
+
+    <section>
+      <h2>size</h2>
+      <div v-for="name in announcementSizes" :key="name" class="flex flex-wrap items-center gap-3">
+        <h3 class="w-8">{{ name }}</h3>
+        <Announcement badge="Release" icon="star" label="v2.1.0 adds dark mode" :size="name">
+          <template #trailing>3 days</template>
+        </Announcement>
+        <Announcement icon="star" label="Only an icon" :size="name" />
+        <Announcement label="No badge" :size="name" />
       </div>
     </section>
 
@@ -127,9 +152,11 @@ const as = ref('div')
         <Announcement
           badge="Maintenance"
           color="info"
+          size="md"
           label="The dashboard will be read-only on Sunday from 02:00 to 04:00"
         >
-          <template #trailing><Icon name="chevronRight" size="sm" /></template>
+          <template #trailing> <Button size="xs">a</Button> </template>
+          <template #leading> <Status color="error" pulse></Status></template>
         </Announcement>
       </div>
     </section>
