@@ -38,7 +38,6 @@ Up to two files per component, in `tests/packages/components/<Component>/`:
 
 - `<Component>.spec.browser.tsx`: the component. Button is the reference; the ones written before it still test what ui-sdk does, and change when their component is reviewed.
 - `<Component>.anatomy.spec.browser.ts`: its `anatomy.ts`, only when it gives something (a role, an attribute, state, keys). One whose slots are all empty (`slot({})`) has none.
-- Some components still have a `<Component>.visual.browser.tsx`, a gallery with screenshots. Never add one (see **Galleries**).
 
 What goes in them:
 
@@ -209,11 +208,6 @@ The spec says how the component looks and the spec test checks it, line by line.
 - **A node on top of another** needs two checks: `expectCovers(PING, ROOT)`, that both take the same place, and `topmostAt(ROOT)`, which one is in front.
 - **Something looks wrong and every test passes:** the spec lacks a line. Add it with its test, then fix the component.
 
-**Galleries** are on their way out. A component keeps its own until its lines about the look are tested:
-
-- **When reviewing it,** go through the cases of its gallery first: one that no line of the spec states gets its line and its test, or is left out on purpose and said so in the report. Then delete the `.visual.browser.tsx` and its `__screenshots__`.
-- **While it has one,** a change in its look needs new references. Screenshots only compare on Linux: `npm run test:docker`; a new reference with `npm run test:docker -- --update=new`. Look at every new image before keeping it.
-
 **The rest of the spec test:** elements, roles, `aria-*`, `data-*`, what renders and where, events, keyboard, focus, fallbacks of unknown values, reactivity, `ui` and attrs:
 
 - **An unknown value** (`variant`, `size`) looks like the default: compare the `innerHTML` of both renders.
@@ -254,8 +248,6 @@ The spec says how the component looks and the spec test checks it, line by line.
 
 - Browser tests run in Playwright's Chromium: install it once with `npx playwright install chromium`.
 - One file: `npx vitest run <path>`; one test: add `-t "<title>"`.
-- **Docker:** `npm run test:docker -- <args>` runs vitest on Linux, from the main checkout or from any worktree inside it. One container serves them all: the first run starts it, the next ones reuse it, and `npm run test:docker:stop` stops it. Never build an image or start a container per component.
-- **Dependencies in Docker** are the ones of the main checkout: when its `package.json` or `package-lock.json` changes, the next run rebuilds the image and replaces the container, cutting any run in progress. A worktree with other dependencies is tested once its branch is in the main checkout.
 - **Uppercase drive:** run from `C:\APPS\ui` in PowerShell. From `c:\APPS\ui` (lowercase, the Bash tool's default) vitest loads twice and every spec fails. These are not real regressions.
 - **A run that hangs** with a count like 59/60 stops at the next test: number the tests in order to find it.
 

@@ -7,7 +7,7 @@
 @source '../../src';
 @source '..';
 
-/* The fonts of the test image don't have every weight. */
+/* The same font on every system, with the weights imported above. */
 :root {
   --radius: 0.5rem;
   --spacing: 0.25rem;
@@ -34,5 +34,4 @@ body {
   transition-duration: 0s !important;
   transition-delay: 0s !important;
   scroll-behavior: auto !important;
-  caret-color: transparent !important;
 }

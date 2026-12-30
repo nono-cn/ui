@@ -37,15 +37,13 @@ Follow the `component-tests` skill, for the spec test, with a check for every li
 
 When tests already exist, edit only what has to change instead of rewriting the file, and remove the ones whose scenario is gone.
 
-When the component still has a gallery (`<Component>.visual.browser.tsx`), go through its cases as the skill says, then delete it with its screenshots. Never write a new one.
-
 ## Limits
 
-Don't run tests, lint, typecheck, Docker or `npm run check`. Don't commit.
+Don't run tests, lint, typecheck or `npm run check`. Don't commit.
 
 ## Report
 
 1. Bugs and dead code in `src/`, most serious first, with file and line. If there are none, say so.
 2. What you changed in the spec, and why.
 3. Decisions that are the user's.
-4. The tests you wrote, any scenario or line left without one, and the commands to run them. If you deleted a gallery, the cases you added to the spec and the ones you left out on purpose.
+4. The tests you wrote, any scenario or line left without one, and the commands to run them.
