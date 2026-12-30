@@ -7,6 +7,5 @@ export const avatarDefaults = {
   color: 'neutral',
   size: 'md',
   icon: 'user',
-  delay: 0,
   as: 'span',
 } as const
