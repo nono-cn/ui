@@ -1,6 +1,7 @@
 export * from '@/components/Accordion'
 export * from '@/components/Alert'
 export * from '@/components/AlertDialog'
+export * from '@/components/Announcement'
 export * from '@/components/AspectRatio'
 export * from '@/components/Attachment'
 export * from '@/components/Avatar'
