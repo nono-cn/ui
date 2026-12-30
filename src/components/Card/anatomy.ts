@@ -3,7 +3,6 @@ import { createParts } from '@ui-sdk/vue/primitive'
 
 export const card = definePrimitive({
   name: 'card',
-  options: {},
   state: () => ({}),
   api: () => ({}),
   slots: (slot) => ({

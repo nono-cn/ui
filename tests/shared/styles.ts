@@ -37,6 +37,10 @@ export const weight = (name: 'normal' | 'medium' | 'semibold' | 'bold') => `var(
 export const leading = (name: 'tight' | 'snug' | 'normal' | 'relaxed' | 'loose') =>
   `var(--leading-${name})`
 
+export const font = (name: 'body' | 'heading' | 'code') => `var(--font-${name})`
+
+export const headingTransform = 'var(--heading-transform)'
+
 type ColorName =
   | 'background'
   | 'foreground'

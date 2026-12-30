@@ -18,6 +18,12 @@
   --weight-bold: 800;
 }
 
+/* By default headings look like the rest of the text, so a test could not tell them apart. */
+:root {
+  --font-heading: monospace;
+  --heading-transform: uppercase;
+}
+
 /* No theme color: text that only inherits its color shows in blue. */
 body {
   margin: 0;
