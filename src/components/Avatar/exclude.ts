@@ -1,3 +1,4 @@
+import { camelize } from 'vue'
 import { AvatarFallback, Avatar as AvatarRoot, AvatarImage } from '@ui-sdk/vue/avatar'
 import { propsOf } from '@/composables/useUi'
 import type { AvatarUi } from '@/components/Avatar/types'
@@ -7,7 +8,7 @@ export const avatarImageAttrsExclude: readonly string[] = ['src', 'aria-hidden']
 
 export const avatarUiExclude = {
   root: propsOf(AvatarRoot),
-  image: [...propsOf(AvatarImage), ...avatarImageAttrsExclude],
+  image: [...propsOf(AvatarImage), ...avatarImageAttrsExclude.map((name) => camelize(name))],
   fallback: propsOf(AvatarFallback),
   text: [],
   icon: propsOf(Icon),

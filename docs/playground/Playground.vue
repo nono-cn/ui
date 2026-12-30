@@ -1,167 +1,192 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import {
-  Alert,
-  alertVariantNames,
+  Avatar,
+  AvatarGroup,
   Button,
-  Status,
+  avatarSizes,
+  avatarVariantNames,
   themeColors,
-  type AlertVariant,
-  type IconName,
+  type AvatarLoadingStatus,
 } from '@nono/ui'
 
-const icons: (IconName | '')[] = ['', 'info', 'success', 'warning', 'error']
-const longLabel = 'Your report could not be saved because the connection was lost'
-const longDescription =
-  'We could not reach the server. Check your connection, and save the report again before you close this page.'
-const longWord = 'https://example.com/reports/2026/quarterly-results-by-region-and-product'
+const portrait = (background: string, shirt: string) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="${background}"/><circle cx="100" cy="42" r="18" fill="#fef3c7"/><ellipse cx="100" cy="98" rx="34" ry="32" fill="${shirt}"/></svg>`,
+  )}`
 
-const label = ref('Heads up!')
-const description = ref('Your report is up to date.')
-const icon = ref<IconName | ''>('info')
-const variant = ref<AlertVariant>('soft')
-const color = ref('primary')
-const closable = ref(true)
-const alert = ref<InstanceType<typeof Alert>>()
-const lastChange = ref('none')
+const ada = portrait('#0d9488', '#134e4a')
+const grace = portrait('#e11d48', '#4c0519')
+const broken = 'data:image/png;base64,broken'
+
+const image = ref<string | undefined>(ada)
+const statuses = ref<AvatarLoadingStatus[]>([])
+const mounts = ref(0)
+const pressed = ref(0)
 </script>
 
 <template>
   <main
-    class="docs-preview mx-auto flex max-w-4xl flex-col gap-10 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
+    class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Alert</h1>
+    <h1 class="text-2xl font-semibold">Avatar</h1>
 
     <section>
-      <h2>props</h2>
-      <div
-        class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm [&_input:not([type])]:rounded [&_input:not([type])]:border [&_input:not([type])]:bg-background [&_input:not([type])]:px-2 [&_input:not([type])]:py-1 [&_label]:flex [&_label]:items-center [&_label]:gap-2 [&_select]:rounded [&_select]:border [&_select]:bg-background [&_select]:px-2 [&_select]:py-1"
-      >
-        <label>label <input v-model="label" /></label>
-        <label>description <input v-model="description" /></label>
-        <label>
-          icon
-          <select v-model="icon">
-            <option v-for="name in icons" :key="name">{{ name }}</option>
-          </select>
-        </label>
-        <label>
-          variant
-          <select v-model="variant">
-            <option v-for="name in alertVariantNames" :key="name">{{ name }}</option>
-          </select>
-        </label>
-        <label>
-          color
-          <select v-model="color">
-            <option v-for="token in themeColors" :key="token">{{ token }}</option>
-          </select>
-        </label>
-        <label><input v-model="closable" type="checkbox" /> closable</label>
-      </div>
-      <div class="rounded-lg border border-dashed p-10">
-        <Alert
-          ref="alert"
-          :label="label"
-          :description="description"
-          :icon="icon || undefined"
-          :variant="variant"
-          :color="color"
-          :closable="closable"
-          @open-change="(open, { reason }) => (lastChange = `${open}, ${reason}`)"
-        />
-      </div>
-      <div class="flex items-center gap-3 text-sm">
-        <Button label="open()" size="sm" variant="outline" @click="alert?.open()" />
-        <Button label="close()" size="sm" variant="outline" @click="alert?.close()" />
-        <Button label="toggle()" size="sm" variant="outline" @click="alert?.toggle()" />
-        <Button label="focus()" size="sm" variant="outline" @click="alert?.focus()" />
-        <span>openChange: {{ lastChange }}</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>variant and color</h2>
-      <div v-for="name in alertVariantNames" :key="name" class="flex flex-col gap-3">
-        <h3>{{ name }}</h3>
-        <div class="grid grid-cols-3 gap-3">
-          <Alert
-            v-for="token in themeColors"
-            :key="token"
-            :label="token"
-            description="Just now"
-            icon="info"
-            closable
-            :variant="name"
-            :color="token"
-          />
+      <h2>variant and color, as buttons: hover, press and focus them</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2">
+        <div v-for="variant in avatarVariantNames" :key="variant" class="flex flex-col gap-2">
+          <h3>{{ variant }}</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Avatar
+              v-for="color in themeColors"
+              :key="color"
+              as="button"
+              text="al"
+              :variant="variant"
+              :color="color"
+              :aria-label="`${variant} ${color}`"
+            />
+          </div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>label, description and icon</h2>
-      <div class="grid grid-cols-2 items-start gap-3">
-        <Alert label="Only a label" />
-        <Alert icon="info" label="Icon and label" />
-        <Alert description="Only a description" />
-        <Alert icon="info" description="Icon and description" />
-        <Alert label="Label" description="And description" />
-        <Alert icon="info" label="Icon, label" description="And description" />
+      <h2>size</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div v-for="size in avatarSizes" :key="size" class="flex flex-col gap-2">
+          <h3>{{ size }}</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Avatar :size="size" :image="ada" />
+            <Avatar :size="size" text="al" />
+            <Avatar :size="size" />
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
-      <h2>long texts</h2>
-      <div class="grid grid-cols-2 items-start gap-3">
-        <Alert :label="longLabel" :description="longDescription" />
-        <Alert icon="info" :label="longLabel" :description="longDescription" closable />
-        <Alert label="A long word" :description="longWord" />
-        <Alert icon="info" label="A long word" :description="longWord" closable />
+      <h2>image: does the fallback show only when it should?</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant="outline" label="Ada" @click="image = ada" />
+        <Button size="sm" variant="outline" label="Grace" @click="image = grace" />
+        <Button size="sm" variant="outline" label="Broken" @click="image = broken" />
+        <Button size="sm" variant="outline" label="None" @click="image = undefined" />
       </div>
-    </section>
-
-    <section>
-      <h2>closable</h2>
-      <div class="grid grid-cols-2 items-start gap-3">
-        <Alert label="Only a label" closable />
-        <Alert label="Label" description="And description" closable />
-        <Alert
-          label="closeButton"
-          description="Solid, neutral and small, with another icon"
-          closable
-          :close-button="{ icon: 'check', variant: 'solid', color: 'neutral', size: 'sm' }"
+      <div class="flex items-center gap-4">
+        <Avatar
+          size="2xl"
+          color="primary"
+          text="al"
+          :image="image"
+          @loading-status-change="(status) => statuses.push(status)"
         />
-        <Alert
-          label="closeButton with a label"
-          description="It is named Dismiss"
-          closable
-          :close-button="{ label: 'Dismiss' }"
-        />
+        <p class="text-sm">loadingStatusChange: {{ statuses.join(', ') }}</p>
       </div>
     </section>
 
     <section>
-      <h2>slots</h2>
-      <div class="grid grid-cols-2 items-start gap-3">
-        <Alert variant="outline" label="leading" description="A Status in place of the icon">
-          <template #leading><Status color="success" pulse /></template>
-        </Alert>
-        <Alert variant="outline" icon="info" description="A label of your own">
-          <template #label>The <u>label</u> slot</template>
-        </Alert>
-        <Alert variant="outline" icon="info" label="description">
-          <template #description>Read the <a href="#report" class="underline">report</a></template>
-        </Alert>
-        <Alert
-          variant="outline"
-          icon="info"
-          label="close"
-          description="A Button of your own closes it"
-          closable
-        >
-          <template #close><Button label="Got it" size="xs" /></template>
-        </Alert>
+      <h2>delay: one second before the fallback</h2>
+      <Button size="sm" variant="outline" class="w-fit" label="Mount again" @click="mounts++" />
+      <div :key="mounts" class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div class="flex flex-col gap-2">
+          <h3>image that loads: no fallback</h3>
+          <Avatar :image="ada" text="al" :delay="1000" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>broken image</h3>
+          <Avatar :image="broken" text="al" :delay="1000" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>no image</h3>
+          <Avatar text="al" :delay="1000" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>as</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div class="flex flex-col gap-2">
+          <h3>button: pressed {{ pressed }} times</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Avatar as="button" text="al" aria-label="Ada Lovelace" @click="pressed++" />
+            <Avatar as="button" :image="ada" aria-label="Ada Lovelace" @click="pressed++" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>disabled and aria-disabled button</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Avatar as="button" disabled text="al" aria-label="Ada Lovelace" />
+            <Avatar as="button" aria-disabled="true" :image="ada" aria-label="Ada Lovelace" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>link, with and without href</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Avatar as="a" href="#ada" text="al" aria-label="Ada Lovelace" />
+            <Avatar as="a" text="al" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>content</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div class="flex flex-col gap-2">
+          <h3>icon</h3>
+          <Avatar icon="heart" color="error" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>default slot</h3>
+          <Avatar color="info"><b>3</b></Avatar>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>long text: the circle clips it</h3>
+          <Avatar text="Lovelace" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>in a line of text</h3>
+          <p class="text-sm">Reviewed by <Avatar size="xs" text="al" /> Ada Lovelace</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>does not shrink</h3>
+          <div class="flex w-48 items-center gap-3 border border-dashed p-2">
+            <Avatar :image="ada" />
+            <span class="min-w-0 truncate text-sm">Ada Lovelace, team lead of the design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>in a group: solid, success and lg</h2>
+      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div class="flex flex-col gap-2">
+          <h3>takes the variant, color and size of the group</h3>
+          <AvatarGroup variant="solid" color="success" size="lg" aria-label="Reviewers">
+            <Avatar text="al" />
+            <Avatar :image="grace" text="gh" />
+            <Avatar text="kj" />
+          </AvatarGroup>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>own variant, own color, own size (ignored)</h3>
+          <AvatarGroup variant="solid" color="success" size="lg" aria-label="Reviewers">
+            <Avatar text="al" variant="outline" />
+            <Avatar text="gh" color="error" />
+            <Avatar text="kj" size="xs" />
+          </AvatarGroup>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3>buttons: the focus outline shows whole</h3>
+          <AvatarGroup variant="solid" color="success" size="lg" aria-label="Reviewers">
+            <Avatar as="button" text="al" aria-label="Ada Lovelace" />
+            <Avatar as="button" text="gh" aria-label="Grace Hopper" />
+            <Avatar as="button" text="kj" aria-label="Katherine Johnson" />
+          </AvatarGroup>
+        </div>
       </div>
     </section>
   </main>

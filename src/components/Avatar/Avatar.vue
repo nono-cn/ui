@@ -28,8 +28,6 @@ const props = withDefaults(defineProps<AvatarProps>(), {
   variant: undefined,
   color: undefined,
   size: avatarDefaults.size,
-  icon: avatarDefaults.icon,
-  delay: avatarDefaults.delay,
   as: avatarDefaults.as,
 })
 
@@ -42,7 +40,9 @@ const initials = computed(() => props.text?.trim())
 const variant = computed(() =>
   oneOf(props.variant ?? avatarGroup?.variant(), avatarVariantNames, avatarDefaults.variant),
 )
-const color = computed(() => props.color || avatarGroup?.color() || avatarDefaults.color)
+const size = computed(() =>
+  avatarGroup ? avatarGroup.size() : oneOf(props.size, avatarSizes, avatarDefaults.size),
+)
 
 const imageProps = computed(() =>
   useUi({
@@ -54,11 +54,7 @@ const imageProps = computed(() =>
 
 const fallbackProps = computed(() => ({
   ...useUi({
-    base: {
-      class: avatarFallbackVariants({
-        variant: variant.value,
-      }),
-    },
+    base: { class: avatarFallbackVariants({ variant: variant.value }) },
     ui: props.ui?.fallback?.(),
     exclude: avatarUiExclude.fallback,
   }),
@@ -82,12 +78,12 @@ const rootAttrs = computed(() =>
   useUi({
     base: [
       {
-        class: avatarVariants({
-          size: avatarGroup
-            ? avatarGroup.size()
-            : oneOf(props.size, avatarSizes, avatarDefaults.size),
-        }),
-        style: getColorVariables(color.value, 'avatar', avatarDefaults.color),
+        class: avatarVariants({ size: size.value }),
+        style: getColorVariables(
+          props.color || avatarGroup?.color(),
+          'avatar',
+          avatarDefaults.color,
+        ),
       },
       attrs,
     ],
