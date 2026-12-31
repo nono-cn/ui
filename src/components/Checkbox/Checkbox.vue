@@ -1,21 +1,19 @@
 <script setup lang="ts">
-import { createCheckboxController, type CheckedState } from '@ui-sdk/core/checkbox'
 import { Checkbox as CheckboxRoot, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables, oneOf } from '@/composables/useTheme'
+import { getColorVariables } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { useFormFieldControl } from '@/composables/useFormFieldControl'
-import { checkboxDefaults, checkboxSizes } from '@/components/Checkbox/constants'
+import { checkboxDefaults } from '@/components/Checkbox/constants'
 import { checkboxUiExclude } from '@/components/Checkbox/exclude'
 import type {
   CheckboxChangeDetails,
   CheckboxEmits,
-  CheckboxExpose,
   CheckboxIndicatorState,
   CheckboxProps,
-  CheckboxSlots,
+  CheckedState,
 } from '@/components/Checkbox/types'
 import {
+  checkboxControlVariants,
   checkboxIconVariants,
   checkboxIndicatorVariants,
   checkboxVariants,
@@ -27,56 +25,33 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<CheckboxProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
-  color: checkboxDefaults.color,
-  size: undefined,
-  icon: checkboxDefaults.icon,
-  indeterminateIcon: checkboxDefaults.indeterminateIcon,
-  disabled: undefined,
-  readOnly: undefined,
-  required: undefined,
 })
-
 const emit = defineEmits<CheckboxEmits>()
-defineSlots<CheckboxSlots>()
 const attrs = useAttrs()
-const formField = useFormFieldControl({
-  size: () => props.size,
-  name: () => props.name,
-})
 
-const controller = createCheckboxController()
-
-const size = computed(() => oneOf(formField.size.value, checkboxSizes, checkboxDefaults.size))
-
-const rootProps = computed(() => ({
-  ...useUi({
-    base: [
-      {
-        class: checkboxVariants({ size: size.value }),
-        style: getColorVariables(props.color, 'checkbox', checkboxDefaults.color),
-      },
-      attrs,
-    ],
+const rootProps = computed(() =>
+  useUi({
+    base: {
+      class: checkboxVariants(),
+      style: getColorVariables(checkboxDefaults.color, 'checkbox', checkboxDefaults.color),
+    },
     ui: props.ui?.root?.(),
     exclude: checkboxUiExclude.root,
+  }),
+)
+
+const controlProps = () => ({
+  ...useUi({
+    base: [{ class: checkboxControlVariants() }, attrs],
+    ui: props.ui?.control?.(),
+    exclude: checkboxUiExclude.control,
   }),
   checked: props.modelValue,
   defaultChecked: props.defaultValue,
   'onUpdate:checked': (value: CheckedState) => emit('update:modelValue', value),
   onCheckedChange: (checked: CheckedState, details: CheckboxChangeDetails) =>
     emit('checkedChange', checked, details),
-  disabled: props.disabled,
-  readOnly: props.readOnly,
-  required: props.required,
-  name: formField.name.value,
-  value: props.value,
-  form: props.form,
-  controller,
-}))
-
-function indicatorState(state: CheckboxIndicatorState): CheckboxIndicatorState {
-  return { checked: state.checked, indeterminate: state.indeterminate }
-}
+})
 
 function indicatorProps(state: CheckboxIndicatorState) {
   return useUi({
@@ -93,30 +68,20 @@ function iconProps(state: CheckboxIndicatorState) {
       ui: props.ui?.icon?.(state),
       exclude: checkboxUiExclude.icon,
     }),
-    name: state.indeterminate ? props.indeterminateIcon : props.icon,
+    name: state.indeterminate ? checkboxDefaults.indeterminateIcon : checkboxDefaults.icon,
     stroke: 3,
   }
 }
-
-defineExpose<CheckboxExpose>({
-  toggle: (details) => controller.toggle(details),
-  setChecked: (checked, details) => controller.setChecked(checked, details),
-  getChecked: () => controller.getChecked(),
-  focus: () => controller.focus(),
-})
 </script>
 
 <template>
-  <CheckboxRoot data-ui="checkbox-root" v-bind="rootProps">
-    <template #default="{ state }">
-      <CheckboxIndicator
-        data-ui="checkbox-indicator"
-        v-bind="indicatorProps(indicatorState(state))"
-      >
-        <slot name="indicator" v-bind="indicatorState(state)">
-          <Icon data-ui="checkbox-icon" v-bind="iconProps(indicatorState(state))" />
-        </slot>
-      </CheckboxIndicator>
-    </template>
-  </CheckboxRoot>
+  <span data-ui="checkbox-root" v-bind="rootProps">
+    <CheckboxRoot data-ui="checkbox-control" v-bind="controlProps()">
+      <template #default="{ state }">
+        <CheckboxIndicator data-ui="checkbox-indicator" v-bind="indicatorProps(state)">
+          <Icon data-ui="checkbox-icon" v-bind="iconProps(state)" />
+        </CheckboxIndicator>
+      </template>
+    </CheckboxRoot>
+  </span>
 </template>

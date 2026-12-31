@@ -1,0 +1,221 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-vue'
+import { userEvent } from 'vitest/browser'
+import { CheckboxIndicator, Checkbox as CheckboxRoot } from '@ui-sdk/vue/checkbox'
+import { Checkbox, iconAttrsExclude } from '@nono/ui'
+import { one } from '@test/shared/dom'
+import { received } from '@test/shared/received'
+import { forceStates, type ForcedState } from '@test/shared/states'
+import { alpha, color, expectCenteredRow, expectStyle, radius } from '@test/shared/styles'
+import { attrsTests, uiTests } from '@test/shared/ui'
+
+const ROOT = '[data-ui="checkbox-root"]'
+const CONTROL = '[data-ui="checkbox-control"]'
+const INDICATOR = '[data-ui="checkbox-indicator"]'
+const ICON = '[data-ui="checkbox-icon"]'
+
+const viewCheckbox = (props: Record<string, unknown> = {}) => (
+  <Checkbox aria-label="Email" {...props} />
+)
+
+const viewChecked = (props: Record<string, unknown> = {}) =>
+  viewCheckbox({ defaultValue: true, ...props })
+
+const force = async (selector: string, state: ForcedState) => {
+  one(selector)!.setAttribute('data-force', state)
+  await forceStates()
+}
+
+describe('Checkbox', () => {
+  describe('Ui', () => {
+    uiTests({
+      name: 'checkbox',
+      nodes: ['root', 'control', 'indicator', 'icon'],
+      render: viewChecked,
+      kept: { control: ['role'], icon: iconAttrsExclude },
+    })
+  })
+
+  describe('Attrs', () => {
+    attrsTests({ name: 'checkbox', node: 'control', render: viewChecked, kept: ['role'] })
+  })
+
+  describe('Base', () => {
+    describe('every checkbox', () => {
+      beforeEach(async () => {
+        await render(viewCheckbox())
+      })
+
+      it('its root is a span', () => {
+        expect(one(ROOT)!.tagName).toBe('SPAN')
+      })
+
+      it("the box inside is ui-sdk's Checkbox", () => {
+        expect(received(CONTROL, CheckboxRoot)).toBeDefined()
+        expect(one(ROOT)).toContainElement(one(CONTROL) as HTMLElement)
+      })
+
+      it('what it holds is centered vertically', () => {
+        expect(one(ROOT)).toHaveStyle({ alignItems: 'center' })
+      })
+
+      it('it has a pointer cursor, the box too', () => {
+        expect(one(ROOT)).toHaveStyle({ cursor: 'pointer' })
+        expect(one(CONTROL)).toHaveStyle({ cursor: 'pointer' })
+      })
+
+      it('its colors change smoothly', () => {
+        expect(one(ROOT)).toHaveStyle({
+          transitionProperty: 'background-color, border-color, box-shadow',
+        })
+      })
+
+      it('the box has a border in the input border color', () => {
+        expect(one(CONTROL)).toHaveStyle({ borderStyle: 'solid', borderWidth: '1px' })
+        expectStyle(CONTROL, { borderColor: color('input') })
+      })
+
+      it('the box has slightly rounded corners', () => {
+        expectStyle(CONTROL, { borderRadius: radius('sm') })
+      })
+
+      it('the box has the page background', () => {
+        expectStyle(CONTROL, { backgroundColor: color('background') })
+      })
+
+      it('the colors of the box change smoothly', () => {
+        expect(one(CONTROL)).toHaveStyle({
+          transitionProperty: 'background-color, border-color, box-shadow',
+        })
+      })
+
+      it('keyboard focus on the box, while it is neither checked nor indeterminate, shows a border in the text tone', async () => {
+        await force(CONTROL, 'focus')
+        expectStyle(CONTROL, { borderColor: 'var(--checkbox-color-text)' })
+      })
+
+      it('keyboard focus on the box shows a ring in the text tone at 30%, with no outline', async () => {
+        await force(CONTROL, 'focus')
+        expect(one(CONTROL)).toHaveStyle({ outlineStyle: 'none' })
+        expectStyle(CONTROL, {
+          boxShadow: `0 0 0 3px ${alpha('--checkbox-color-text', 30)}`,
+        })
+      })
+    })
+  })
+
+  describe('Prop modelValue', () => {
+    describe('with modelValue', () => {
+      beforeEach(async () => {
+        await render(viewCheckbox({ modelValue: true }))
+      })
+
+      it("ui-sdk's Checkbox receives it as checked", () => {
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({ props: { checked: true } })
+      })
+
+      it("the mark is in ui-sdk's CheckboxIndicator, inside the box", () => {
+        expect(received(INDICATOR, CheckboxIndicator)).toBeDefined()
+        expect(one(INDICATOR)).toContainElement(one(ICON) as HTMLElement)
+        expect(one(CONTROL)).toContainElement(one(INDICATOR) as HTMLElement)
+      })
+
+      it('the box is filled with the color', () => {
+        expectStyle(CONTROL, { backgroundColor: 'var(--checkbox-color)' })
+      })
+
+      it('the border of the box is in the color, with keyboard focus too', async () => {
+        expectStyle(CONTROL, { borderColor: 'var(--checkbox-color)' })
+        await force(CONTROL, 'focus')
+        expectStyle(CONTROL, { borderColor: 'var(--checkbox-color)' })
+      })
+
+      it('the mark is in the foreground tone of the color', () => {
+        expectStyle(ICON, { color: 'var(--checkbox-color-foreground)' })
+      })
+
+      it('the mark is centered in the box, a little smaller than it', () => {
+        expectCenteredRow(CONTROL, [ICON])
+        expectStyle(ICON, { width: '85%', height: '85%' })
+      })
+
+      it('the mark fades and grows in, and out', () => {
+        expect(one(INDICATOR)).toHaveStyle({ transitionProperty: 'opacity, scale' })
+        expectStyle(INDICATOR, { opacity: '1' })
+        for (const step of ['data-starting-style', 'data-ending-style']) {
+          one(INDICATOR)!.setAttribute(step, '')
+          expectStyle(INDICATOR, { opacity: '0', scale: '0.5' })
+          one(INDICATOR)!.removeAttribute(step)
+        }
+      })
+    })
+
+    describe('with modelValue indeterminate', () => {
+      beforeEach(async () => {
+        await render(viewCheckbox({ modelValue: 'indeterminate' }))
+      })
+
+      it("ui-sdk's Checkbox receives it as checked", () => {
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({
+          props: { checked: 'indeterminate' },
+        })
+      })
+
+      it('the box is filled with the color', () => {
+        expectStyle(CONTROL, { backgroundColor: 'var(--checkbox-color)' })
+      })
+
+      it('the border of the box is in the color, with keyboard focus too', async () => {
+        expectStyle(CONTROL, { borderColor: 'var(--checkbox-color)' })
+        await force(CONTROL, 'focus')
+        expectStyle(CONTROL, { borderColor: 'var(--checkbox-color)' })
+      })
+    })
+
+    describe('without modelValue', () => {
+      it("ui-sdk's Checkbox receives no checked", async () => {
+        await render(viewCheckbox())
+        expect(received(CONTROL, CheckboxRoot)!.props.checked).toBeUndefined()
+      })
+    })
+
+    describe('pressing updates the model', () => {
+      it('it emits update:modelValue once, with true', async () => {
+        const onUpdate = vi.fn()
+        await render(viewCheckbox({ 'onUpdate:modelValue': onUpdate }))
+        await userEvent.click(one(CONTROL)!)
+        expect(onUpdate).toHaveBeenCalledExactlyOnceWith(true)
+      })
+    })
+  })
+
+  describe('Prop defaultValue', () => {
+    describe('with defaultValue', () => {
+      it("ui-sdk's Checkbox receives it as defaultChecked", async () => {
+        await render(viewCheckbox({ defaultValue: true }))
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({ props: { defaultChecked: true } })
+      })
+    })
+
+    describe('without defaultValue', () => {
+      it("ui-sdk's Checkbox receives no defaultChecked", async () => {
+        await render(viewCheckbox())
+        expect(received(CONTROL, CheckboxRoot)!.props.defaultChecked).toBeUndefined()
+      })
+    })
+  })
+
+  describe('Emit checkedChange', () => {
+    describe('checkedChange', () => {
+      it('the checkbox emits it once, with the same values', async () => {
+        const onCheckedChange = vi.fn()
+        await render(viewCheckbox({ onCheckedChange }))
+        await userEvent.click(one(CONTROL)!)
+        expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(
+          true,
+          expect.objectContaining({ reason: 'press' }),
+        )
+      })
+    })
+  })
+})

@@ -4,7 +4,8 @@ import type { CheckboxUi } from '@/components/Checkbox/types'
 import Icon from '@/components/Icon/Icon.vue'
 
 export const checkboxUiExclude = {
-  root: propsOf(CheckboxRoot),
+  root: [],
+  control: propsOf(CheckboxRoot),
   indicator: propsOf(CheckboxIndicator),
   icon: propsOf(Icon),
 } satisfies Record<keyof CheckboxUi, readonly string[]>
