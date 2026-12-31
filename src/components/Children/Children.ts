@@ -29,6 +29,12 @@ function elementOf(value: unknown): Element | null {
   return node
 }
 
+function joinDescriptions(child: VNode, nodeAttrs: Record<string, unknown>) {
+  const own = child.props?.['aria-describedby']
+  const added = nodeAttrs['aria-describedby']
+  return own && added ? { ...nodeAttrs, 'aria-describedby': `${own} ${added}` } : nodeAttrs
+}
+
 export default defineComponent({
   name: 'Children',
   inheritAttrs: false,
@@ -56,11 +62,13 @@ export default defineComponent({
     function renderAsChild(nodeAttrs: Record<string, unknown>): VNode | null {
       const child = firstElement(slots.default?.() ?? [])
       if (!child) return null
-      if (!props.children) return cloneVNode(child, nodeAttrs, true)
+
+      const childAttrs = joinDescriptions(child, nodeAttrs)
+      if (!props.children) return cloneVNode(child, childAttrs, true)
 
       return h(
         child.type as string | Component,
-        mergeProps(child.props ?? {}, nodeAttrs),
+        mergeProps(child.props ?? {}, childAttrs),
         content(),
       )
     }

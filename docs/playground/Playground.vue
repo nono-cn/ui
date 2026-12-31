@@ -2,31 +2,29 @@
 import { ref } from 'vue'
 import {
   Button,
-  Status,
-  themeColors,
-  Toggle,
-  toggleDefaults,
-  toggleSizes,
-  toggleVariantNames,
-  type IconName,
-  type ToggleSize,
-  type ToggleVariant,
+  Link,
+  Tooltip,
+  tooltipAligns,
+  tooltipDefaults,
+  tooltipSides,
+  tooltipTypes,
+  type TooltipAlign,
+  type TooltipSide,
+  type TooltipType,
 } from '@nono/ui'
 
-const icons: (IconName | '')[] = ['', 'star', 'heart', 'chevronDown']
-
-const label = ref('Bold')
-const icon = ref<IconName | ''>('star')
-const trailingIcon = ref<IconName | ''>('')
-const variant = ref<ToggleVariant>(toggleDefaults.variant)
-const activeVariant = ref<ToggleVariant>(toggleDefaults.activeVariant)
-const color = ref<string>(toggleDefaults.color)
-const activeColor = ref<string>(toggleDefaults.activeColor)
-const size = ref<ToggleSize>(toggleDefaults.size)
+const text = ref('Add to library')
+const shortcut = ref('mod+s')
+const type = ref<TooltipType | ''>('')
+const side = ref<TooltipSide>(tooltipDefaults.side)
+const align = ref<TooltipAlign>(tooltipDefaults.align)
+const arrow = ref(true)
 const disabled = ref(false)
-const isPressed = ref(false)
-const showSlots = ref(true)
-const toggle = ref<InstanceType<typeof Toggle>>()
+const toggleable = ref(false)
+const closeOnPress = ref(true)
+const isOpen = ref(false)
+const isCopied = ref(false)
+const tooltip = ref<InstanceType<typeof Tooltip>>()
 const lastChange = ref('none')
 </script>
 
@@ -34,194 +32,193 @@ const lastChange = ref('none')
   <main
     class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Toggle</h1>
+    <h1 class="text-2xl font-semibold">Tooltip</h1>
 
     <section>
       <h2>props</h2>
       <div
         class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm [&_input:not([type])]:rounded [&_input:not([type])]:border [&_input:not([type])]:bg-background [&_input:not([type])]:px-2 [&_input:not([type])]:py-1 [&_label]:flex [&_label]:items-center [&_label]:gap-2 [&_select]:rounded [&_select]:border [&_select]:bg-background [&_select]:px-2 [&_select]:py-1"
       >
-        <label>label <input v-model="label" /></label>
+        <label>text <input v-model="text" /></label>
+        <label>shortcut <input v-model="shortcut" /></label>
         <label>
-          icon
-          <select v-model="icon">
-            <option v-for="name in icons" :key="name">{{ name }}</option>
+          type
+          <select v-model="type">
+            <option value="">not given</option>
+            <option v-for="name in tooltipTypes" :key="name">{{ name }}</option>
           </select>
         </label>
         <label>
-          trailingIcon
-          <select v-model="trailingIcon">
-            <option v-for="name in icons" :key="name">{{ name }}</option>
+          side
+          <select v-model="side">
+            <option v-for="name in tooltipSides" :key="name">{{ name }}</option>
           </select>
         </label>
         <label>
-          variant
-          <select v-model="variant">
-            <option v-for="name in toggleVariantNames" :key="name">{{ name }}</option>
+          align
+          <select v-model="align">
+            <option v-for="name in tooltipAligns" :key="name">{{ name }}</option>
           </select>
         </label>
-        <label>
-          activeVariant
-          <select v-model="activeVariant">
-            <option v-for="name in toggleVariantNames" :key="name">{{ name }}</option>
-          </select>
-        </label>
-        <label>
-          color
-          <select v-model="color">
-            <option v-for="token in themeColors" :key="token">{{ token }}</option>
-          </select>
-        </label>
-        <label>
-          activeColor
-          <select v-model="activeColor">
-            <option v-for="token in themeColors" :key="token">{{ token }}</option>
-          </select>
-        </label>
-        <label>
-          size
-          <select v-model="size">
-            <option v-for="name in toggleSizes" :key="name">{{ name }}</option>
-          </select>
-        </label>
+        <label><input v-model="arrow" type="checkbox" /> arrow</label>
         <label><input v-model="disabled" type="checkbox" /> disabled</label>
-        <label><input v-model="isPressed" type="checkbox" /> v-model</label>
+        <label><input v-model="toggleable" type="checkbox" /> toggleable</label>
+        <label><input v-model="closeOnPress" type="checkbox" /> closeOnPress</label>
       </div>
-      <div class="flex items-center gap-4 rounded-lg border border-dashed p-10 text-sm">
-        <Toggle
-          ref="toggle"
-          v-model="isPressed"
-          :label="label"
-          :icon="icon || undefined"
-          :trailing-icon="trailingIcon || undefined"
-          :variant="variant"
-          :active-variant="activeVariant"
-          :color="color"
-          :active-color="activeColor"
-          :size="size"
+      <div class="flex items-center justify-center rounded-lg border border-dashed p-16">
+        <Tooltip
+          ref="tooltip"
+          v-model:open="isOpen"
+          :text="text"
+          :shortcut="shortcut"
+          :type="type || undefined"
+          :side="side"
+          :align="align"
+          :arrow="arrow"
           :disabled="disabled"
-          @pressed-change="(value, { reason }) => (lastChange = `${value}, ${reason}`)"
-        />
-        <span>{{ isPressed ? 'true: activeVariant, activeColor' : 'false: variant, color' }}</span>
+          :toggleable="toggleable"
+          :close-on-press="closeOnPress"
+          @open-change="(open, { reason }) => (lastChange = `${open}, ${reason}`)"
+        >
+          <Button label="Hover or focus me" variant="outline" />
+        </Tooltip>
       </div>
       <div class="flex flex-wrap items-center gap-3 text-sm">
-        <Button label="toggle()" size="sm" variant="outline" @click="toggle?.toggle()" />
-        <Button
-          label="setPressed(true)"
-          size="sm"
-          variant="outline"
-          @click="toggle?.setPressed(true)"
-        />
-        <Button label="focus()" size="sm" variant="outline" @click="toggle?.focus()" />
-        <span>pressedChange: {{ lastChange }}</span>
+        <Button label="setOpen(true)" size="sm" variant="outline" @click="tooltip?.setOpen(true)" />
+        <Button label="focus()" size="sm" variant="outline" @click="tooltip?.focus()" />
+        <span>open: {{ isOpen }}</span>
+        <span>openChange: {{ lastChange }}</span>
       </div>
     </section>
 
     <section>
-      <h2>not pressed: variant and color</h2>
-      <div v-for="name in toggleVariantNames" :key="name" class="flex flex-wrap items-center gap-3">
-        <h3 class="w-16">{{ name }}</h3>
-        <Toggle
-          v-for="token in themeColors"
-          :key="token"
-          icon="star"
-          :label="token"
-          :variant="name"
-          :color="token"
-        />
-      </div>
-    </section>
-
-    <section>
-      <h2>pressed: activeVariant and activeColor</h2>
-      <div v-for="name in toggleVariantNames" :key="name" class="flex flex-wrap items-center gap-3">
-        <h3 class="w-16">{{ name }}</h3>
-        <Toggle
-          v-for="token in themeColors"
-          :key="token"
-          icon="star"
-          :label="token"
-          :active-variant="name"
-          :active-color="token"
-          default-value
-        />
-      </div>
-    </section>
-
-    <section>
-      <h2>size</h2>
-      <div v-for="name in toggleSizes" :key="name" class="flex flex-wrap items-center gap-3">
-        <Toggle :size="name" :label="name" />
-        <Toggle :size="name" :label="name" icon="star" trailing-icon="chevronDown" />
-        <Toggle :size="name" icon="star" aria-label="Star" />
-      </div>
-    </section>
-
-    <section>
-      <h2>square</h2>
+      <h2>side and arrow</h2>
       <div class="flex flex-wrap items-center gap-3">
-        <Toggle label="B" square />
-        <Toggle icon="star" aria-label="Star" :square="false" />
+        <Tooltip v-for="name in tooltipSides" :key="name" text="Add to library" :side="name" arrow>
+          <Button :label="name" variant="outline" />
+        </Tooltip>
       </div>
     </section>
 
     <section>
-      <h2>disabled</h2>
+      <h2>align</h2>
       <div class="flex flex-wrap items-center gap-3">
-        <Toggle label="Not pressed" disabled />
-        <Toggle label="Pressed" disabled default-value />
-        <Toggle label="Focusable" disabled focusable-when-disabled />
+        <Tooltip v-for="name in tooltipAligns" :key="name" text="Library" :align="name" arrow>
+          <Button :label="`Aligned to the ${name}`" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>sideOffset, alignOffset, delay and closeDelay</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <Tooltip text="Far from it" :side-offset="24">
+          <Button label="sideOffset 24" variant="outline" />
+        </Tooltip>
+        <Tooltip text="Shifted" align="start" :align-offset="24">
+          <Button label="alignOffset 24" variant="outline" />
+        </Tooltip>
+        <Tooltip text="At once" :delay="0">
+          <Button label="delay 0" variant="outline" />
+        </Tooltip>
+        <Tooltip text="Stays for a second" :close-delay="1000">
+          <Button label="closeDelay 1000" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>Icon buttons named by their tooltip: after the first one, the next open at once</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <Tooltip text="Save" shortcut="mod+s">
+          <Button icon="save" variant="outline" />
+        </Tooltip>
+        <Tooltip text="Search" shortcut="mod+k">
+          <Button icon="search" variant="outline" />
+        </Tooltip>
+        <Tooltip text="Upload">
+          <Button icon="upload" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>Triggers</h2>
+      <div class="flex flex-wrap items-center gap-3 text-sm">
+        <Tooltip text="Opens the settings">
+          <Link href="#settings" label="Link" />
+        </Tooltip>
+        <Tooltip text="Files in the trash still use storage" toggleable>
+          <Button icon="info" aria-label="About storage, toggleable" variant="plain" />
+        </Tooltip>
+        <Tooltip text="Add a title to publish">
+          <Button label="Disabled, focusable" disabled focusable-when-disabled />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>Long text</h2>
+      <div class="flex">
+        <Tooltip
+          text="A tooltip is never wider than the room there is on the page, so a text as long as this one wraps into lines of a similar length instead of leaving a single word alone on the last one, which would be harder to read, whatever the width of the window it opens in."
+          arrow
+        >
+          <Button label="Long text" variant="outline" />
+        </Tooltip>
       </div>
     </section>
 
     <section>
       <h2>Slots</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
+      <div class="grid items-start gap-8 md:grid-cols-3">
         <div class="flex flex-col items-start gap-2">
-          <h3>default: receives pressed</h3>
-          <Toggle icon="heart">
-            <template #default="{ pressed }">{{ pressed ? 'Following' : 'Follow' }}</template>
-          </Toggle>
-        </div>
-        <div class="flex flex-col items-start gap-2">
-          <h3>leading and trailing: receive pressed</h3>
-          <Toggle label="Live">
-            <template #leading="{ pressed }">
-              <Status :color="pressed ? 'success' : 'neutral'" :pulse="pressed" />
+          <h3>default: receives open</h3>
+          <Tooltip text="Add to library">
+            <template #default="{ open }">
+              <Button :label="open ? 'Open' : 'Closed'" variant="outline" />
             </template>
-            <template #trailing="{ pressed }">{{ pressed ? 1 : 0 }}</template>
-          </Toggle>
+          </Tooltip>
         </div>
         <div class="flex flex-col items-start gap-2">
-          <h3>Slots added and removed after mounting</h3>
-          <Button
-            size="sm"
-            variant="outline"
-            :label="showSlots ? 'Remove the slots' : 'Add the slots'"
-            @click="showSlots = !showSlots"
-          />
-          <Toggle icon="star" aria-label="Star">
-            <template v-if="showSlots" #default>Star</template>
-            <template v-if="showSlots" #trailing>1</template>
-          </Toggle>
+          <h3>content, with closeOnPress false</h3>
+          <Tooltip
+            :close-on-press="false"
+            @open-change-complete="(open) => !open && (isCopied = false)"
+          >
+            <Button label="Copy" variant="outline" @click="isCopied = true" />
+            <template #content>
+              <strong>{{ isCopied ? 'Copied' : 'Copy to the clipboard' }}</strong>
+            </template>
+          </Tooltip>
+        </div>
+        <div class="flex flex-col items-start gap-2">
+          <h3>shortcut: receives text</h3>
+          <Tooltip text="Save" shortcut="mod+s">
+            <Button label="Save" variant="outline" />
+            <template #shortcut="{ text: keys }">
+              <span class="text-muted-foreground">({{ keys }})</span>
+            </template>
+          </Tooltip>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>ui and class</h2>
-      <div class="flex flex-wrap items-center gap-3">
-        <Toggle
-          label="Styled"
-          icon="star"
-          trailing-icon="chevronDown"
-          class="rounded-full"
+      <h2>ui</h2>
+      <div class="flex">
+        <Tooltip
+          text="Styled"
+          shortcut="mod+s"
+          arrow
           :ui="{
-            leading: () => ({ class: 'text-warning' }),
-            label: () => ({ class: 'italic' }),
-            trailing: () => ({ class: 'opacity-50' }),
+            content: () => ({ class: 'bg-muted' }),
+            shortcut: () => ({ class: 'rounded-full' }),
+            arrow: () => ({ class: 'bg-muted' }),
           }"
-        />
+        >
+          <Button label="Styled" variant="outline" />
+        </Tooltip>
       </div>
     </section>
   </main>

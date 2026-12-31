@@ -5,19 +5,17 @@ export {
   tooltipSides,
   tooltipTypes,
 } from '@/components/Tooltip/constants'
-export { tooltipUiExclude } from '@/components/Tooltip/exclude'
 export type {
   TooltipAlign,
   TooltipContentState,
   TooltipEmits,
-  TooltipExpose,
   TooltipOpenChangeDetails,
+  TooltipOpenChangeReason,
   TooltipProps,
   TooltipShortcutState,
   TooltipSide,
   TooltipSlots,
+  TooltipTriggerState,
   TooltipType,
   TooltipUi,
 } from '@/components/Tooltip/types'
-export { tooltipArrowVariants, tooltipContentVariants } from '@/components/Tooltip/variants'
-export type { TooltipOpenChangeReason } from '@ui-sdk/core/tooltip'
