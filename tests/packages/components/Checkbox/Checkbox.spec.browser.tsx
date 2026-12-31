@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
 import { CheckboxIndicator, Checkbox as CheckboxRoot } from '@ui-sdk/vue/checkbox'
-import { Checkbox, iconAttrsExclude } from '@nono/ui'
+import { Checkbox, iconAttrsExclude, themeColors } from '@nono/ui'
+import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
 import { forceStates, type ForcedState } from '@test/shared/states'
@@ -202,6 +203,32 @@ describe('Checkbox', () => {
         await render(viewCheckbox())
         expect(received(CONTROL, CheckboxRoot)!.props.defaultChecked).toBeUndefined()
       })
+    })
+  })
+
+  describe('Prop color', () => {
+    describe.each(themeColors)('with color %s', (color) => {
+      it(`it uses the --${color} tokens`, async () => {
+        await render(viewCheckbox({ color }))
+        expectTokens(one(ROOT)!, 'checkbox', color)
+      })
+    })
+
+    describe('with color custom token', () => {
+      it('it uses --custom, --custom-foreground and --custom-text', async () => {
+        await render(() => <div style={customTokens}>{viewCheckbox({ color: 'custom' })}</div>)
+        expectTokens(one(ROOT)!, 'checkbox', 'custom')
+      })
+    })
+
+    describe('with color unknown', () => {
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like primary with %j',
+        async (color) => {
+          await render(viewCheckbox({ color }))
+          expectFill(one(ROOT)!, 'checkbox', 'primary')
+        },
+      )
     })
   })
 

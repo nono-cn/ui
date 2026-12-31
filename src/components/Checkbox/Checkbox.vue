@@ -25,6 +25,7 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<CheckboxProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
+  color: checkboxDefaults.color,
 })
 const emit = defineEmits<CheckboxEmits>()
 const attrs = useAttrs()
@@ -33,7 +34,7 @@ const rootProps = computed(() =>
   useUi({
     base: {
       class: checkboxVariants(),
-      style: getColorVariables(checkboxDefaults.color, 'checkbox', checkboxDefaults.color),
+      style: getColorVariables(props.color, 'checkbox', checkboxDefaults.color),
     },
     ui: props.ui?.root?.(),
     exclude: checkboxUiExclude.root,

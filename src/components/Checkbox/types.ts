@@ -21,6 +21,7 @@ export interface CheckboxUi {
 export interface CheckboxProps {
   modelValue?: CheckedState
   defaultValue?: CheckedState
+  color?: string
   ui?: CheckboxUi
 }
 

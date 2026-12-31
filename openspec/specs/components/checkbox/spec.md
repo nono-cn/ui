@@ -71,6 +71,50 @@ Every checkbox MUST be a row with ui-sdk's `Checkbox`, the box, and MUST center 
 - **WHEN** `defaultValue` is not given
 - **THEN** ui-sdk's `Checkbox` receives no `defaultChecked`
 
+### Requirement: Prop color
+
+The checkbox MUST take its color from the token named by `color`, primary by default, and set it on its root as `--checkbox-color` (the fill `--<color>`), `--checkbox-color-foreground` (`--<color>-foreground`) and `--checkbox-color-text` (`--<color>-text`). A token the theme does not define MUST fall back to primary for the fill, with its foreground and text tone derived from it; an empty value or one that is not a token name, like a CSS color, MUST fall back to primary.
+
+#### Scenario: with color primary
+
+- **WHEN** `color` is `primary`
+- **THEN** it uses the `--primary` tokens
+
+#### Scenario: with color neutral
+
+- **WHEN** `color` is `neutral`
+- **THEN** it uses the `--neutral` tokens
+
+#### Scenario: with color info
+
+- **WHEN** `color` is `info`
+- **THEN** it uses the `--info` tokens
+
+#### Scenario: with color success
+
+- **WHEN** `color` is `success`
+- **THEN** it uses the `--success` tokens
+
+#### Scenario: with color warning
+
+- **WHEN** `color` is `warning`
+- **THEN** it uses the `--warning` tokens
+
+#### Scenario: with color error
+
+- **WHEN** `color` is `error`
+- **THEN** it uses the `--error` tokens
+
+#### Scenario: with color custom token
+
+- **WHEN** `color` names a token the user adds to the theme, like `custom`
+- **THEN** it uses `--custom`, `--custom-foreground` and `--custom-text`
+
+#### Scenario: with color unknown
+
+- **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
+- **THEN** it looks like primary
+
 ### Requirement: Emit checkedChange
 
 The checkbox MUST emit `checkedChange` when ui-sdk's `Checkbox` does, with the same values.
