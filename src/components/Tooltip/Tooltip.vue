@@ -21,8 +21,8 @@ import type {
   TooltipSlots,
 } from '@/components/Tooltip/types'
 import { tooltipArrowVariants, tooltipContentVariants } from '@/components/Tooltip/variants'
-import Children from '@/components/Children/Children'
 import Kbd from '@/components/Kbd/Kbd.vue'
+import Primitive from '@/components/Primitive/Primitive'
 
 defineOptions({ inheritAttrs: false })
 
@@ -57,7 +57,7 @@ const rootProps = computed(() => ({
 }))
 
 function triggerProps(attrs: Record<string, unknown>) {
-  return Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== 'type'))
+  return { ...attrs, type: undefined }
 }
 
 const positionProps = computed(() => ({
@@ -103,9 +103,9 @@ defineExpose<TooltipExpose>({
   <TooltipRoot v-bind="rootProps">
     <TooltipTrigger>
       <template #render="{ props: attrs, state }">
-        <Children as-child v-bind="triggerProps(attrs)">
+        <Primitive as-child v-bind="triggerProps(attrs)">
           <slot :open="state.open" />
-        </Children>
+        </Primitive>
       </template>
     </TooltipTrigger>
     <TooltipContent v-bind="positionProps">
@@ -118,11 +118,11 @@ defineExpose<TooltipExpose>({
         <slot name="content" :open="state.open">{{ text }}</slot>
         <TooltipShortcut v-if="shortcut">
           <template #render="{ props: attrs, state: shortcutState }">
-            <Children as-child data-ui="tooltip-shortcut" v-bind="shortcutProps(attrs, state)">
+            <Primitive as-child data-ui="tooltip-shortcut" v-bind="shortcutProps(attrs, state)">
               <slot name="shortcut" :text="shortcutState.text">
                 <Kbd size="sm" :shortcut="shortcut" />
               </slot>
-            </Children>
+            </Primitive>
           </template>
         </TooltipShortcut>
         <TooltipArrow v-if="arrow" data-ui="tooltip-arrow" v-bind="arrowProps(state)" />

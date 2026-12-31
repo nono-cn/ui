@@ -2,7 +2,7 @@
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import Children from '@/components/Children/Children'
+import Primitive from '@/components/Primitive/Primitive'
 import {
   bubbleAligns,
   bubbleDefaults,
@@ -79,9 +79,9 @@ const reactionsProps = computed(() => ({
   <BubbleRoot data-ui="bubble-root" v-bind="rootProps">
     <BubbleContent data-ui="bubble-content" v-bind="contentProps">
       <template #render="{ props: contentAttrs }">
-        <Children :as="as" v-bind="contentAttrs">
+        <Primitive :as="as" v-bind="contentAttrs">
           <slot>{{ text }}</slot>
-        </Children>
+        </Primitive>
       </template>
     </BubbleContent>
     <BubbleReactions v-if="slots.reactions" data-ui="bubble-reactions" v-bind="reactionsProps">

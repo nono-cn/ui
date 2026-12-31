@@ -20,7 +20,7 @@ import {
   alertVariants,
 } from '@/components/Alert/variants'
 import Button from '@/components/Button/Button.vue'
-import Children from '@/components/Children/Children'
+import Primitive from '@/components/Primitive/Primitive'
 import {
   AlertClose,
   AlertDescription,
@@ -142,11 +142,11 @@ defineExpose<AlertExpose>({
     <span v-if="closable" data-ui="alert-close" v-bind="closeProps()">
       <AlertClose>
         <template #render="{ props: partAttrs }">
-          <Children as-child v-bind="partAttrs">
+          <Primitive as-child v-bind="partAttrs">
             <slot name="close">
               <Button data-ui="alert-close-button" v-bind="closeButtonProps" />
             </slot>
-          </Children>
+          </Primitive>
         </template>
       </AlertClose>
     </span>

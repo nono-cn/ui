@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
 import { useUi } from '@/composables/useUi'
-import Children from '@/components/Children/Children'
+import Primitive from '@/components/Primitive/Primitive'
 import { cardDefaults } from '@/components/Card/constants'
 import { cardUiExclude } from '@/components/Card/exclude'
 import type { CardProps, CardSlots } from '@/components/Card/types'
@@ -101,7 +101,9 @@ const footerProps = computed(() =>
 <template>
   <CardRoot data-ui="card-root" v-bind="rootProps()">
     <template #render="{ props: rootAttrs, children }">
-      <Children :as="as" :children="children" v-bind="rootAttrs" />
+      <Primitive :as="as" v-bind="rootAttrs">
+        <component :is="children" />
+      </Primitive>
     </template>
     <template #default>
       <CardMedia v-if="slots.media" data-ui="card-media" v-bind="mediaProps">

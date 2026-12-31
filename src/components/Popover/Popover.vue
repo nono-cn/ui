@@ -9,7 +9,7 @@ import {
   PopoverTrigger,
 } from '@ui-sdk/vue/popover'
 import { computed } from 'vue'
-import Children from '@/components/Children/Children'
+import Primitive from '@/components/Primitive/Primitive'
 import { oneOf } from '@/composables/useTheme'
 import { useShortcutHint } from '@/composables/useShortcut'
 import { useUi } from '@/composables/useUi'
@@ -150,9 +150,9 @@ defineExpose<PopoverExpose>({
   <PopoverRoot v-bind="rootProps">
     <PopoverTrigger v-bind="triggerPartProps">
       <template #render="{ props: attrs, state }">
-        <Children as-child v-bind="triggerProps(attrs)">
+        <Primitive as-child v-bind="triggerProps(attrs)">
           <slot v-bind="state" :shortcut="shortcutText" />
-        </Children>
+        </Primitive>
       </template>
     </PopoverTrigger>
     <PopoverContent v-bind="contentPartProps">

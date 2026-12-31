@@ -19,8 +19,8 @@ import {
   avatarVariants,
 } from '@/components/Avatar/variants'
 import { useAvatarGroup } from '@/components/AvatarGroup/context'
-import Children from '@/components/Children/Children'
 import Icon from '@/components/Icon/Icon.vue'
+import Primitive from '@/components/Primitive/Primitive'
 
 defineOptions({ inheritAttrs: false })
 
@@ -113,7 +113,9 @@ const rootProps = computed(() => ({
 <template>
   <AvatarRoot data-ui="avatar-root" v-bind="rootProps">
     <template #render="{ props: partAttrs, children }">
-      <Children :as="as" :children="children" v-bind="partAttrs" />
+      <Primitive :as="as" v-bind="partAttrs">
+        <component :is="children" />
+      </Primitive>
     </template>
     <AvatarImage v-if="image" data-ui="avatar-image" v-bind="imageProps" />
     <AvatarFallback data-ui="avatar-fallback" v-bind="fallbackProps">

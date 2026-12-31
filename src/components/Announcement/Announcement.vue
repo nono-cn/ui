@@ -20,8 +20,8 @@ import {
   announcementLabelVariants,
   announcementVariants,
 } from '@/components/Announcement/variants'
-import Children from '@/components/Children/Children'
 import Icon from '@/components/Icon/Icon.vue'
+import Primitive from '@/components/Primitive/Primitive'
 
 defineOptions({ inheritAttrs: false })
 
@@ -87,7 +87,9 @@ const labelProps = computed(() =>
 <template>
   <AnnouncementRoot data-ui="announcement-root" v-bind="rootProps()">
     <template #render="{ props: rootAttrs, children }">
-      <Children :as="as || announcementDefaults.as" :children="children" v-bind="rootAttrs" />
+      <Primitive :as="as || announcementDefaults.as" v-bind="rootAttrs">
+        <component :is="children" />
+      </Primitive>
     </template>
     <template #default>
       <AnnouncementBadge v-if="hasBadge()" data-ui="announcement-badge" v-bind="badgeProps">
