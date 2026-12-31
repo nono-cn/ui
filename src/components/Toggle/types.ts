@@ -4,6 +4,8 @@ import type { toggleSizes, toggleVariantNames } from '@/components/Toggle/consta
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
+export type { TogglePressedChangeReason }
+
 export type ToggleSize = (typeof toggleSizes)[number]
 
 export type ToggleVariant = (typeof toggleVariantNames)[number]
@@ -16,8 +18,10 @@ export interface ToggleSlotProps {
 
 export interface ToggleUi {
   root?: UiResolver
+  leading?: UiResolver
   icon?: UiResolver
   label?: UiResolver
+  trailing?: UiResolver
   trailingIcon?: UiResolver
 }
 

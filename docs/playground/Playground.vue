@@ -1,145 +1,227 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Badge, Button, Card, Field, Input } from '@nono/ui'
+import {
+  Button,
+  Status,
+  themeColors,
+  Toggle,
+  toggleDefaults,
+  toggleSizes,
+  toggleVariantNames,
+  type IconName,
+  type ToggleSize,
+  type ToggleVariant,
+} from '@nono/ui'
 
+const icons: (IconName | '')[] = ['', 'star', 'heart', 'chevronDown']
+
+const label = ref('Bold')
+const icon = ref<IconName | ''>('star')
+const trailingIcon = ref<IconName | ''>('')
+const variant = ref<ToggleVariant>(toggleDefaults.variant)
+const activeVariant = ref<ToggleVariant>(toggleDefaults.activeVariant)
+const color = ref<string>(toggleDefaults.color)
+const activeColor = ref<string>(toggleDefaults.activeColor)
+const size = ref<ToggleSize>(toggleDefaults.size)
+const disabled = ref(false)
+const isPressed = ref(false)
 const showSlots = ref(true)
-
-const cover =
-  'data:image/svg+xml,' +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120"><rect width="320" height="120" fill="#8b5cf6"/><circle cx="250" cy="35" r="55" fill="#c4b5fd"/></svg>',
-  )
+const toggle = ref<InstanceType<typeof Toggle>>()
+const lastChange = ref('none')
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Card</h1>
+    <h1 class="text-2xl font-semibold">Toggle</h1>
 
     <section>
-      <h2>Label and description</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
-        <div class="flex flex-col gap-2">
-          <h3>Both, with content</h3>
-          <Card label="Project" description="Updated 2 hours ago.">
-            Twelve files changed since your last visit.
-          </Card>
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>Only label</h3>
-          <Card label="Project">Twelve files changed.</Card>
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>Only description</h3>
-          <Card description="Updated 2 hours ago.">Twelve files changed.</Card>
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>Only content: no header</h3>
-          <Card>Twelve files changed.</Card>
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>Only header: no content</h3>
-          <Card label="Project" description="Updated 2 hours ago." />
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>Empty card</h3>
-          <Card />
-        </div>
+      <h2>props</h2>
+      <div
+        class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm [&_input:not([type])]:rounded [&_input:not([type])]:border [&_input:not([type])]:bg-background [&_input:not([type])]:px-2 [&_input:not([type])]:py-1 [&_label]:flex [&_label]:items-center [&_label]:gap-2 [&_select]:rounded [&_select]:border [&_select]:bg-background [&_select]:px-2 [&_select]:py-1"
+      >
+        <label>label <input v-model="label" /></label>
+        <label>
+          icon
+          <select v-model="icon">
+            <option v-for="name in icons" :key="name">{{ name }}</option>
+          </select>
+        </label>
+        <label>
+          trailingIcon
+          <select v-model="trailingIcon">
+            <option v-for="name in icons" :key="name">{{ name }}</option>
+          </select>
+        </label>
+        <label>
+          variant
+          <select v-model="variant">
+            <option v-for="name in toggleVariantNames" :key="name">{{ name }}</option>
+          </select>
+        </label>
+        <label>
+          activeVariant
+          <select v-model="activeVariant">
+            <option v-for="name in toggleVariantNames" :key="name">{{ name }}</option>
+          </select>
+        </label>
+        <label>
+          color
+          <select v-model="color">
+            <option v-for="token in themeColors" :key="token">{{ token }}</option>
+          </select>
+        </label>
+        <label>
+          activeColor
+          <select v-model="activeColor">
+            <option v-for="token in themeColors" :key="token">{{ token }}</option>
+          </select>
+        </label>
+        <label>
+          size
+          <select v-model="size">
+            <option v-for="name in toggleSizes" :key="name">{{ name }}</option>
+          </select>
+        </label>
+        <label><input v-model="disabled" type="checkbox" /> disabled</label>
+        <label><input v-model="isPressed" type="checkbox" /> v-model</label>
+      </div>
+      <div class="flex items-center gap-4 rounded-lg border border-dashed p-10 text-sm">
+        <Toggle
+          ref="toggle"
+          v-model="isPressed"
+          :label="label"
+          :icon="icon || undefined"
+          :trailing-icon="trailingIcon || undefined"
+          :variant="variant"
+          :active-variant="activeVariant"
+          :color="color"
+          :active-color="activeColor"
+          :size="size"
+          :disabled="disabled"
+          @pressed-change="(value, { reason }) => (lastChange = `${value}, ${reason}`)"
+        />
+        <span>{{ isPressed ? 'true: activeVariant, activeColor' : 'false: variant, color' }}</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-sm">
+        <Button label="toggle()" size="sm" variant="outline" @click="toggle?.toggle()" />
+        <Button
+          label="setPressed(true)"
+          size="sm"
+          variant="outline"
+          @click="toggle?.setPressed(true)"
+        />
+        <Button label="focus()" size="sm" variant="outline" @click="toggle?.focus()" />
+        <span>pressedChange: {{ lastChange }}</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>not pressed: variant and color</h2>
+      <div v-for="name in toggleVariantNames" :key="name" class="flex flex-wrap items-center gap-3">
+        <h3 class="w-16">{{ name }}</h3>
+        <Toggle
+          v-for="token in themeColors"
+          :key="token"
+          icon="star"
+          :label="token"
+          :variant="name"
+          :color="token"
+        />
+      </div>
+    </section>
+
+    <section>
+      <h2>pressed: activeVariant and activeColor</h2>
+      <div v-for="name in toggleVariantNames" :key="name" class="flex flex-wrap items-center gap-3">
+        <h3 class="w-16">{{ name }}</h3>
+        <Toggle
+          v-for="token in themeColors"
+          :key="token"
+          icon="star"
+          :label="token"
+          :active-variant="name"
+          :active-color="token"
+          default-value
+        />
+      </div>
+    </section>
+
+    <section>
+      <h2>size</h2>
+      <div v-for="name in toggleSizes" :key="name" class="flex flex-wrap items-center gap-3">
+        <Toggle :size="name" :label="name" />
+        <Toggle :size="name" :label="name" icon="star" trailing-icon="chevronDown" />
+        <Toggle :size="name" icon="star" aria-label="Star" />
+      </div>
+    </section>
+
+    <section>
+      <h2>square</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <Toggle label="B" square />
+        <Toggle icon="star" aria-label="Star" :square="false" />
+      </div>
+    </section>
+
+    <section>
+      <h2>disabled</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <Toggle label="Not pressed" disabled />
+        <Toggle label="Pressed" disabled default-value />
+        <Toggle label="Focusable" disabled focusable-when-disabled />
       </div>
     </section>
 
     <section>
       <h2>Slots</h2>
       <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
-        <div class="flex flex-col gap-2">
-          <h3>media: no top padding</h3>
-          <Card label="Cover" description="The image reaches the edges.">
-            <template #media><img :src="cover" alt="" /></template>
-            Content under the header.
-          </Card>
+        <div class="flex flex-col items-start gap-2">
+          <h3>default: receives pressed</h3>
+          <Toggle icon="heart">
+            <template #default="{ pressed }">{{ pressed ? 'Following' : 'Follow' }}</template>
+          </Toggle>
         </div>
-        <div class="flex flex-col gap-2">
-          <h3>footer: no bottom padding</h3>
-          <Card label="Invite your team" description="They get access right away.">
-            <Field label="Email"><Input /></Field>
-            <template #footer>
-              <Button label="Send invite" />
-              <Button label="Cancel" variant="outline" />
+        <div class="flex flex-col items-start gap-2">
+          <h3>leading and trailing: receive pressed</h3>
+          <Toggle label="Live">
+            <template #leading="{ pressed }">
+              <Status :color="pressed ? 'success' : 'neutral'" :pulse="pressed" />
             </template>
-          </Card>
+            <template #trailing="{ pressed }">{{ pressed ? 1 : 0 }}</template>
+          </Toggle>
         </div>
-        <div class="flex flex-col gap-2">
-          <h3>header: replaces label and description</h3>
-          <Card label="Not shown">
-            <template #header>
-              <div class="flex items-center justify-between">
-                <strong>Custom header</strong>
-                <Badge label="New" />
-              </div>
-            </template>
-            Content under a custom header.
-          </Card>
-        </div>
-        <div class="flex flex-col gap-2">
-          <h3>label and description slots</h3>
-          <Card>
-            <template #label>Deploy <em>production</em></template>
-            <template #description>Read the <a href="#" class="underline">changelog</a>.</template>
-            Content.
-          </Card>
-        </div>
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-col items-start gap-2">
           <h3>Slots added and removed after mounting</h3>
           <Button
             size="sm"
             variant="outline"
-            class="w-fit"
             :label="showSlots ? 'Remove the slots' : 'Add the slots'"
             @click="showSlots = !showSlots"
           />
-          <Card>
-            <template v-if="showSlots" #media><img :src="cover" alt="" /></template>
-            <template v-if="showSlots" #label>Toggled label</template>
-            <template v-if="showSlots" #footer><Button label="Toggled footer" /></template>
-            Content that stays.
-          </Card>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>as</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2 xl:grid-cols-3">
-        <div class="flex flex-col gap-2">
-          <h3>article</h3>
-          <Card as="article" label="Release notes">Version 2.0 is out.</Card>
+          <Toggle icon="star" aria-label="Star">
+            <template v-if="showSlots" #default>Star</template>
+            <template v-if="showSlots" #trailing>1</template>
+          </Toggle>
         </div>
       </div>
     </section>
 
     <section>
       <h2>ui and class</h2>
-      <div class="grid items-start gap-8 md:grid-cols-2">
-        <Card
+      <div class="flex flex-wrap items-center gap-3">
+        <Toggle
           label="Styled"
-          description="ui.header and ui.label, with a class on the root."
-          class="border-primary"
+          icon="star"
+          trailing-icon="chevronDown"
+          class="rounded-full"
           :ui="{
-            header: () => ({ class: 'items-center text-center' }),
-            label: () => ({ class: 'text-primary' }),
+            leading: () => ({ class: 'text-warning' }),
+            label: () => ({ class: 'italic' }),
+            trailing: () => ({ class: 'opacity-50' }),
           }"
-        >
-          Content.
-        </Card>
-        <Card
-          label="Tighter spacing"
-          description="--card-spacing set on the root."
-          class="[--card-spacing:--spacing(3)]"
-        >
-          Content.
-          <template #footer><Button label="Save" size="sm" /></template>
-        </Card>
+        />
       </div>
     </section>
   </main>
