@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Checkbox, themeColors, type CheckedState } from '@nono/ui'
+import { Button, Checkbox, checkboxSizes, themeColors, type CheckedState } from '@nono/ui'
 
 const checked = ref<CheckedState>(true)
 const lastChange = ref('none')
@@ -52,6 +52,19 @@ const lastChange = ref('none')
           :key="name"
           :aria-label="name"
           :color="name"
+          :default-value="true"
+        />
+      </div>
+    </section>
+
+    <section>
+      <h2>size</h2>
+      <div class="flex items-center gap-3">
+        <Checkbox
+          v-for="name in checkboxSizes"
+          :key="name"
+          :aria-label="name"
+          :size="name"
           :default-value="true"
         />
       </div>

@@ -115,6 +115,40 @@ The checkbox MUST take its color from the token named by `color`, primary by def
 - **WHEN** `color` is not given, empty, or is not a token of the theme, like `missing` or a CSS color, like `#db2777`
 - **THEN** it looks like primary
 
+### Requirement: Prop size
+
+The checkbox MUST set the side of its box after `size`: `xs`, `sm`, `md`, `lg` or `xl`, md by default. An unknown size MUST fall back to md.
+
+#### Scenario: with size xs
+
+- **WHEN** `size` is `xs`
+- **THEN** its box is the smallest (`size-3`)
+
+#### Scenario: with size sm
+
+- **WHEN** `size` is `sm`
+- **THEN** its box is small (`size-3.5`)
+
+#### Scenario: with size md
+
+- **WHEN** `size` is `md`
+- **THEN** its box is medium (`size-4`)
+
+#### Scenario: with size lg
+
+- **WHEN** `size` is `lg`
+- **THEN** its box is large (`size-4.5`)
+
+#### Scenario: with size xl
+
+- **WHEN** `size` is `xl`
+- **THEN** its box is the largest (`size-5`)
+
+#### Scenario: with size unknown
+
+- **WHEN** `size` is not given, or not a size, like `xxl`
+- **THEN** it looks like md
+
 ### Requirement: Emit checkedChange
 
 The checkbox MUST emit `checkedChange` when ui-sdk's `Checkbox` does, with the same values.

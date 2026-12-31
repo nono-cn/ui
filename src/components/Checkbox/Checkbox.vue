@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Checkbox as CheckboxRoot, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
 import { computed, useAttrs } from 'vue'
-import { getColorVariables } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { checkboxDefaults } from '@/components/Checkbox/constants'
+import { checkboxDefaults, checkboxSizes } from '@/components/Checkbox/constants'
 import { checkboxUiExclude } from '@/components/Checkbox/exclude'
 import type {
   CheckboxChangeDetails,
@@ -26,9 +26,12 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
   color: checkboxDefaults.color,
+  size: checkboxDefaults.size,
 })
 const emit = defineEmits<CheckboxEmits>()
 const attrs = useAttrs()
+
+const size = computed(() => oneOf(props.size, checkboxSizes, checkboxDefaults.size))
 
 const rootProps = computed(() =>
   useUi({
@@ -43,7 +46,7 @@ const rootProps = computed(() =>
 
 const controlProps = () => ({
   ...useUi({
-    base: [{ class: checkboxControlVariants() }, attrs],
+    base: [{ class: checkboxControlVariants({ size: size.value }) }, attrs],
     ui: props.ui?.control?.(),
     exclude: checkboxUiExclude.control,
   }),

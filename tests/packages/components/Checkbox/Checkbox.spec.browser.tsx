@@ -2,12 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
 import { CheckboxIndicator, Checkbox as CheckboxRoot } from '@ui-sdk/vue/checkbox'
-import { Checkbox, iconAttrsExclude, themeColors } from '@nono/ui'
+import { Checkbox, iconAttrsExclude, themeColors, type CheckboxSize } from '@nono/ui'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
 import { forceStates, type ForcedState } from '@test/shared/states'
-import { alpha, color, expectCenteredRow, expectStyle, radius } from '@test/shared/styles'
+import { alpha, color, expectCenteredRow, expectStyle, radius, spacing } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="checkbox-root"]'
@@ -26,6 +26,14 @@ const force = async (selector: string, state: ForcedState) => {
   one(selector)!.setAttribute('data-force', state)
   await forceStates()
 }
+
+const sizes: { size: CheckboxSize; box: string; side: string }[] = [
+  { size: 'xs', box: 'its box is the smallest', side: spacing(3) },
+  { size: 'sm', box: 'its box is small', side: spacing(3.5) },
+  { size: 'md', box: 'its box is medium', side: spacing(4) },
+  { size: 'lg', box: 'its box is large', side: spacing(4.5) },
+  { size: 'xl', box: 'its box is the largest', side: spacing(5) },
+]
 
 describe('Checkbox', () => {
   describe('Ui', () => {
@@ -229,6 +237,23 @@ describe('Checkbox', () => {
           expectFill(one(ROOT)!, 'checkbox', 'primary')
         },
       )
+    })
+  })
+
+  describe('Prop size', () => {
+    describe.each(sizes)('with size $size', ({ size, box, side }) => {
+      it(box, async () => {
+        await render(viewCheckbox({ size }))
+        expectStyle(CONTROL, { width: side, height: side })
+      })
+    })
+
+    describe('with size unknown', () => {
+      it.each(['xxl', undefined])('it looks like md with %s', async (size) => {
+        const unknown = (await render(viewCheckbox({ size }))).container
+        const md = (await render(viewCheckbox({ size: 'md' }))).container
+        expect(unknown.innerHTML).toBe(md.innerHTML)
+      })
     })
   })
 
