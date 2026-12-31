@@ -3,6 +3,8 @@ import type { TooltipController, TooltipOpenChangeReason } from '@ui-sdk/core/to
 import type { tooltipAligns, tooltipSides, tooltipTypes } from '@/components/Tooltip/constants'
 import type { UiResolver } from '@/composables/useUi'
 
+export type { TooltipOpenChangeReason }
+
 export type TooltipSide = (typeof tooltipSides)[number]
 
 export type TooltipAlign = (typeof tooltipAligns)[number]

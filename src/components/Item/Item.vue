@@ -2,7 +2,7 @@
 import { computed, useAttrs } from 'vue'
 import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import Children from '@/components/Children/Children'
+import Primitive from '@/components/Primitive/Primitive'
 import {
   ItemActions,
   ItemContent,
@@ -114,9 +114,9 @@ const actionsProps = computed(() =>
 <template>
   <ItemRoot data-ui="item-root" v-bind="rootProps">
     <template #render="{ props: rootAttrs, children }">
-      <Children :as="as" :children="children" v-bind="rootAttrs">
-        <slot />
-      </Children>
+      <Primitive :as="as" v-bind="rootAttrs">
+        <component :is="children" />
+      </Primitive>
     </template>
     <template #default>
       <ItemMedia v-if="hasMedia()" data-ui="item-media" v-bind="mediaProps()">

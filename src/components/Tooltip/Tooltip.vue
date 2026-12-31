@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { createTooltipController } from '@ui-sdk/core/tooltip'
 import {
+  createTooltipController,
   Tooltip as TooltipRoot,
   TooltipArrow,
   TooltipContent,
@@ -8,16 +8,9 @@ import {
   TooltipTrigger,
 } from '@ui-sdk/vue/tooltip'
 import { computed } from 'vue'
-import Kbd from '@/components/Kbd/Kbd.vue'
-import Children from '@/components/Children/Children'
 import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import {
-  tooltipAligns,
-  tooltipDefaults,
-  tooltipSides,
-  tooltipTypes,
-} from '@/components/Tooltip/constants'
+import { tooltipAligns, tooltipDefaults, tooltipSides } from '@/components/Tooltip/constants'
 import { tooltipUiExclude } from '@/components/Tooltip/exclude'
 import type {
   TooltipContentState,
@@ -28,20 +21,16 @@ import type {
   TooltipSlots,
 } from '@/components/Tooltip/types'
 import { tooltipArrowVariants, tooltipContentVariants } from '@/components/Tooltip/variants'
+import Kbd from '@/components/Kbd/Kbd.vue'
+import Primitive from '@/components/Primitive/Primitive'
 
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<TooltipProps>(), {
   open: undefined,
-  defaultOpen: false,
-  disabled: false,
-  toggleable: false,
-  closeOnPress: true,
+  closeOnPress: undefined,
   side: tooltipDefaults.side,
   align: tooltipDefaults.align,
-  arrow: tooltipDefaults.arrow,
-  anchor: undefined,
-  container: undefined,
 })
 
 const emit = defineEmits<TooltipEmits>()
@@ -57,8 +46,8 @@ const rootProps = computed(() => ({
   disabled: props.disabled,
   toggleable: props.toggleable,
   closeOnPress: props.closeOnPress,
-  type: props.type && oneOf(props.type, tooltipTypes, 'description'),
-  shortcut: props.shortcut || undefined,
+  type: props.type,
+  shortcut: props.shortcut,
   container: props.container,
   controller,
   'onUpdate:open': (open: boolean) => emit('update:open', open),
@@ -74,7 +63,7 @@ function triggerProps(attrs: Record<string, unknown>) {
 const positionProps = computed(() => ({
   side: oneOf(props.side, tooltipSides, tooltipDefaults.side),
   align: oneOf(props.align, tooltipAligns, tooltipDefaults.align),
-  sideOffset: props.sideOffset ?? (props.arrow ? 8 : 4),
+  sideOffset: props.sideOffset ?? (props.arrow ? 8 : undefined),
   alignOffset: props.alignOffset,
   collisionPadding: props.collisionPadding,
   arrowPadding: props.arrowPadding,
@@ -83,12 +72,7 @@ const positionProps = computed(() => ({
 
 function contentProps(attrs: Record<string, unknown>, state: TooltipContentState) {
   return useUi({
-    base: [
-      {
-        class: tooltipContentVariants(),
-      },
-      attrs,
-    ],
+    base: [{ class: tooltipContentVariants() }, attrs],
     ui: props.ui?.content?.(state),
     exclude: tooltipUiExclude.content,
   })
@@ -119,9 +103,9 @@ defineExpose<TooltipExpose>({
   <TooltipRoot v-bind="rootProps">
     <TooltipTrigger>
       <template #render="{ props: attrs, state }">
-        <Children as-child v-bind="triggerProps(attrs)">
-          <slot v-bind="state" />
-        </Children>
+        <Primitive as-child v-bind="triggerProps(attrs)">
+          <slot :open="state.open" />
+        </Primitive>
       </template>
     </TooltipTrigger>
     <TooltipContent v-bind="positionProps">
@@ -131,16 +115,14 @@ defineExpose<TooltipExpose>({
         </div>
       </template>
       <template #default="{ state }">
-        <slot name="content" :open="state.open">
-          {{ text }}
-        </slot>
+        <slot name="content" :open="state.open">{{ text }}</slot>
         <TooltipShortcut v-if="shortcut">
           <template #render="{ props: attrs, state: shortcutState }">
-            <Children as-child data-ui="tooltip-shortcut" v-bind="shortcutProps(attrs, state)">
+            <Primitive as-child data-ui="tooltip-shortcut" v-bind="shortcutProps(attrs, state)">
               <slot name="shortcut" :text="shortcutState.text">
                 <Kbd size="sm" :shortcut="shortcut" />
               </slot>
-            </Children>
+            </Primitive>
           </template>
         </TooltipShortcut>
         <TooltipArrow v-if="arrow" data-ui="tooltip-arrow" v-bind="arrowProps(state)" />

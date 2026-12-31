@@ -10,7 +10,7 @@ import {
   AlertDialogTrigger,
 } from '@ui-sdk/vue/alert-dialog'
 import { computed } from 'vue'
-import Children from '@/components/Children/Children'
+import Primitive from '@/components/Primitive/Primitive'
 import { useShortcutHint } from '@/composables/useShortcut'
 import { useUi } from '@/composables/useUi'
 import { alertDialogDefaults } from '@/components/AlertDialog/constants'
@@ -230,9 +230,9 @@ defineExpose<AlertDialogExpose>({
   <AlertDialogRoot v-bind="rootProps">
     <AlertDialogTrigger v-if="slots.default" v-bind="triggerPartProps">
       <template #render="{ props: attrs, state }">
-        <Children as-child v-bind="triggerProps(attrs)">
+        <Primitive as-child v-bind="triggerProps(attrs)">
           <slot v-bind="triggerContext(state)" />
-        </Children>
+        </Primitive>
       </template>
     </AlertDialogTrigger>
     <AlertDialogBackdrop>
@@ -278,16 +278,16 @@ defineExpose<AlertDialogExpose>({
             value="cancel"
           >
             <template #render="{ props: attrs }">
-              <Children as-child v-bind="attrs">
+              <Primitive as-child v-bind="attrs">
                 <slot name="cancel" v-bind="dialogContext(state)">
                   <Button v-bind="buttonProps(cancelButton, state.pending)" />
                 </slot>
-              </Children>
+              </Primitive>
             </template>
           </AlertDialogClose>
           <AlertDialogClose data-ui="alert-dialog-confirm" value="confirm" :action="onConfirm">
             <template #render="{ props: attrs, state: confirmState }">
-              <Children as-child v-bind="attrs">
+              <Primitive as-child v-bind="attrs">
                 <slot name="confirm" v-bind="dialogContext(state)">
                   <Button v-bind="buttonProps(confirmButton, state.pending)">
                     <template v-if="confirmState.pending" #leading>
@@ -295,7 +295,7 @@ defineExpose<AlertDialogExpose>({
                     </template>
                   </Button>
                 </slot>
-              </Children>
+              </Primitive>
             </template>
           </AlertDialogClose>
         </div>

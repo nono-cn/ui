@@ -1,11 +1,11 @@
 import { cva } from 'class-variance-authority'
 
 export const tooltipContentVariants = cva([
-  'z-50 m-0 flex max-w-(--available-width) items-center gap-1.5 overflow-visible rounded-md',
-  'border bg-popover px-2 py-1 text-xs text-balance text-popover-foreground shadow-md outline-none',
-  'origin-(--transform-origin) transition-[opacity,scale] duration-150 motion-reduce:transition-opacity',
-  'data-starting-style:scale-95 data-starting-style:opacity-0',
-  'data-ending-style:scale-95 data-ending-style:opacity-0',
+  'flex max-w-(--available-width) items-center gap-1.5 rounded-md',
+  'border border-border bg-popover px-2 py-1 text-xs text-balance text-popover-foreground shadow-md',
+  'origin-(--transform-origin) transition-[opacity,scale]',
+  'data-starting-style:opacity-0 motion-safe:data-starting-style:scale-95',
+  'data-ending-style:opacity-0 motion-safe:data-ending-style:scale-95',
   'data-instant:transition-none',
 ])
 

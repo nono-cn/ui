@@ -7,5 +7,4 @@ export const tooltipTypes = ['label', 'description'] as const
 export const tooltipDefaults = {
   side: 'top',
   align: 'center',
-  arrow: false,
 } as const
