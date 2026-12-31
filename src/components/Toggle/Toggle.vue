@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { createToggleController, Toggle as ToggleRoot } from '@ui-sdk/vue/toggle'
-import { computed, useAttrs } from 'vue'
-import { getColorVariables, oneOf } from '@/composables/useTheme'
+import { useAttrs } from 'vue'
+import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { toggleDefaults, toggleSizes, toggleVariantNames } from '@/components/Toggle/constants'
+import { toggleDefaults, toggleVariantNames } from '@/components/Toggle/constants'
 import { toggleUiExclude } from '@/components/Toggle/exclude'
 import type {
   ToggleEmits,
@@ -12,12 +12,7 @@ import type {
   ToggleProps,
   ToggleSlots,
 } from '@/components/Toggle/types'
-import {
-  toggleIconVariants,
-  toggleSlotVariants,
-  toggleVariants,
-} from '@/components/Toggle/variants'
-import Icon from '@/components/Icon/Icon.vue'
+import Button from '@/components/Button/Button.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -30,8 +25,6 @@ const props = withDefaults(defineProps<ToggleProps>(), {
   activeColor: toggleDefaults.activeColor,
   size: toggleDefaults.size,
   square: undefined,
-  disabled: undefined,
-  focusableWhenDisabled: undefined,
 })
 
 const emit = defineEmits<ToggleEmits>()
@@ -40,64 +33,8 @@ const attrs = useAttrs()
 
 const controller = createToggleController()
 
-const size = computed(() => oneOf(props.size, toggleSizes, toggleDefaults.size))
-const hasLeading = computed(() => Boolean(props.icon || slots.leading))
-const hasTrailing = computed(() => Boolean(props.trailingIcon || slots.trailing))
-const hasLabel = computed(() => Boolean(props.label || slots.default))
-const square = computed(
-  () => props.square ?? (!hasLabel.value && (hasLeading.value || hasTrailing.value)),
-)
-
-const leadingProps = computed(() => ({ class: toggleSlotVariants({ size: size.value }) }))
-
-const trailingProps = computed(() => ({ class: toggleSlotVariants({ size: size.value }) }))
-
-const labelProps = computed(() =>
-  useUi({ base: {}, ui: props.ui?.label?.(), exclude: toggleUiExclude.label }),
-)
-
-const iconProps = computed(() => ({
-  ...useUi({
-    base: { class: toggleIconVariants() },
-    ui: props.ui?.icon?.(),
-    exclude: toggleUiExclude.icon,
-  }),
-  name: props.icon!,
-}))
-
-const trailingIconProps = computed(() => ({
-  ...useUi({
-    base: { class: toggleIconVariants() },
-    ui: props.ui?.trailingIcon?.(),
-    exclude: toggleUiExclude.trailingIcon,
-  }),
-  name: props.trailingIcon!,
-}))
-
-const rootProps = computed(() => ({
-  ...useUi({
-    base: [
-      {
-        class: toggleVariants({
-          size: size.value,
-          variant: oneOf(props.variant, toggleVariantNames, toggleDefaults.variant),
-          activeVariant: oneOf(
-            props.activeVariant,
-            toggleVariantNames,
-            toggleDefaults.activeVariant,
-          ),
-          square: square.value,
-        }),
-        style: [
-          getColorVariables(props.color, 'toggle-inactive', toggleDefaults.color),
-          getColorVariables(props.activeColor, 'toggle-active', toggleDefaults.activeColor),
-        ],
-      },
-      attrs,
-    ],
-    ui: props.ui?.root?.(),
-    exclude: toggleUiExclude.root,
-  }),
+const rootProps = () => ({
+  ...useUi({ base: attrs, ui: props.ui?.root?.(), exclude: toggleUiExclude.root }),
   pressed: props.modelValue,
   defaultPressed: props.defaultValue,
   value: props.value,
@@ -107,7 +44,22 @@ const rootProps = computed(() => ({
   disabled: props.disabled,
   focusableWhenDisabled: props.focusableWhenDisabled,
   controller,
-}))
+})
+
+const buttonProps = (pressed: boolean) => ({
+  label: props.label,
+  variant: pressed
+    ? oneOf(props.activeVariant, toggleVariantNames, toggleDefaults.activeVariant)
+    : oneOf(props.variant, toggleVariantNames, toggleDefaults.variant),
+  color: pressed ? props.activeColor : props.color,
+  size: props.size,
+  icon: props.icon,
+  trailingIcon: props.trailingIcon,
+  square: props.square,
+  // Not a prop of Toggle: as an attr, it would reach Button.
+  block: false,
+  ui: { ...props.ui, root: undefined },
+})
 
 defineExpose<ToggleExpose>({
   toggle: (options) => controller.toggle(options),
@@ -118,21 +70,19 @@ defineExpose<ToggleExpose>({
 </script>
 
 <template>
-  <ToggleRoot data-ui="toggle-root" v-bind="rootProps">
-    <template #default="{ state }">
-      <span v-if="hasLeading" data-ui="toggle-leading" v-bind="leadingProps">
-        <slot name="leading" :pressed="state.pressed">
-          <Icon v-if="icon" data-ui="toggle-icon" v-bind="iconProps" />
-        </slot>
-      </span>
-      <span v-if="hasLabel" data-ui="toggle-label" v-bind="labelProps">
-        <slot :pressed="state.pressed">{{ label }}</slot>
-      </span>
-      <span v-if="hasTrailing" data-ui="toggle-trailing" v-bind="trailingProps">
-        <slot name="trailing" :pressed="state.pressed">
-          <Icon v-if="trailingIcon" data-ui="toggle-trailing-icon" v-bind="trailingIconProps" />
-        </slot>
-      </span>
+  <ToggleRoot data-ui="toggle-root" v-bind="rootProps()">
+    <template #render="{ props: rootAttrs, state }">
+      <Button v-bind="{ ...rootAttrs, ...buttonProps(state.pressed) }">
+        <template v-if="slots.leading" #leading>
+          <slot name="leading" :pressed="state.pressed" />
+        </template>
+        <template v-if="slots.default" #default>
+          <slot :pressed="state.pressed" />
+        </template>
+        <template v-if="slots.trailing" #trailing>
+          <slot name="trailing" :pressed="state.pressed" />
+        </template>
+      </Button>
     </template>
   </ToggleRoot>
 </template>

@@ -5,7 +5,7 @@ export const toggleVariantNames = ['solid', 'outline', 'plain', 'subtle', 'soft'
 export const toggleDefaults = {
   variant: 'outline',
   activeVariant: 'subtle',
-  color: 'neutral',
-  activeColor: 'neutral',
+  color: 'primary',
+  activeColor: 'primary',
   size: 'md',
 } as const
