@@ -4,9 +4,12 @@ import type {
   TooltipOpenChangeReason,
   TooltipTriggerState,
 } from '@ui-sdk/core/tooltip'
+import type { tooltipTypes } from '@/components/Tooltip/constants'
 import type { UiResolver } from '@/composables/useUi'
 
 export type { TooltipContentState, TooltipOpenChangeReason, TooltipTriggerState }
+
+export type TooltipType = (typeof tooltipTypes)[number]
 
 export type TooltipOpenChangeDetails = ChangeDetails<TooltipOpenChangeReason>
 
@@ -23,6 +26,7 @@ export interface TooltipProps {
   disabled?: boolean
   toggleable?: boolean
   closeOnPress?: boolean
+  type?: TooltipType
   ui?: TooltipUi
 }
 

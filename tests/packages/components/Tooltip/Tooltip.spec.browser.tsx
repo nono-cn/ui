@@ -206,6 +206,22 @@ describe('Tooltip', () => {
     })
   })
 
+  describe('Prop type', () => {
+    describe('with type', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ type: 'label' }))
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { type: 'label' } })
+      })
+    })
+
+    describe('with type unknown', () => {
+      it.each(['title', undefined])("ui-sdk's Tooltip receives none with %s", async (type) => {
+        await render(() => viewTooltip({ type }))
+        expect(received(CONTENT, TooltipRoot)!.props.type).toBeUndefined()
+      })
+    })
+  })
+
   describe('Emit openChange', () => {
     describe('openChange', () => {
       it('the tooltip emits it once, with the same values', async () => {

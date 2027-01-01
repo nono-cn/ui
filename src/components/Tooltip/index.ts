@@ -1,4 +1,5 @@
 export { default as Tooltip } from '@/components/Tooltip/Tooltip.vue'
+export { tooltipTypes } from '@/components/Tooltip/constants'
 export type {
   TooltipContentState,
   TooltipEmits,
@@ -7,5 +8,6 @@ export type {
   TooltipProps,
   TooltipSlots,
   TooltipTriggerState,
+  TooltipType,
   TooltipUi,
 } from '@/components/Tooltip/types'

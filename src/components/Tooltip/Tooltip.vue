@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { TooltipContent, Tooltip as TooltipRoot, TooltipTrigger } from '@ui-sdk/vue/tooltip'
 import { useUi } from '@/composables/useUi'
+import { tooltipTypes } from '@/components/Tooltip/constants'
 import { tooltipUiExclude } from '@/components/Tooltip/exclude'
 import type {
   TooltipContentState,
@@ -31,6 +32,7 @@ const rootProps = () => ({
   disabled: props.disabled,
   toggleable: props.toggleable,
   closeOnPress: props.closeOnPress,
+  type: tooltipTypes.find((type) => type === props.type),
   'onUpdate:open': (open: boolean) => emit('update:open', open),
   onOpenChange: (open: boolean, details: TooltipOpenChangeDetails) =>
     emit('openChange', open, details),

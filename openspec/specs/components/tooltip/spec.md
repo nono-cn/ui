@@ -111,6 +111,20 @@ The tooltip MUST show `text` in its content.
 - **WHEN** `closeOnPress` is not given
 - **THEN** ui-sdk's `Tooltip` receives none
 
+### Requirement: Prop type
+
+`type`, `label` or `description`, MUST be passed to ui-sdk's `Tooltip`. With an unknown type, ui-sdk's `Tooltip` MUST receive none.
+
+#### Scenario: with type
+
+- **WHEN** `type` is `label`
+- **THEN** ui-sdk's `Tooltip` receives it
+
+#### Scenario: with type unknown
+
+- **WHEN** `type` is not given, or not a type, like `title`
+- **THEN** ui-sdk's `Tooltip` receives none
+
 ### Requirement: Emit openChange
 
 The tooltip MUST emit `openChange` when ui-sdk's `Tooltip` does, with the same values.

@@ -85,6 +85,21 @@ const open = ref(false)
     </section>
 
     <section>
+      <h2>type</h2>
+      <div class="flex gap-3">
+        <Tooltip text="Names the button, which has only an icon">
+          <Button icon="check" variant="outline" />
+        </Tooltip>
+        <Tooltip text="Describes the button, which has a text">
+          <Button label="Without type" variant="outline" />
+        </Tooltip>
+        <Tooltip type="label" text="Names the button, in place of its text">
+          <Button label="type label" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
       <h2>Slot content</h2>
       <div class="flex">
         <Tooltip>
