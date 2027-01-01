@@ -17,7 +17,6 @@ export interface CheckboxIndicatorState {
 
 export interface CheckboxUi {
   root?: UiResolver
-  control?: UiResolver
   indicator?: UiResolver<CheckboxIndicatorState>
   icon?: UiResolver<CheckboxIndicatorState>
 }

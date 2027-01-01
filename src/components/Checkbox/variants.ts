@@ -2,20 +2,14 @@ import { cva } from 'class-variance-authority'
 import { checkboxDefaults } from '@/components/Checkbox/constants'
 import type { CheckboxSize } from '@/components/Checkbox/types'
 
-export const checkboxVariants = cva([
-  'inline-flex w-fit cursor-pointer items-center align-middle',
-  'transition-[background-color,border-color,box-shadow]',
-  'has-[>[data-readonly]:not([data-disabled])]:cursor-default has-[>[data-disabled]]:cursor-not-allowed has-[>[data-disabled]]:opacity-50',
-])
-
-export const checkboxControlVariants = cva(
+export const checkboxVariants = cva(
   [
-    'cursor-[inherit]',
-    'rounded-sm border border-input bg-background',
+    'cursor-pointer rounded-sm border border-input bg-background align-middle',
     'transition-[background-color,border-color,box-shadow] outline-none',
     'data-checked:border-(--checkbox-color) data-checked:bg-(--checkbox-color)',
     'data-indeterminate:border-(--checkbox-color) data-indeterminate:bg-(--checkbox-color)',
     'focus-visible:border-(--checkbox-color-text) focus-visible:ring-[3px] focus-visible:ring-(--checkbox-color-text)/30',
+    'not-data-disabled:data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50',
   ],
   {
     variants: {

@@ -8,22 +8,20 @@ A box to check, uncheck or leave in between. ui-sdk's `Checkbox` holds its state
 
 ### Requirement: Base
 
-Every checkbox MUST be a row with ui-sdk's `Checkbox`, the box, and MUST center what it holds vertically. The box MUST have a border and slightly rounded corners. Keyboard focus MUST show on the box, in the color of the checkbox.
+Every checkbox MUST be ui-sdk's `Checkbox`, a box with a border and slightly rounded corners. Keyboard focus MUST show on it, in the color of the checkbox.
 
 #### Scenario: every checkbox
 
 - **WHEN** the checkbox renders, whatever its props
-- **THEN** its root is a `span`
-- **AND** the box inside is ui-sdk's `Checkbox`
-- **AND** what it holds is centered vertically (`items-center`)
-- **AND** it has a pointer cursor, the box too (`cursor-pointer`, `cursor-[inherit]` on the box)
+- **THEN** its root is ui-sdk's `Checkbox`
+- **AND** it sits in a line of text, centered on it (`align-middle`)
+- **AND** it has a pointer cursor (`cursor-pointer`)
+- **AND** it has a border in the input border color (`border border-input`)
+- **AND** it has slightly rounded corners (`rounded-sm`)
+- **AND** it has the page background (`bg-background`)
 - **AND** its colors change smoothly (`transition-[background-color,border-color,box-shadow]`)
-- **AND** the box has a border in the input border color (`border border-input`)
-- **AND** the box has slightly rounded corners (`rounded-sm`)
-- **AND** the box has the page background (`bg-background`)
-- **AND** the colors of the box change smoothly (`transition-[background-color,border-color,box-shadow]`)
-- **AND** keyboard focus on the box, while it is neither checked nor indeterminate, shows a border in the text tone (`focus-visible:border-(--checkbox-color-text)`)
-- **AND** keyboard focus on the box shows a ring in the text tone at 30%, with no outline (`outline-none focus-visible:ring-[3px] focus-visible:ring-(--checkbox-color-text)/30`)
+- **AND** keyboard focus, while it is neither checked nor indeterminate, shows a border in the text tone (`focus-visible:border-(--checkbox-color-text)`)
+- **AND** keyboard focus shows a ring in the text tone at 30%, with no outline (`outline-none focus-visible:ring-[3px] focus-visible:ring-(--checkbox-color-text)/30`)
 
 ### Requirement: Prop modelValue
 
@@ -186,8 +184,8 @@ While it is indeterminate, the checkbox MUST show `indeterminateIcon` as its mar
 
 - **WHEN** `disabled` is true
 - **THEN** ui-sdk's `Checkbox` receives it
-- **AND** it is faded (`has-[>[data-disabled]]:opacity-50`)
-- **AND** it has a not-allowed cursor (`has-[>[data-disabled]]:cursor-not-allowed`)
+- **AND** it is faded (`data-disabled:opacity-50`)
+- **AND** it has a not-allowed cursor (`data-disabled:cursor-not-allowed`)
 
 ### Requirement: Prop readOnly
 
@@ -197,7 +195,7 @@ While it is indeterminate, the checkbox MUST show `indeterminateIcon` as its mar
 
 - **WHEN** `readOnly` is true
 - **THEN** ui-sdk's `Checkbox` receives it
-- **AND** it has the default cursor (`has-[>[data-readonly]:not([data-disabled])]:cursor-default`)
+- **AND** it has the default cursor (`not-data-disabled:data-readonly:cursor-default`)
 
 #### Scenario: with readOnly and disabled
 

@@ -14,7 +14,6 @@ import type {
   CheckedState,
 } from '@/components/Checkbox/types'
 import {
-  checkboxControlVariants,
   checkboxIconVariants,
   checkboxIndicatorVariants,
   checkboxVariants,
@@ -40,22 +39,17 @@ const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, checkboxSizes, checkboxDefaults.size))
 
-const rootProps = computed(() =>
-  useUi({
-    base: {
-      class: checkboxVariants(),
-      style: getColorVariables(props.color, 'checkbox', checkboxDefaults.color),
-    },
+const rootProps = () => ({
+  ...useUi({
+    base: [
+      {
+        class: checkboxVariants({ size: size.value }),
+        style: getColorVariables(props.color, 'checkbox', checkboxDefaults.color),
+      },
+      attrs,
+    ],
     ui: props.ui?.root?.(),
     exclude: checkboxUiExclude.root,
-  }),
-)
-
-const controlProps = () => ({
-  ...useUi({
-    base: [{ class: checkboxControlVariants({ size: size.value }) }, attrs],
-    ui: props.ui?.control?.(),
-    exclude: checkboxUiExclude.control,
   }),
   checked: props.modelValue,
   defaultChecked: props.defaultValue,
@@ -92,15 +86,13 @@ function iconProps(state: CheckboxIndicatorState) {
 </script>
 
 <template>
-  <span data-ui="checkbox-root" v-bind="rootProps">
-    <CheckboxRoot data-ui="checkbox-control" v-bind="controlProps()">
-      <template #default="{ state }">
-        <CheckboxIndicator data-ui="checkbox-indicator" v-bind="indicatorProps(state)">
-          <slot name="indicator" :checked="state.checked" :indeterminate="state.indeterminate">
-            <Icon data-ui="checkbox-icon" v-bind="iconProps(state)" />
-          </slot>
-        </CheckboxIndicator>
-      </template>
-    </CheckboxRoot>
-  </span>
+  <CheckboxRoot data-ui="checkbox-root" v-bind="rootProps()">
+    <template #default="{ state }">
+      <CheckboxIndicator data-ui="checkbox-indicator" v-bind="indicatorProps(state)">
+        <slot name="indicator" :checked="state.checked" :indeterminate="state.indeterminate">
+          <Icon data-ui="checkbox-icon" v-bind="iconProps(state)" />
+        </slot>
+      </CheckboxIndicator>
+    </template>
+  </CheckboxRoot>
 </template>
