@@ -18,6 +18,11 @@ export interface TooltipProps {
   text?: string
   open?: boolean
   defaultOpen?: boolean
+  delay?: number
+  closeDelay?: number
+  disabled?: boolean
+  toggleable?: boolean
+  closeOnPress?: boolean
   ui?: TooltipUi
 }
 

@@ -52,6 +52,39 @@ const open = ref(false)
     </section>
 
     <section>
+      <h2>delay and closeDelay</h2>
+      <div class="flex gap-3">
+        <Tooltip text="Opens at once" :delay="0">
+          <Button label="delay 0" variant="outline" />
+        </Tooltip>
+        <Tooltip text="Stays for a second" :close-delay="1000">
+          <Button label="closeDelay 1000" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>disabled</h2>
+      <div class="flex">
+        <Tooltip disabled text="Never shown">
+          <Button label="No tooltip" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>toggleable and closeOnPress</h2>
+      <div class="flex gap-3">
+        <Tooltip toggleable text="A press opens and closes it">
+          <Button label="toggleable" variant="outline" />
+        </Tooltip>
+        <Tooltip :close-on-press="false" text="A press leaves it open">
+          <Button label="closeOnPress false" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
       <h2>Slot content</h2>
       <div class="flex">
         <Tooltip>

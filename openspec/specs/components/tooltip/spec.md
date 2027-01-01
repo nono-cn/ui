@@ -61,6 +61,56 @@ The tooltip MUST show `text` in its content.
 - **WHEN** `defaultOpen` is true
 - **THEN** ui-sdk's `Tooltip` receives it
 
+### Requirement: Prop delay
+
+`delay` MUST be passed to ui-sdk's `Tooltip`.
+
+#### Scenario: with delay
+
+- **WHEN** `delay` is 100
+- **THEN** ui-sdk's `Tooltip` receives it
+
+### Requirement: Prop closeDelay
+
+`closeDelay` MUST be passed to ui-sdk's `Tooltip`.
+
+#### Scenario: with closeDelay
+
+- **WHEN** `closeDelay` is 200
+- **THEN** ui-sdk's `Tooltip` receives it
+
+### Requirement: Prop disabled
+
+`disabled` MUST be passed to ui-sdk's `Tooltip`.
+
+#### Scenario: with disabled
+
+- **WHEN** `disabled` is true
+- **THEN** ui-sdk's `Tooltip` receives it
+
+### Requirement: Prop toggleable
+
+`toggleable` MUST be passed to ui-sdk's `Tooltip`.
+
+#### Scenario: with toggleable
+
+- **WHEN** `toggleable` is true
+- **THEN** ui-sdk's `Tooltip` receives it
+
+### Requirement: Prop closeOnPress
+
+`closeOnPress` MUST be passed to ui-sdk's `Tooltip`. Without it, ui-sdk's `Tooltip` MUST receive none, not `false`, which would keep it open when its trigger is pressed.
+
+#### Scenario: with closeOnPress
+
+- **WHEN** `closeOnPress` is false
+- **THEN** ui-sdk's `Tooltip` receives it
+
+#### Scenario: without closeOnPress
+
+- **WHEN** `closeOnPress` is not given
+- **THEN** ui-sdk's `Tooltip` receives none
+
 ### Requirement: Emit openChange
 
 The tooltip MUST emit `openChange` when ui-sdk's `Tooltip` does, with the same values.

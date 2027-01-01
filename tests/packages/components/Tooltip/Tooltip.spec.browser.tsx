@@ -154,6 +154,58 @@ describe('Tooltip', () => {
     })
   })
 
+  describe('Prop delay', () => {
+    describe('with delay', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ delay: 100 }))
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { delay: 100 } })
+      })
+    })
+  })
+
+  describe('Prop closeDelay', () => {
+    describe('with closeDelay', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ closeDelay: 200 }))
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { closeDelay: 200 } })
+      })
+    })
+  })
+
+  describe('Prop disabled', () => {
+    describe('with disabled', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ disabled: true }))
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { disabled: true } })
+      })
+    })
+  })
+
+  describe('Prop toggleable', () => {
+    describe('with toggleable', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ toggleable: true }))
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { toggleable: true } })
+      })
+    })
+  })
+
+  describe('Prop closeOnPress', () => {
+    describe('with closeOnPress', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ closeOnPress: false }))
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { closeOnPress: false } })
+      })
+    })
+
+    describe('without closeOnPress', () => {
+      it("ui-sdk's Tooltip receives none", async () => {
+        await render(() => viewTooltip())
+        expect(received(CONTENT, TooltipRoot)!.props.closeOnPress).toBeUndefined()
+      })
+    })
+  })
+
   describe('Emit openChange', () => {
     describe('openChange', () => {
       it('the tooltip emits it once, with the same values', async () => {

@@ -18,6 +18,7 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<TooltipProps>(), {
   open: undefined,
   defaultOpen: undefined,
+  closeOnPress: undefined,
 })
 const emit = defineEmits<TooltipEmits>()
 defineSlots<TooltipSlots>()
@@ -25,6 +26,11 @@ defineSlots<TooltipSlots>()
 const rootProps = () => ({
   open: props.open,
   defaultOpen: props.defaultOpen,
+  delay: props.delay,
+  closeDelay: props.closeDelay,
+  disabled: props.disabled,
+  toggleable: props.toggleable,
+  closeOnPress: props.closeOnPress,
   'onUpdate:open': (open: boolean) => emit('update:open', open),
   onOpenChange: (open: boolean, details: TooltipOpenChangeDetails) =>
     emit('openChange', open, details),
