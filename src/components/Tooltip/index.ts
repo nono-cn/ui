@@ -6,6 +6,7 @@ export type {
   TooltipOpenChangeDetails,
   TooltipOpenChangeReason,
   TooltipProps,
+  TooltipShortcutState,
   TooltipSlots,
   TooltipTriggerState,
   TooltipType,

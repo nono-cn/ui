@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A short text over the page that names or describes the element it wraps, its trigger, when the pointer rests on it or the keyboard reaches it: ui-sdk's `Tooltip`.
+A short text over the page that names or describes the element it wraps, its trigger, when the pointer rests on it or the keyboard reaches it: ui-sdk's `Tooltip`, with an optional shortcut.
 
 ## Requirements
 
@@ -32,6 +32,23 @@ The tooltip MUST show `text` in its content.
 
 - **WHEN** `text` is `Add to library`
 - **THEN** the content shows Add to library
+
+### Requirement: Prop shortcut
+
+`shortcut` MUST be passed to ui-sdk's `Tooltip`. The tooltip MUST show it after the text, in a small `Kbd` that is ui-sdk's `TooltipShortcut`. An empty or missing `shortcut` MUST show none.
+
+#### Scenario: with shortcut
+
+- **WHEN** `shortcut` is `mod+s`
+- **THEN** ui-sdk's `Tooltip` receives it
+- **AND** our `Kbd` shows inside the content, after the text
+- **AND** that `Kbd` receives the shortcut, with size `sm`
+- **AND** that `Kbd` is ui-sdk's `TooltipShortcut`
+
+#### Scenario: with shortcut empty
+
+- **WHEN** `shortcut` is empty or not given
+- **THEN** there is no shortcut
 
 ### Requirement: Prop open
 
@@ -163,3 +180,15 @@ The tooltip MUST show the `content` slot in its content, in place of `text`. The
 - **WHEN** the content slot and `text` are given
 - **THEN** the content shows the slot, without the text
 - **AND** the slot receives the `state` of ui-sdk's content (`open`, `instant`, `payload`)
+
+### Requirement: Slot shortcut
+
+With `shortcut`, the element in the `shortcut` slot MUST be ui-sdk's `TooltipShortcut`, in place of the `Kbd`. The slot MUST receive the `state` (`text`) and the `props` of ui-sdk's shortcut.
+
+#### Scenario: with shortcut slot
+
+- **WHEN** the shortcut slot and `shortcut` are given
+- **THEN** its element shows in place of the `Kbd`
+- **AND** its element is ui-sdk's `TooltipShortcut`
+- **AND** the slot receives the `state` of ui-sdk's shortcut (`text`)
+- **AND** the slot receives the `props` of ui-sdk's shortcut

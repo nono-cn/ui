@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { TooltipContent, Tooltip as TooltipRoot, TooltipTrigger } from '@ui-sdk/vue/tooltip'
+import {
+  TooltipContent,
+  Tooltip as TooltipRoot,
+  TooltipShortcut,
+  TooltipTrigger,
+} from '@ui-sdk/vue/tooltip'
 import { useUi } from '@/composables/useUi'
 import { tooltipTypes } from '@/components/Tooltip/constants'
 import { tooltipUiExclude } from '@/components/Tooltip/exclude'
@@ -8,9 +13,11 @@ import type {
   TooltipEmits,
   TooltipOpenChangeDetails,
   TooltipProps,
+  TooltipShortcutState,
   TooltipSlots,
 } from '@/components/Tooltip/types'
 import { tooltipContentVariants } from '@/components/Tooltip/variants'
+import Kbd from '@/components/Kbd/Kbd.vue'
 import Primitive from '@/components/Primitive/Primitive'
 import { mergeProps } from 'vue'
 
@@ -33,6 +40,7 @@ const rootProps = () => ({
   toggleable: props.toggleable,
   closeOnPress: props.closeOnPress,
   type: tooltipTypes.find((type) => type === props.type),
+  shortcut: props.shortcut,
   'onUpdate:open': (open: boolean) => emit('update:open', open),
   onOpenChange: (open: boolean, details: TooltipOpenChangeDetails) =>
     emit('openChange', open, details),
@@ -44,6 +52,14 @@ function contentProps(attrs: Record<string, unknown>, state: TooltipContentState
     base: [{ class: tooltipContentVariants() }, attrs],
     ui: props.ui?.content?.(state),
     exclude: tooltipUiExclude.content,
+  })
+}
+
+function shortcutProps(attrs: Record<string, unknown>, state: TooltipShortcutState) {
+  return useUi({
+    base: attrs,
+    ui: props.ui?.shortcut?.(state),
+    exclude: tooltipUiExclude.shortcut,
   })
 }
 </script>
@@ -65,6 +81,19 @@ function contentProps(attrs: Record<string, unknown>, state: TooltipContentState
       </template>
       <template #default="{ state }">
         <slot name="content" :state="state">{{ text }}</slot>
+        <TooltipShortcut v-if="shortcut">
+          <template #render="{ props: partAttrs, state: shortcutState }">
+            <Primitive
+              as-child
+              data-ui="tooltip-shortcut"
+              v-bind="shortcutProps(partAttrs, shortcutState)"
+            >
+              <slot name="shortcut" :state="shortcutState" :props="partAttrs">
+                <Kbd size="sm" :shortcut="shortcut" />
+              </slot>
+            </Primitive>
+          </template>
+        </TooltipShortcut>
       </template>
     </TooltipContent>
   </TooltipRoot>

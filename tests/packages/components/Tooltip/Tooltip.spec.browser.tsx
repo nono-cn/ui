@@ -1,17 +1,25 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
-import { TooltipContent, Tooltip as TooltipRoot, TooltipTrigger } from '@ui-sdk/vue/tooltip'
-import { Tooltip, type TooltipContentState, type TooltipSlots } from '@nono/ui'
+import {
+  TooltipContent,
+  Tooltip as TooltipRoot,
+  TooltipShortcut,
+  TooltipTrigger,
+} from '@ui-sdk/vue/tooltip'
+import { Kbd, Tooltip, type TooltipContentState, type TooltipSlots } from '@nono/ui'
 import { one } from '@test/shared/dom'
+import { kbdText } from '@test/shared/looks'
 import { received } from '@test/shared/received'
 import { color, expectStyle, radius, shadow, spacing, text } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const CONTENT = '[data-ui="tooltip-content"]'
+const SHORTCUT = '[data-ui="tooltip-shortcut"]'
 const TRIGGER = 'button'
 
 type TooltipSlotProps = Parameters<NonNullable<TooltipSlots['default']>>[0]
+type ShortcutSlotProps = Parameters<NonNullable<TooltipSlots['shortcut']>>[0]
 
 const viewTooltip = (props: Record<string, unknown> = {}) => (
   <div style="padding: 20rem">
@@ -33,9 +41,9 @@ describe('Tooltip', () => {
   describe('Ui', () => {
     uiTests({
       name: 'tooltip',
-      nodes: ['content'],
+      nodes: ['content', 'shortcut'],
       kept: { content: ['id', 'role'] },
-      render: viewTooltip,
+      render: (props) => viewTooltip({ shortcut: 'mod+s', ...props }),
     })
   })
 
@@ -116,6 +124,39 @@ describe('Tooltip', () => {
       it('the content shows Add to library', async () => {
         await render(() => viewTooltip({ text: 'Add to library' }))
         expect(one(CONTENT)!.textContent).toBe('Add to library')
+      })
+    })
+  })
+
+  describe('Prop shortcut', () => {
+    describe('with shortcut', () => {
+      beforeEach(async () => {
+        await render(() => viewTooltip({ shortcut: 'mod+s' }))
+      })
+
+      it("ui-sdk's Tooltip receives it", () => {
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { shortcut: 'mod+s' } })
+      })
+
+      it('our Kbd shows inside the content, after the text', async () => {
+        const keys = await kbdText('mod+s')
+        expect(one(CONTENT)).toContainElement(one(SHORTCUT) as HTMLElement)
+        await expect.poll(() => one(CONTENT)!.textContent).toBe(`Add to library${keys}`)
+      })
+
+      it('that Kbd receives the shortcut, with size sm', () => {
+        expect(received(SHORTCUT, Kbd)).toMatchObject({ props: { shortcut: 'mod+s', size: 'sm' } })
+      })
+
+      it("that Kbd is ui-sdk's TooltipShortcut", () => {
+        expect(received(SHORTCUT, TooltipShortcut)).toBeDefined()
+      })
+    })
+
+    describe('with shortcut empty', () => {
+      it.each(['', undefined])('there is no shortcut with %j', async (shortcut) => {
+        await render(() => viewTooltip({ shortcut }))
+        expect(one(SHORTCUT)).toBeNull()
       })
     })
   })
@@ -303,6 +344,43 @@ describe('Tooltip', () => {
 
       it("the slot receives the state of ui-sdk's content (open, instant, payload)", () => {
         expect(states.at(-1)).toBeDefined()
+      })
+    })
+  })
+
+  describe('Slot shortcut', () => {
+    describe('with shortcut slot', () => {
+      const slotProps: ShortcutSlotProps[] = []
+
+      beforeEach(async () => {
+        await render(() => (
+          <Tooltip text="Save" shortcut="mod+s">
+            {{
+              default: () => <button type="button">Save</button>,
+              shortcut: (props: ShortcutSlotProps) => {
+                slotProps.push(props)
+                return <b>Keys</b>
+              },
+            }}
+          </Tooltip>
+        ))
+      })
+
+      it('its element shows in place of the Kbd', () => {
+        expect(one(SHORTCUT)!.tagName).toBe('B')
+        expect(one(CONTENT)!.textContent).toBe('SaveKeys')
+      })
+
+      it("its element is ui-sdk's TooltipShortcut", () => {
+        expect(received(SHORTCUT, TooltipShortcut)).toBeDefined()
+      })
+
+      it("the slot receives the state of ui-sdk's shortcut (text)", () => {
+        expect(slotProps.at(-1)!.state).toBeDefined()
+      })
+
+      it("the slot receives the props of ui-sdk's shortcut", () => {
+        expect(slotProps.at(-1)!.props).toBeDefined()
       })
     })
   })

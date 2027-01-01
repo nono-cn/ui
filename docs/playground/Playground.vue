@@ -33,6 +33,18 @@ const open = ref(false)
     </section>
 
     <section>
+      <h2>shortcut</h2>
+      <div class="flex gap-3">
+        <Tooltip text="Save" shortcut="mod+s">
+          <Button icon="check" variant="outline" />
+        </Tooltip>
+        <Tooltip text="Share with your team" shortcut="mod+shift+e">
+          <Button label="Share" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
       <h2>open: {{ open }}</h2>
       <div class="flex items-center gap-3">
         <Tooltip v-model:open="open" text="Opened with v-model:open">
@@ -110,10 +122,35 @@ const open = ref(false)
     </section>
 
     <section>
+      <h2>Slot shortcut</h2>
+      <div class="flex">
+        <Tooltip text="Save" shortcut="mod+s">
+          <Button label="Own shortcut" variant="outline" />
+          <template #shortcut="{ state }">
+            <span class="text-muted-foreground">({{ state.text }})</span>
+          </template>
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
       <h2>ui.content</h2>
       <div class="flex">
         <Tooltip text="Styled" :ui="{ content: () => ({ class: 'bg-muted' }) }">
           <Button label="Styled" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>ui.shortcut</h2>
+      <div class="flex">
+        <Tooltip
+          text="Styled"
+          shortcut="mod+s"
+          :ui="{ shortcut: () => ({ class: 'rounded-full' }) }"
+        >
+          <Button label="Styled shortcut" variant="outline" />
         </Tooltip>
       </div>
     </section>
