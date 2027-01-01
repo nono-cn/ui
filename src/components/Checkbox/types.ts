@@ -36,3 +36,7 @@ export interface CheckboxEmits {
   'update:modelValue': [value: CheckedState]
   checkedChange: [checked: CheckedState, details: CheckboxChangeDetails]
 }
+
+export interface CheckboxSlots {
+  indicator?(props: CheckboxIndicatorState): unknown
+}

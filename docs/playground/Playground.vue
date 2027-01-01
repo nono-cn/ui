@@ -83,6 +83,23 @@ const lastChange = ref('none')
     </section>
 
     <section>
+      <h2>indicator slot</h2>
+      <div class="flex items-center gap-3">
+        <Checkbox
+          v-for="value in [true, 'indeterminate', false] as const"
+          :key="String(value)"
+          :aria-label="`indicator slot, ${value}`"
+          size="xl"
+          :default-value="value"
+        >
+          <template #indicator="{ indeterminate }">
+            <span class="text-xs">{{ indeterminate ? '?' : '!' }}</span>
+          </template>
+        </Checkbox>
+      </div>
+    </section>
+
+    <section>
       <h2>ui</h2>
       <div class="flex">
         <Checkbox

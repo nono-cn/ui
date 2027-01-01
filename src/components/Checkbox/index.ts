@@ -7,6 +7,7 @@ export type {
   CheckboxIndicatorState,
   CheckboxProps,
   CheckboxSize,
+  CheckboxSlots,
   CheckboxUi,
   CheckedState,
 } from '@/components/Checkbox/types'

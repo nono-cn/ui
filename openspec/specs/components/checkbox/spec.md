@@ -186,3 +186,23 @@ The checkbox MUST emit `checkedChange` when ui-sdk's `Checkbox` does, with the s
 
 - **WHEN** ui-sdk's `Checkbox` emits `checkedChange`
 - **THEN** the checkbox emits it once, with the same values
+
+### Requirement: Slot indicator
+
+The `indicator` slot MUST render in the box, in place of the icon, while the checkbox is checked or indeterminate. It MUST receive `checked` and `indeterminate`.
+
+#### Scenario: with indicator slot
+
+- **WHEN** the indicator slot is given and the checkbox is checked
+- **THEN** the slot content shows in the box, in place of the icon
+- **AND** it receives `checked` as `true` and `indeterminate` as `false`
+
+#### Scenario: with indicator slot and indeterminate
+
+- **WHEN** the indicator slot is given and the checkbox is indeterminate
+- **THEN** it receives `checked` as `false` and `indeterminate` as `true`
+
+#### Scenario: with indicator slot and unchecked
+
+- **WHEN** the indicator slot is given and the checkbox is neither checked nor indeterminate
+- **THEN** the slot content does not show

@@ -2,7 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
 import { CheckboxIndicator, Checkbox as CheckboxRoot } from '@ui-sdk/vue/checkbox'
-import { Checkbox, Icon, iconAttrsExclude, themeColors, type CheckboxSize } from '@nono/ui'
+import {
+  Checkbox,
+  Icon,
+  iconAttrsExclude,
+  themeColors,
+  type CheckboxIndicatorState,
+  type CheckboxSize,
+} from '@nono/ui'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
@@ -14,6 +21,7 @@ const ROOT = '[data-ui="checkbox-root"]'
 const CONTROL = '[data-ui="checkbox-control"]'
 const INDICATOR = '[data-ui="checkbox-indicator"]'
 const ICON = '[data-ui="checkbox-icon"]'
+const SLOT = '[data-testid="slot"]'
 
 const viewCheckbox = (props: Record<string, unknown> = {}) => (
   <Checkbox aria-label="Email" {...props} />
@@ -303,6 +311,55 @@ describe('Checkbox', () => {
           true,
           expect.objectContaining({ reason: 'press' }),
         )
+      })
+    })
+  })
+
+  describe('Slot indicator', () => {
+    const slotProps: CheckboxIndicatorState[] = []
+
+    const renderSlot = async (props: Record<string, unknown> = {}) => {
+      slotProps.length = 0
+      await render(() => (
+        <Checkbox aria-label="Email" {...props}>
+          {{
+            indicator: (state: CheckboxIndicatorState) => {
+              slotProps.push(state)
+              return <span data-testid="slot">slot</span>
+            },
+          }}
+        </Checkbox>
+      ))
+    }
+
+    describe('with indicator slot', () => {
+      beforeEach(async () => {
+        await renderSlot({ modelValue: true })
+      })
+
+      it('the slot content shows in the box, in place of the icon', () => {
+        expect(one(SLOT)).not.toBeNull()
+        expect([...one(INDICATOR)!.children]).toEqual([one(SLOT)])
+        expect(one(CONTROL)).toContainElement(one(SLOT) as HTMLElement)
+      })
+
+      it('it receives checked as true and indeterminate as false', () => {
+        expect(slotProps.at(-1)).toEqual({ checked: true, indeterminate: false })
+      })
+    })
+
+    describe('with indicator slot and indeterminate', () => {
+      it('it receives checked as false and indeterminate as true', async () => {
+        await renderSlot({ modelValue: 'indeterminate' })
+        expect(slotProps.at(-1)).toEqual({ checked: false, indeterminate: true })
+      })
+    })
+
+    describe('with indicator slot and unchecked', () => {
+      it('the slot content does not show', async () => {
+        await renderSlot()
+        expect(one(CONTROL)).not.toBeNull()
+        expect(one(SLOT)).toBeNull()
       })
     })
   })

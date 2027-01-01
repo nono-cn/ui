@@ -10,6 +10,7 @@ import type {
   CheckboxEmits,
   CheckboxIndicatorState,
   CheckboxProps,
+  CheckboxSlots,
   CheckedState,
 } from '@/components/Checkbox/types'
 import {
@@ -31,6 +32,7 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   indeterminateIcon: checkboxDefaults.indeterminateIcon,
 })
 const emit = defineEmits<CheckboxEmits>()
+defineSlots<CheckboxSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, checkboxSizes, checkboxDefaults.size))
@@ -85,7 +87,9 @@ function iconProps(state: CheckboxIndicatorState) {
     <CheckboxRoot data-ui="checkbox-control" v-bind="controlProps()">
       <template #default="{ state }">
         <CheckboxIndicator data-ui="checkbox-indicator" v-bind="indicatorProps(state)">
-          <Icon data-ui="checkbox-icon" v-bind="iconProps(state)" />
+          <slot name="indicator" :checked="state.checked" :indeterminate="state.indeterminate">
+            <Icon data-ui="checkbox-icon" v-bind="iconProps(state)" />
+          </slot>
         </CheckboxIndicator>
       </template>
     </CheckboxRoot>
