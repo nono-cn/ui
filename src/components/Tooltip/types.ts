@@ -1,7 +1,14 @@
-import type { TooltipContentState, TooltipTriggerState } from '@ui-sdk/core/tooltip'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type {
+  TooltipContentState,
+  TooltipOpenChangeReason,
+  TooltipTriggerState,
+} from '@ui-sdk/core/tooltip'
 import type { UiResolver } from '@/composables/useUi'
 
-export type { TooltipContentState, TooltipTriggerState } from '@ui-sdk/core/tooltip'
+export type { TooltipContentState, TooltipOpenChangeReason, TooltipTriggerState }
+
+export type TooltipOpenChangeDetails = ChangeDetails<TooltipOpenChangeReason>
 
 export interface TooltipUi {
   content?: UiResolver<TooltipContentState>
@@ -9,7 +16,15 @@ export interface TooltipUi {
 
 export interface TooltipProps {
   text?: string
+  open?: boolean
+  defaultOpen?: boolean
   ui?: TooltipUi
+}
+
+export interface TooltipEmits {
+  'update:open': [open: boolean]
+  openChange: [open: boolean, details: TooltipOpenChangeDetails]
+  openChangeComplete: [open: boolean]
 }
 
 export interface TooltipSlots {

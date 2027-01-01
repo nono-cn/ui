@@ -33,6 +33,52 @@ The tooltip MUST show `text` in its content.
 - **WHEN** `text` is `Add to library`
 - **THEN** the content shows Add to library
 
+### Requirement: Prop open
+
+`open` MUST be passed to ui-sdk's `Tooltip`, and the tooltip MUST emit `update:open` with the new state each time ui-sdk's `Tooltip` does. Without it, ui-sdk's `Tooltip` MUST receive none, not `false`, which would keep it closed.
+
+#### Scenario: with open
+
+- **WHEN** `open` is true
+- **THEN** ui-sdk's `Tooltip` receives it
+
+#### Scenario: without open
+
+- **WHEN** `open` is not given
+- **THEN** ui-sdk's `Tooltip` receives none
+
+#### Scenario: opening updates the model
+
+- **WHEN** the tooltip opens
+- **THEN** it emits `update:open` once, with `true`
+
+### Requirement: Prop defaultOpen
+
+`defaultOpen` MUST be passed to ui-sdk's `Tooltip`.
+
+#### Scenario: with defaultOpen
+
+- **WHEN** `defaultOpen` is true
+- **THEN** ui-sdk's `Tooltip` receives it
+
+### Requirement: Emit openChange
+
+The tooltip MUST emit `openChange` when ui-sdk's `Tooltip` does, with the same values.
+
+#### Scenario: openChange
+
+- **WHEN** ui-sdk's `Tooltip` emits `openChange`
+- **THEN** the tooltip emits it once, with the same values
+
+### Requirement: Emit openChangeComplete
+
+The tooltip MUST emit `openChangeComplete` when ui-sdk's `Tooltip` does, with the same value.
+
+#### Scenario: openChangeComplete
+
+- **WHEN** ui-sdk's `Tooltip` emits `openChangeComplete`
+- **THEN** the tooltip emits it once, with the same value
+
 ### Requirement: Slot default
 
 The element in the `default` slot MUST be ui-sdk's `TooltipTrigger`. The slot MUST receive the `state` (`open`) and the `props` of ui-sdk's trigger.

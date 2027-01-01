@@ -2,15 +2,34 @@
 import { TooltipContent, Tooltip as TooltipRoot, TooltipTrigger } from '@ui-sdk/vue/tooltip'
 import { useUi } from '@/composables/useUi'
 import { tooltipUiExclude } from '@/components/Tooltip/exclude'
-import type { TooltipContentState, TooltipProps, TooltipSlots } from '@/components/Tooltip/types'
+import type {
+  TooltipContentState,
+  TooltipEmits,
+  TooltipOpenChangeDetails,
+  TooltipProps,
+  TooltipSlots,
+} from '@/components/Tooltip/types'
 import { tooltipContentVariants } from '@/components/Tooltip/variants'
 import Primitive from '@/components/Primitive/Primitive'
 import { mergeProps } from 'vue'
 
 defineOptions({ inheritAttrs: false })
 
-const props = defineProps<TooltipProps>()
+const props = withDefaults(defineProps<TooltipProps>(), {
+  open: undefined,
+  defaultOpen: undefined,
+})
+const emit = defineEmits<TooltipEmits>()
 defineSlots<TooltipSlots>()
+
+const rootProps = () => ({
+  open: props.open,
+  defaultOpen: props.defaultOpen,
+  'onUpdate:open': (open: boolean) => emit('update:open', open),
+  onOpenChange: (open: boolean, details: TooltipOpenChangeDetails) =>
+    emit('openChange', open, details),
+  onOpenChangeComplete: (open: boolean) => emit('openChangeComplete', open),
+})
 
 function contentProps(attrs: Record<string, unknown>, state: TooltipContentState) {
   return useUi({
@@ -22,7 +41,7 @@ function contentProps(attrs: Record<string, unknown>, state: TooltipContentState
 </script>
 
 <template>
-  <TooltipRoot>
+  <TooltipRoot v-bind="rootProps()">
     <TooltipTrigger>
       <template #render="{ props: partAttrs, state }">
         <Primitive as-child v-bind="mergeProps(partAttrs, $attrs)">

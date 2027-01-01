@@ -1,7 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
-import { TooltipContent, TooltipTrigger } from '@ui-sdk/vue/tooltip'
+import { TooltipContent, Tooltip as TooltipRoot, TooltipTrigger } from '@ui-sdk/vue/tooltip'
 import { Tooltip, type TooltipContentState, type TooltipSlots } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
@@ -116,6 +116,65 @@ describe('Tooltip', () => {
       it('the content shows Add to library', async () => {
         await render(() => viewTooltip({ text: 'Add to library' }))
         expect(one(CONTENT)!.textContent).toBe('Add to library')
+      })
+    })
+  })
+
+  describe('Prop open', () => {
+    describe('with open', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ open: true }))
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { open: true } })
+      })
+    })
+
+    describe('without open', () => {
+      it("ui-sdk's Tooltip receives none", async () => {
+        await render(() => viewTooltip())
+        expect(received(CONTENT, TooltipRoot)!.props.open).toBeUndefined()
+      })
+    })
+
+    describe('opening updates the model', () => {
+      it('it emits update:open once, with true', async () => {
+        const onUpdate = vi.fn()
+        await render(() => viewTooltip({ 'onUpdate:open': onUpdate }))
+        await focusTrigger()
+        expect(onUpdate).toHaveBeenCalledExactlyOnceWith(true)
+      })
+    })
+  })
+
+  describe('Prop defaultOpen', () => {
+    describe('with defaultOpen', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ defaultOpen: true }))
+        expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { defaultOpen: true } })
+      })
+    })
+  })
+
+  describe('Emit openChange', () => {
+    describe('openChange', () => {
+      it('the tooltip emits it once, with the same values', async () => {
+        const onOpenChange = vi.fn()
+        await render(() => viewTooltip({ onOpenChange }))
+        await focusTrigger()
+        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(
+          true,
+          expect.objectContaining({ reason: 'trigger-focus' }),
+        )
+      })
+    })
+  })
+
+  describe('Emit openChangeComplete', () => {
+    describe('openChangeComplete', () => {
+      it('the tooltip emits it once, with the same value', async () => {
+        const onOpenChangeComplete = vi.fn()
+        await render(() => viewTooltip({ onOpenChangeComplete }))
+        await focusTrigger()
+        await expect.poll(() => onOpenChangeComplete.mock.calls).toEqual([[true]])
       })
     })
   })

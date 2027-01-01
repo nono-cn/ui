@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { Button, Icon, Tooltip } from '@nono/ui'
 
 const longText =
   'A tooltip is never wider than the room there is on the page, so a text as long as this one wraps into lines of a similar length instead of leaving a single word alone on the last one, which would be harder to read, whatever the width of the window it opens in.'
+
+const open = ref(false)
 </script>
 
 <template>
@@ -25,6 +28,25 @@ const longText =
       <div class="flex">
         <Tooltip :text="longText">
           <Button label="Long text" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>open: {{ open }}</h2>
+      <div class="flex items-center gap-3">
+        <Tooltip v-model:open="open" text="Opened with v-model:open">
+          <Button label="Trigger" variant="outline" />
+        </Tooltip>
+        <Button label="Open it from here" variant="plain" @click="open = true" />
+      </div>
+    </section>
+
+    <section>
+      <h2>defaultOpen</h2>
+      <div class="flex">
+        <Tooltip default-open text="Open from the start">
+          <Button label="Trigger" variant="outline" />
         </Tooltip>
       </div>
     </section>
