@@ -32,6 +32,9 @@ export interface CheckboxProps {
   disabled?: boolean
   readOnly?: boolean
   required?: boolean
+  name?: string
+  value?: string
+  form?: string
   ui?: CheckboxUi
 }
 

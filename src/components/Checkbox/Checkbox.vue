@@ -65,6 +65,9 @@ const controlProps = () => ({
   disabled: props.disabled,
   readOnly: props.readOnly,
   required: props.required,
+  name: props.name,
+  value: props.value,
+  form: props.form,
 })
 
 function indicatorProps(state: CheckboxIndicatorState) {

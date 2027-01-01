@@ -218,6 +218,33 @@ While it is indeterminate, the checkbox MUST show `indeterminateIcon` as its mar
 - **WHEN** `required` is true
 - **THEN** ui-sdk's `Checkbox` receives it
 
+### Requirement: Prop name
+
+`name` MUST be passed to ui-sdk's `Checkbox`.
+
+#### Scenario: with name
+
+- **WHEN** `name` is `terms`
+- **THEN** ui-sdk's `Checkbox` receives it
+
+### Requirement: Prop value
+
+`value` MUST be passed to ui-sdk's `Checkbox`.
+
+#### Scenario: with value
+
+- **WHEN** `value` is `yes`
+- **THEN** ui-sdk's `Checkbox` receives it
+
+### Requirement: Prop form
+
+`form` MUST be passed to ui-sdk's `Checkbox`.
+
+#### Scenario: with form
+
+- **WHEN** `form` is `signup`
+- **THEN** ui-sdk's `Checkbox` receives it
+
 ### Requirement: Emit checkedChange
 
 The checkbox MUST emit `checkedChange` when ui-sdk's `Checkbox` does, with the same values.

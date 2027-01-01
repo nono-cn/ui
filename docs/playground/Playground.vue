@@ -4,6 +4,12 @@ import { Button, Checkbox, checkboxSizes, themeColors, type CheckedState } from 
 
 const checked = ref<CheckedState>(true)
 const lastChange = ref('none')
+const submitted = ref('nothing')
+
+function submit(event: Event) {
+  const data = new FormData(event.target as HTMLFormElement)
+  submitted.value = [...data].map(([name, value]) => `${name}=${value}`).join(', ') || 'nothing'
+}
 </script>
 
 <template>
@@ -90,6 +96,19 @@ const lastChange = ref('none')
         <Checkbox aria-label="readOnly" read-only :default-value="true" />
         <Checkbox aria-label="readOnly and disabled" read-only disabled :default-value="true" />
         <Checkbox aria-label="required" required />
+      </div>
+    </section>
+
+    <section>
+      <h2>name, value and form</h2>
+      <div class="flex items-center gap-3 text-sm">
+        <form id="signup" class="flex items-center gap-3" @submit.prevent="submit">
+          <Checkbox aria-label="name" name="terms" />
+          <Checkbox aria-label="name and value" name="plan" value="pro" :default-value="true" />
+          <Button label="submit" type="submit" size="sm" variant="outline" />
+        </form>
+        <Checkbox aria-label="outside, with form" name="news" value="yes" form="signup" />
+        <span>submitted: {{ submitted }}</span>
       </div>
     </section>
 

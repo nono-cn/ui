@@ -363,6 +363,33 @@ describe('Checkbox', () => {
     })
   })
 
+  describe('Prop name', () => {
+    describe('with name', () => {
+      it("ui-sdk's Checkbox receives it", async () => {
+        await render(viewCheckbox({ name: 'terms' }))
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({ props: { name: 'terms' } })
+      })
+    })
+  })
+
+  describe('Prop value', () => {
+    describe('with value', () => {
+      it("ui-sdk's Checkbox receives it", async () => {
+        await render(viewCheckbox({ value: 'yes' }))
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({ props: { value: 'yes' } })
+      })
+    })
+  })
+
+  describe('Prop form', () => {
+    describe('with form', () => {
+      it("ui-sdk's Checkbox receives it", async () => {
+        await render(viewCheckbox({ form: 'signup' }))
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({ props: { form: 'signup' } })
+      })
+    })
+  })
+
   describe('Emit checkedChange', () => {
     describe('checkedChange', () => {
       it('the checkbox emits it once, with the same values', async () => {
