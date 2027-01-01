@@ -146,6 +146,32 @@ const container = ref<HTMLElement | null>(null)
     </section>
 
     <section>
+      <h2>arrow</h2>
+      <div class="flex justify-center gap-3">
+        <Tooltip v-for="side in tooltipSides" :key="side" :side="side" arrow text="Tooltip">
+          <Button :label="`arrow ${side}`" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>arrowPadding</h2>
+      <div class="flex gap-3">
+        <Tooltip align="start" arrow text="The arrow points at the middle of the button">
+          <Button icon="info" aria-label="Without arrowPadding" variant="outline" />
+        </Tooltip>
+        <Tooltip
+          align="start"
+          arrow
+          :arrow-padding="40"
+          text="The arrow stays 40 px from the corner"
+        >
+          <Button icon="info" aria-label="arrowPadding 40" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
       <h2>anchor</h2>
       <div id="anchor" class="flex w-96 items-center justify-between rounded-md border p-2">
         The tooltip opens from this box
@@ -205,6 +231,15 @@ const container = ref<HTMLElement | null>(null)
           :ui="{ shortcut: () => ({ class: 'rounded-full' }) }"
         >
           <Button label="Styled shortcut" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>ui.arrow</h2>
+      <div class="flex">
+        <Tooltip text="Styled" arrow :ui="{ arrow: () => ({ class: 'bg-muted' }) }">
+          <Button label="Styled arrow" variant="outline" />
         </Tooltip>
       </div>
     </section>

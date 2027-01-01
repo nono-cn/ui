@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
 import {
+  TooltipArrow,
   TooltipContent,
   Tooltip as TooltipRoot,
   TooltipShortcut,
@@ -16,7 +17,9 @@ import { attrsTests, uiTests } from '@test/shared/ui'
 
 const CONTENT = '[data-ui="tooltip-content"]'
 const SHORTCUT = '[data-ui="tooltip-shortcut"]'
+const ARROW = '[data-ui="tooltip-arrow"]'
 const TRIGGER = 'button'
+const TRANSPARENT = 'rgba(0, 0, 0, 0)'
 
 type TooltipSlotProps = Parameters<NonNullable<TooltipSlots['default']>>[0]
 type ShortcutSlotProps = Parameters<NonNullable<TooltipSlots['shortcut']>>[0]
@@ -31,8 +34,8 @@ const viewTooltip = (props: Record<string, unknown> = {}) => (
 
 const focusTrigger = () => userEvent.keyboard('{Tab}')
 
-const renderOpen = async () => {
-  await render(() => viewTooltip())
+const renderOpen = async (props: Record<string, unknown> = {}) => {
+  await render(() => viewTooltip(props))
   await focusTrigger()
   await expect.poll(() => one(CONTENT)!.hasAttribute('data-side')).toBe(true)
 }
@@ -41,9 +44,9 @@ describe('Tooltip', () => {
   describe('Ui', () => {
     uiTests({
       name: 'tooltip',
-      nodes: ['content', 'shortcut'],
+      nodes: ['content', 'shortcut', 'arrow'],
       kept: { content: ['id', 'role'] },
-      render: (props) => viewTooltip({ shortcut: 'mod+s', ...props }),
+      render: (props) => viewTooltip({ shortcut: 'mod+s', arrow: true, ...props }),
     })
   })
 
@@ -303,9 +306,29 @@ describe('Tooltip', () => {
 
   describe('Prop sideOffset', () => {
     describe('with sideOffset', () => {
-      it("ui-sdk's TooltipContent receives it", async () => {
-        await render(() => viewTooltip({ sideOffset: 12 }))
-        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { sideOffset: 12 } })
+      it.each([
+        { sideOffset: 12, arrow: false },
+        { sideOffset: 0, arrow: true },
+      ])(
+        "ui-sdk's TooltipContent receives $sideOffset with arrow $arrow",
+        async ({ sideOffset, arrow }) => {
+          await render(() => viewTooltip({ sideOffset, arrow }))
+          expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { sideOffset } })
+        },
+      )
+    })
+
+    describe('without sideOffset and with arrow', () => {
+      it("ui-sdk's TooltipContent receives 8", async () => {
+        await render(() => viewTooltip({ arrow: true }))
+        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { sideOffset: 8 } })
+      })
+    })
+
+    describe('without sideOffset and arrow', () => {
+      it("ui-sdk's TooltipContent receives none", async () => {
+        await render(() => viewTooltip())
+        expect(received(CONTENT, TooltipContent)!.props.sideOffset).toBeUndefined()
       })
     })
   })
@@ -324,6 +347,100 @@ describe('Tooltip', () => {
       it("ui-sdk's TooltipContent receives it", async () => {
         await render(() => viewTooltip({ collisionPadding: 16 }))
         expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { collisionPadding: 16 } })
+      })
+    })
+  })
+
+  describe('Prop arrow', () => {
+    describe('with arrow', () => {
+      beforeEach(async () => {
+        await renderOpen({ arrow: true })
+      })
+
+      it("ui-sdk's TooltipArrow renders inside the content", () => {
+        expect(received(ARROW, TooltipArrow)).toBeDefined()
+        expect(one(CONTENT)).toContainElement(one(ARROW) as HTMLElement)
+      })
+
+      it('it is a small square', () => {
+        expectStyle(ARROW, { width: spacing(2.5), height: spacing(2.5) })
+      })
+
+      it('it is tilted, so that a corner points at the trigger', () => {
+        expect(one(ARROW)).toHaveStyle({ rotate: '45deg' })
+      })
+
+      it('it has the popover background', () => {
+        expectStyle(ARROW, { backgroundColor: color('popover') })
+      })
+
+      it('the pointer goes through it', () => {
+        expect(one(ARROW)).toHaveStyle({ pointerEvents: 'none' })
+      })
+    })
+
+    describe.each([
+      {
+        side: 'top',
+        edge: 'bottom',
+        shown: ['right', 'bottom'],
+        half: { bottom: '-5px' },
+        border: { borderRightColor: color('border'), borderBottomColor: color('border') },
+        hidden: { borderTopColor: TRANSPARENT, borderLeftColor: TRANSPARENT },
+      },
+      {
+        side: 'right',
+        edge: 'left',
+        shown: ['bottom', 'left'],
+        half: { left: '-5px' },
+        border: { borderBottomColor: color('border'), borderLeftColor: color('border') },
+        hidden: { borderTopColor: TRANSPARENT, borderRightColor: TRANSPARENT },
+      },
+      {
+        side: 'bottom',
+        edge: 'top',
+        shown: ['top', 'left'],
+        half: { top: '-5px' },
+        border: { borderTopColor: color('border'), borderLeftColor: color('border') },
+        hidden: { borderRightColor: TRANSPARENT, borderBottomColor: TRANSPARENT },
+      },
+      {
+        side: 'left',
+        edge: 'right',
+        shown: ['top', 'right'],
+        half: { right: '-5px' },
+        border: { borderTopColor: color('border'), borderRightColor: color('border') },
+        hidden: { borderBottomColor: TRANSPARENT, borderLeftColor: TRANSPARENT },
+      },
+    ])('with arrow and side $side', ({ side, edge, shown, half, border, hidden }) => {
+      beforeEach(async () => {
+        await renderOpen({ arrow: true, side })
+        await expect.poll(() => one(ARROW)!.getAttribute('data-side')).toBe(side)
+      })
+
+      it(`the arrow is half out of the content's ${edge} edge`, () => {
+        expect(one(ARROW)).toHaveStyle(half)
+      })
+
+      it(`only its ${shown.join(' and ')} sides show a border`, () => {
+        expect(one(ARROW)).toHaveStyle({ borderStyle: 'solid', borderWidth: '1px', ...hidden })
+        expectStyle(ARROW, border)
+      })
+    })
+
+    describe('without arrow', () => {
+      it('there is no arrow', async () => {
+        await render(() => viewTooltip())
+        expect(one(ARROW)).toBeNull()
+      })
+    })
+  })
+
+  describe('Prop arrowPadding', () => {
+    describe('with arrowPadding', () => {
+      it("ui-sdk's TooltipContent receives it", async () => {
+        await render(() => viewTooltip({ arrowPadding: 12 }))
+        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { arrowPadding: 12 } })
       })
     })
   })

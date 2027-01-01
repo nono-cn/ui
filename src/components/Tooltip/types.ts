@@ -1,5 +1,6 @@
 import type { ChangeDetails, PortalProps, PositionProps } from '@ui-sdk/core'
 import type {
+  TooltipArrowState,
   TooltipContentState,
   TooltipOpenChangeReason,
   TooltipShortcutState,
@@ -9,6 +10,7 @@ import type { tooltipAligns, tooltipSides, tooltipTypes } from '@/components/Too
 import type { UiResolver } from '@/composables/useUi'
 
 export type {
+  TooltipArrowState,
   TooltipContentState,
   TooltipOpenChangeReason,
   TooltipShortcutState,
@@ -26,6 +28,7 @@ export type TooltipOpenChangeDetails = ChangeDetails<TooltipOpenChangeReason>
 export interface TooltipUi {
   content?: UiResolver<TooltipContentState>
   shortcut?: UiResolver<TooltipShortcutState>
+  arrow?: UiResolver<TooltipArrowState>
 }
 
 export interface TooltipProps {
@@ -44,6 +47,8 @@ export interface TooltipProps {
   sideOffset?: number
   alignOffset?: number
   collisionPadding?: number
+  arrow?: boolean
+  arrowPadding?: number
   anchor?: PositionProps['anchor']
   container?: PortalProps['container']
   ui?: TooltipUi

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  TooltipArrow,
   TooltipContent,
   Tooltip as TooltipRoot,
   TooltipShortcut,
@@ -15,6 +16,7 @@ import {
 } from '@/components/Tooltip/constants'
 import { tooltipUiExclude } from '@/components/Tooltip/exclude'
 import type {
+  TooltipArrowState,
   TooltipContentState,
   TooltipEmits,
   TooltipOpenChangeDetails,
@@ -22,7 +24,7 @@ import type {
   TooltipShortcutState,
   TooltipSlots,
 } from '@/components/Tooltip/types'
-import { tooltipContentVariants } from '@/components/Tooltip/variants'
+import { tooltipArrowVariants, tooltipContentVariants } from '@/components/Tooltip/variants'
 import Kbd from '@/components/Kbd/Kbd.vue'
 import Primitive from '@/components/Primitive/Primitive'
 import { mergeProps } from 'vue'
@@ -59,9 +61,10 @@ const rootProps = () => ({
 const positionProps = () => ({
   side: oneOf(props.side, tooltipSides, tooltipDefaults.side),
   align: oneOf(props.align, tooltipAligns, tooltipDefaults.align),
-  sideOffset: props.sideOffset,
+  sideOffset: props.sideOffset ?? (props.arrow ? 8 : undefined),
   alignOffset: props.alignOffset,
   collisionPadding: props.collisionPadding,
+  arrowPadding: props.arrowPadding,
   anchor: props.anchor,
 })
 
@@ -78,6 +81,14 @@ function shortcutProps(attrs: Record<string, unknown>, state: TooltipShortcutSta
     base: attrs,
     ui: props.ui?.shortcut?.(state),
     exclude: tooltipUiExclude.shortcut,
+  })
+}
+
+function arrowProps(attrs: Record<string, unknown>, state: TooltipArrowState) {
+  return useUi({
+    base: [{ class: tooltipArrowVariants() }, attrs],
+    ui: props.ui?.arrow?.(state),
+    exclude: tooltipUiExclude.arrow,
   })
 }
 </script>
@@ -112,6 +123,11 @@ function shortcutProps(attrs: Record<string, unknown>, state: TooltipShortcutSta
             </Primitive>
           </template>
         </TooltipShortcut>
+        <TooltipArrow v-if="arrow">
+          <template #render="{ props: partAttrs, state: arrowState }">
+            <div data-ui="tooltip-arrow" v-bind="arrowProps(partAttrs, arrowState)" />
+          </template>
+        </TooltipArrow>
       </template>
     </TooltipContent>
   </TooltipRoot>

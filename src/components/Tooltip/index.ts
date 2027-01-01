@@ -7,6 +7,7 @@ export {
 } from '@/components/Tooltip/constants'
 export type {
   TooltipAlign,
+  TooltipArrowState,
   TooltipContentState,
   TooltipEmits,
   TooltipOpenChangeDetails,

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A short text over the page that names or describes the element it wraps, its trigger, when the pointer rests on it or the keyboard reaches it: ui-sdk's `Tooltip`, with an optional shortcut.
+A short text over the page that names or describes the element it wraps, its trigger, when the pointer rests on it or the keyboard reaches it: ui-sdk's `Tooltip`, with an optional shortcut and an arrow that points at the trigger.
 
 ## Requirements
 
@@ -172,12 +172,22 @@ The tooltip MUST show `text` in its content.
 
 ### Requirement: Prop sideOffset
 
-`sideOffset` MUST be passed to ui-sdk's `TooltipContent`.
+`sideOffset` MUST be passed to ui-sdk's `TooltipContent`. Without it, ui-sdk's `TooltipContent` MUST receive 8 with `arrow`, which leaves room for the arrow, and none without it.
 
 #### Scenario: with sideOffset
 
-- **WHEN** `sideOffset` is 12
+- **WHEN** `sideOffset` is 12, or 0 with `arrow`
 - **THEN** ui-sdk's `TooltipContent` receives it
+
+#### Scenario: without sideOffset and with arrow
+
+- **WHEN** `sideOffset` is not given and `arrow` is true
+- **THEN** ui-sdk's `TooltipContent` receives 8
+
+#### Scenario: without sideOffset and arrow
+
+- **WHEN** neither `sideOffset` nor `arrow` is given
+- **THEN** ui-sdk's `TooltipContent` receives none
 
 ### Requirement: Prop alignOffset
 
@@ -195,6 +205,57 @@ The tooltip MUST show `text` in its content.
 #### Scenario: with collisionPadding
 
 - **WHEN** `collisionPadding` is 16
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+### Requirement: Prop arrow
+
+With `arrow`, the tooltip MUST show ui-sdk's `TooltipArrow` in its content: a small tilted square with the background of the content, half out of the edge next to the trigger, with a border only on the two sides that stay out. The pointer MUST go through it. Without `arrow`, there MUST be none.
+
+#### Scenario: with arrow
+
+- **WHEN** `arrow` is true
+- **THEN** ui-sdk's `TooltipArrow` renders inside the content
+- **AND** it is a small square (`size-2.5`)
+- **AND** it is tilted, so that a corner points at the trigger (`rotate-45`)
+- **AND** it has the popover background (`bg-popover`)
+- **AND** the pointer goes through it (`pointer-events-none`)
+
+#### Scenario: with arrow and side top
+
+- **WHEN** `arrow` is true and the content is above the trigger
+- **THEN** the arrow is half out of the content's bottom edge (`data-[side=top]:-bottom-[5px]`)
+- **AND** only its right and bottom sides show a border (`border border-transparent data-[side=top]:border-r-border data-[side=top]:border-b-border`)
+
+#### Scenario: with arrow and side right
+
+- **WHEN** `arrow` is true and the content is at the right of the trigger
+- **THEN** the arrow is half out of the content's left edge (`data-[side=right]:-left-[5px]`)
+- **AND** only its bottom and left sides show a border (`border border-transparent data-[side=right]:border-b-border data-[side=right]:border-l-border`)
+
+#### Scenario: with arrow and side bottom
+
+- **WHEN** `arrow` is true and the content is below the trigger
+- **THEN** the arrow is half out of the content's top edge (`data-[side=bottom]:-top-[5px]`)
+- **AND** only its top and left sides show a border (`border border-transparent data-[side=bottom]:border-t-border data-[side=bottom]:border-l-border`)
+
+#### Scenario: with arrow and side left
+
+- **WHEN** `arrow` is true and the content is at the left of the trigger
+- **THEN** the arrow is half out of the content's right edge (`data-[side=left]:-right-[5px]`)
+- **AND** only its top and right sides show a border (`border border-transparent data-[side=left]:border-t-border data-[side=left]:border-r-border`)
+
+#### Scenario: without arrow
+
+- **WHEN** `arrow` is not given
+- **THEN** there is no arrow
+
+### Requirement: Prop arrowPadding
+
+`arrowPadding` MUST be passed to ui-sdk's `TooltipContent`.
+
+#### Scenario: with arrowPadding
+
+- **WHEN** `arrowPadding` is 12
 - **THEN** ui-sdk's `TooltipContent` receives it
 
 ### Requirement: Prop anchor
