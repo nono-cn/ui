@@ -1,14 +1,17 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
-import { TooltipContent } from '@ui-sdk/vue/tooltip'
-import { Tooltip } from '@nono/ui'
+import { TooltipContent, TooltipTrigger } from '@ui-sdk/vue/tooltip'
+import { Tooltip, type TooltipSlots } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
 import { color, expectStyle, radius, shadow, spacing, text } from '@test/shared/styles'
-import { uiTests } from '@test/shared/ui'
+import { attrsTests, uiTests } from '@test/shared/ui'
 
 const CONTENT = '[data-ui="tooltip-content"]'
+const TRIGGER = 'button'
+
+type TooltipSlotProps = Parameters<NonNullable<TooltipSlots['default']>>[0]
 
 const viewTooltip = (props: Record<string, unknown> = {}) => (
   <div style="padding: 20rem">
@@ -18,9 +21,11 @@ const viewTooltip = (props: Record<string, unknown> = {}) => (
   </div>
 )
 
+const focusTrigger = () => userEvent.keyboard('{Tab}')
+
 const renderOpen = async () => {
-  await render(viewTooltip())
-  await userEvent.keyboard('{Tab}')
+  await render(() => viewTooltip())
+  await focusTrigger()
   await expect.poll(() => one(CONTENT)!.hasAttribute('data-side')).toBe(true)
 }
 
@@ -31,6 +36,21 @@ describe('Tooltip', () => {
       nodes: ['content'],
       kept: { content: ['id', 'role'] },
       render: viewTooltip,
+    })
+  })
+
+  describe('Attrs', () => {
+    attrsTests({
+      name: 'tooltip',
+      node: 'trigger',
+      listeners: true,
+      render: (props) => (
+        <Tooltip text="Add to library" {...props}>
+          <button type="button" data-ui="tooltip-trigger">
+            Library
+          </button>
+        </Tooltip>
+      ),
     })
   })
 
@@ -94,8 +114,39 @@ describe('Tooltip', () => {
   describe('Prop text', () => {
     describe('with text', () => {
       it('the content shows Add to library', async () => {
-        await render(viewTooltip({ text: 'Add to library' }))
+        await render(() => viewTooltip({ text: 'Add to library' }))
         expect(one(CONTENT)!.textContent).toBe('Add to library')
+      })
+    })
+  })
+
+  describe('Slot default', () => {
+    describe('with default slot', () => {
+      const slotProps: TooltipSlotProps[] = []
+
+      beforeEach(async () => {
+        await render(() => (
+          <Tooltip text="Add to library">
+            {{
+              default: (props: TooltipSlotProps) => {
+                slotProps.push(props)
+                return <button type="button">Library</button>
+              },
+            }}
+          </Tooltip>
+        ))
+      })
+
+      it("its element is ui-sdk's TooltipTrigger", () => {
+        expect(received(TRIGGER, TooltipTrigger)).toBeDefined()
+      })
+
+      it("the slot receives the state of ui-sdk's trigger (open)", () => {
+        expect(slotProps.at(-1)!.state.open).toBe(false)
+      })
+
+      it("the slot receives the props of ui-sdk's trigger", () => {
+        expect(slotProps.at(-1)!.props).toMatchObject({ 'data-slot': 'tooltip-trigger' })
       })
     })
   })

@@ -32,3 +32,14 @@ The tooltip MUST show `text` in its content.
 
 - **WHEN** `text` is `Add to library`
 - **THEN** the content shows Add to library
+
+### Requirement: Slot default
+
+The element in the `default` slot MUST be ui-sdk's `TooltipTrigger`. The slot MUST receive the `state` (`open`) and the `props` of ui-sdk's trigger.
+
+#### Scenario: with default slot
+
+- **WHEN** the default slot is given
+- **THEN** its element is ui-sdk's `TooltipTrigger`
+- **AND** the slot receives the `state` of ui-sdk's trigger (`open`)
+- **AND** the slot receives the `props` of ui-sdk's trigger

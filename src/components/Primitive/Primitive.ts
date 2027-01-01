@@ -26,12 +26,12 @@ function mergeAttrs(attrs: Attrs, own: Attrs): Attrs {
 
   for (const key of Object.keys(own)) {
     if (own[key] === undefined) merged[key] = attrs[key]
-    // Its own listeners run first, so that their preventDefault stops the ones of ui-sdk.
-    else if (isListener(key) && attrs[key]) merged[key] = [own[key], attrs[key]].flat()
-  }
-
-  if (own['aria-describedby'] && attrs['aria-describedby']) {
-    merged['aria-describedby'] = `${own['aria-describedby']} ${attrs['aria-describedby']}`
+    else if (isListener(key) && attrs[key]) {
+      // Its own listeners run first, so that their preventDefault stops the ones of ui-sdk.
+      // One given twice, here and through a slot's `props`, runs once.
+      const listeners = [...new Set([own[key], attrs[key]].flat())]
+      merged[key] = listeners.length > 1 ? listeners : listeners[0]
+    }
   }
 
   // The clone keeps the child's ref, which belongs to the component that wrote it.

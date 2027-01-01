@@ -129,6 +129,7 @@ Every component has both. They are contracts checked with probes.
   - `uiTests({ kept: { content: ['role'], icon: iconAttrsExclude } })`
   - `attrsTests({ kept: ['role'] })`
 - **`node`:** pass it to `attrsTests` when the attrs go to a node other than the root.
+- **`listeners`:** pass `listeners: true` to `attrsTests` when the component merges the attrs with the ones ui-sdk gives the node (`mergeProps`). It checks that a listener given to the component is added to the node's own, not put in its place, which a spread would do.
 - **Nodes that show later**, like a loading icon: pass `act`, an action that receives the container, runs after rendering and waits until the node is there (`pressConfirm`).
 
 ### Handed to ui-sdk or to the anatomy

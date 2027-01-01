@@ -18,6 +18,7 @@ interface AttrsTestsOptions {
   render: View
   node?: string
   kept?: readonly string[]
+  listeners?: boolean
 }
 
 const overrides: Record<string, string> = {
@@ -94,6 +95,22 @@ async function expectKept(
   expect(isOverridden(element, attribute)).toBe(false)
 }
 
+// Vue keeps the listeners of an element under a symbol, each with one function or a list.
+function listenerCounts(element: Element): Record<string, number> {
+  const key = Object.getOwnPropertySymbols(element).find(
+    ({ description }) => description === '_vei',
+  )
+  const listeners = key
+    ? (element as unknown as Record<symbol, Record<string, { value: unknown } | undefined>>)[key]!
+    : {}
+
+  return Object.fromEntries(
+    Object.entries(listeners).flatMap(([name, listener]) =>
+      listener ? [[name, [listener.value].flat().length]] : [],
+    ),
+  )
+}
+
 const exceptKept = (kept: readonly string[] = []) =>
   kept.length ? ` except the kept ones: [${kept.join(', ')}]` : ''
 
@@ -127,7 +144,13 @@ export function uiTests({ name, nodes, render: view, kept = {}, act }: UiTestsOp
   }
 }
 
-export function attrsTests({ name, render: view, node = 'root', kept = [] }: AttrsTestsOptions) {
+export function attrsTests({
+  name,
+  render: view,
+  node = 'root',
+  kept = [],
+  listeners = false,
+}: AttrsTestsOptions) {
   it(`reach only the ${node}`, async () => {
     expect(await probedNodes(view, { 'data-probe': '' })).toEqual([`${name}-${kebab(node)}`])
   })
@@ -139,4 +162,20 @@ export function attrsTests({ name, render: view, node = 'root', kept = [] }: Att
   it.each(kept)('keep %s when passed alone', async (attribute) => {
     await expectKept(view, (attributes) => attributes, `${name}-${kebab(node)}`, attribute)
   })
+
+  if (listeners) {
+    it(`keep the listeners of the ${node} when given the same ones`, async () => {
+      const count = async (props: Record<string, unknown>) => {
+        const { container } = await render(() => view(props))
+        return listenerCounts(container.querySelector(`[data-ui="${name}-${kebab(node)}"]`)!)
+      }
+      const own = await count({})
+      const given = Object.fromEntries(Object.keys(own).map((key) => [key, () => undefined]))
+
+      expect(own).not.toEqual({})
+      expect(await count(given)).toEqual(
+        Object.fromEntries(Object.entries(own).map(([key, total]) => [key, total + 1])),
+      )
+    })
+  }
 }
