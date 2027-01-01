@@ -4,10 +4,12 @@ import type { FieldSize } from '@/components/Field/types'
 
 export interface FieldContext {
   size: () => FieldSize
+  color: () => string | undefined
 }
 
 export interface FormFieldControlOptions {
   size?: MaybeRefOrGetter<string | undefined>
+  color?: MaybeRefOrGetter<string | undefined>
   name?: MaybeRefOrGetter<string | undefined>
 }
 
@@ -23,6 +25,7 @@ export function useFormFieldControl(options: FormFieldControlOptions = {}) {
 
   return {
     size: computed<string | undefined>(() => toValue(options.size) ?? context?.size()),
+    color: computed(() => toValue(options.color) ?? context?.color()),
     name: computed(() => field?.name() ?? toValue(options.name)),
     attrs: (own: Record<string, unknown> = {}) => (field ? field.props(own) : own),
   }

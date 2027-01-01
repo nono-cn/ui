@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import { FieldDescription, FieldError, FieldLabel, Field as FieldRoot } from '@ui-sdk/vue/field'
 import { computed, useAttrs } from 'vue'
-import { oneOf } from '@/composables/useTheme'
+import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { provideField } from '@/composables/useFormFieldControl'
 import { useUi } from '@/composables/useUi'
-import { fieldDefaults, fieldSizes } from '@/components/Field/constants'
+import {
+  fieldDefaults,
+  fieldIndicators,
+  fieldOrientations,
+  fieldSizes,
+  fieldVariantNames,
+} from '@/components/Field/constants'
 import { fieldUiExclude } from '@/components/Field/exclude'
 import type { FieldErrorItem, FieldProps, FieldSlots } from '@/components/Field/types'
 import {
+  fieldBodyVariants,
   fieldContainerVariants,
   fieldDescriptionVariants,
   fieldErrorVariants,
@@ -22,13 +29,21 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<FieldProps>(), {
   invalid: undefined,
   disabled: undefined,
+  variant: fieldDefaults.variant,
   size: fieldDefaults.size,
+  orientation: fieldDefaults.orientation,
+  indicator: fieldDefaults.indicator,
 })
 
 const slots = defineSlots<FieldSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, fieldSizes, fieldDefaults.size))
+const layout = computed(() => ({
+  variant: oneOf(props.variant, fieldVariantNames, fieldDefaults.variant),
+  orientation: oneOf(props.orientation, fieldOrientations, fieldDefaults.orientation),
+  indicator: oneOf(props.indicator, fieldIndicators, fieldDefaults.indicator),
+}))
 const errorItems = computed<FieldErrorItem[]>(() => {
   const given = props.errors?.filter((error) => error.message) ?? []
   return given.length ? given : [{ message: '' }]
@@ -37,11 +52,17 @@ const hasLabel = () => Boolean(props.label || slots.label)
 const hasHint = () => Boolean(props.hint || slots.hint)
 const hasDescription = () => Boolean(props.description || slots.description)
 
-provideField({ size: () => size.value })
+provideField({ size: () => size.value, color: () => props.color })
 
 const rootProps = computed(() => ({
   ...useUi({
-    base: [{ class: fieldVariants() }, attrs],
+    base: [
+      {
+        class: fieldVariants(layout.value),
+        style: getColorVariables(props.color, 'field', fieldDefaults.color),
+      },
+      attrs,
+    ],
     ui: props.ui?.root?.(),
     exclude: fieldUiExclude.root,
   }),
@@ -50,9 +71,17 @@ const rootProps = computed(() => ({
   invalid: props.invalid,
 }))
 
+const bodyProps = computed(() =>
+  useUi({
+    base: { class: fieldBodyVariants({ ...layout.value, size: size.value }) },
+    ui: props.ui?.body?.(),
+    exclude: fieldUiExclude.body,
+  }),
+)
+
 const headerProps = computed(() =>
   useUi({
-    base: { class: fieldHeaderVariants() },
+    base: { class: fieldHeaderVariants(layout.value) },
     ui: props.ui?.header?.(),
     exclude: fieldUiExclude.header,
   }),
@@ -60,7 +89,7 @@ const headerProps = computed(() =>
 
 const labelProps = computed(() =>
   useUi({
-    base: { class: fieldLabelVariants({ size: size.value }) },
+    base: { class: fieldLabelVariants({ ...layout.value, size: size.value }) },
     ui: props.ui?.label?.(),
     exclude: fieldUiExclude.label,
   }),
@@ -76,7 +105,7 @@ const hintProps = computed(() =>
 
 const descriptionProps = computed(() =>
   useUi({
-    base: { class: fieldDescriptionVariants({ size: size.value }) },
+    base: { class: fieldDescriptionVariants({ ...layout.value, size: size.value }) },
     ui: props.ui?.description?.(),
     exclude: fieldUiExclude.description,
   }),
@@ -84,7 +113,7 @@ const descriptionProps = computed(() =>
 
 const containerProps = computed(() =>
   useUi({
-    base: { class: fieldContainerVariants() },
+    base: { class: fieldContainerVariants({ ...layout.value, size: size.value }) },
     ui: props.ui?.container?.(),
     exclude: fieldUiExclude.container,
   }),
@@ -92,7 +121,7 @@ const containerProps = computed(() =>
 
 const errorProps = computed(() =>
   useUi({
-    base: { class: fieldErrorVariants({ size: size.value }) },
+    base: { class: fieldErrorVariants({ ...layout.value, size: size.value }) },
     ui: props.ui?.error?.(),
     exclude: fieldUiExclude.error,
   }),
@@ -101,20 +130,26 @@ const errorProps = computed(() =>
 
 <template>
   <FieldRoot data-ui="field-root" v-bind="rootProps">
-    <div v-if="hasLabel() || hasHint()" data-ui="field-header" v-bind="headerProps">
-      <FieldLabel v-if="hasLabel()" data-ui="field-label" v-bind="labelProps">
-        <slot name="label">{{ label }}</slot>
-      </FieldLabel>
-      <span v-if="hasHint()" data-ui="field-hint" v-bind="hintProps">
-        <slot name="hint">{{ hint }}</slot>
-      </span>
+    <div data-ui="field-body" v-bind="bodyProps">
+      <div v-if="hasLabel() || hasHint()" data-ui="field-header" v-bind="headerProps">
+        <FieldLabel v-if="hasLabel()" data-ui="field-label" v-bind="labelProps">
+          <slot name="label">{{ label }}</slot>
+        </FieldLabel>
+        <span v-if="hasHint()" data-ui="field-hint" v-bind="hintProps">
+          <slot name="hint">{{ hint }}</slot>
+        </span>
+      </div>
+      <div data-ui="field-container" v-bind="containerProps">
+        <slot />
+      </div>
+      <FieldDescription
+        v-if="hasDescription()"
+        data-ui="field-description"
+        v-bind="descriptionProps"
+      >
+        <slot name="description">{{ description }}</slot>
+      </FieldDescription>
     </div>
-    <div data-ui="field-container" v-bind="containerProps">
-      <slot />
-    </div>
-    <FieldDescription v-if="hasDescription()" data-ui="field-description" v-bind="descriptionProps">
-      <slot name="description">{{ description }}</slot>
-    </FieldDescription>
     <FieldError
       v-for="(error, index) in errorItems"
       :key="index"

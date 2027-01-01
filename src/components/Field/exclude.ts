@@ -4,6 +4,7 @@ import type { FieldUi } from '@/components/Field/types'
 
 export const fieldUiExclude = {
   root: propsOf(FieldRoot),
+  body: [],
   header: [],
   label: propsOf(FieldLabel),
   hint: [],

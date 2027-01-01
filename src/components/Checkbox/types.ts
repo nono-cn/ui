@@ -1,5 +1,9 @@
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { CheckboxCheckedChangeReason, CheckedState } from '@ui-sdk/core/checkbox'
+import type {
+  CheckboxCheckedChangeReason,
+  CheckboxController,
+  CheckedState,
+} from '@ui-sdk/core/checkbox'
 import type { checkboxSizes } from '@/components/Checkbox/constants'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
@@ -45,3 +49,8 @@ export interface CheckboxEmits {
 export interface CheckboxSlots {
   indicator?(props: CheckboxIndicatorState): unknown
 }
+
+export type CheckboxExpose = Pick<
+  CheckboxController,
+  'toggle' | 'setChecked' | 'getChecked' | 'focus'
+>

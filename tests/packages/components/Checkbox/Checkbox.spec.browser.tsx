@@ -1,9 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
-import { CheckboxIndicator, Checkbox as CheckboxRoot } from '@ui-sdk/vue/checkbox'
+import { ref } from 'vue'
+import {
+  CheckboxIndicator,
+  Checkbox as CheckboxRoot,
+  type CheckboxController,
+} from '@ui-sdk/vue/checkbox'
 import {
   Checkbox,
+  Field,
   Icon,
   iconAttrsExclude,
   themeColors,
@@ -12,6 +18,7 @@ import {
 } from '@nono/ui'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
+import { look } from '@test/shared/looks'
 import { received } from '@test/shared/received'
 import { forceStates, type ForcedState } from '@test/shared/states'
 import { alpha, color, expectCenteredRow, expectStyle, radius, spacing } from '@test/shared/styles'
@@ -433,6 +440,134 @@ describe('Checkbox', () => {
         await renderSlot()
         expect(one(ROOT)).not.toBeNull()
         expect(one(SLOT)).toBeNull()
+      })
+    })
+  })
+
+  describe('Expose toggle, setChecked, getChecked and focus', () => {
+    describe('the methods of the controller', () => {
+      it.each(['toggle', 'setChecked', 'getChecked', 'focus'] as const)(
+        "%s is the controller's own",
+        async (method) => {
+          const expose = ref<InstanceType<typeof Checkbox>>()
+          await render(() => viewCheckbox({ ref: expose }))
+          const { controller } = received(ROOT, CheckboxRoot)!.props as {
+            controller: CheckboxController
+          }
+          expect(expose.value![method]).toBe(controller[method])
+        },
+      )
+    })
+  })
+
+  describe('Context Field', () => {
+    const rootLook = (container: Element) => look(container.querySelector(ROOT)!)
+
+    describe('in field', () => {
+      it('it looks like xl', async () => {
+        const alone = (await render(Checkbox, { props: { size: 'xl' } })).container
+        const inside = (
+          await render(() => (
+            <Field size="xl">
+              <Checkbox />
+            </Field>
+          ))
+        ).container
+        expect(rootLook(inside)).toEqual(rootLook(alone))
+      })
+    })
+
+    describe('in field with own size', () => {
+      it('it looks like sm', async () => {
+        const alone = (await render(Checkbox, { props: { size: 'sm' } })).container
+        const inside = (
+          await render(() => (
+            <Field size="lg">
+              <Checkbox size="sm" />
+            </Field>
+          ))
+        ).container
+        expect(rootLook(inside)).toEqual(rootLook(alone))
+      })
+    })
+
+    describe('in field with color', () => {
+      it('it uses the --success tokens', async () => {
+        await render(() => (
+          <Field color="success">
+            <Checkbox />
+          </Field>
+        ))
+        expectTokens(one(ROOT)!, 'checkbox', 'success')
+      })
+    })
+
+    describe('in field with own color', () => {
+      it('it uses the --info tokens', async () => {
+        await render(() => (
+          <Field color="success">
+            <Checkbox color="info" />
+          </Field>
+        ))
+        expectTokens(one(ROOT)!, 'checkbox', 'info')
+      })
+    })
+
+    describe('in field disabled', () => {
+      it('it looks like a checkbox with disabled', async () => {
+        await render(() => (
+          <Field disabled>
+            <Checkbox />
+          </Field>
+        ))
+        expect(one(ROOT)).toHaveStyle({ opacity: '0.5', cursor: 'not-allowed' })
+      })
+    })
+
+    describe('in field invalid', () => {
+      const renderInvalid = (props: Record<string, unknown> = {}) =>
+        render(() => (
+          <Field invalid>
+            <Checkbox {...props} />
+          </Field>
+        ))
+
+      it.each([false, true, 'indeterminate'])(
+        'its border is in the error color, with modelValue %s',
+        async (modelValue) => {
+          await renderInvalid({ modelValue })
+          expectStyle(ROOT, { borderColor: color('error') })
+        },
+      )
+
+      it('it has no ring without focus', async () => {
+        await renderInvalid()
+        expect(one(ROOT)).toHaveStyle({ boxShadow: 'none' })
+      })
+
+      it('keyboard focus keeps the border in the error color', async () => {
+        await renderInvalid()
+        await force(ROOT, 'focus')
+        expectStyle(ROOT, { borderColor: color('error') })
+      })
+
+      it('keyboard focus shows a ring in the error color at 30%', async () => {
+        await renderInvalid()
+        await force(ROOT, 'focus')
+        expectStyle(ROOT, { boxShadow: `0 0 0 3px ${alpha('--error', 30)}` })
+      })
+    })
+
+    describe('with aria-invalid', () => {
+      it('it looks like a checkbox in an invalid Field', async () => {
+        await render(viewCheckbox({ 'aria-invalid': 'true' }))
+        expectStyle(ROOT, { borderColor: color('error') })
+        expect(one(ROOT)).toHaveStyle({ boxShadow: 'none' })
+        await force(ROOT, 'focus')
+        expectStyle(ROOT, {
+          borderColor: color('error'),
+          boxShadow: `0 0 0 3px ${alpha('--error', 30)}`,
+        })
       })
     })
   })

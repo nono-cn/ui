@@ -358,7 +358,7 @@ The `clearIcon` slot MUST render in the clear button, in place of the x.
 
 ### Requirement: Context Field
 
-Inside a `Field`, the input MUST take the field's size unless it sets its own. While ui-sdk's `Input` is marked as invalid (`aria-invalid="true"`), by an invalid `Field` or by an attribute of its own, the input MUST show its border in the error color, over that of its variant, its highlight and its focus, and the ring of its keyboard focus in the error color.
+Inside a `Field`, the input MUST take the field's size and color unless it sets its own. While ui-sdk's `Input` is marked as invalid (`aria-invalid="true"`), by an invalid `Field` or by an attribute of its own, the input MUST show its border in the error color, over that of its variant, its highlight and its focus, and the ring of its keyboard focus in the error color.
 
 #### Scenario: in field
 
@@ -369,6 +369,16 @@ Inside a `Field`, the input MUST take the field's size unless it sets its own. W
 
 - **WHEN** the input sets `size` `sm` in a `Field` whose `size` is `lg`
 - **THEN** it looks like sm
+
+#### Scenario: in field with color
+
+- **WHEN** the input is in a `Field` whose `color` is `success`
+- **THEN** it uses the `--success` tokens
+
+#### Scenario: in field with own color
+
+- **WHEN** the input sets `color` `info` in a `Field` whose `color` is `success`
+- **THEN** it uses the `--info` tokens
 
 #### Scenario: in narrow field
 

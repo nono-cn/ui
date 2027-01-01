@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<TextareaProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
   variant: textareaDefaults.variant,
-  color: textareaDefaults.color,
+  color: undefined,
   size: undefined,
   autoResize: false,
   highlight: false,
@@ -32,7 +32,7 @@ const props = withDefaults(defineProps<TextareaProps>(), {
 
 const emit = defineEmits<TextareaEmits>()
 const attrs = useAttrs()
-const formField = useFormFieldControl({ size: () => props.size })
+const formField = useFormFieldControl({ size: () => props.size, color: () => props.color })
 
 const rootProps = computed(() => ({
   ...useUi({
@@ -45,7 +45,7 @@ const rootProps = computed(() => ({
           autoResize: props.autoResize,
           highlight: props.highlight,
         }),
-        style: getColorVariables(props.color, 'textarea', textareaDefaults.color),
+        style: getColorVariables(formField.color.value, 'textarea', textareaDefaults.color),
       },
       attrs,
     ],

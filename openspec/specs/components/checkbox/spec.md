@@ -33,7 +33,7 @@ Every checkbox MUST be ui-sdk's `Checkbox`, a box with a border and slightly rou
 - **THEN** ui-sdk's `Checkbox` receives it as `checked`
 - **AND** the mark is in ui-sdk's `CheckboxIndicator`, inside the box
 - **AND** the box is filled with the color (`data-checked:bg-(--checkbox-color)`)
-- **AND** the border of the box is in the color, with keyboard focus too (`data-checked:border-(--checkbox-color)`)
+- **AND** the border of the box is in the color, with keyboard focus too (`not-aria-invalid:data-checked:border-(--checkbox-color)`)
 - **AND** the mark is in the foreground tone of the color (`text-(--checkbox-color-foreground)`)
 - **AND** the mark is centered in the box, a little smaller than it (`flex size-full items-center justify-center`, `size-[85%]`)
 
@@ -42,7 +42,7 @@ Every checkbox MUST be ui-sdk's `Checkbox`, a box with a border and slightly rou
 - **WHEN** `modelValue` is `indeterminate`
 - **THEN** ui-sdk's `Checkbox` receives it as `checked`
 - **AND** the box is filled with the color (`data-indeterminate:bg-(--checkbox-color)`)
-- **AND** the border of the box is in the color, with keyboard focus too (`data-indeterminate:border-(--checkbox-color)`)
+- **AND** the border of the box is in the color, with keyboard focus too (`not-aria-invalid:data-indeterminate:border-(--checkbox-color)`)
 
 #### Scenario: without modelValue
 
@@ -271,3 +271,55 @@ The `indicator` slot MUST render in the box, in place of the icon, while the che
 
 - **WHEN** the indicator slot is given and the checkbox is neither checked nor indeterminate
 - **THEN** the slot content does not show
+
+### Requirement: Expose toggle, setChecked, getChecked and focus
+
+The checkbox MUST expose `toggle(details?)`, `setChecked(checked, details?)`, `getChecked()` and `focus()`, the ones of the controller of ui-sdk's `Checkbox`.
+
+#### Scenario: the methods of the controller
+
+- **WHEN** any of them is called
+- **THEN** it calls the one of the controller, with the same arguments
+- **AND** it returns what that one returns
+
+### Requirement: Context Field
+
+Inside a `Field`, the checkbox MUST take the field's size and color unless it sets its own. While its `Field` marks ui-sdk's `Checkbox` as disabled (`data-disabled`), the checkbox MUST look like one with `disabled`. While ui-sdk's `Checkbox` is marked as invalid (`aria-invalid="true"`), by an invalid `Field` or by an attribute of its own, the checkbox MUST show its border in the error color, checked or not, over that of its focus, and the ring of its keyboard focus in the error color.
+
+#### Scenario: in field
+
+- **WHEN** the checkbox is in a `Field` whose `size` is `xl`
+- **THEN** it looks like xl
+
+#### Scenario: in field with own size
+
+- **WHEN** the checkbox sets `size` `sm` in a `Field` whose `size` is `lg`
+- **THEN** it looks like sm
+
+#### Scenario: in field with color
+
+- **WHEN** the checkbox is in a `Field` whose `color` is `success`
+- **THEN** it uses the `--success` tokens
+
+#### Scenario: in field with own color
+
+- **WHEN** the checkbox sets `color` `info` in a `Field` whose `color` is `success`
+- **THEN** it uses the `--info` tokens
+
+#### Scenario: in field disabled
+
+- **WHEN** the checkbox is in a `Field` with `disabled` true
+- **THEN** it looks like a checkbox with `disabled`
+
+#### Scenario: in field invalid
+
+- **WHEN** the checkbox is in a `Field` with `invalid` true
+- **THEN** its border is in the error color, unchecked, checked or indeterminate (`aria-invalid:border-error`)
+- **AND** it has no ring without focus
+- **AND** keyboard focus keeps the border in the error color
+- **AND** keyboard focus shows a ring in the error color at 30% (`aria-invalid:focus-visible:ring-error/30`)
+
+#### Scenario: with aria-invalid
+
+- **WHEN** `aria-invalid="true"` is given to the checkbox, outside a `Field`
+- **THEN** it looks like a checkbox in an invalid `Field`

@@ -145,7 +145,7 @@ it("ui-sdk's Button receives it", async () => {
 - **One value per prop**, different from its default. Not each value of the prop, nor what each one does.
 - **A default of ours** is one more `it`, without the prop (`pendingAnnouncement` is `''`, not ui-sdk's default).
 - **An emit** is not among those props: make it happen once, the simplest way, and check that it arrives with its arguments.
-- **An exposed member:** call it once and check one effect.
+- **An exposed member** is the controller's own function (`focus: controller.focus`, not a function that calls it): check that it is the same one as in the `controller` that `Part` received, with one `it.each` over the methods. Do not call it.
 - **Never mock** ui-sdk: the rest of the test needs the real one.
 
 ### The anatomy

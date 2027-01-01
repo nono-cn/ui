@@ -1,8 +1,19 @@
 import type { ValidityKey } from '@ui-sdk/core/field'
-import type { fieldSizes } from '@/components/Field/constants'
+import type {
+  fieldIndicators,
+  fieldOrientations,
+  fieldSizes,
+  fieldVariantNames,
+} from '@/components/Field/constants'
 import type { UiResolver } from '@/composables/useUi'
 
+export type FieldVariant = (typeof fieldVariantNames)[number]
+
 export type FieldSize = (typeof fieldSizes)[number]
+
+export type FieldOrientation = (typeof fieldOrientations)[number]
+
+export type FieldIndicator = (typeof fieldIndicators)[number]
 
 export interface FieldErrorItem {
   message: string
@@ -11,6 +22,7 @@ export interface FieldErrorItem {
 
 export interface FieldUi {
   root?: UiResolver
+  body?: UiResolver
   header?: UiResolver
   label?: UiResolver
   hint?: UiResolver
@@ -27,7 +39,11 @@ export interface FieldProps {
   errors?: FieldErrorItem[]
   name?: string
   disabled?: boolean
+  variant?: FieldVariant
+  color?: string
   size?: FieldSize
+  orientation?: FieldOrientation
+  indicator?: FieldIndicator
   ui?: FieldUi
 }
 

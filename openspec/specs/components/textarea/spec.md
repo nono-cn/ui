@@ -256,7 +256,7 @@ When `highlight` is true, false by default, the textarea MUST show its border in
 
 ### Requirement: Context Field
 
-Inside a `Field`, the textarea MUST take the field's size unless it sets its own. While its `Field` marks ui-sdk's `Textarea` as disabled (`data-disabled`), the textarea MUST look like one with `disabled`. While ui-sdk's `Textarea` is marked as invalid (`aria-invalid="true"`), by an invalid `Field` or by an attribute of its own, the textarea MUST show its border in the error color, over that of its variant, its highlight and its focus, and the ring of its keyboard focus in the error color.
+Inside a `Field`, the textarea MUST take the field's size and color unless it sets its own. While its `Field` marks ui-sdk's `Textarea` as disabled (`data-disabled`), the textarea MUST look like one with `disabled`. While ui-sdk's `Textarea` is marked as invalid (`aria-invalid="true"`), by an invalid `Field` or by an attribute of its own, the textarea MUST show its border in the error color, over that of its variant, its highlight and its focus, and the ring of its keyboard focus in the error color.
 
 #### Scenario: in field
 
@@ -267,6 +267,16 @@ Inside a `Field`, the textarea MUST take the field's size unless it sets its own
 
 - **WHEN** the textarea sets `size` `sm` in a `Field` whose `size` is `lg`
 - **THEN** it looks like sm
+
+#### Scenario: in field with color
+
+- **WHEN** the textarea is in a `Field` whose `color` is `success`
+- **THEN** it uses the `--success` tokens
+
+#### Scenario: in field with own color
+
+- **WHEN** the textarea sets `color` `info` in a `Field` whose `color` is `success`
+- **THEN** it uses the `--info` tokens
 
 #### Scenario: in field disabled
 

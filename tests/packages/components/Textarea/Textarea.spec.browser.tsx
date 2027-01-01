@@ -448,6 +448,28 @@ describe('Textarea', () => {
       })
     })
 
+    describe('in field with color', () => {
+      it('it uses the --success tokens', async () => {
+        await render(() => (
+          <Field color="success">
+            <Textarea />
+          </Field>
+        ))
+        expectTokens(one(ROOT)!, 'textarea', 'success')
+      })
+    })
+
+    describe('in field with own color', () => {
+      it('it uses the --info tokens', async () => {
+        await render(() => (
+          <Field color="success">
+            <Textarea color="info" />
+          </Field>
+        ))
+        expectTokens(one(ROOT)!, 'textarea', 'info')
+      })
+    })
+
     describe('in field disabled', () => {
       it('it looks like a textarea with disabled', async () => {
         await render(() => (

@@ -1,13 +1,19 @@
 <script setup lang="ts">
-import { Checkbox as CheckboxRoot, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
+import {
+  Checkbox as CheckboxRoot,
+  CheckboxIndicator,
+  createCheckboxController,
+} from '@ui-sdk/vue/checkbox'
 import { computed, useAttrs } from 'vue'
 import { getColorVariables, oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
+import { useFormFieldControl } from '@/composables/useFormFieldControl'
 import { checkboxDefaults, checkboxSizes } from '@/components/Checkbox/constants'
 import { checkboxUiExclude } from '@/components/Checkbox/exclude'
 import type {
   CheckboxChangeDetails,
   CheckboxEmits,
+  CheckboxExpose,
   CheckboxIndicatorState,
   CheckboxProps,
   CheckboxSlots,
@@ -25,8 +31,8 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<CheckboxProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
-  color: checkboxDefaults.color,
-  size: checkboxDefaults.size,
+  color: undefined,
+  size: undefined,
   icon: checkboxDefaults.icon,
   indeterminateIcon: checkboxDefaults.indeterminateIcon,
   disabled: undefined,
@@ -36,15 +42,16 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
 const emit = defineEmits<CheckboxEmits>()
 defineSlots<CheckboxSlots>()
 const attrs = useAttrs()
-
-const size = computed(() => oneOf(props.size, checkboxSizes, checkboxDefaults.size))
+const formField = useFormFieldControl({ size: () => props.size, color: () => props.color })
+const controller = createCheckboxController()
+const size = computed(() => oneOf(formField.size.value, checkboxSizes, checkboxDefaults.size))
 
 const rootProps = () => ({
   ...useUi({
     base: [
       {
         class: checkboxVariants({ size: size.value }),
-        style: getColorVariables(props.color, 'checkbox', checkboxDefaults.color),
+        style: getColorVariables(formField.color.value, 'checkbox', checkboxDefaults.color),
       },
       attrs,
     ],
@@ -62,6 +69,7 @@ const rootProps = () => ({
   name: props.name,
   value: props.value,
   form: props.form,
+  controller,
 })
 
 function indicatorProps(state: CheckboxIndicatorState) {
@@ -83,6 +91,13 @@ function iconProps(state: CheckboxIndicatorState) {
     stroke: 3,
   }
 }
+
+defineExpose<CheckboxExpose>({
+  toggle: controller.toggle,
+  setChecked: controller.setChecked,
+  getChecked: controller.getChecked,
+  focus: controller.focus,
+})
 </script>
 
 <template>
