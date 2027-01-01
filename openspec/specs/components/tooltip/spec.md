@@ -142,6 +142,34 @@ The tooltip MUST show `text` in its content.
 - **WHEN** `type` is not given, or not a type, like `title`
 - **THEN** ui-sdk's `Tooltip` receives none
 
+### Requirement: Prop side
+
+`side`, `top`, `right`, `bottom` or `left`, MUST be passed to ui-sdk's `TooltipContent`, top by default. An unknown side MUST fall back to top.
+
+#### Scenario: with side
+
+- **WHEN** `side` is `bottom`
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+#### Scenario: with side unknown
+
+- **WHEN** `side` is not given, or not a side, like `center`
+- **THEN** ui-sdk's `TooltipContent` receives `top`
+
+### Requirement: Prop align
+
+`align`, `start`, `center` or `end`, MUST be passed to ui-sdk's `TooltipContent`, center by default. An unknown align MUST fall back to center.
+
+#### Scenario: with align
+
+- **WHEN** `align` is `start`
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+#### Scenario: with align unknown
+
+- **WHEN** `align` is not given, or not an align, like `top`
+- **THEN** ui-sdk's `TooltipContent` receives `center`
+
 ### Requirement: Emit openChange
 
 The tooltip MUST emit `openChange` when ui-sdk's `Tooltip` does, with the same values.

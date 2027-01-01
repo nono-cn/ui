@@ -5,7 +5,7 @@ import type {
   TooltipShortcutState,
   TooltipTriggerState,
 } from '@ui-sdk/core/tooltip'
-import type { tooltipTypes } from '@/components/Tooltip/constants'
+import type { tooltipAligns, tooltipSides, tooltipTypes } from '@/components/Tooltip/constants'
 import type { UiResolver } from '@/composables/useUi'
 
 export type {
@@ -16,6 +16,10 @@ export type {
 }
 
 export type TooltipType = (typeof tooltipTypes)[number]
+
+export type TooltipSide = (typeof tooltipSides)[number]
+
+export type TooltipAlign = (typeof tooltipAligns)[number]
 
 export type TooltipOpenChangeDetails = ChangeDetails<TooltipOpenChangeReason>
 
@@ -35,6 +39,8 @@ export interface TooltipProps {
   toggleable?: boolean
   closeOnPress?: boolean
   type?: TooltipType
+  side?: TooltipSide
+  align?: TooltipAlign
   ui?: TooltipUi
 }
 

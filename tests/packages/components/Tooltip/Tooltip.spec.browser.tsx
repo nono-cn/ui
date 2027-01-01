@@ -263,6 +263,44 @@ describe('Tooltip', () => {
     })
   })
 
+  describe('Prop side', () => {
+    describe('with side', () => {
+      it("ui-sdk's TooltipContent receives it", async () => {
+        await render(() => viewTooltip({ side: 'bottom' }))
+        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { side: 'bottom' } })
+      })
+    })
+
+    describe('with side unknown', () => {
+      it.each(['center', undefined])(
+        "ui-sdk's TooltipContent receives top with %s",
+        async (side) => {
+          await render(() => viewTooltip({ side }))
+          expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { side: 'top' } })
+        },
+      )
+    })
+  })
+
+  describe('Prop align', () => {
+    describe('with align', () => {
+      it("ui-sdk's TooltipContent receives it", async () => {
+        await render(() => viewTooltip({ align: 'start' }))
+        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { align: 'start' } })
+      })
+    })
+
+    describe('with align unknown', () => {
+      it.each(['top', undefined])(
+        "ui-sdk's TooltipContent receives center with %s",
+        async (align) => {
+          await render(() => viewTooltip({ align }))
+          expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { align: 'center' } })
+        },
+      )
+    })
+  })
+
   describe('Emit openChange', () => {
     describe('openChange', () => {
       it('the tooltip emits it once, with the same values', async () => {

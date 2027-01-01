@@ -1,12 +1,19 @@
 export { default as Tooltip } from '@/components/Tooltip/Tooltip.vue'
-export { tooltipTypes } from '@/components/Tooltip/constants'
+export {
+  tooltipAligns,
+  tooltipDefaults,
+  tooltipSides,
+  tooltipTypes,
+} from '@/components/Tooltip/constants'
 export type {
+  TooltipAlign,
   TooltipContentState,
   TooltipEmits,
   TooltipOpenChangeDetails,
   TooltipOpenChangeReason,
   TooltipProps,
   TooltipShortcutState,
+  TooltipSide,
   TooltipSlots,
   TooltipTriggerState,
   TooltipType,

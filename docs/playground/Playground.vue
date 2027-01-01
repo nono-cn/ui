@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Icon, Tooltip } from '@nono/ui'
+import { Button, Icon, Tooltip, tooltipAligns, tooltipSides } from '@nono/ui'
 
 const longText =
   'A tooltip is never wider than the room there is on the page, so a text as long as this one wraps into lines of a similar length instead of leaving a single word alone on the last one, which would be harder to read, whatever the width of the window it opens in.'
@@ -107,6 +107,24 @@ const open = ref(false)
         </Tooltip>
         <Tooltip type="label" text="Names the button, in place of its text">
           <Button label="type label" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>side</h2>
+      <div class="flex justify-center gap-3">
+        <Tooltip v-for="side in tooltipSides" :key="side" :side="side" text="Tooltip">
+          <Button :label="side" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>align</h2>
+      <div class="flex justify-center gap-3">
+        <Tooltip v-for="align in tooltipAligns" :key="align" :align="align" text="Tooltip">
+          <Button :label="`${align} of a wide button`" variant="outline" />
         </Tooltip>
       </div>
     </section>

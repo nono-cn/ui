@@ -5,8 +5,14 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from '@ui-sdk/vue/tooltip'
+import { oneOf } from '@/composables/useTheme'
 import { useUi } from '@/composables/useUi'
-import { tooltipTypes } from '@/components/Tooltip/constants'
+import {
+  tooltipAligns,
+  tooltipDefaults,
+  tooltipSides,
+  tooltipTypes,
+} from '@/components/Tooltip/constants'
 import { tooltipUiExclude } from '@/components/Tooltip/exclude'
 import type {
   TooltipContentState,
@@ -27,6 +33,8 @@ const props = withDefaults(defineProps<TooltipProps>(), {
   open: undefined,
   defaultOpen: undefined,
   closeOnPress: undefined,
+  side: tooltipDefaults.side,
+  align: tooltipDefaults.align,
 })
 const emit = defineEmits<TooltipEmits>()
 defineSlots<TooltipSlots>()
@@ -45,6 +53,11 @@ const rootProps = () => ({
   onOpenChange: (open: boolean, details: TooltipOpenChangeDetails) =>
     emit('openChange', open, details),
   onOpenChangeComplete: (open: boolean) => emit('openChangeComplete', open),
+})
+
+const positionProps = () => ({
+  side: oneOf(props.side, tooltipSides, tooltipDefaults.side),
+  align: oneOf(props.align, tooltipAligns, tooltipDefaults.align),
 })
 
 function contentProps(attrs: Record<string, unknown>, state: TooltipContentState) {
@@ -73,7 +86,7 @@ function shortcutProps(attrs: Record<string, unknown>, state: TooltipShortcutSta
         </Primitive>
       </template>
     </TooltipTrigger>
-    <TooltipContent>
+    <TooltipContent v-bind="positionProps()">
       <template #render="{ props: partAttrs, state, children }">
         <div data-ui="tooltip-content" v-bind="contentProps(partAttrs, state)">
           <component :is="children" />
