@@ -170,6 +170,51 @@ The tooltip MUST show `text` in its content.
 - **WHEN** `align` is not given, or not an align, like `top`
 - **THEN** ui-sdk's `TooltipContent` receives `center`
 
+### Requirement: Prop sideOffset
+
+`sideOffset` MUST be passed to ui-sdk's `TooltipContent`.
+
+#### Scenario: with sideOffset
+
+- **WHEN** `sideOffset` is 12
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+### Requirement: Prop alignOffset
+
+`alignOffset` MUST be passed to ui-sdk's `TooltipContent`.
+
+#### Scenario: with alignOffset
+
+- **WHEN** `alignOffset` is 12
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+### Requirement: Prop collisionPadding
+
+`collisionPadding` MUST be passed to ui-sdk's `TooltipContent`.
+
+#### Scenario: with collisionPadding
+
+- **WHEN** `collisionPadding` is 16
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+### Requirement: Prop anchor
+
+`anchor` MUST be passed to ui-sdk's `TooltipContent`.
+
+#### Scenario: with anchor
+
+- **WHEN** `anchor` is a CSS selector
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+### Requirement: Prop container
+
+`container` MUST be passed to ui-sdk's `Tooltip`.
+
+#### Scenario: with container
+
+- **WHEN** `container` is an element
+- **THEN** ui-sdk's `Tooltip` receives it
+
 ### Requirement: Emit openChange
 
 The tooltip MUST emit `openChange` when ui-sdk's `Tooltip` does, with the same values.

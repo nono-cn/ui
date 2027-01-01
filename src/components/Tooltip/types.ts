@@ -1,4 +1,4 @@
-import type { ChangeDetails } from '@ui-sdk/core'
+import type { ChangeDetails, PortalProps, PositionProps } from '@ui-sdk/core'
 import type {
   TooltipContentState,
   TooltipOpenChangeReason,
@@ -41,6 +41,11 @@ export interface TooltipProps {
   type?: TooltipType
   side?: TooltipSide
   align?: TooltipAlign
+  sideOffset?: number
+  alignOffset?: number
+  collisionPadding?: number
+  anchor?: PositionProps['anchor']
+  container?: PortalProps['container']
   ui?: TooltipUi
 }
 

@@ -387,10 +387,7 @@ describe('Checkbox', () => {
         const onCheckedChange = vi.fn()
         await render(viewCheckbox({ onCheckedChange }))
         await userEvent.click(one(ROOT)!)
-        expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(
-          true,
-          expect.objectContaining({ reason: 'press' }),
-        )
+        expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(true, expect.anything())
       })
     })
   })

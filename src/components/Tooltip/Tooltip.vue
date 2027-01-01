@@ -49,6 +49,7 @@ const rootProps = () => ({
   closeOnPress: props.closeOnPress,
   type: tooltipTypes.find((type) => type === props.type),
   shortcut: props.shortcut,
+  container: props.container,
   'onUpdate:open': (open: boolean) => emit('update:open', open),
   onOpenChange: (open: boolean, details: TooltipOpenChangeDetails) =>
     emit('openChange', open, details),
@@ -58,6 +59,10 @@ const rootProps = () => ({
 const positionProps = () => ({
   side: oneOf(props.side, tooltipSides, tooltipDefaults.side),
   align: oneOf(props.align, tooltipAligns, tooltipDefaults.align),
+  sideOffset: props.sideOffset,
+  alignOffset: props.alignOffset,
+  collisionPadding: props.collisionPadding,
+  anchor: props.anchor,
 })
 
 function contentProps(attrs: Record<string, unknown>, state: TooltipContentState) {

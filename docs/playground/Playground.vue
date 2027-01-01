@@ -6,6 +6,7 @@ const longText =
   'A tooltip is never wider than the room there is on the page, so a text as long as this one wraps into lines of a similar length instead of leaving a single word alone on the last one, which would be harder to read, whatever the width of the window it opens in.'
 
 const open = ref(false)
+const container = ref<HTMLElement | null>(null)
 </script>
 
 <template>
@@ -127,6 +128,41 @@ const open = ref(false)
           <Button :label="`${align} of a wide button`" variant="outline" />
         </Tooltip>
       </div>
+    </section>
+
+    <section>
+      <h2>sideOffset, alignOffset and collisionPadding</h2>
+      <div class="flex gap-3">
+        <Tooltip :side-offset="24" text="Far from it">
+          <Button label="sideOffset 24" variant="outline" />
+        </Tooltip>
+        <Tooltip align="start" :align-offset="24" text="Shifted">
+          <Button label="alignOffset 24" variant="outline" />
+        </Tooltip>
+        <Tooltip :collision-padding="100" :text="longText">
+          <Button label="collisionPadding 100" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>anchor</h2>
+      <div id="anchor" class="flex w-96 items-center justify-between rounded-md border p-2">
+        The tooltip opens from this box
+        <Tooltip anchor="#anchor" side="bottom" align="start" text="Lined up with the box">
+          <Button icon="info" aria-label="About the box" variant="plain" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>container</h2>
+      <div class="flex">
+        <Tooltip :container="container" text="Rendered in the div under the button">
+          <Button label="See it in the inspector" variant="outline" />
+        </Tooltip>
+      </div>
+      <div ref="container" />
     </section>
 
     <section>

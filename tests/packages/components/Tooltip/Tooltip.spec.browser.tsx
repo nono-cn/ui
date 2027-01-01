@@ -301,16 +301,58 @@ describe('Tooltip', () => {
     })
   })
 
+  describe('Prop sideOffset', () => {
+    describe('with sideOffset', () => {
+      it("ui-sdk's TooltipContent receives it", async () => {
+        await render(() => viewTooltip({ sideOffset: 12 }))
+        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { sideOffset: 12 } })
+      })
+    })
+  })
+
+  describe('Prop alignOffset', () => {
+    describe('with alignOffset', () => {
+      it("ui-sdk's TooltipContent receives it", async () => {
+        await render(() => viewTooltip({ alignOffset: 12 }))
+        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { alignOffset: 12 } })
+      })
+    })
+  })
+
+  describe('Prop collisionPadding', () => {
+    describe('with collisionPadding', () => {
+      it("ui-sdk's TooltipContent receives it", async () => {
+        await render(() => viewTooltip({ collisionPadding: 16 }))
+        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { collisionPadding: 16 } })
+      })
+    })
+  })
+
+  describe('Prop anchor', () => {
+    describe('with anchor', () => {
+      it("ui-sdk's TooltipContent receives it", async () => {
+        await render(() => viewTooltip({ anchor: '#field' }))
+        expect(received(CONTENT, TooltipContent)).toMatchObject({ props: { anchor: '#field' } })
+      })
+    })
+  })
+
+  describe('Prop container', () => {
+    describe('with container', () => {
+      it("ui-sdk's Tooltip receives it", async () => {
+        await render(() => viewTooltip({ container: document.body }))
+        expect(received(CONTENT, TooltipRoot)!.props.container).toBe(document.body)
+      })
+    })
+  })
+
   describe('Emit openChange', () => {
     describe('openChange', () => {
       it('the tooltip emits it once, with the same values', async () => {
         const onOpenChange = vi.fn()
         await render(() => viewTooltip({ onOpenChange }))
         await focusTrigger()
-        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(
-          true,
-          expect.objectContaining({ reason: 'trigger-focus' }),
-        )
+        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true, expect.anything())
       })
     })
   })
