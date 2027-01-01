@@ -62,10 +62,10 @@ const buttonProps = (pressed: boolean) => ({
 })
 
 defineExpose<ToggleExpose>({
-  toggle: (options) => controller.toggle(options),
-  setPressed: (value, options) => controller.setPressed(value, options),
-  isPressed: () => controller.isPressed(),
-  focus: () => controller.focus(),
+  toggle: controller.toggle,
+  setPressed: controller.setPressed,
+  isPressed: controller.isPressed,
+  focus: controller.focus,
 })
 </script>
 

@@ -1,19 +1,13 @@
 export { default as Checkbox } from '@/components/Checkbox/Checkbox.vue'
 export { checkboxDefaults, checkboxSizes } from '@/components/Checkbox/constants'
-export { checkboxUiExclude } from '@/components/Checkbox/exclude'
 export type {
   CheckboxChangeDetails,
+  CheckboxCheckedChangeReason,
   CheckboxEmits,
-  CheckboxExpose,
   CheckboxIndicatorState,
   CheckboxProps,
   CheckboxSize,
   CheckboxSlots,
   CheckboxUi,
+  CheckedState,
 } from '@/components/Checkbox/types'
-export {
-  checkboxIconVariants,
-  checkboxIndicatorVariants,
-  checkboxVariants,
-} from '@/components/Checkbox/variants'
-export type { CheckboxCheckedChangeReason, CheckedState } from '@ui-sdk/core/checkbox'

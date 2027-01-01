@@ -119,10 +119,10 @@ const closeButtonProps = computed(() => ({
 }))
 
 defineExpose<AlertExpose>({
-  open: (cause) => controller.open(cause),
-  close: (cause) => controller.close(cause),
-  toggle: (cause) => controller.toggle(cause),
-  focus: () => controller.focus(),
+  open: controller.open,
+  close: controller.close,
+  toggle: controller.toggle,
+  focus: controller.focus,
 })
 </script>
 

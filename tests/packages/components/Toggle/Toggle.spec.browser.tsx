@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
-import { Toggle as ToggleRoot } from '@ui-sdk/vue/toggle'
+import { Toggle as ToggleRoot, type ToggleController } from '@ui-sdk/vue/toggle'
 import { ref } from 'vue'
 import { Button, iconAttrsExclude, Toggle, type ToggleProps, type ToggleSlotProps } from '@nono/ui'
-import { focused, one } from '@test/shared/dom'
+import { one } from '@test/shared/dom'
 import { iconMarkup } from '@test/shared/looks'
 import { received } from '@test/shared/received'
 import { attrsTests, uiTests } from '@test/shared/ui'
@@ -21,13 +21,6 @@ const viewToggle = (props: Record<string, unknown> = {}) => (
 )
 
 const press = () => userEvent.click(one(ROOT)!)
-
-const renderExposed = async (props: Record<string, unknown> = {}) => {
-  const expose = ref<InstanceType<typeof Toggle>>()
-  const onPressedChange = vi.fn()
-  await render(() => viewToggle({ ...props, onPressedChange, ref: expose }))
-  return { toggle: expose.value!, onPressedChange }
-}
 
 describe('Toggle', () => {
   describe('Ui', () => {
@@ -382,36 +375,17 @@ describe('Toggle', () => {
 
   describe('Expose toggle, setPressed, isPressed and focus', () => {
     describe('the methods of the controller', () => {
-      const cause = { reason: 'press', event: new MouseEvent('click') } as const
-
-      it('toggle reaches it, with its options, and returns what it returns', async () => {
-        const { toggle, onPressedChange } = await renderExposed({ defaultValue: true })
-        expect(toggle.toggle(cause)).toBe(true)
-        expect(onPressedChange).toHaveBeenCalledExactlyOnceWith(
-          false,
-          expect.objectContaining(cause),
-        )
-      })
-
-      it('setPressed reaches it, with its value and options, and returns what it returns', async () => {
-        const { toggle, onPressedChange } = await renderExposed()
-        expect(toggle.setPressed(true, cause)).toBe(true)
-        expect(onPressedChange).toHaveBeenCalledExactlyOnceWith(
-          true,
-          expect.objectContaining(cause),
-        )
-      })
-
-      it('isPressed returns whether it is pressed', async () => {
-        const { toggle } = await renderExposed({ defaultValue: true })
-        expect(toggle.isPressed()).toBe(true)
-      })
-
-      it('focus reaches it', async () => {
-        const { toggle } = await renderExposed()
-        toggle.focus()
-        expect(focused(ROOT)).toBe(true)
-      })
+      it.each(['toggle', 'setPressed', 'isPressed', 'focus'] as const)(
+        "%s is the controller's own",
+        async (method) => {
+          const expose = ref<InstanceType<typeof Toggle>>()
+          await render(() => viewToggle({ ref: expose }))
+          const { controller } = received(ROOT, ToggleRoot)!.props as {
+            controller: ToggleController
+          }
+          expect(expose.value![method]).toBe(controller[method])
+        },
+      )
     })
   })
 })

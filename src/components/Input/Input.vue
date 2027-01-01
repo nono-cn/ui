@@ -24,7 +24,7 @@ const props = withDefaults(defineProps<InputProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
   variant: inputDefaults.variant,
-  color: inputDefaults.color,
+  color: undefined,
   size: undefined,
   clearable: false,
   highlight: false,
@@ -37,7 +37,7 @@ const emit = defineEmits<InputEmits>()
 const slots = defineSlots<InputSlots>()
 const attrs = useAttrs()
 const { t } = useLocale()
-const formField = useFormFieldControl({ size: () => props.size })
+const formField = useFormFieldControl({ size: () => props.size, color: () => props.color })
 
 const size = computed(() => oneOf(formField.size.value, inputSizes, inputDefaults.size))
 const hasLeading = () => Boolean(props.icon || slots.leading)
@@ -104,7 +104,7 @@ const rootProps = computed(() =>
         variant: oneOf(props.variant, inputVariantNames, inputDefaults.variant),
         highlight: props.highlight,
       }),
-      style: getColorVariables(props.color, 'input', inputDefaults.color),
+      style: getColorVariables(formField.color.value, 'input', inputDefaults.color),
     },
     ui: props.ui?.root?.(),
     exclude: inputUiExclude.root,

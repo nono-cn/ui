@@ -91,11 +91,11 @@ function arrowProps(state: TooltipContentState) {
 }
 
 defineExpose<TooltipExpose>({
-  setOpen: (open, options) => controller.setOpen(open, options),
-  close: (options) => controller.close(options),
-  toggle: (options) => controller.toggle(options),
-  isOpen: () => controller.isOpen(),
-  focus: () => controller.focus(),
+  setOpen: controller.setOpen,
+  close: controller.close,
+  toggle: controller.toggle,
+  isOpen: controller.isOpen,
+  focus: controller.focus,
 })
 </script>
 

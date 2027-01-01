@@ -13,9 +13,15 @@ import {
   type ButtonProps,
   type IconName,
 } from '@nono/ui'
-import { AlertClose, AlertDescription, AlertRoot, AlertTitle } from '@/components/Alert/anatomy'
+import {
+  AlertClose,
+  AlertDescription,
+  AlertRoot,
+  AlertTitle,
+  type AlertController,
+} from '@/components/Alert/anatomy'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
-import { focused, one } from '@test/shared/dom'
+import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
 import {
   alpha,
@@ -55,13 +61,6 @@ const viewCloseSlot = (props: Record<string, unknown> = {}) => (
     }}
   </Alert>
 )
-
-const renderExposed = async (props: Record<string, unknown> = {}) => {
-  const expose = ref<InstanceType<typeof Alert>>()
-  const onOpenChange = vi.fn()
-  await render(() => viewAlert({ ...props, onOpenChange, ref: expose }))
-  return { alert: expose.value!, onOpenChange }
-}
 
 describe('Alert', () => {
   describe('Ui', () => {
@@ -566,22 +565,15 @@ describe('Alert', () => {
 
   describe('Expose open, close, toggle and focus', () => {
     describe('the methods of the anatomy', () => {
-      it.each([
-        { method: 'open', defaultOpen: false, open: true },
-        { method: 'close', defaultOpen: true, open: false },
-        { method: 'toggle', defaultOpen: true, open: false },
-      ] as const)('$method reaches it, with its cause', async ({ method, defaultOpen, open }) => {
-        const cause = { reason: 'close-press', event: new MouseEvent('click') } as const
-        const { alert, onOpenChange } = await renderExposed({ defaultOpen })
-        alert[method](cause)
-        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(open, expect.objectContaining(cause))
-      })
-
-      it('focus reaches it', async () => {
-        const { alert } = await renderExposed()
-        alert.focus()
-        expect(focused(CLOSE_BUTTON)).toBe(true)
-      })
+      it.each(['open', 'close', 'toggle', 'focus'] as const)(
+        "%s is the controller's own",
+        async (method) => {
+          const expose = ref<InstanceType<typeof Alert>>()
+          await render(() => viewAlert({ ref: expose }))
+          const { controller } = received(ROOT, AlertRoot)!.props as { controller: AlertController }
+          expect(expose.value![method]).toBe(controller[method])
+        },
+      )
     })
   })
 })

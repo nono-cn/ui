@@ -1,32 +1,42 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import { ref } from 'vue'
+import { userEvent } from 'vitest/browser'
+import { h, ref } from 'vue'
 import { FieldDescription, FieldError, FieldLabel, Field as FieldRoot } from '@ui-sdk/vue/field'
 import {
+  Checkbox,
   Field,
+  fieldIndicators,
   fieldUiExclude,
   Input,
+  themeColors,
   type FieldErrorItem,
+  type FieldIndicator,
   type FieldProps,
   type FieldSize,
 } from '@nono/ui'
+import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { all, one } from '@test/shared/dom'
-import { look } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import { received } from '@test/shared/received'
+import { forceStates } from '@test/shared/states'
 import {
+  alpha,
   boxOf,
   color,
   expectCenteredRow,
   expectFullWidth,
   expectStyle,
+  radius,
   spacing,
   text,
+  topmostAt,
   weight,
 } from '@test/shared/styles'
 import { attrsTests, uiTests } from '@test/shared/ui'
 
 const ROOT = '[data-ui="field-root"]'
+const BODY = '[data-ui="field-body"]'
 const HEADER = '[data-ui="field-header"]'
 const LABEL = '[data-ui="field-label"]'
 const HINT = '[data-ui="field-hint"]'
@@ -35,6 +45,7 @@ const DESCRIPTION = '[data-ui="field-description"]'
 const ERROR = '[data-ui="field-error"]'
 const CONTROL = '[data-testid="control"]'
 const INPUT = '[data-ui="input-root"]'
+const CHECKBOX = '[data-ui="checkbox-root"]'
 
 const label = 'Email'
 const hint = 'Optional'
@@ -74,7 +85,7 @@ describe('Field', () => {
   describe('Ui', () => {
     uiTests({
       name: 'field',
-      nodes: ['root', 'header', 'label', 'hint', 'description', 'container', 'error'],
+      nodes: ['root', 'body', 'header', 'label', 'hint', 'description', 'container', 'error'],
       render: viewField,
       kept: fieldUiExclude,
     })
@@ -91,7 +102,7 @@ describe('Field', () => {
           <Input />
         </Field>
       ),
-      changes: { size: ['xs', 'xl'] },
+      changes: { size: ['xs', 'xl'], color: ['info', 'success'] },
     })
   })
 
@@ -105,7 +116,7 @@ describe('Field', () => {
         expect(received(ROOT, FieldRoot)).toBeDefined()
       })
 
-      it('it is a full-width column', () => {
+      it('it is a full-width grid', () => {
         expect(one(ROOT)).toHaveStyle({ display: 'grid' })
         expectFullWidth(ROOT)
       })
@@ -130,7 +141,7 @@ describe('Field', () => {
       it('it is in a header, a div that is the first thing in the field', () => {
         expect(one(HEADER)!.tagName).toBe('DIV')
         expect(one(LABEL)!.parentElement).toBe(one(HEADER))
-        expect(one(ROOT)!.firstElementChild).toBe(one(HEADER))
+        expect(one(BODY)!.firstElementChild).toBe(one(HEADER))
       })
 
       it("its text can't be selected", () => {
@@ -269,7 +280,7 @@ describe('Field', () => {
       })
 
       it('it is under the control', () => {
-        expect(one(CONTAINER)!.nextElementSibling).toBe(one(ERROR))
+        expect(one(BODY)!.nextElementSibling).toBe(one(ERROR))
       })
 
       it('it is in the error color', () => {
@@ -287,7 +298,8 @@ describe('Field', () => {
     describe('with errors and description', () => {
       it('both show, the error after the description', async () => {
         await render(Field, { props: { invalid: true, errors, description } })
-        expect([...one(ROOT)!.children]).toEqual([one(CONTAINER), one(DESCRIPTION), one(ERROR)])
+        expect([...one(BODY)!.children]).toEqual([one(CONTAINER), one(DESCRIPTION)])
+        expect([...one(ROOT)!.children]).toEqual([one(BODY), one(ERROR)])
       })
     })
 
@@ -370,6 +382,297 @@ describe('Field', () => {
     })
   })
 
+  describe('Prop variant', () => {
+    const onCheckedChange = vi.fn()
+
+    const renderCard = (
+      props: Record<string, unknown> = {},
+      control: Record<string, unknown> = {},
+    ) => {
+      onCheckedChange.mockClear()
+      return render(() => (
+        <Field variant="card" label={label} description={description} {...props}>
+          <Checkbox onCheckedChange={onCheckedChange} {...control} />
+        </Field>
+      ))
+    }
+
+    const hover = async () => {
+      one(BODY)!.setAttribute('data-force', 'hover')
+      await forceStates()
+    }
+
+    const press = async (x: number, y: number) => {
+      const root = boxOf(ROOT)
+      await userEvent.click(one(ROOT)!, { position: { x: x - root.left, y: y - root.top } })
+    }
+
+    describe('with variant list', () => {
+      it('the header, the control and the description are in a div that draws no box', async () => {
+        await render(viewField({ variant: 'list' }))
+        expect(one(BODY)!.tagName).toBe('DIV')
+        expect([...one(BODY)!.children]).toEqual([one(HEADER), one(CONTAINER), one(DESCRIPTION)])
+        expect(one(BODY)).toHaveStyle({ display: 'contents' })
+      })
+    })
+
+    describe('with variant card', () => {
+      it('the header, the control and the description are in the card, a div', async () => {
+        await renderCard()
+        expect(one(BODY)!.tagName).toBe('DIV')
+        expect([...one(BODY)!.children]).toEqual([one(HEADER), one(CONTAINER), one(DESCRIPTION)])
+      })
+
+      it('the errors are under the card, outside it, and pressing them does not reach the control', async () => {
+        await renderCard({ invalid: true, errors })
+        expect(one(BODY)!.contains(one(ERROR))).toBe(false)
+        const { left, top, height } = boxOf(ERROR)
+        expect(top).toBeGreaterThanOrEqual(boxOf(BODY).bottom)
+        await press(left + 10, top + height / 2)
+        expect(onCheckedChange).not.toHaveBeenCalled()
+      })
+
+      it('pressing the description reaches the control, once', async () => {
+        await renderCard()
+        const { left, top, height } = boxOf(DESCRIPTION)
+        await press(left + 10, top + height / 2)
+        expect(onCheckedChange).toHaveBeenCalledOnce()
+      })
+
+      it('pressing the empty space next to the control reaches the control, once', async () => {
+        await renderCard()
+        const { top, height } = boxOf(CONTAINER)
+        await press(boxOf(CHECKBOX).right + 20, top + height / 2)
+        expect(onCheckedChange).toHaveBeenCalledOnce()
+      })
+
+      it('pressing the padding of the card reaches the control, once', async () => {
+        await renderCard()
+        const { right, bottom } = boxOf(BODY)
+        await press(right - 6, bottom - 6)
+        expect(onCheckedChange).toHaveBeenCalledOnce()
+      })
+
+      it('pressing the border of the card reaches the control, once', async () => {
+        await renderCard()
+        const { left, top, height } = boxOf(BODY)
+        await press(left, top + height / 2)
+        expect(onCheckedChange).toHaveBeenCalledOnce()
+      })
+
+      it('the control receives its own presses, not the card', async () => {
+        await renderCard()
+        expect(topmostAt(CHECKBOX)).toBe(one(CHECKBOX))
+      })
+
+      it('what it holds is a little apart', async () => {
+        await renderCard()
+        expectStyle(BODY, { rowGap: spacing(1.5) })
+      })
+
+      it('it has a border in the border color', async () => {
+        await renderCard()
+        expect(one(BODY)).toHaveStyle({ borderStyle: 'solid', borderWidth: '1px' })
+        expectStyle(BODY, { borderColor: color('border') })
+      })
+
+      it('it has rounded corners', async () => {
+        await renderCard()
+        expectStyle(BODY, { borderRadius: radius('lg') })
+      })
+
+      it('it has no background, and a muted one on hover', async () => {
+        await renderCard()
+        expectStyle(BODY, { backgroundColor: 'transparent' })
+        await hover()
+        expectStyle(BODY, { backgroundColor: alpha('--muted', 50) })
+      })
+
+      it('its colors change smoothly', async () => {
+        await renderCard()
+        expect(one(BODY)).toHaveStyle({ transitionProperty: 'background-color, border-color' })
+      })
+
+      it('it has a pointer cursor, its label too', async () => {
+        await renderCard()
+        expect(one(BODY)).toHaveStyle({ cursor: 'pointer' })
+        expect(one(LABEL)).toHaveStyle({ cursor: 'pointer' })
+      })
+    })
+
+    describe('with variant card and size', () => {
+      it.each<{ size: FieldSize; padding: number }>([
+        { size: 'xs', padding: 2.5 },
+        { size: 'sm', padding: 3 },
+        { size: 'md', padding: 3.5 },
+        { size: 'lg', padding: 4 },
+        { size: 'xl', padding: 4.5 },
+      ])('its padding grows with the size, with $size', async ({ size, padding }) => {
+        await renderCard({ size })
+        expectStyle(BODY, { padding: spacing(padding) })
+      })
+    })
+
+    describe('with variant card and orientation horizontal', () => {
+      beforeEach(async () => {
+        await renderCard({ orientation: 'horizontal', invalid: true, errors })
+      })
+
+      it('the control is next to the label, a little apart, inside the card', () => {
+        expect(boxOf(CHECKBOX).left).toBeGreaterThan(boxOf(BODY).left)
+        expect(boxOf(LABEL).left).toBeGreaterThan(boxOf(CHECKBOX).right)
+        expect(boxOf(CHECKBOX).top).toBeLessThan(boxOf(LABEL).bottom)
+        expectStyle(BODY, { columnGap: spacing(2) })
+      })
+
+      it('the texts take the space the control leaves', () => {
+        expect(boxOf(CONTAINER).width).toBeCloseTo(boxOf(CHECKBOX).width, 1)
+      })
+
+      it('the errors start at the edge of the card, not under the label', () => {
+        expect(boxOf(ERROR).left).toBeCloseTo(boxOf(BODY).left, 1)
+      })
+    })
+
+    describe('with variant card and a checked control', () => {
+      describe.each([true, 'indeterminate'])('with modelValue %s', (modelValue) => {
+        beforeEach(async () => {
+          await renderCard({}, { modelValue })
+        })
+
+        it('its border is in the text tone of the color', () => {
+          expectStyle(BODY, { borderColor: 'var(--field-color-text)' })
+        })
+
+        it('its background is the color at 10%, on hover too', async () => {
+          expectStyle(BODY, { backgroundColor: alpha('--field-color', 10) })
+          await hover()
+          expectStyle(BODY, { backgroundColor: alpha('--field-color', 10) })
+        })
+      })
+    })
+
+    describe('with variant card and invalid', () => {
+      it.each([false, true])(
+        'its border is in the error color, with its control checked %s',
+        async (modelValue) => {
+          await renderCard({ invalid: true }, { modelValue })
+          expectStyle(BODY, { borderColor: color('error') })
+        },
+      )
+    })
+
+    describe('with variant card and a disabled control', () => {
+      describe.each([
+        { by: 'the field', field: { disabled: true }, control: {} },
+        { by: 'itself', field: {}, control: { disabled: true } },
+      ])('disabled by $by', ({ field, control }) => {
+        beforeEach(async () => {
+          await renderCard(field, control)
+        })
+
+        it('it has a not-allowed cursor', () => {
+          expect(one(BODY)).toHaveStyle({ cursor: 'not-allowed' })
+        })
+
+        it('it has no background on hover', async () => {
+          await hover()
+          expectStyle(BODY, { backgroundColor: 'transparent' })
+        })
+      })
+    })
+
+    describe('with variant card and a read-only control', () => {
+      beforeEach(async () => {
+        await renderCard({}, { readOnly: true })
+      })
+
+      it('it has the default cursor', () => {
+        expect(one(BODY)).toHaveStyle({ cursor: 'default' })
+      })
+
+      it('it has no background on hover', async () => {
+        await hover()
+        expectStyle(BODY, { backgroundColor: 'transparent' })
+      })
+    })
+
+    describe('with variant card and a control both disabled and read-only', () => {
+      it('it has a not-allowed cursor', async () => {
+        await renderCard({}, { disabled: true, readOnly: true })
+        expect(one(BODY)).toHaveStyle({ cursor: 'not-allowed' })
+      })
+    })
+
+    describe('with variant card and a link or a button', () => {
+      describe.each([
+        { slot: 'label', tag: 'a' },
+        { slot: 'label', tag: 'button' },
+        { slot: 'description', tag: 'a' },
+        { slot: 'description', tag: 'button' },
+      ])('$tag in the $slot', ({ slot, tag }) => {
+        const onPress = vi.fn()
+
+        beforeEach(async () => {
+          onPress.mockClear()
+          onCheckedChange.mockClear()
+          await render(() => (
+            <Field variant="card" label={label}>
+              {{
+                default: () => <Checkbox onCheckedChange={onCheckedChange} />,
+                [slot]: () =>
+                  h(tag, { href: '#terms', 'data-testid': 'link', onClick: onPress }, 'Terms'),
+              }}
+            </Field>
+          ))
+          await userEvent.click(one('[data-testid="link"]')!)
+        })
+
+        it('the link or the button receives the press', () => {
+          expect(onPress).toHaveBeenCalledOnce()
+        })
+
+        it('the control does not change', () => {
+          expect(onCheckedChange).not.toHaveBeenCalled()
+        })
+      })
+    })
+
+    describe('with variant unknown', () => {
+      it.each(['table', undefined])('it looks like list with %s', async (variant) => {
+        const unknown = (await render(viewTexts({ variant }))).container
+        const list = (await render(viewTexts({ variant: 'list' }))).container
+        expect(unknown.innerHTML).toBe(list.innerHTML)
+      })
+    })
+  })
+
+  describe('Prop color', () => {
+    describe.each(themeColors)('with color %s', (color) => {
+      it(`it uses the --${color} tokens`, async () => {
+        await render(viewField({ color }))
+        expectTokens(one(ROOT)!, 'field', color)
+      })
+    })
+
+    describe('with color custom token', () => {
+      it('it uses --custom, --custom-foreground and --custom-text', async () => {
+        await render(() => <div style={customTokens}>{viewField({ color: 'custom' })}</div>)
+        expectTokens(one(ROOT)!, 'field', 'custom')
+      })
+    })
+
+    describe('with color unknown', () => {
+      it.each([undefined, '', '#db2777', 'missing'])(
+        'it looks like primary with %j',
+        async (color) => {
+          await render(viewField({ color }))
+          expectFill(one(ROOT)!, 'field', 'primary')
+        },
+      )
+    })
+  })
+
   describe('Prop size', () => {
     describe.each(sizes)('with size $size', ({ size, fact, fontSize }) => {
       it(fact, async () => {
@@ -387,18 +690,144 @@ describe('Field', () => {
         expect(unknown.innerHTML).toBe(md.innerHTML)
       })
     })
+  })
 
-    describe('with size and a control', () => {
-      it('the input looks like one with size xl', async () => {
-        const alone = (await render(Input, { props: { size: 'xl' } })).container
-        const inside = (
+  describe('Prop orientation', () => {
+    const middle = ({ top, height }: DOMRect) => top + height / 2
+
+    describe('with orientation vertical', () => {
+      it('the header, the control, the description and the errors are one under the other, in that order', async () => {
+        await render(viewField({ orientation: 'vertical' }))
+        const boxes = [HEADER, CONTAINER, DESCRIPTION, ERROR].map(boxOf)
+        boxes.slice(1).forEach((box, index) => {
+          expect(box.top).toBeGreaterThanOrEqual(boxes[index]!.bottom)
+        })
+      })
+    })
+
+    describe('with orientation vertical and indicator', () => {
+      it('it looks like one without indicator', async () => {
+        const given = (await render(viewTexts({ orientation: 'vertical', indicator: 'end' })))
+          .container
+        const without = (await render(viewTexts({ orientation: 'vertical' }))).container
+        expect(given.innerHTML).toBe(without.innerHTML)
+      })
+    })
+
+    describe.each<{ indicator: FieldIndicator; place: string }>([
+      { indicator: 'start', place: 'before' },
+      { indicator: 'end', place: 'after' },
+    ])('with orientation horizontal and indicator $indicator', ({ indicator, place }) => {
+      const onCheckedChange = vi.fn()
+
+      const gap = () => {
+        const [control, text] = [boxOf(CONTAINER), boxOf(LABEL)]
+        return indicator === 'start' ? [control.right, text.left] : [text.right, control.left]
+      }
+
+      beforeEach(async () => {
+        onCheckedChange.mockClear()
+        await render(() => (
+          <Field
+            label={label}
+            description={description}
+            invalid
+            errors={errors}
+            orientation="horizontal"
+            indicator={indicator}
+          >
+            <Checkbox onCheckedChange={onCheckedChange} />
+          </Field>
+        ))
+      })
+
+      it(`the control is ${place} the label, a little apart`, () => {
+        const [from, to] = gap()
+        expect(to).toBeGreaterThan(from!)
+        expectStyle(ROOT, { columnGap: spacing(2) })
+      })
+
+      it('the control is centered on the label', () => {
+        expect(middle(boxOf(CHECKBOX))).toBeCloseTo(middle(boxOf(LABEL)), 1)
+      })
+
+      it('the description and the errors are under the label, aligned with it', () => {
+        expect(boxOf(DESCRIPTION).top).toBeGreaterThanOrEqual(boxOf(LABEL).bottom)
+        expect(boxOf(ERROR).top).toBeGreaterThanOrEqual(boxOf(DESCRIPTION).bottom)
+        expect(boxOf(DESCRIPTION).left).toBeCloseTo(boxOf(LABEL).left, 1)
+        expect(boxOf(ERROR).left).toBeCloseTo(boxOf(LABEL).left, 1)
+      })
+
+      it('the texts take the space the control leaves', () => {
+        const [from, to] = gap()
+        const space = boxOf(ROOT).width - boxOf(CHECKBOX).width - (to! - from!)
+        for (const selector of [HEADER, LABEL, DESCRIPTION, ERROR]) {
+          expect(boxOf(selector).width).toBeCloseTo(space, 1)
+        }
+      })
+
+      it('pressing the space between the control and the label reaches the control, once', async () => {
+        const root = boxOf(ROOT)
+        const [from, to] = gap()
+        const position = { x: (from! + to!) / 2 - root.left, y: middle(boxOf(LABEL)) - root.top }
+        await userEvent.click(one(ROOT)!, { position })
+        expect(onCheckedChange).toHaveBeenCalledOnce()
+      })
+    })
+
+    describe('with orientation horizontal and a label of several lines', () => {
+      describe.each(fieldIndicators)('with indicator %s', (indicator) => {
+        it.each(sizes)(
+          'the control is centered on its first line, with size $size',
+          async ({ size }) => {
+            await render(() => (
+              <Field
+                label={description}
+                orientation="horizontal"
+                indicator={indicator}
+                size={size}
+                style="width: 8rem"
+              >
+                <Checkbox />
+              </Field>
+            ))
+            const line = parseFloat(getComputedStyle(one(LABEL)!).lineHeight)
+            expect(boxOf(LABEL).height).toBeGreaterThan(line * 1.5)
+            expect(middle(boxOf(CHECKBOX))).toBeCloseTo(boxOf(LABEL).top + line / 2, 1)
+          },
+        )
+      })
+    })
+
+    describe('with orientation horizontal and a tall control', () => {
+      it.each(fieldIndicators)(
+        'the header is centered on the control, with indicator %s',
+        async (indicator) => {
           await render(() => (
-            <Field size="xl">
-              <Input />
+            <Field label={label} orientation="horizontal" indicator={indicator}>
+              <Input size="xl" />
             </Field>
           ))
-        ).container
-        expect(look(inside.querySelector(INPUT)!)).toEqual(look(alone.querySelector(INPUT)!))
+          expect(boxOf(INPUT).height).toBeGreaterThan(boxOf(HEADER).height)
+          expect(middle(boxOf(HEADER))).toBeCloseTo(middle(boxOf(INPUT)), 1)
+        },
+      )
+    })
+
+    describe('with orientation unknown', () => {
+      it.each(['diagonal', undefined])('it looks like vertical with %s', async (orientation) => {
+        const unknown = (await render(viewTexts({ orientation }))).container
+        const vertical = (await render(viewTexts({ orientation: 'vertical' }))).container
+        expect(unknown.innerHTML).toBe(vertical.innerHTML)
+      })
+    })
+
+    describe('with indicator unknown', () => {
+      it.each(['top', undefined])('it looks like start with %s', async (indicator) => {
+        const horizontal = { orientation: 'horizontal' }
+        const unknown = (await render(viewTexts({ ...horizontal, indicator }))).container
+        const start = (await render(viewTexts({ ...horizontal, indicator: 'start' }))).container
+        expect(unknown.innerHTML).toBe(start.innerHTML)
       })
     })
   })
@@ -413,7 +842,7 @@ describe('Field', () => {
         ))
         expect(one(CONTAINER)!.innerHTML).toBe('<b>Slot</b>')
         expect(one(CONTAINER)!.tagName).toBe('DIV')
-        expect([...one(ROOT)!.children]).toEqual([one(HEADER), one(CONTAINER), one(DESCRIPTION)])
+        expect([...one(BODY)!.children]).toEqual([one(HEADER), one(CONTAINER), one(DESCRIPTION)])
       })
 
       it('the container is the reference for what is positioned inside it', async () => {

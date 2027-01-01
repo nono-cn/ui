@@ -8,6 +8,8 @@ import type { checkboxSizes } from '@/components/Checkbox/constants'
 import type { UiResolver } from '@/composables/useUi'
 import type { IconName } from '@/icons'
 
+export type { CheckboxCheckedChangeReason, CheckedState }
+
 export type CheckboxSize = (typeof checkboxSizes)[number]
 
 export type CheckboxChangeDetails = ChangeDetails<CheckboxCheckedChangeReason>

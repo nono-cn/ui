@@ -1,224 +1,188 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import {
-  Button,
+  Checkbox,
+  Field,
+  fieldIndicators,
+  fieldOrientations,
+  fieldSizes,
+  Input,
   Link,
-  Tooltip,
-  tooltipAligns,
-  tooltipDefaults,
-  tooltipSides,
-  tooltipTypes,
-  type TooltipAlign,
-  type TooltipSide,
-  type TooltipType,
+  Textarea,
+  themeColors,
 } from '@nono/ui'
 
-const text = ref('Add to library')
-const shortcut = ref('mod+s')
-const type = ref<TooltipType | ''>('')
-const side = ref<TooltipSide>(tooltipDefaults.side)
-const align = ref<TooltipAlign>(tooltipDefaults.align)
-const arrow = ref(true)
-const disabled = ref(false)
-const toggleable = ref(false)
-const closeOnPress = ref(true)
-const isOpen = ref(false)
-const isCopied = ref(false)
-const tooltip = ref<InstanceType<typeof Tooltip>>()
-const lastChange = ref('none')
+const description = 'The description of the field'
+const errors = [{ message: 'The error of the field' }]
+const longLabel =
+  'A label as long as this one wraps into several lines when there is no room for it, and the control stays next to the first one'
 </script>
 
 <template>
   <main
-    class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-sm [&_h3]:text-muted-foreground [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
+    class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Tooltip</h1>
+    <h1 class="text-2xl font-semibold">Field</h1>
 
     <section>
-      <h2>props</h2>
-      <div
-        class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm [&_input:not([type])]:rounded [&_input:not([type])]:border [&_input:not([type])]:bg-background [&_input:not([type])]:px-2 [&_input:not([type])]:py-1 [&_label]:flex [&_label]:items-center [&_label]:gap-2 [&_select]:rounded [&_select]:border [&_select]:bg-background [&_select]:px-2 [&_select]:py-1"
-      >
-        <label>text <input v-model="text" /></label>
-        <label>shortcut <input v-model="shortcut" /></label>
-        <label>
-          type
-          <select v-model="type">
-            <option value="">not given</option>
-            <option v-for="name in tooltipTypes" :key="name">{{ name }}</option>
-          </select>
-        </label>
-        <label>
-          side
-          <select v-model="side">
-            <option v-for="name in tooltipSides" :key="name">{{ name }}</option>
-          </select>
-        </label>
-        <label>
-          align
-          <select v-model="align">
-            <option v-for="name in tooltipAligns" :key="name">{{ name }}</option>
-          </select>
-        </label>
-        <label><input v-model="arrow" type="checkbox" /> arrow</label>
-        <label><input v-model="disabled" type="checkbox" /> disabled</label>
-        <label><input v-model="toggleable" type="checkbox" /> toggleable</label>
-        <label><input v-model="closeOnPress" type="checkbox" /> closeOnPress</label>
-      </div>
-      <div class="flex items-center justify-center rounded-lg border border-dashed p-16">
-        <Tooltip
-          ref="tooltip"
-          v-model:open="isOpen"
-          :text="text"
-          :shortcut="shortcut"
-          :type="type || undefined"
-          :side="side"
-          :align="align"
-          :arrow="arrow"
-          :disabled="disabled"
-          :toggleable="toggleable"
-          :close-on-press="closeOnPress"
-          @open-change="(open, { reason }) => (lastChange = `${open}, ${reason}`)"
+      <h2>orientation</h2>
+      <div class="grid max-w-3xl items-start gap-8 md:grid-cols-2">
+        <Field
+          v-for="orientation in fieldOrientations"
+          :key="orientation"
+          :label="orientation"
+          :description="description"
+          :orientation="orientation"
         >
-          <Button label="Hover or focus me" variant="outline" />
-        </Tooltip>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 text-sm">
-        <Button label="setOpen(true)" size="sm" variant="outline" @click="tooltip?.setOpen(true)" />
-        <Button label="focus()" size="sm" variant="outline" @click="tooltip?.focus()" />
-        <span>open: {{ isOpen }}</span>
-        <span>openChange: {{ lastChange }}</span>
+          <Checkbox />
+        </Field>
       </div>
     </section>
 
-    <section>
-      <h2>side and arrow</h2>
-      <div class="flex flex-wrap items-center gap-3">
-        <Tooltip v-for="name in tooltipSides" :key="name" text="Add to library" :side="name" arrow>
-          <Button :label="name" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>align</h2>
-      <div class="flex flex-wrap items-center gap-3">
-        <Tooltip v-for="name in tooltipAligns" :key="name" text="Library" :align="name" arrow>
-          <Button :label="`Aligned to the ${name}`" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>sideOffset, alignOffset, delay and closeDelay</h2>
-      <div class="flex flex-wrap items-center gap-3">
-        <Tooltip text="Far from it" :side-offset="24">
-          <Button label="sideOffset 24" variant="outline" />
-        </Tooltip>
-        <Tooltip text="Shifted" align="start" :align-offset="24">
-          <Button label="alignOffset 24" variant="outline" />
-        </Tooltip>
-        <Tooltip text="At once" :delay="0">
-          <Button label="delay 0" variant="outline" />
-        </Tooltip>
-        <Tooltip text="Stays for a second" :close-delay="1000">
-          <Button label="closeDelay 1000" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>Icon buttons named by their tooltip: after the first one, the next open at once</h2>
-      <div class="flex flex-wrap items-center gap-3">
-        <Tooltip text="Save" shortcut="mod+s">
-          <Button icon="save" variant="outline" />
-        </Tooltip>
-        <Tooltip text="Search" shortcut="mod+k">
-          <Button icon="search" variant="outline" />
-        </Tooltip>
-        <Tooltip text="Upload">
-          <Button icon="upload" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>Triggers</h2>
-      <div class="flex flex-wrap items-center gap-3 text-sm">
-        <Tooltip text="Opens the settings">
-          <Link href="#settings" label="Link" />
-        </Tooltip>
-        <Tooltip text="Files in the trash still use storage" toggleable>
-          <Button icon="info" aria-label="About storage, toggleable" variant="plain" />
-        </Tooltip>
-        <Tooltip text="Add a title to publish">
-          <Button label="Disabled, focusable" disabled focusable-when-disabled />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>Long text</h2>
-      <div class="flex">
-        <Tooltip
-          text="A tooltip is never wider than the room there is on the page, so a text as long as this one wraps into lines of a similar length instead of leaving a single word alone on the last one, which would be harder to read, whatever the width of the window it opens in."
-          arrow
+    <section v-for="indicator in fieldIndicators" :key="indicator">
+      <h2>horizontal, indicator {{ indicator }}</h2>
+      <div class="grid max-w-3xl items-start gap-8 md:grid-cols-2">
+        <Field label="Only a label" orientation="horizontal" :indicator="indicator">
+          <Checkbox />
+        </Field>
+        <Field
+          label="With a description"
+          :description="description"
+          orientation="horizontal"
+          :indicator="indicator"
         >
-          <Button label="Long text" variant="outline" />
-        </Tooltip>
+          <Checkbox />
+        </Field>
+        <Field
+          label="With a hint and an error"
+          hint="Optional"
+          :description="description"
+          orientation="horizontal"
+          :indicator="indicator"
+          invalid
+          :errors="errors"
+        >
+          <Checkbox />
+        </Field>
+        <Field
+          :label="longLabel"
+          :description="description"
+          orientation="horizontal"
+          :indicator="indicator"
+        >
+          <Checkbox />
+        </Field>
       </div>
     </section>
 
     <section>
-      <h2>Slots</h2>
-      <div class="grid items-start gap-8 md:grid-cols-3">
-        <div class="flex flex-col items-start gap-2">
-          <h3>default: receives open</h3>
-          <Tooltip text="Add to library">
-            <template #default="{ open }">
-              <Button :label="open ? 'Open' : 'Closed'" variant="outline" />
-            </template>
-          </Tooltip>
-        </div>
-        <div class="flex flex-col items-start gap-2">
-          <h3>content, with closeOnPress false</h3>
-          <Tooltip
-            :close-on-press="false"
-            @open-change-complete="(open) => !open && (isCopied = false)"
+      <h2>card</h2>
+      <div class="grid max-w-3xl items-start gap-4 md:grid-cols-2">
+        <Field
+          v-for="indicator in fieldIndicators"
+          :key="indicator"
+          variant="card"
+          :label="`horizontal, ${indicator}`"
+          :description="description"
+          orientation="horizontal"
+          :indicator="indicator"
+        >
+          <Checkbox />
+        </Field>
+        <Field variant="card" label="vertical" :description="description">
+          <Checkbox />
+        </Field>
+        <Field variant="card" label="With an input" hint="Optional" :description="description">
+          <Input placeholder="hollis@example.com" />
+        </Field>
+        <Field variant="card" label="With a textarea" hint="Optional" :description="description">
+          <Textarea />
+        </Field>
+        <Field
+          variant="card"
+          label="With an error"
+          :description="description"
+          orientation="horizontal"
+          invalid
+          :errors="errors"
+        >
+          <Checkbox />
+        </Field>
+        <Field variant="card" label="With a link" orientation="horizontal">
+          <Checkbox />
+          <template #description>It opens <Link href="#terms" label="the terms" /></template>
+        </Field>
+        <Field
+          variant="card"
+          label="Disabled"
+          :description="description"
+          orientation="horizontal"
+          disabled
+        >
+          <Checkbox :default-value="true" />
+        </Field>
+        <Field variant="card" label="Read-only" :description="description" orientation="horizontal">
+          <Checkbox read-only :default-value="true" />
+        </Field>
+      </div>
+    </section>
+
+    <section>
+      <h2>card, color</h2>
+      <div class="grid max-w-3xl items-start gap-4 md:grid-cols-2">
+        <template v-for="color in themeColors" :key="color">
+          <Field
+            variant="card"
+            :color="color"
+            :label="color"
+            :description="description"
+            orientation="horizontal"
           >
-            <Button label="Copy" variant="outline" @click="isCopied = true" />
-            <template #content>
-              <strong>{{ isCopied ? 'Copied' : 'Copy to the clipboard' }}</strong>
-            </template>
-          </Tooltip>
-        </div>
-        <div class="flex flex-col items-start gap-2">
-          <h3>shortcut: receives text</h3>
-          <Tooltip text="Save" shortcut="mod+s">
-            <Button label="Save" variant="outline" />
-            <template #shortcut="{ text: keys }">
-              <span class="text-muted-foreground">({{ keys }})</span>
-            </template>
-          </Tooltip>
-        </div>
+            <Checkbox :default-value="true" />
+          </Field>
+          <Field
+            variant="card"
+            :color="color"
+            :label="color"
+            :description="description"
+            orientation="horizontal"
+            indicator="end"
+          >
+            <Checkbox :default-value="true" />
+          </Field>
+        </template>
       </div>
     </section>
 
     <section>
-      <h2>ui</h2>
-      <div class="flex">
-        <Tooltip
-          text="Styled"
-          shortcut="mod+s"
-          arrow
-          :ui="{
-            content: () => ({ class: 'bg-muted' }),
-            shortcut: () => ({ class: 'rounded-full' }),
-            arrow: () => ({ class: 'bg-muted' }),
-          }"
+      <h2>card, size</h2>
+      <div class="flex max-w-sm flex-col gap-4">
+        <Field
+          v-for="size in fieldSizes"
+          :key="size"
+          variant="card"
+          :label="size"
+          :description="description"
+          orientation="horizontal"
+          :size="size"
         >
-          <Button label="Styled" variant="outline" />
-        </Tooltip>
+          <Checkbox />
+        </Field>
+      </div>
+    </section>
+
+    <section>
+      <h2>horizontal, size</h2>
+      <div class="flex max-w-sm flex-col gap-4">
+        <Field
+          v-for="size in fieldSizes"
+          :key="size"
+          :label="size"
+          :description="description"
+          orientation="horizontal"
+          :size="size"
+        >
+          <Checkbox />
+        </Field>
       </div>
     </section>
   </main>

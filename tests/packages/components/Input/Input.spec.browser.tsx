@@ -789,6 +789,28 @@ describe('Input', () => {
       })
     })
 
+    describe('in field with color', () => {
+      it('it uses the --success tokens', async () => {
+        await render(() => (
+          <Field color="success">
+            <Input />
+          </Field>
+        ))
+        expectTokens(one(ROOT)!, 'input', 'success')
+      })
+    })
+
+    describe('in field with own color', () => {
+      it('it uses the --info tokens', async () => {
+        await render(() => (
+          <Field color="success">
+            <Input color="info" />
+          </Field>
+        ))
+        expectTokens(one(ROOT)!, 'input', 'info')
+      })
+    })
+
     describe('in narrow field', () => {
       it('it is as wide as the Field, not wider', async () => {
         await render(() => (
