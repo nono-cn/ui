@@ -178,6 +178,46 @@ While it is indeterminate, the checkbox MUST show `indeterminateIcon` as its mar
 - **WHEN** `indeterminateIcon` is not given and the checkbox is indeterminate
 - **THEN** the mark is the minus icon
 
+### Requirement: Prop disabled
+
+`disabled` MUST be passed to ui-sdk's `Checkbox`. While disabled, the checkbox MUST look faded, with a not-allowed cursor.
+
+#### Scenario: with disabled
+
+- **WHEN** `disabled` is true
+- **THEN** ui-sdk's `Checkbox` receives it
+- **AND** it is faded (`has-[>[data-disabled]]:opacity-50`)
+- **AND** it has a not-allowed cursor (`has-[>[data-disabled]]:cursor-not-allowed`)
+
+### Requirement: Prop readOnly
+
+`readOnly` MUST be passed to ui-sdk's `Checkbox`, and MUST NOT reach it as false when it is not given. While read-only, the checkbox MUST have the default cursor, unless it is disabled too.
+
+#### Scenario: with readOnly
+
+- **WHEN** `readOnly` is true
+- **THEN** ui-sdk's `Checkbox` receives it
+- **AND** it has the default cursor (`has-[>[data-readonly]:not([data-disabled])]:cursor-default`)
+
+#### Scenario: with readOnly and disabled
+
+- **WHEN** `readOnly` and `disabled` are true
+- **THEN** it has a not-allowed cursor
+
+#### Scenario: with readOnly not given
+
+- **WHEN** `readOnly` is not given
+- **THEN** ui-sdk's `Checkbox` receives no `readOnly`
+
+### Requirement: Prop required
+
+`required` MUST be passed to ui-sdk's `Checkbox`.
+
+#### Scenario: with required
+
+- **WHEN** `required` is true
+- **THEN** ui-sdk's `Checkbox` receives it
+
 ### Requirement: Emit checkedChange
 
 The checkbox MUST emit `checkedChange` when ui-sdk's `Checkbox` does, with the same values.

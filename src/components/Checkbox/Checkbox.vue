@@ -30,6 +30,9 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   size: checkboxDefaults.size,
   icon: checkboxDefaults.icon,
   indeterminateIcon: checkboxDefaults.indeterminateIcon,
+  disabled: undefined,
+  readOnly: undefined,
+  required: undefined,
 })
 const emit = defineEmits<CheckboxEmits>()
 defineSlots<CheckboxSlots>()
@@ -59,6 +62,9 @@ const controlProps = () => ({
   'onUpdate:checked': (value: CheckedState) => emit('update:modelValue', value),
   onCheckedChange: (checked: CheckedState, details: CheckboxChangeDetails) =>
     emit('checkedChange', checked, details),
+  disabled: props.disabled,
+  readOnly: props.readOnly,
+  required: props.required,
 })
 
 function indicatorProps(state: CheckboxIndicatorState) {

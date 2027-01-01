@@ -29,6 +29,9 @@ export interface CheckboxProps {
   size?: CheckboxSize
   icon?: IconName
   indeterminateIcon?: IconName
+  disabled?: boolean
+  readOnly?: boolean
+  required?: boolean
   ui?: CheckboxUi
 }
 

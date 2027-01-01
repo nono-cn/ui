@@ -301,6 +301,68 @@ describe('Checkbox', () => {
     })
   })
 
+  describe('Prop disabled', () => {
+    describe('with disabled', () => {
+      beforeEach(async () => {
+        await render(viewCheckbox({ disabled: true }))
+      })
+
+      it("ui-sdk's Checkbox receives it", () => {
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({ props: { disabled: true } })
+      })
+
+      it('it is faded', () => {
+        expect(one(ROOT)).toHaveStyle({ opacity: '0.5' })
+      })
+
+      it('it has a not-allowed cursor', () => {
+        expect(one(ROOT)).toHaveStyle({ cursor: 'not-allowed' })
+        expect(one(CONTROL)).toHaveStyle({ cursor: 'not-allowed' })
+      })
+    })
+  })
+
+  describe('Prop readOnly', () => {
+    describe('with readOnly', () => {
+      beforeEach(async () => {
+        await render(viewCheckbox({ readOnly: true }))
+      })
+
+      it("ui-sdk's Checkbox receives it", () => {
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({ props: { readOnly: true } })
+      })
+
+      it('it has the default cursor', () => {
+        expect(one(ROOT)).toHaveStyle({ cursor: 'default' })
+        expect(one(CONTROL)).toHaveStyle({ cursor: 'default' })
+      })
+    })
+
+    describe('with readOnly and disabled', () => {
+      it('it has a not-allowed cursor', async () => {
+        await render(viewCheckbox({ readOnly: true, disabled: true }))
+        expect(one(ROOT)).toHaveStyle({ cursor: 'not-allowed' })
+        expect(one(CONTROL)).toHaveStyle({ cursor: 'not-allowed' })
+      })
+    })
+
+    describe('with readOnly not given', () => {
+      it("ui-sdk's Checkbox receives no readOnly", async () => {
+        await render(viewCheckbox())
+        expect(received(CONTROL, CheckboxRoot)!.props.readOnly).toBeUndefined()
+      })
+    })
+  })
+
+  describe('Prop required', () => {
+    describe('with required', () => {
+      it("ui-sdk's Checkbox receives it", async () => {
+        await render(viewCheckbox({ required: true }))
+        expect(received(CONTROL, CheckboxRoot)).toMatchObject({ props: { required: true } })
+      })
+    })
+  })
+
   describe('Emit checkedChange', () => {
     describe('checkedChange', () => {
       it('the checkbox emits it once, with the same values', async () => {

@@ -83,6 +83,17 @@ const lastChange = ref('none')
     </section>
 
     <section>
+      <h2>disabled, readOnly and required</h2>
+      <div class="flex gap-3">
+        <Checkbox aria-label="disabled" disabled />
+        <Checkbox aria-label="disabled, checked" disabled :default-value="true" />
+        <Checkbox aria-label="readOnly" read-only :default-value="true" />
+        <Checkbox aria-label="readOnly and disabled" read-only disabled :default-value="true" />
+        <Checkbox aria-label="required" required />
+      </div>
+    </section>
+
+    <section>
       <h2>indicator slot</h2>
       <div class="flex items-center gap-3">
         <Checkbox

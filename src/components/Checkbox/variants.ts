@@ -5,6 +5,7 @@ import type { CheckboxSize } from '@/components/Checkbox/types'
 export const checkboxVariants = cva([
   'inline-flex w-fit cursor-pointer items-center align-middle',
   'transition-[background-color,border-color,box-shadow]',
+  'has-[>[data-readonly]:not([data-disabled])]:cursor-default has-[>[data-disabled]]:cursor-not-allowed has-[>[data-disabled]]:opacity-50',
 ])
 
 export const checkboxControlVariants = cva(
