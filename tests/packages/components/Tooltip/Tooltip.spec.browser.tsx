@@ -77,8 +77,8 @@ describe('Tooltip', () => {
         })
       })
 
-      it('it has a medium shadow', () => {
-        expectStyle(CONTENT, { boxShadow: shadow('md') })
+      it('it has a small shadow', () => {
+        expectStyle(CONTENT, { boxShadow: shadow('sm') })
       })
 
       it('its text is extra small', () => {

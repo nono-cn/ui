@@ -20,7 +20,7 @@ Every tooltip MUST show its content in ui-sdk's `TooltipContent`: a small raised
 - **AND** it has rounded corners (`rounded-md`)
 - **AND** it has a border in the border color (`border border-border`)
 - **AND** it has the popover background and text (`bg-popover text-popover-foreground`)
-- **AND** it has a medium shadow (`shadow-md`)
+- **AND** it has a small shadow (`shadow-sm`)
 - **AND** its text is extra small (`text-xs`)
 - **AND** its lines have a similar length (`text-balance`)
 
