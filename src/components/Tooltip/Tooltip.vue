@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  createTooltipController,
   TooltipArrow,
   TooltipContent,
   Tooltip as TooltipRoot,
@@ -19,6 +20,7 @@ import type {
   TooltipArrowState,
   TooltipContentState,
   TooltipEmits,
+  TooltipExpose,
   TooltipOpenChangeDetails,
   TooltipProps,
   TooltipShortcutState,
@@ -41,6 +43,8 @@ const props = withDefaults(defineProps<TooltipProps>(), {
 const emit = defineEmits<TooltipEmits>()
 defineSlots<TooltipSlots>()
 
+const controller = createTooltipController()
+
 const rootProps = () => ({
   open: props.open,
   defaultOpen: props.defaultOpen,
@@ -52,6 +56,7 @@ const rootProps = () => ({
   type: tooltipTypes.find((type) => type === props.type),
   shortcut: props.shortcut,
   container: props.container,
+  controller,
   'onUpdate:open': (open: boolean) => emit('update:open', open),
   onOpenChange: (open: boolean, details: TooltipOpenChangeDetails) =>
     emit('openChange', open, details),
@@ -91,6 +96,14 @@ function arrowProps(attrs: Record<string, unknown>, state: TooltipArrowState) {
     exclude: tooltipUiExclude.arrow,
   })
 }
+
+defineExpose<TooltipExpose>({
+  setOpen: controller.setOpen,
+  close: controller.close,
+  toggle: controller.toggle,
+  isOpen: controller.isOpen,
+  focus: controller.focus,
+})
 </script>
 
 <template>

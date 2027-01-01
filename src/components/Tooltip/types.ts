@@ -2,6 +2,7 @@ import type { ChangeDetails, PortalProps, PositionProps } from '@ui-sdk/core'
 import type {
   TooltipArrowState,
   TooltipContentState,
+  TooltipController,
   TooltipOpenChangeReason,
   TooltipShortcutState,
   TooltipTriggerState,
@@ -65,3 +66,8 @@ export interface TooltipSlots {
   content?(props: { state: TooltipContentState }): unknown
   shortcut?(props: { state: TooltipShortcutState; props: Record<string, unknown> }): unknown
 }
+
+export type TooltipExpose = Pick<
+  TooltipController,
+  'setOpen' | 'close' | 'toggle' | 'isOpen' | 'focus'
+>

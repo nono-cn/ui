@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A short text over the page that names or describes the element it wraps, its trigger, when the pointer rests on it or the keyboard reaches it: ui-sdk's `Tooltip`, with an optional shortcut and an arrow that points at the trigger.
+A short text over the page that names or describes the element it wraps, its trigger, when the pointer rests on it or the keyboard reaches it: ui-sdk's `Tooltip`, with an optional shortcut and an arrow that points at the trigger. Code can open it, close it and read its state through what it exposes.
 
 ## Requirements
 
@@ -326,3 +326,13 @@ With `shortcut`, the element in the `shortcut` slot MUST be ui-sdk's `TooltipSho
 - **AND** its element is ui-sdk's `TooltipShortcut`
 - **AND** the slot receives the `state` of ui-sdk's shortcut (`text`)
 - **AND** the slot receives the `props` of ui-sdk's shortcut
+
+### Requirement: Expose setOpen, close, toggle, isOpen and focus
+
+The tooltip MUST expose `setOpen(open, options?)`, `close(options?)`, `toggle(options?)`, `isOpen()` and `focus()`, the ones of the controller of ui-sdk's `Tooltip`.
+
+#### Scenario: the methods of the controller
+
+- **WHEN** any of them is called
+- **THEN** it calls the one of the controller, with the same arguments
+- **AND** it returns what that one returns

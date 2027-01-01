@@ -7,7 +7,9 @@ import {
   Tooltip as TooltipRoot,
   TooltipShortcut,
   TooltipTrigger,
+  type TooltipController,
 } from '@ui-sdk/vue/tooltip'
+import { ref } from 'vue'
 import { Kbd, Tooltip, type TooltipContentState, type TooltipSlots } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { kbdText } from '@test/shared/looks'
@@ -579,6 +581,22 @@ describe('Tooltip', () => {
       it("the slot receives the props of ui-sdk's shortcut", () => {
         expect(slotProps.at(-1)!.props).toBeDefined()
       })
+    })
+  })
+
+  describe('Expose setOpen, close, toggle, isOpen and focus', () => {
+    describe('the methods of the controller', () => {
+      it.each(['setOpen', 'close', 'toggle', 'isOpen', 'focus'] as const)(
+        "%s is the controller's own",
+        async (method) => {
+          const expose = ref<InstanceType<typeof Tooltip>>()
+          await render(() => viewTooltip({ ref: expose }))
+          const { controller } = received(CONTENT, TooltipRoot)!.props as {
+            controller: TooltipController
+          }
+          expect(expose.value![method]).toBe(controller[method])
+        },
+      )
     })
   })
 })

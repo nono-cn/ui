@@ -7,6 +7,7 @@ const longText =
 
 const open = ref(false)
 const container = ref<HTMLElement | null>(null)
+const tooltip = ref<InstanceType<typeof Tooltip>>()
 </script>
 
 <template>
@@ -210,6 +211,19 @@ const container = ref<HTMLElement | null>(null)
             <span class="text-muted-foreground">({{ state.text }})</span>
           </template>
         </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>Expose: use the keyboard, a press outside already closes it</h2>
+      <div class="flex gap-3">
+        <Tooltip ref="tooltip" text="Opened from code">
+          <Button label="Trigger" variant="outline" />
+        </Tooltip>
+        <Button label="setOpen(true)" variant="plain" @click="tooltip?.setOpen(true)" />
+        <Button label="close()" variant="plain" @click="tooltip?.close()" />
+        <Button label="toggle()" variant="plain" @click="tooltip?.toggle()" />
+        <Button label="focus()" variant="plain" @click="tooltip?.focus()" />
       </div>
     </section>
 
