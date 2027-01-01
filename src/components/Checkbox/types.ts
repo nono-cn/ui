@@ -2,6 +2,7 @@ import type { ChangeDetails } from '@ui-sdk/core'
 import type { CheckboxCheckedChangeReason, CheckedState } from '@ui-sdk/core/checkbox'
 import type { checkboxSizes } from '@/components/Checkbox/constants'
 import type { UiResolver } from '@/composables/useUi'
+import type { IconName } from '@/icons'
 
 export type { CheckboxCheckedChangeReason, CheckedState }
 
@@ -26,6 +27,8 @@ export interface CheckboxProps {
   defaultValue?: CheckedState
   color?: string
   size?: CheckboxSize
+  icon?: IconName
+  indeterminateIcon?: IconName
   ui?: CheckboxUi
 }
 

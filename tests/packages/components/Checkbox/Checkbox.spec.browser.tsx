@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
 import { CheckboxIndicator, Checkbox as CheckboxRoot } from '@ui-sdk/vue/checkbox'
-import { Checkbox, iconAttrsExclude, themeColors, type CheckboxSize } from '@nono/ui'
+import { Checkbox, Icon, iconAttrsExclude, themeColors, type CheckboxSize } from '@nono/ui'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
@@ -147,16 +147,6 @@ describe('Checkbox', () => {
         expectCenteredRow(CONTROL, [ICON])
         expectStyle(ICON, { width: '85%', height: '85%' })
       })
-
-      it('the mark fades and grows in, and out', () => {
-        expect(one(INDICATOR)).toHaveStyle({ transitionProperty: 'opacity, scale' })
-        expectStyle(INDICATOR, { opacity: '1' })
-        for (const step of ['data-starting-style', 'data-ending-style']) {
-          one(INDICATOR)!.setAttribute(step, '')
-          expectStyle(INDICATOR, { opacity: '0', scale: '0.5' })
-          one(INDICATOR)!.removeAttribute(step)
-        }
-      })
     })
 
     describe('with modelValue indeterminate', () => {
@@ -253,6 +243,52 @@ describe('Checkbox', () => {
         const unknown = (await render(viewCheckbox({ size }))).container
         const md = (await render(viewCheckbox({ size: 'md' }))).container
         expect(unknown.innerHTML).toBe(md.innerHTML)
+      })
+    })
+  })
+
+  describe('Prop icon', () => {
+    describe('with icon', () => {
+      beforeEach(async () => {
+        await render(viewChecked({ icon: 'star' }))
+      })
+
+      it('the mark is the star icon', () => {
+        expect(received(ICON, Icon)).toMatchObject({ props: { name: 'star' } })
+      })
+
+      it('its lines are thick', () => {
+        expect(received(ICON, Icon)).toMatchObject({ props: { stroke: 3 } })
+      })
+    })
+
+    describe('without icon', () => {
+      it('the mark is the check icon', async () => {
+        await render(viewChecked())
+        expect(received(ICON, Icon)).toMatchObject({ props: { name: 'check' } })
+      })
+    })
+  })
+
+  describe('Prop indeterminateIcon', () => {
+    describe('with indeterminateIcon', () => {
+      beforeEach(async () => {
+        await render(viewCheckbox({ defaultValue: 'indeterminate', indeterminateIcon: 'x' }))
+      })
+
+      it('the mark is the x icon', () => {
+        expect(received(ICON, Icon)).toMatchObject({ props: { name: 'x' } })
+      })
+
+      it('its lines are thick', () => {
+        expect(received(ICON, Icon)).toMatchObject({ props: { stroke: 3 } })
+      })
+    })
+
+    describe('without indeterminateIcon', () => {
+      it('the mark is the minus icon', async () => {
+        await render(viewCheckbox({ defaultValue: 'indeterminate' }))
+        expect(received(ICON, Icon)).toMatchObject({ props: { name: 'minus' } })
       })
     })
   })

@@ -27,6 +27,8 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   defaultValue: undefined,
   color: checkboxDefaults.color,
   size: checkboxDefaults.size,
+  icon: checkboxDefaults.icon,
+  indeterminateIcon: checkboxDefaults.indeterminateIcon,
 })
 const emit = defineEmits<CheckboxEmits>()
 const attrs = useAttrs()
@@ -72,7 +74,7 @@ function iconProps(state: CheckboxIndicatorState) {
       ui: props.ui?.icon?.(state),
       exclude: checkboxUiExclude.icon,
     }),
-    name: state.indeterminate ? checkboxDefaults.indeterminateIcon : checkboxDefaults.icon,
+    name: state.indeterminate ? props.indeterminateIcon : props.icon,
     stroke: 3,
   }
 }

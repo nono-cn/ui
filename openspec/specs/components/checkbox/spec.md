@@ -38,7 +38,6 @@ Every checkbox MUST be a row with ui-sdk's `Checkbox`, the box, and MUST center 
 - **AND** the border of the box is in the color, with keyboard focus too (`data-checked:border-(--checkbox-color)`)
 - **AND** the mark is in the foreground tone of the color (`text-(--checkbox-color-foreground)`)
 - **AND** the mark is centered in the box, a little smaller than it (`flex size-full items-center justify-center`, `size-[85%]`)
-- **AND** the mark fades and grows in, and out (`transition-[opacity,scale]`, `data-starting-style:scale-50 data-starting-style:opacity-0`, `data-ending-style:scale-50 data-ending-style:opacity-0`)
 
 #### Scenario: with modelValue indeterminate
 
@@ -148,6 +147,36 @@ The checkbox MUST set the side of its box after `size`: `xs`, `sm`, `md`, `lg` o
 
 - **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
+
+### Requirement: Prop icon
+
+While it is checked, the checkbox MUST show `icon` as its mark, `check` by default, with thick lines.
+
+#### Scenario: with icon
+
+- **WHEN** `icon` is `star` and the checkbox is checked
+- **THEN** the mark is the star icon
+- **AND** its lines are thick (`stroke` 3)
+
+#### Scenario: without icon
+
+- **WHEN** `icon` is not given and the checkbox is checked
+- **THEN** the mark is the check icon
+
+### Requirement: Prop indeterminateIcon
+
+While it is indeterminate, the checkbox MUST show `indeterminateIcon` as its mark, in place of `icon`, `minus` by default, with thick lines too.
+
+#### Scenario: with indeterminateIcon
+
+- **WHEN** `indeterminateIcon` is `x` and the checkbox is indeterminate
+- **THEN** the mark is the x icon
+- **AND** its lines are thick (`stroke` 3)
+
+#### Scenario: without indeterminateIcon
+
+- **WHEN** `indeterminateIcon` is not given and the checkbox is indeterminate
+- **THEN** the mark is the minus icon
 
 ### Requirement: Emit checkedChange
 

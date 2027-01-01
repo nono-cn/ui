@@ -71,6 +71,18 @@ const lastChange = ref('none')
     </section>
 
     <section>
+      <h2>icon and indeterminateIcon</h2>
+      <div class="flex gap-3">
+        <Checkbox aria-label="icon star" icon="star" :default-value="true" />
+        <Checkbox
+          aria-label="indeterminateIcon x"
+          indeterminate-icon="x"
+          default-value="indeterminate"
+        />
+      </div>
+    </section>
+
+    <section>
       <h2>ui</h2>
       <div class="flex">
         <Checkbox

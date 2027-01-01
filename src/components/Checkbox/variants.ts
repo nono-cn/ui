@@ -30,11 +30,8 @@ export const checkboxControlVariants = cva(
   },
 )
 
-export const checkboxIndicatorVariants = cva([
+export const checkboxIndicatorVariants = cva(
   'flex size-full items-center justify-center text-(--checkbox-color-foreground)',
-  'transition-[opacity,scale]',
-  'data-starting-style:scale-50 data-starting-style:opacity-0',
-  'data-ending-style:scale-50 data-ending-style:opacity-0',
-])
+)
 
 export const checkboxIconVariants = cva('size-[85%]')
