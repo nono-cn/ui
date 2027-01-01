@@ -36,7 +36,9 @@ function contentProps(attrs: Record<string, unknown>, state: TooltipContentState
           <component :is="children" />
         </div>
       </template>
-      <template #default>{{ text }}</template>
+      <template #default="{ state }">
+        <slot name="content" :state="state">{{ text }}</slot>
+      </template>
     </TooltipContent>
   </TooltipRoot>
 </template>

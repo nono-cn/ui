@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Tooltip } from '@nono/ui'
+import { Button, Icon, Tooltip } from '@nono/ui'
 
 const longText =
   'A tooltip is never wider than the room there is on the page, so a text as long as this one wraps into lines of a similar length instead of leaving a single word alone on the last one, which would be harder to read, whatever the width of the window it opens in.'
@@ -25,6 +25,16 @@ const longText =
       <div class="flex">
         <Tooltip :text="longText">
           <Button label="Long text" variant="outline" />
+        </Tooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>Slot content</h2>
+      <div class="flex">
+        <Tooltip>
+          <Button label="Own content" variant="outline" />
+          <template #content><Icon name="check" /> Saved <strong>just now</strong></template>
         </Tooltip>
       </div>
     </section>

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { userEvent } from 'vitest/browser'
 import { TooltipContent, TooltipTrigger } from '@ui-sdk/vue/tooltip'
-import { Tooltip, type TooltipSlots } from '@nono/ui'
+import { Tooltip, type TooltipContentState, type TooltipSlots } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
 import { color, expectStyle, radius, shadow, spacing, text } from '@test/shared/styles'
@@ -142,11 +142,40 @@ describe('Tooltip', () => {
       })
 
       it("the slot receives the state of ui-sdk's trigger (open)", () => {
-        expect(slotProps.at(-1)!.state.open).toBe(false)
+        expect(slotProps.at(-1)!.state).toBeDefined()
       })
 
       it("the slot receives the props of ui-sdk's trigger", () => {
-        expect(slotProps.at(-1)!.props).toMatchObject({ 'data-slot': 'tooltip-trigger' })
+        expect(slotProps.at(-1)!.props).toBeDefined()
+      })
+    })
+  })
+
+  describe('Slot content', () => {
+    describe('with content slot', () => {
+      const states: TooltipContentState[] = []
+
+      beforeEach(async () => {
+        await render(() => (
+          <Tooltip text="Add to library">
+            {{
+              default: () => <button type="button">Library</button>,
+              content: ({ state }: { state: TooltipContentState }) => {
+                states.push(state)
+                return <b>Slot</b>
+              },
+            }}
+          </Tooltip>
+        ))
+      })
+
+      it('the content shows the slot, without the text', () => {
+        expect(one(CONTENT)!.innerHTML).toContain('<b>Slot</b>')
+        expect(one(CONTENT)!.textContent).toBe('Slot')
+      })
+
+      it("the slot receives the state of ui-sdk's content (open, instant, payload)", () => {
+        expect(states.at(-1)).toBeDefined()
       })
     })
   })

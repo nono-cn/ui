@@ -43,3 +43,13 @@ The element in the `default` slot MUST be ui-sdk's `TooltipTrigger`. The slot MU
 - **THEN** its element is ui-sdk's `TooltipTrigger`
 - **AND** the slot receives the `state` of ui-sdk's trigger (`open`)
 - **AND** the slot receives the `props` of ui-sdk's trigger
+
+### Requirement: Slot content
+
+The tooltip MUST show the `content` slot in its content, in place of `text`. The slot MUST receive the `state` (`open`, `instant`, `payload`) of ui-sdk's content.
+
+#### Scenario: with content slot
+
+- **WHEN** the content slot and `text` are given
+- **THEN** the content shows the slot, without the text
+- **AND** the slot receives the `state` of ui-sdk's content (`open`, `instant`, `payload`)
