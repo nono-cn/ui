@@ -1,7 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { defineComponent } from 'vue'
-import { Icon, Kbd, themeColors, useShortcut, type KbdSize, type KbdState } from '@nono/ui'
+import {
+  Icon,
+  Kbd,
+  kbdSizes,
+  themeColors,
+  useShortcut,
+  type KbdSize,
+  type KbdState,
+} from '@nono/ui'
 import { KbdRoot } from '@/components/Kbd/anatomy'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
@@ -32,7 +40,7 @@ const hintText = async (shortcut: string) => {
 
 type Line = [fact: string, styles: Parameters<typeof expectStyle>[1]]
 
-const sizes: { size: KbdSize; lines: Line[]; icons: [fact: string, side: string] }[] = [
+const sizes: { size: KbdSize; lines: Line[] }[] = [
   {
     size: 'sm',
     lines: [
@@ -40,7 +48,6 @@ const sizes: { size: KbdSize; lines: Line[]; icons: [fact: string, side: string]
       ['it is at least as wide as it is tall', { minWidth: spacing(4) }],
       ['it has the tiniest text', { fontSize: '0.625rem' }],
     ],
-    icons: ['its icons are the smallest', spacing(3)],
   },
   {
     size: 'md',
@@ -49,7 +56,6 @@ const sizes: { size: KbdSize; lines: Line[]; icons: [fact: string, side: string]
       ['it is at least as wide as it is tall', { minWidth: spacing(5) }],
       ['it has tiny text', { fontSize: '0.6875rem' }],
     ],
-    icons: ['its icons are medium', spacing(3.5)],
   },
   {
     size: 'lg',
@@ -58,7 +64,6 @@ const sizes: { size: KbdSize; lines: Line[]; icons: [fact: string, side: string]
       ['it is at least as wide as it is tall', { minWidth: spacing(6) }],
       ['it has extra small text', { fontSize: text('xs') }],
     ],
-    icons: ['its icons are the largest', spacing(4)],
   },
 ]
 
@@ -253,19 +258,10 @@ describe('Kbd', () => {
   })
 
   describe('Prop size', () => {
-    describe.each(sizes)('with size $size', ({ size, lines, icons: [iconsFact, side] }) => {
+    describe.each(sizes)('with size $size', ({ size, lines }) => {
       it.each(lines)('%s', async (_, styles) => {
         await render(viewKbd({ size }))
         expectStyle(ROOT, styles)
-      })
-
-      it(iconsFact, async () => {
-        await render(() => (
-          <Kbd size={size}>
-            <Icon name="search" size="xl" />
-          </Kbd>
-        ))
-        expectStyle(`${ROOT} svg`, { width: side, height: side })
       })
     })
 
@@ -323,6 +319,17 @@ describe('Kbd', () => {
           await expect.poll(() => states.at(-1)).toEqual({ text: expected })
         },
       )
+    })
+
+    describe('with an Icon in the default slot', () => {
+      it.each(kbdSizes)('the icon keeps its own size, with size %s', async (size) => {
+        await render(() => (
+          <Kbd size={size}>
+            <Icon name="search" size="xl" />
+          </Kbd>
+        ))
+        expectStyle(`${ROOT} > svg`, { width: spacing(7), height: spacing(7) })
+      })
     })
   })
 

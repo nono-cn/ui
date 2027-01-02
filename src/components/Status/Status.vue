@@ -6,7 +6,11 @@ import { StatusPing, StatusRoot } from '@/components/Status/anatomy'
 import { statusDefaults, statusSizes } from '@/components/Status/constants'
 import { statusUiExclude } from '@/components/Status/exclude'
 import type { StatusProps, StatusSlots } from '@/components/Status/types'
-import { statusPingVariants, statusVariants } from '@/components/Status/variants'
+import {
+  statusIconVariants,
+  statusPingVariants,
+  statusVariants,
+} from '@/components/Status/variants'
 import Icon from '@/components/Icon/Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -37,7 +41,7 @@ const pingProps = () =>
 
 const iconProps = () => ({
   ...useUi({
-    base: {},
+    base: { class: statusIconVariants() },
     ui: props.ui?.icon?.(),
     exclude: statusUiExclude.icon,
   }),
