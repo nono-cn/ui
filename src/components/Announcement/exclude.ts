@@ -1,15 +1,12 @@
-import { propsOf } from '@/composables/useUi'
-import {
-  AnnouncementBadge,
-  AnnouncementRoot,
-  AnnouncementTitle,
-} from '@/components/Announcement/anatomy'
+import { propsExcept, propsOf } from '@/composables/useUi'
+import { AnnouncementRoot } from '@/components/Announcement/anatomy'
 import type { AnnouncementUi } from '@/components/Announcement/types'
 import Icon from '@/components/Icon/Icon.vue'
 
 export const announcementUiExclude = {
-  root: propsOf(AnnouncementRoot).filter((p) => p !== 'role'),
-  badge: propsOf(AnnouncementBadge),
+  root: propsExcept(AnnouncementRoot, ['role']),
+  badge: [],
   icon: propsOf(Icon),
-  label: propsOf(AnnouncementTitle),
+  badgeLabel: [],
+  label: [],
 } satisfies Record<keyof AnnouncementUi, readonly string[]>

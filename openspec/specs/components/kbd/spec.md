@@ -166,12 +166,13 @@ Every attribute a function of `ui` gives MUST reach its node, and no other, over
 
 ### Requirement: Attrs
 
-Every attribute given to the kbd MUST reach its root, and no other node, over the one the root already has.
+Every attribute given to the kbd MUST reach its root, and no other node, over the one the root already has. The ones of `ui.root` MUST win over them.
 
 #### Scenario: with attrs
 
 - **WHEN** the kbd is given attributes, new ones like `id` or ones its root already has like `translate`
 - **THEN** they reach only the root
+- **AND** the ones that `ui.root` gives too are the ones of `ui.root`
 
 ### Requirement: Slot default
 

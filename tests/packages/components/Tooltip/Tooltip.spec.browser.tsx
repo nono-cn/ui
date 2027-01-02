@@ -465,6 +465,7 @@ describe('Tooltip', () => {
         name: 'tooltip',
         node: 'trigger',
         exclude: ['type'],
+        ui: false,
         listeners: true,
         render: (props) => (
           <Tooltip text="Add to library" {...props}>

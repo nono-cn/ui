@@ -4,7 +4,7 @@ import type { AnnouncementSize, AnnouncementVariant } from '@/components/Announc
 
 export const announcementVariants = cva(
   [
-    'inline-flex w-fit max-w-full items-center rounded-full border border-border bg-background text-start text-foreground outline-none transition-[background-color,box-shadow]',
+    'inline-flex w-fit max-w-full items-center rounded-full border border-border bg-background py-1 text-foreground outline-none transition-[background-color,box-shadow]',
     'focus-visible:ring-[3px] focus-visible:ring-neutral/30',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     'pressable:cursor-pointer pressable:hover:bg-muted/50 pressable:active:bg-muted',
@@ -12,37 +12,23 @@ export const announcementVariants = cva(
   {
     variants: {
       size: {
-        md: 'gap-2 py-1 pe-3 text-sm',
-        lg: 'gap-2.5 py-1 pe-3.5 text-base',
-        xl: 'gap-3 py-1 pe-4 text-lg',
+        md: 'gap-2 px-3 text-sm',
+        lg: 'gap-2.5 px-3.5 text-base',
+        xl: 'gap-3 px-4 text-lg',
       } satisfies Record<AnnouncementSize, string>,
-      badge: {
-        true: '',
-        false: '',
-      },
     },
-    compoundVariants: (
-      [
-        ['md', 'ps-1', 'ps-3'],
-        ['lg', 'ps-1', 'ps-3.5'],
-        ['xl', 'ps-1', 'ps-4'],
-      ] satisfies [AnnouncementSize, string, string][]
-    ).flatMap(([size, withBadge, withoutBadge]) => [
-      { size, badge: true, class: withBadge },
-      { size, badge: false, class: withoutBadge },
-    ]),
-    defaultVariants: { size: announcementDefaults.size, badge: false },
+    defaultVariants: { size: announcementDefaults.size },
   },
 )
 
 export const announcementBadgeVariants = cva(
-  'flex items-center self-stretch rounded-full border font-medium whitespace-nowrap',
+  'flex items-center self-stretch overflow-hidden rounded-full border font-medium whitespace-nowrap empty:hidden',
   {
     variants: {
       size: {
-        md: 'gap-1 px-1.5 text-xs',
-        lg: 'gap-1 px-2 text-sm',
-        xl: 'gap-1.5 px-2.5 text-base',
+        md: '-ms-2 gap-1 px-1.5 text-xs',
+        lg: '-ms-2.5 gap-1 px-2 text-sm',
+        xl: '-ms-3 gap-1.5 px-2.5 text-base',
       } satisfies Record<AnnouncementSize, string>,
       variant: {
         solid:
@@ -70,4 +56,8 @@ export const announcementIconVariants = cva('', {
   defaultVariants: { size: announcementDefaults.size },
 })
 
-export const announcementLabelVariants = cva('truncate font-semibold')
+export const announcementBadgeLabelVariants = cva('truncate')
+
+export const announcementLabelVariants = cva(
+  'min-w-[3ch] shrink-[99999] truncate font-semibold empty:hidden',
+)

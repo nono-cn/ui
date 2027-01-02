@@ -23,6 +23,7 @@ import {
   alpha,
   boxOf,
   color as themeColor,
+  expectCenteredRow,
   expectFitWidth,
   expectStyle,
   radius,
@@ -30,26 +31,27 @@ import {
   text,
   weight,
 } from '@test/shared/styles'
-import { attrsTests, uiTests } from '@test/shared/ui'
+import { attrsTest, propsExcept, uiTest } from '@test/shared/ui'
 
 const ROOT = '[data-ui="announcement-root"]'
 const BADGE = '[data-ui="announcement-badge"]'
 const ICON = '[data-ui="announcement-icon"]'
+const BADGE_LABEL = '[data-ui="announcement-badge-label"]'
 const LABEL = '[data-ui="announcement-label"]'
 
 type Line = [fact: string, selector: string, styles: Record<string, string>]
 
-const sizes: { size: AnnouncementSize; withBadge: Line[]; withoutBadge: Line[] }[] = [
+const sizes: { size: AnnouncementSize; lines: Line[] }[] = [
   {
     size: 'md',
-    withBadge: [
+    lines: [
       ['its text is small', ROOT, { fontSize: text('sm') }],
       ['its nodes have a gap', ROOT, { gap: spacing(2) }],
-      ['it has padding above and below', ROOT, { paddingBlock: spacing(1) }],
+      ['it has side padding', ROOT, { paddingInline: spacing(3) }],
       [
-        'it has little padding before the badge, and more at its end',
-        ROOT,
-        { paddingInlineStart: spacing(1), paddingInlineEnd: spacing(3) },
+        'the badge goes into the padding at the start, close to the border',
+        BADGE,
+        { marginInlineStart: spacing(-2) },
       ],
       ['the badge has side padding', BADGE, { paddingInline: spacing(1.5) }],
       ["the badge's icon and text have a gap", BADGE, { gap: spacing(1) }],
@@ -60,24 +62,17 @@ const sizes: { size: AnnouncementSize; withBadge: Line[]; withoutBadge: Line[] }
         { width: spacing(3), height: spacing(3) },
       ],
     ],
-    withoutBadge: [
-      [
-        'it has the same padding at its start as at its end',
-        ROOT,
-        { paddingInlineStart: spacing(3), paddingInlineEnd: spacing(3) },
-      ],
-    ],
   },
   {
     size: 'lg',
-    withBadge: [
+    lines: [
       ['its text is base', ROOT, { fontSize: text('base') }],
       ['its nodes have a gap', ROOT, { gap: spacing(2.5) }],
-      ['it has padding above and below', ROOT, { paddingBlock: spacing(1) }],
+      ['it has side padding', ROOT, { paddingInline: spacing(3.5) }],
       [
-        'it has little padding before the badge, and more at its end',
-        ROOT,
-        { paddingInlineStart: spacing(1), paddingInlineEnd: spacing(3.5) },
+        'the badge goes into the padding at the start, close to the border',
+        BADGE,
+        { marginInlineStart: spacing(-2.5) },
       ],
       ['the badge has side padding', BADGE, { paddingInline: spacing(2) }],
       ["the badge's icon and text have a gap", BADGE, { gap: spacing(1) }],
@@ -88,24 +83,17 @@ const sizes: { size: AnnouncementSize; withBadge: Line[]; withoutBadge: Line[] }
         { width: spacing(3.5), height: spacing(3.5) },
       ],
     ],
-    withoutBadge: [
-      [
-        'it has the same padding at its start as at its end',
-        ROOT,
-        { paddingInlineStart: spacing(3.5), paddingInlineEnd: spacing(3.5) },
-      ],
-    ],
   },
   {
     size: 'xl',
-    withBadge: [
+    lines: [
       ['its text is large', ROOT, { fontSize: text('lg') }],
       ['its nodes have a gap', ROOT, { gap: spacing(3) }],
-      ['it has padding above and below', ROOT, { paddingBlock: spacing(1) }],
+      ['it has side padding', ROOT, { paddingInline: spacing(4) }],
       [
-        'it has little padding before the badge, and more at its end',
-        ROOT,
-        { paddingInlineStart: spacing(1), paddingInlineEnd: spacing(4) },
+        'the badge goes into the padding at the start, close to the border',
+        BADGE,
+        { marginInlineStart: spacing(-3) },
       ],
       ['the badge has side padding', BADGE, { paddingInline: spacing(2.5) }],
       ["the badge's icon and text have a gap", BADGE, { gap: spacing(1.5) }],
@@ -114,13 +102,6 @@ const sizes: { size: AnnouncementSize; withBadge: Line[]; withoutBadge: Line[] }
         "the icon is as tall as the badge's font size",
         ICON,
         { width: spacing(4), height: spacing(4) },
-      ],
-    ],
-    withoutBadge: [
-      [
-        'it has the same padding at its start as at its end',
-        ROOT,
-        { paddingInlineStart: spacing(4), paddingInlineEnd: spacing(4) },
       ],
     ],
   },
@@ -138,19 +119,6 @@ const force = async (state: ForcedState) => {
 }
 
 describe('Announcement', () => {
-  describe('Ui', () => {
-    uiTests({
-      name: 'announcement',
-      nodes: ['root', 'badge', 'icon', 'label'],
-      render: viewAnnouncement,
-      kept: { icon: iconAttrsExclude },
-    })
-  })
-
-  describe('Attrs', () => {
-    attrsTests({ name: 'announcement', render: viewAnnouncement })
-  })
-
   describe('Base', () => {
     describe('every announcement', () => {
       beforeEach(async () => {
@@ -192,8 +160,8 @@ describe('Announcement', () => {
         })
       })
 
-      it('its text is aligned to the start', () => {
-        expect(one(ROOT)).toHaveStyle({ textAlign: 'start' })
+      it('it has little padding above and below', () => {
+        expectStyle(ROOT, { paddingBlock: spacing(1) })
       })
     })
   })
@@ -215,12 +183,30 @@ describe('Announcement', () => {
 
     describe('with label that does not fit', () => {
       it('the label stays on one line and ends in an ellipsis', async () => {
-        await render(viewAnnouncement())
+        await render(() => (
+          <div style="width: 10rem">
+            {viewAnnouncement({ label: 'A label longer than its container' })}
+          </div>
+        ))
         expect(one(LABEL)).toHaveStyle({
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
         })
+        expect(one(LABEL)!.scrollWidth).toBeGreaterThan(one(LABEL)!.clientWidth)
+        expect(boxOf(LABEL).right).toBeLessThan(boxOf(ROOT).right)
+      })
+
+      it('the badge stays whole', async () => {
+        const { unmount } = await render(viewAnnouncement())
+        const { width } = boxOf(BADGE)
+        await unmount()
+        await render(() => (
+          <div style="width: 10rem">
+            {viewAnnouncement({ label: 'A label longer than its container' })}
+          </div>
+        ))
+        expect(boxOf(BADGE).width).toBe(width)
       })
     })
 
@@ -255,13 +241,40 @@ describe('Announcement', () => {
         expect(one(BADGE)).toHaveStyle({ display: 'flex', alignItems: 'center' })
       })
 
-      it('its text is medium weight and on one line', () => {
+      it('its text is medium weight', () => {
         expectStyle(BADGE, { fontWeight: weight('medium') })
-        expect(one(BADGE)).toHaveStyle({ whiteSpace: 'nowrap' })
       })
 
       it('it is as tall as the label', () => {
         expect(boxOf(BADGE).height).toBeCloseTo(boxOf(LABEL).height, 1)
+      })
+    })
+
+    describe('with badge that does not fit', () => {
+      beforeEach(async () => {
+        await render(() => (
+          <div style="width: 10rem">
+            {viewAnnouncement({ badge: 'A badge longer than its container' })}
+          </div>
+        ))
+      })
+
+      it("the badge's text stays on one line and ends in an ellipsis", () => {
+        expect(one(BADGE_LABEL)).toHaveStyle({
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        })
+        expect(one(BADGE_LABEL)!.scrollWidth).toBeGreaterThan(one(BADGE_LABEL)!.clientWidth)
+      })
+
+      it('the start of the label still shows', () => {
+        expectStyle(LABEL, { minWidth: '3ch' })
+      })
+
+      it('both stay inside the announcement', () => {
+        expect(boxOf(BADGE).right).toBeLessThan(boxOf(LABEL).left)
+        expect(boxOf(LABEL).right).toBeLessThan(boxOf(ROOT).right)
       })
     })
 
@@ -276,17 +289,10 @@ describe('Announcement', () => {
 
   describe('Prop icon', () => {
     describe('with icon', () => {
-      beforeEach(async () => {
+      it('our Icon shows in the badge, before its text, and receives heart', async () => {
         await render(viewAnnouncement({ icon: 'heart' }))
-      })
-
-      it('the heart icon shows in the badge, before its text', () => {
-        const shown = [...one(BADGE)!.childNodes].filter(
-          (node) => node === one(ICON) || node.textContent!.trim(),
-        )
-        expect(shown).toHaveLength(2)
-        expect(shown[0]).toBe(one(ICON))
-        expect(shown[1]!.textContent!.trim()).toBe('Release')
+        expect([...one(BADGE)!.children]).toEqual([one(ICON), one(BADGE_LABEL)])
+        expect(one(BADGE_LABEL)).toHaveTextContent(/^Release$/)
         expect(received(ICON, Icon)).toMatchObject({ props: { name: 'heart' } })
       })
     })
@@ -294,7 +300,8 @@ describe('Announcement', () => {
     describe('with icon and badge empty', () => {
       it.each(['', undefined])('the badge shows only the heart icon with %j', async (badge) => {
         await render(Announcement, { props: { icon: 'heart', badge } })
-        expect(one(BADGE)).toContainElement(one(ICON) as HTMLElement)
+        expect([...one(BADGE)!.children]).toEqual([one(ICON)])
+        expect(one(BADGE)!.textContent).toBe('')
       })
     })
 
@@ -434,25 +441,10 @@ describe('Announcement', () => {
   })
 
   describe('Prop size', () => {
-    describe.each(sizes)('with size $size', ({ size, withBadge, withoutBadge }) => {
-      describe('with a badge', () => {
-        beforeEach(async () => {
-          await render(viewAnnouncement({ size }))
-        })
-
-        it.each(withBadge)('%s', (_, selector, styles) => {
-          expectStyle(selector, styles)
-        })
-      })
-
-      describe('without a badge', () => {
-        beforeEach(async () => {
-          await render(viewAnnouncement({ size, badge: undefined, icon: undefined }))
-        })
-
-        it.each(withoutBadge)('%s', (_, selector, styles) => {
-          expectStyle(selector, styles)
-        })
+    describe.each(sizes)('with size $size', ({ size, lines }) => {
+      it.each(lines)('%s', async (_, selector, styles) => {
+        await render(() => <div style="font-size: 10px">{viewAnnouncement({ size })}</div>)
+        expectStyle(selector, styles)
       })
     })
 
@@ -496,9 +488,9 @@ describe('Announcement', () => {
       })
     })
 
-    describe('without as', () => {
+    describe.each(['', undefined])('without as, with %j', (as) => {
       beforeEach(async () => {
-        await render(viewAnnouncement())
+        await render(viewAnnouncement({ as }))
       })
 
       it('the root is a div', () => {
@@ -587,6 +579,28 @@ describe('Announcement', () => {
     })
   })
 
+  describe('Prop ui', () => {
+    describe('with ui', () => {
+      uiTest({
+        name: 'announcement',
+        nodes: {
+          root: [propsExcept(AnnouncementRoot, ['role'])],
+          badge: [],
+          icon: [Icon, ...iconAttrsExclude],
+          badgeLabel: [],
+          label: [],
+        },
+        render: viewAnnouncement,
+      })
+    })
+  })
+
+  describe('Attrs', () => {
+    describe('with attrs', () => {
+      attrsTest({ name: 'announcement', render: viewAnnouncement })
+    })
+  })
+
   describe('Slot label', () => {
     describe('with label slot', () => {
       it.each<AnnouncementProps>([{ label: 'Dark mode is here' }, { label: undefined }])(
@@ -597,25 +611,64 @@ describe('Announcement', () => {
         },
       )
     })
+
+    describe('with label slot empty', () => {
+      it('the label is hidden and leaves no space', async () => {
+        await render(() => <Announcement badge="Release">{{ label: () => null }}</Announcement>)
+        expect(one(LABEL)).toHaveStyle({ display: 'none' })
+      })
+    })
   })
 
   describe('Slot badge', () => {
     describe('with badge slot', () => {
-      it.each<AnnouncementProps>([{ badge: 'Release' }, { badge: undefined }])(
-        'the slot content shows in the badge, in place of its text, with badge $badge',
+      it.each<AnnouncementProps>([{ badge: 'Release', icon: 'heart' }, {}])(
+        'the badge shows the slot content right in it, without its icon and its text, with %o',
         async (props) => {
           await render(() => <Announcement {...props}>{{ badge: () => <b>Slot</b> }}</Announcement>)
-          expect([...one(BADGE)!.children].map((node) => node.outerHTML)).toEqual(['<b>Slot</b>'])
-          expect(one(BADGE)).toHaveTextContent(/^Slot$/)
+          expect(one(BADGE)!.innerHTML).toBe('<b>Slot</b>')
         },
       )
     })
 
-    describe('with badge slot and icon', () => {
-      it('the heart icon shows in the badge, before the slot content', async () => {
-        await render(() => <Announcement icon="heart">{{ badge: () => <b>Slot</b> }}</Announcement>)
-        expect(one(ICON)!.parentElement).toBe(one(BADGE))
-        expect(one(ICON)!.nextElementSibling!.outerHTML).toBe('<b>Slot</b>')
+    describe('with an Icon and a text in the badge slot', () => {
+      it('they sit in a row, centered vertically, with the gap of the badge', async () => {
+        await render(() => (
+          <Announcement label="Label">
+            {{ badge: () => [<Icon name="heart" size="xs" />, <b>Slot</b>] }}
+          </Announcement>
+        ))
+        expectCenteredRow(BADGE, [`${BADGE} > svg`, `${BADGE} > b`])
+        const gap = parseFloat(getComputedStyle(one(BADGE)!).columnGap)
+        expect(boxOf(`${BADGE} > b`).left - boxOf(`${BADGE} > svg`).right).toBeCloseTo(gap, 1)
+      })
+    })
+
+    describe('with badge slot that does not fit', () => {
+      beforeEach(async () => {
+        await render(() => (
+          <div style="width: 10rem">
+            <Announcement label="Label">
+              {{ badge: () => 'A slot longer than its container' }}
+            </Announcement>
+          </div>
+        ))
+      })
+
+      it('the text stays on one line, cut at the edge of the badge', () => {
+        expect(one(BADGE)).toHaveStyle({ overflow: 'hidden', whiteSpace: 'nowrap' })
+        expect(one(BADGE)!.scrollWidth).toBeGreaterThan(one(BADGE)!.clientWidth)
+      })
+
+      it('the badge stays inside the announcement', () => {
+        expect(boxOf(BADGE).right).toBeLessThan(boxOf(ROOT).right)
+      })
+    })
+
+    describe('with badge slot empty', () => {
+      it('the badge is hidden and leaves no space', async () => {
+        await render(() => <Announcement label="Label">{{ badge: () => null }}</Announcement>)
+        expect(one(BADGE)).toHaveStyle({ display: 'none' })
       })
     })
   })

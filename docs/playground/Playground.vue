@@ -1,79 +1,125 @@
 <script setup lang="ts">
-import { Checkbox, Icon, Input, Label, RadioGroup, Slider, Switch } from '@nono/ui'
-
-const plans = [
-  { value: 'free', label: 'Free' },
-  { value: 'pro', label: 'Pro' },
-]
+import {
+  Announcement,
+  announcementSizes,
+  announcementVariantNames,
+  Icon,
+  Status,
+  themeColors,
+} from '@nono/ui'
 </script>
 
 <template>
   <main
-    class="docs-preview mx-auto flex max-w-4xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
+    class="docs-preview mx-auto flex max-w-4xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_section]:flex [&_section]:flex-col [&_section]:items-start [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Label</h1>
+    <h1 class="text-2xl font-semibold">Announcement</h1>
 
     <section>
-      <h2>label, and a slot in its place</h2>
-      <Label label="Email" />
-      <Label><Icon name="heart" size="sm" /> Favorite</Label>
+      <h2>label, badge and icon</h2>
+      <Announcement label="Dark mode is here" />
+      <Announcement badge="Release" label="Dark mode is here" />
+      <Announcement badge="Release" icon="heart" label="Dark mode is here" />
+      <Announcement icon="heart" label="Dark mode is here" />
+      <Announcement badge="Release" />
     </section>
 
     <section>
-      <h2>for: a press on the label reaches the control</h2>
-      <div class="flex w-64 flex-col gap-2">
-        <Label for="email" label="Email" />
-        <Input id="email" />
-      </div>
-      <div class="flex items-center gap-2">
-        <Checkbox id="news" />
-        <Label for="news" label="Newsletter" />
-      </div>
-      <div class="flex w-64 flex-col gap-2">
-        <Label for="volume" label="Volume" />
-        <Slider id="volume" :default-value="40" />
-      </div>
-      <div class="flex flex-col gap-2">
-        <Label for="plan" label="Plan" />
-        <RadioGroup id="plan" :items="plans" />
+      <h2>variant</h2>
+      <Announcement
+        v-for="variant in announcementVariantNames"
+        :key="variant"
+        :variant="variant"
+        :badge="variant"
+        icon="heart"
+        label="Dark mode is here"
+      />
+    </section>
+
+    <section>
+      <h2>color</h2>
+      <Announcement
+        v-for="color in themeColors"
+        :key="color"
+        :color="color"
+        :badge="color"
+        label="Dark mode is here"
+      />
+    </section>
+
+    <section>
+      <h2>size, with a badge and without it</h2>
+      <div v-for="size in announcementSizes" :key="size" class="flex items-center gap-4">
+        <Announcement :size="size" :badge="size" icon="heart" label="Dark mode is here" />
+        <Announcement :size="size" label="Dark mode is here" />
       </div>
     </section>
 
     <section>
-      <h2>Around the control</h2>
-      <Label><Checkbox /> Newsletter</Label>
-      <Label><Switch /> Dark mode</Label>
-      <Label><Checkbox disabled /> A disabled control</Label>
+      <h2>as: a link, a button and their disabled looks</h2>
+      <Announcement as="a" href="#release" badge="Link" label="Read the release notes" />
+      <Announcement as="button" type="button" badge="Button" label="Show what is new" />
+      <Announcement as="button" type="button" disabled badge="Disabled" label="Show what is new" />
+      <Announcement
+        as="a"
+        href="#release"
+        aria-disabled="true"
+        badge="Disabled"
+        label="Read the release notes"
+      />
     </section>
 
     <section>
-      <h2>A long text, in 12rem</h2>
-      <div class="flex w-48 flex-col gap-4 rounded-md border p-2">
-        <Label label="A label longer than the box it is in" />
-        <Label><Checkbox /> A label longer than the box it is in</Label>
+      <h2>Slots</h2>
+      <Announcement badge="Release">
+        <template #label>Dark mode is <em>here</em></template>
+      </Announcement>
+      <Announcement label="Dark mode is here">
+        <template #badge><Icon name="heart" size="xs" /> Release</template>
+      </Announcement>
+      <Announcement label="All systems are up" color="success" variant="soft">
+        <template #badge><Status color="success" pulse /> Live</template>
+      </Announcement>
+    </section>
+
+    <section>
+      <h2>Slots that show nothing</h2>
+      <Announcement label="Dark mode is here">
+        <template #badge><span v-if="false" /></template>
+      </Announcement>
+      <Announcement badge="Release">
+        <template #label><span v-if="false" /></template>
+      </Announcement>
+    </section>
+
+    <section>
+      <h2>A long label and a long badge, in 12rem</h2>
+      <div class="w-48 rounded-md border p-2">
+        <Announcement badge="New" label="A label longer than the box it is in" />
       </div>
-    </section>
-
-    <section>
-      <h2>A text with a link in it</h2>
-      <Label>
-        <Checkbox />
-        <span>I accept the <a href="#terms" class="underline">terms</a> of use</span>
-      </Label>
+      <div class="w-48 rounded-md border p-2">
+        <Announcement badge="A badge longer than the box it is in" label="Dark mode" />
+      </div>
     </section>
 
     <section>
       <h2>In a line of text</h2>
-      <p>Before <Label label="Email" /> after</p>
-      <p>
-        Before <Label><Checkbox /> Newsletter</Label> after
-      </p>
+      <p>Before <Announcement badge="New" label="Dark mode is here" /> after</p>
     </section>
 
     <section>
-      <h2>ui and attrs: both reach the root</h2>
-      <Label label="Email" :ui="{ root: () => ({ class: 'text-lg' }) }" />
-      <Label label="Email" title="A title" class="text-muted-foreground" />
+      <h2>ui and attrs</h2>
+      <Announcement
+        badge="Release"
+        icon="heart"
+        label="Dark mode is here"
+        :ui="{
+          badge: () => ({ class: 'rounded-md' }),
+          icon: () => ({ class: 'size-4' }),
+          label: () => ({ class: 'font-normal' }),
+        }"
+      />
+      <Announcement badge="Release" label="Dark mode is here" title="A title" class="px-6" />
     </section>
   </main>
 </template>
