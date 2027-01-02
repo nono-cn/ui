@@ -28,6 +28,9 @@ export function propsOf(component: Component): string[] {
   return Array.isArray(props) ? props : Object.keys(props)
 }
 
+export const propsExcept = (component: Component, except: readonly string[]) =>
+  propsOf(component).filter((prop) => !except.includes(prop))
+
 function pickUiAttributes(value: object | undefined, exclude: readonly string[]): UiBase {
   if (!value) return {}
   return Object.fromEntries(

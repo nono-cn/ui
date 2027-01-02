@@ -9,6 +9,7 @@ import {
   type IconName,
   type StatusSize,
 } from '@nono/ui'
+import { StatusRoot } from '@/components/Status/anatomy'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
@@ -21,7 +22,7 @@ import {
   spacing,
   topmostAt,
 } from '@test/shared/styles'
-import { attrsTest, uiTest } from '@test/shared/ui'
+import { attrsTest, propsExcept, uiTest } from '@test/shared/ui'
 
 const ROOT = '[data-ui="status-root"]'
 const PING = '[data-ui="status-ping"]'
@@ -218,7 +219,11 @@ describe('Status', () => {
     describe('with ui', () => {
       uiTest({
         name: 'status',
-        nodes: { root: statusAttrsExclude, ping: [], icon: [Icon, ...iconAttrsExclude] },
+        nodes: {
+          root: [propsExcept(StatusRoot, ['ariaLabel', 'ariaLabelledby'])],
+          ping: [],
+          icon: [Icon, ...iconAttrsExclude],
+        },
         render: viewStatus,
       })
     })

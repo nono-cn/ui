@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { AspectRatio } from '@nono/ui'
+import { AspectRatioRoot } from '@/components/AspectRatio/anatomy'
 import { one } from '@test/shared/dom'
 import { boxOf, expectCovers, expectSquare, expectStyle } from '@test/shared/styles'
 import { attrsTest, uiTest } from '@test/shared/ui'
@@ -107,7 +108,7 @@ describe('AspectRatio', () => {
 
   describe('Prop ui', () => {
     describe('with ui', () => {
-      uiTest({ name: 'aspect-ratio', nodes: { root: [] }, render: viewAspectRatio })
+      uiTest({ name: 'aspect-ratio', nodes: { root: [AspectRatioRoot] }, render: viewAspectRatio })
     })
   })
 

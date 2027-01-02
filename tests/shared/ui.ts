@@ -1,13 +1,18 @@
 import { expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import type { Component, VNodeChild } from 'vue'
+import { camelize, type Component, type VNodeChild } from 'vue'
 import { all, one } from '@test/shared/dom'
 import { handed, received } from '@test/shared/received'
 
 type View = (props: Record<string, unknown>) => VNodeChild
 type Act = (container: HTMLElement) => Promise<void>
 
-type Excluded = readonly (string | Component)[]
+interface PropsExcept {
+  component: Component
+  except: readonly string[]
+}
+
+type Excluded = readonly (string | Component | PropsExcept)[]
 
 interface UiTestOptions {
   name: string
@@ -141,8 +146,17 @@ const nameOf = (component: Component) => described(component).name ?? described(
 
 const propNames = (component: Component) => Object.keys(described(component).props ?? {})
 
-const excludedLabel = (item: string | Component) =>
-  typeof item === 'string' ? item : `the props of ${nameOf(item)}`
+const isPropsExcept = (item: Component | PropsExcept): item is PropsExcept => 'except' in item
+
+const excludedProps = (item: Component | PropsExcept): PropsExcept =>
+  isPropsExcept(item) ? item : { component: item, except: [] }
+
+const excludedLabel = (item: Excluded[number]) => {
+  if (typeof item === 'string') return item
+  const { component, except } = excludedProps(item)
+  const others = except.length ? ` other than ${except.join(' and ')}` : ''
+  return `the props of ${nameOf(component)}${others}`
+}
 
 const exceptExcluded = (exclude: Excluded) =>
   exclude.length ? `, except ${exclude.map(excludedLabel).join(', ')}` : ''
@@ -159,8 +173,14 @@ async function expectReachesOnly(
   view: (given: Record<string, string>) => VNodeChild,
 ) {
   const selector = `[data-ui="${dataUi}"]`
-  const components = exclude.filter((item) => typeof item !== 'string')
-  const excluded = exclude.flatMap((item) => (typeof item === 'string' ? item : propNames(item)))
+  const parts = exclude.filter((item) => typeof item !== 'string').map(excludedProps)
+  const excluded = [
+    ...exclude.filter((item) => typeof item === 'string'),
+    ...parts.flatMap(({ component, except }) =>
+      propNames(component).filter((name) => !except.includes(name)),
+    ),
+  ]
+  const isExcluded = (key: string) => excluded.map(camelize).includes(camelize(key))
   const { unmount } = await render(() => view({}))
   const own = ownAttributes(one(selector)!)
   await unmount()
@@ -168,13 +188,19 @@ async function expectReachesOnly(
   const given = Object.fromEntries(attributes.map((key) => [key, probeValue(key)]))
   const reaches = (key: string) =>
     isOverridden(one(selector) as HTMLElement, key) ||
-    components.some((component) => received(selector, component)!.props[key] === given[key])
+    parts.some(({ component }) => received(selector, component)!.props[key] === given[key])
 
   await render(() => view(given))
 
-  expect(attributes.filter(reaches)).toEqual(attributes.filter((key) => !excluded.includes(key)))
+  expect(attributes.filter(reaches)).toEqual(attributes.filter((key) => !isExcluded(key)))
   expect(all('[data-probe]').map((element) => element.getAttribute('data-ui'))).toEqual([dataUi])
 }
+
+/** All the props of a component but some, for the nodes of `uiTest`. */
+export const propsExcept = (component: Component, except: readonly string[]): PropsExcept => ({
+  component,
+  except,
+})
 
 // `exclude`: what does not reach the node, an attribute or a component for all its props.
 // `states`: the ui-sdk part whose state each function receives.
