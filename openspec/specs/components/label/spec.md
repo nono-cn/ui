@@ -8,7 +8,7 @@ A text that names a form control, native or not, and lets a press on it reach th
 
 ### Requirement: Base
 
-Every label MUST be ui-sdk's `Label`, in a line of text and as wide as its content, with what it holds in a row, centered vertically and a little apart, and small semibold text in the text color.
+Every label MUST be ui-sdk's `Label`, in a line of text and as wide as its content, with what it holds in a row, centered vertically and a little apart, and small semibold text in the text color. In a line of text, its own text MUST sit on the baseline of the line, with a control before it too.
 
 #### Scenario: every label
 
@@ -22,9 +22,14 @@ Every label MUST be ui-sdk's `Label`, in a line of text and as wide as its conte
 - **AND** its text is semibold (`font-semibold`)
 - **AND** its text is in the text color (`text-foreground`)
 
+#### Scenario: with a control before its text
+
+- **WHEN** the label holds a control and then its text, in a line of text
+- **THEN** its text sits on the baseline of the line, not its control (`[baseline-source:last]`)
+
 ### Requirement: Prop label
 
-The label MUST show `label` as its text. Without `label` or the default slot, it MUST be an empty label.
+The label MUST show `label` as its text. With an empty or missing `label`, it MUST be an empty label.
 
 #### Scenario: with label
 
@@ -33,14 +38,32 @@ The label MUST show `label` as its text. Without `label` or the default slot, it
 
 #### Scenario: with label empty
 
-- **WHEN** `label` is empty or not given, without the default slot
+- **WHEN** `label` is empty or not given
 - **THEN** it is an empty label, with no text
+
+### Requirement: Prop ui
+
+Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has. The ones a node excludes MUST NOT reach it.
+
+#### Scenario: with ui
+
+- **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
+- **THEN** `ui.root` reaches only ui-sdk's `Label`, except the props of `Label`
+
+### Requirement: Attrs
+
+Every attribute given to the label MUST reach its root, and no other node, over the one the root already has.
+
+#### Scenario: with attrs
+
+- **WHEN** the label is given attributes, new ones like `for` or ones its root already has like `id`
+- **THEN** they reach only the root
 
 ### Requirement: Slot default
 
-The `default` slot MUST render in place of the label text.
+The label MUST show the `default` slot in place of `label`, and without `label` too.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `label`
-- **THEN** the slot content shows in place of the label text
+- **THEN** the label shows the slot, without the text

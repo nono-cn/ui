@@ -5,6 +5,7 @@ import { Label, type LabelProps } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
 import {
+  boxOf,
   color,
   expectCenteredRow,
   expectFitWidth,
@@ -13,21 +14,13 @@ import {
   text,
   weight,
 } from '@test/shared/styles'
-import { attrsTests, uiTests } from '@test/shared/ui'
+import { attrsTest, uiTest } from '@test/shared/ui'
 
 const ROOT = '[data-ui="label-root"]'
 
 const viewLabel = (props: Record<string, unknown> = {}) => <Label label="Email" {...props} />
 
 describe('Label', () => {
-  describe('Ui', () => {
-    uiTests({ name: 'label', nodes: ['root'], render: viewLabel })
-  })
-
-  describe('Attrs', () => {
-    attrsTests({ name: 'label', render: viewLabel })
-  })
-
   describe('Base', () => {
     describe('every label', () => {
       beforeEach(async () => {
@@ -72,6 +65,22 @@ describe('Label', () => {
         expectStyle(ROOT, { color: color('foreground') })
       })
     })
+
+    describe('with a control before its text', () => {
+      it('its text sits on the baseline of the line, not its control', async () => {
+        const mark = (id: string) => <i id={id} style="display: inline-block" />
+        await render(() => (
+          <p>
+            Line {mark('line')}
+            <Label>
+              <input type="checkbox" />
+              <span>Email {mark('text')}</span>
+            </Label>
+          </p>
+        ))
+        expect(boxOf('#text').bottom).toBeCloseTo(boxOf('#line').bottom, 1)
+      })
+    })
   })
 
   describe('Prop label', () => {
@@ -90,10 +99,22 @@ describe('Label', () => {
     })
   })
 
+  describe('Prop ui', () => {
+    describe('with ui', () => {
+      uiTest({ name: 'label', nodes: { root: [LabelRoot] }, render: viewLabel })
+    })
+  })
+
+  describe('Attrs', () => {
+    describe('with attrs', () => {
+      attrsTest({ name: 'label', render: viewLabel })
+    })
+  })
+
   describe('Slot default', () => {
     describe('with default slot', () => {
       it.each<LabelProps>([{ label: 'Email' }, { label: undefined }])(
-        'the slot content shows in place of the label text, with label $label',
+        'the label shows the slot, without the text, with label $label',
         async (props) => {
           await render(() => <Label {...props}>{{ default: () => <b>Slot</b> }}</Label>)
           expect(one(ROOT)!.innerHTML).toBe('<b>Slot</b>')
