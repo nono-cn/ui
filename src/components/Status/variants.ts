@@ -3,7 +3,7 @@ import { statusDefaults } from '@/components/Status/constants'
 import type { StatusSize } from '@/components/Status/types'
 
 export const statusVariants = cva(
-  'relative isolate inline-flex shrink-0 items-center justify-center rounded-full bg-(--status-color) text-(--status-color-foreground)',
+  'relative isolate inline-flex shrink-0 items-center justify-center rounded-full bg-(--status-color) align-middle text-(--status-color-foreground) [&>svg]:size-4/5',
   {
     variants: {
       size: {
@@ -21,5 +21,3 @@ export const statusVariants = cva(
 export const statusPingVariants = cva(
   'absolute inset-0 -z-1 motion-safe:animate-ping rounded-full bg-(--status-color) opacity-75',
 )
-
-export const statusIconVariants = cva('size-4/5')
