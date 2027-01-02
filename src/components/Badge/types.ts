@@ -16,7 +16,7 @@ export interface BadgeUi {
 }
 
 export interface BadgeProps {
-  label?: string
+  label?: string | number
   variant?: BadgeVariant
   color?: string
   size?: BadgeSize

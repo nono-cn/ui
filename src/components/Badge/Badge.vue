@@ -7,30 +7,25 @@ import { badgeDefaults, badgeSizes, badgeVariantNames } from '@/components/Badge
 import { badgeUiExclude } from '@/components/Badge/exclude'
 import type { BadgeProps, BadgeSlots } from '@/components/Badge/types'
 import {
+  badgeBoxVariants,
   badgeIconVariants,
-  badgeLeadingVariants,
-  badgeTrailingVariants,
+  badgeLabelVariants,
   badgeVariants,
 } from '@/components/Badge/variants'
 import Icon from '@/components/Icon/Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<BadgeProps>(), {
-  variant: badgeDefaults.variant,
-  color: badgeDefaults.color,
-  size: badgeDefaults.size,
-})
-
+const props = defineProps<BadgeProps>()
 const slots = defineSlots<BadgeSlots>()
 const attrs = useAttrs()
 
 const size = computed(() => oneOf(props.size, badgeSizes, badgeDefaults.size))
 const hasLeading = () => Boolean(props.icon || slots.leading)
 const hasTrailing = () => Boolean(props.trailingIcon || slots.trailing)
-const hasLabel = () => Boolean(props.label || slots.default)
+const hasLabel = () => Boolean(props.label || props.label === 0 || slots.default)
 
-const rootProps = computed(() =>
+const rootProps = () =>
   useUi({
     base: [
       {
@@ -44,61 +39,61 @@ const rootProps = computed(() =>
     ],
     ui: props.ui?.root?.(),
     exclude: badgeUiExclude.root,
-  }),
-)
+  })
 
-const leadingProps = computed(() =>
+const leadingProps = () =>
   useUi({
-    base: { class: badgeLeadingVariants({ size: size.value }) },
+    base: { class: badgeBoxVariants({ size: size.value }) },
     ui: props.ui?.leading?.(),
     exclude: badgeUiExclude.leading,
-  }),
-)
+  })
 
-const iconProps = computed(() => ({
+const iconProps = () => ({
   ...useUi({
     base: { class: badgeIconVariants() },
     ui: props.ui?.icon?.(),
     exclude: badgeUiExclude.icon,
   }),
   name: props.icon!,
-}))
+})
 
-const labelProps = computed(() =>
-  useUi({ base: {}, ui: props.ui?.label?.(), exclude: badgeUiExclude.label }),
-)
-
-const trailingProps = computed(() =>
+const labelProps = () =>
   useUi({
-    base: { class: badgeTrailingVariants({ size: size.value }) },
+    base: { class: badgeLabelVariants() },
+    ui: props.ui?.label?.(),
+    exclude: badgeUiExclude.label,
+  })
+
+const trailingProps = () =>
+  useUi({
+    base: { class: badgeBoxVariants({ size: size.value }) },
     ui: props.ui?.trailing?.(),
     exclude: badgeUiExclude.trailing,
-  }),
-)
+  })
 
-const trailingIconProps = computed(() => ({
+const trailingIconProps = () => ({
   ...useUi({
     base: { class: badgeIconVariants() },
     ui: props.ui?.trailingIcon?.(),
     exclude: badgeUiExclude.trailingIcon,
   }),
   name: props.trailingIcon!,
-}))
+})
 </script>
 
 <template>
-  <BadgeRoot data-ui="badge-root" v-bind="rootProps">
-    <span v-if="hasLeading()" data-ui="badge-leading" v-bind="leadingProps">
+  <BadgeRoot data-ui="badge-root" v-bind="rootProps()">
+    <span v-if="hasLeading()" data-ui="badge-leading" v-bind="leadingProps()">
       <slot name="leading">
-        <Icon v-if="icon" data-ui="badge-icon" v-bind="iconProps" />
+        <Icon v-if="icon" data-ui="badge-icon" v-bind="iconProps()" />
       </slot>
     </span>
-    <span v-if="hasLabel()" data-ui="badge-label" v-bind="labelProps">
+    <span v-if="hasLabel()" data-ui="badge-label" v-bind="labelProps()">
       <slot>{{ label }}</slot>
     </span>
-    <span v-if="hasTrailing()" data-ui="badge-trailing" v-bind="trailingProps">
+    <span v-if="hasTrailing()" data-ui="badge-trailing" v-bind="trailingProps()">
       <slot name="trailing">
-        <Icon v-if="trailingIcon" data-ui="badge-trailing-icon" v-bind="trailingIconProps" />
+        <Icon v-if="trailingIcon" data-ui="badge-trailing-icon" v-bind="trailingIconProps()" />
       </slot>
     </span>
   </BadgeRoot>

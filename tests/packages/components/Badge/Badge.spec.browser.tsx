@@ -15,6 +15,7 @@ import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
 import {
   alpha,
+  boxOf,
   expectCenteredRow,
   expectFitWidth,
   expectSameSize,
@@ -24,7 +25,7 @@ import {
   text,
   weight,
 } from '@test/shared/styles'
-import { attrsTests, uiTests } from '@test/shared/ui'
+import { attrsTest, uiTest } from '@test/shared/ui'
 
 const ROOT = '[data-ui="badge-root"]'
 const LEADING = '[data-ui="badge-leading"]'
@@ -91,19 +92,6 @@ const sizes: { size: BadgeSize; lines: Line[]; boxes: [fact: string, side: strin
 ]
 
 describe('Badge', () => {
-  describe('Ui', () => {
-    uiTests({
-      name: 'badge',
-      nodes: ['root', 'leading', 'icon', 'label', 'trailing', 'trailingIcon'],
-      render: viewBadge,
-      kept: { icon: iconAttrsExclude, trailingIcon: iconAttrsExclude },
-    })
-  })
-
-  describe('Attrs', () => {
-    attrsTests({ name: 'badge', render: viewBadge })
-  })
-
   describe('Base', () => {
     describe('every badge', () => {
       beforeEach(async () => {
@@ -114,12 +102,16 @@ describe('Badge', () => {
         expect(one(ROOT)!.tagName).toBe('SPAN')
       })
 
-      it('it sits in a line of text', () => {
-        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
+      it('it sits in a line of text, centered on it', () => {
+        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex', verticalAlign: 'middle' })
       })
 
       it('it is as wide as its content', () => {
         expectFitWidth(ROOT)
+      })
+
+      it('it is never wider than its container', () => {
+        expect(one(ROOT)).toHaveStyle({ maxWidth: '100%' })
       })
 
       it.each(badgeSizes)(
@@ -156,6 +148,24 @@ describe('Badge', () => {
         await render(Badge, { props: { label: 'Badge' } })
         expect(one(LABEL)!.tagName).toBe('SPAN')
         expect(one(LABEL)).toHaveTextContent(/^Badge$/)
+      })
+    })
+
+    describe('with label number', () => {
+      it.each([3, 0])('the label shows %s', async (label) => {
+        await render(Badge, { props: { label } })
+        expect(one(LABEL)!.textContent).toBe(String(label))
+      })
+    })
+
+    describe('with label too long', () => {
+      it('the label ends in an ellipsis, inside the badge', async () => {
+        await render(() => (
+          <div style="width: 8rem">{viewBadge({ label: 'A label longer than its container' })}</div>
+        ))
+        expect(one(LABEL)).toHaveStyle({ overflow: 'hidden', textOverflow: 'ellipsis' })
+        expect(one(LABEL)!.scrollWidth).toBeGreaterThan(one(LABEL)!.clientWidth)
+        expect(boxOf(TRAILING).right).toBeLessThan(boxOf(ROOT).right)
       })
     })
 
@@ -296,7 +306,8 @@ describe('Badge', () => {
   describe('Prop size', () => {
     describe.each(sizes)('with size $size', ({ size, lines, boxes: [boxesFact, side] }) => {
       beforeEach(async () => {
-        await render(viewBadge({ size }))
+        // Not the text size of the page: it is the one of md, even without setting it.
+        await render(() => <div style="font-size: 10px">{viewBadge({ size })}</div>)
       })
 
       it.each(lines)('%s', (_, styles) => {
@@ -325,9 +336,16 @@ describe('Badge', () => {
         await render(Badge, { props: { icon: 'heart', label: 'Badge', size: 'xl' } })
       })
 
-      it('the heart icon shows before the label, in a span', () => {
+      it('the leading box is a span before the label', () => {
         expect(one(LEADING)!.tagName).toBe('SPAN')
         expect(one(LEADING)!.nextElementSibling).toBe(one(LABEL))
+      })
+
+      it('the box does not shrink', () => {
+        expect(one(LEADING)).toHaveStyle({ flexShrink: '0' })
+      })
+
+      it('our Icon is inside it, and receives heart', () => {
         expect(one(LEADING)).toContainElement(one(ICON) as HTMLElement)
         expect(received(ICON, Icon)).toMatchObject({ props: { name: 'heart' } })
       })
@@ -351,9 +369,16 @@ describe('Badge', () => {
         await render(Badge, { props: { trailingIcon: 'chevronDown', label: 'Badge', size: 'xl' } })
       })
 
-      it('the chevronDown icon shows after the label, in a span', () => {
+      it('the trailing box is a span after the label', () => {
         expect(one(TRAILING)!.tagName).toBe('SPAN')
         expect(one(TRAILING)!.previousElementSibling).toBe(one(LABEL))
+      })
+
+      it('the box does not shrink', () => {
+        expect(one(TRAILING)).toHaveStyle({ flexShrink: '0' })
+      })
+
+      it('our Icon is inside it, and receives chevronDown', () => {
         expect(one(TRAILING)).toContainElement(one(TRAILING_ICON) as HTMLElement)
         expect(received(TRAILING_ICON, Icon)).toMatchObject({ props: { name: 'chevronDown' } })
       })
@@ -373,10 +398,33 @@ describe('Badge', () => {
     })
   })
 
+  describe('Prop ui', () => {
+    describe('with ui', () => {
+      uiTest({
+        name: 'badge',
+        nodes: {
+          root: [],
+          leading: [],
+          icon: [Icon, ...iconAttrsExclude],
+          label: [],
+          trailing: [],
+          trailingIcon: [Icon, ...iconAttrsExclude],
+        },
+        render: viewBadge,
+      })
+    })
+  })
+
+  describe('Attrs', () => {
+    describe('with attrs', () => {
+      attrsTest({ name: 'badge', render: viewBadge })
+    })
+  })
+
   describe('Slot default', () => {
     describe('with default slot', () => {
       it.each<BadgeProps>([{ label: 'Badge' }, { label: undefined }])(
-        'the slot content shows in the label, in place of its text, with label $label',
+        'the label shows the slot, without the text, with label $label',
         async (props) => {
           await render(() => <Badge {...props}>{{ default: () => <b>Slot</b> }}</Badge>)
           expect(one(LABEL)!.innerHTML).toBe('<b>Slot</b>')
@@ -388,14 +436,14 @@ describe('Badge', () => {
   describe('Slot leading', () => {
     describe('with leading slot', () => {
       it.each<BadgeProps>([{ icon: 'heart' }, { icon: undefined }])(
-        'the slot content shows in the leading box, in place of the icon, with icon $icon',
+        'the leading box shows the slot, without the icon, with icon $icon',
         async (props) => {
           await render(() => <Badge {...props}>{{ leading: () => <b>Slot</b> }}</Badge>)
           expect(one(LEADING)!.innerHTML).toBe('<b>Slot</b>')
         },
       )
 
-      it('it is centered in the box', async () => {
+      it('the slot is centered in the box', async () => {
         const half = 'width: 50%; height: 50%'
         await render(() => <Badge>{{ leading: () => <b style={half} /> }}</Badge>)
         expectCenteredRow(LEADING, [`${LEADING} > b`])
@@ -406,14 +454,14 @@ describe('Badge', () => {
   describe('Slot trailing', () => {
     describe('with trailing slot', () => {
       it.each<BadgeProps>([{ trailingIcon: 'chevronDown' }, { trailingIcon: undefined }])(
-        'the slot content shows in the trailing box, in place of the trailing icon, with trailingIcon $trailingIcon',
+        'the trailing box shows the slot, without the icon, with trailingIcon $trailingIcon',
         async (props) => {
           await render(() => <Badge {...props}>{{ trailing: () => <b>Slot</b> }}</Badge>)
           expect(one(TRAILING)!.innerHTML).toBe('<b>Slot</b>')
         },
       )
 
-      it('it is centered in the box', async () => {
+      it('the slot is centered in the box', async () => {
         const half = 'width: 50%; height: 50%'
         await render(() => <Badge>{{ trailing: () => <b style={half} /> }}</Badge>)
         expectCenteredRow(TRAILING, [`${TRAILING} > b`])

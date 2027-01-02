@@ -8,14 +8,15 @@ A small label that marks or counts something: a text with optional icons on eith
 
 ### Requirement: Base
 
-Every badge MUST render as a `span` as wide as its content and at least as tall as a line of its text, with a border and rounded corners, laying out its icons and label in a row on one line.
+Every badge MUST render as a `span` as wide as its content, but never wider than its container, and at least as tall as a line of its text, with a border and rounded corners, laying out its icons and label in a row on one line.
 
 #### Scenario: every badge
 
 - **WHEN** the badge renders, whatever its props
 - **THEN** it is a `span`
-- **AND** it sits in a line of text (`inline-flex`)
+- **AND** it sits in a line of text, centered on it (`inline-flex align-middle`)
 - **AND** it is as wide as its content (`w-fit`)
+- **AND** it is never wider than its container (`max-w-full`)
 - **AND** it is as tall with only an icon as with a label (`min-h-[calc(1lh+2px)]`)
 - **AND** it has a border and rounded corners (`rounded-md border`)
 - **AND** its icons and label sit in a row, centered vertically (`items-center`)
@@ -24,12 +25,22 @@ Every badge MUST render as a `span` as wide as its content and at least as tall 
 
 ### Requirement: Prop label
 
-The badge MUST render `label` as its text. Without `label` or the default slot, there MUST be no label.
+The badge MUST show `label`, a text or a number, as its text, cut with an ellipsis when it does not fit. With an empty or missing `label`, there MUST be no label.
 
 #### Scenario: with label
 
 - **WHEN** `label` is `Badge`
 - **THEN** the label is a `span` that shows Badge
+
+#### Scenario: with label number
+
+- **WHEN** `label` is a number, `0` too
+- **THEN** the label shows it
+
+#### Scenario: with label too long
+
+- **WHEN** `label` is longer than the room there is
+- **THEN** the label ends in an ellipsis, inside the badge (`truncate`)
 
 #### Scenario: with label empty
 
@@ -175,12 +186,14 @@ The badge MUST set its text size, side padding and gap, and the box of its icons
 
 ### Requirement: Prop icon
 
-The badge MUST render `icon` before the label, in a box of its size that it fills. Without `icon` or the leading slot, there MUST be no leading box.
+The badge MUST show `icon` before the label, in our `Icon`, which fills a box of the size of the badge. With an empty or missing `icon`, there MUST be no leading box.
 
 #### Scenario: with icon
 
 - **WHEN** `icon` is `heart` and `label` is `Badge`
-- **THEN** the heart icon shows before the label, in a `span`
+- **THEN** the leading box is a `span` before the label
+- **AND** the box does not shrink (`shrink-0`)
+- **AND** our `Icon` is inside it, and receives `heart`
 - **AND** the icon fills its box (`size-full`)
 
 #### Scenario: with icon empty
@@ -190,12 +203,14 @@ The badge MUST render `icon` before the label, in a box of its size that it fill
 
 ### Requirement: Prop trailingIcon
 
-The badge MUST render `trailingIcon` after the label, in a box of its size that it fills. Without `trailingIcon` or the trailing slot, there MUST be no trailing box.
+The badge MUST show `trailingIcon` after the label, in our `Icon`, which fills a box of the size of the badge. With an empty or missing `trailingIcon`, there MUST be no trailing box.
 
 #### Scenario: with trailingIcon
 
 - **WHEN** `trailingIcon` is `chevronDown` and `label` is `Badge`
-- **THEN** the chevronDown icon shows after the label, in a `span`
+- **THEN** the trailing box is a `span` after the label
+- **AND** the box does not shrink (`shrink-0`)
+- **AND** our `Icon` is inside it, and receives `chevronDown`
 - **AND** the icon fills its box (`size-full`)
 
 #### Scenario: with trailingIcon empty
@@ -203,31 +218,54 @@ The badge MUST render `trailingIcon` after the label, in a box of its size that 
 - **WHEN** `trailingIcon` is empty or not given
 - **THEN** there is no trailing box
 
+### Requirement: Prop ui
+
+Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has. The ones a node excludes MUST NOT reach it.
+
+#### Scenario: with ui
+
+- **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
+- **THEN** `ui.root` reaches only the root
+- **AND** `ui.leading` reaches only the leading box
+- **AND** `ui.icon` reaches only our `Icon` in the leading box, except the props of `Icon`, `role` and `aria-hidden`
+- **AND** `ui.label` reaches only the label
+- **AND** `ui.trailing` reaches only the trailing box
+- **AND** `ui.trailingIcon` reaches only our `Icon` in the trailing box, except the props of `Icon`, `role` and `aria-hidden`
+
+### Requirement: Attrs
+
+Every attribute given to the badge MUST reach its root, and no other node, over the one the root already has.
+
+#### Scenario: with attrs
+
+- **WHEN** the badge is given attributes, new ones like `id` or ones its root already has like `class`
+- **THEN** they reach only the root
+
 ### Requirement: Slot default
 
-The `default` slot MUST render in place of the label, and its node MUST render when either the slot or `label` is given.
+The badge MUST show the `default` slot in its label, in place of `label`, and without `label` too.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `label`
-- **THEN** the slot content shows in the label, in place of its text
+- **THEN** the label shows the slot, without the text
 
 ### Requirement: Slot leading
 
-The `leading` slot MUST render in place of the icon, centered in its box, and its node MUST render when either the slot or `icon` is given.
+The badge MUST show the `leading` slot centered in the leading box, in place of `icon`, and without `icon` too.
 
 #### Scenario: with leading slot
 
 - **WHEN** the leading slot is given, with or without `icon`
-- **THEN** the slot content shows in the leading box, in place of the icon
-- **AND** it is centered in the box (`inline-flex items-center justify-center`)
+- **THEN** the leading box shows the slot, without the icon
+- **AND** the slot is centered in the box (`inline-flex items-center justify-center`)
 
 ### Requirement: Slot trailing
 
-The `trailing` slot MUST render in place of the trailing icon, centered in its box, and its node MUST render when either the slot or `trailingIcon` is given.
+The badge MUST show the `trailing` slot centered in the trailing box, in place of `trailingIcon`, and without `trailingIcon` too.
 
 #### Scenario: with trailing slot
 
 - **WHEN** the trailing slot is given, with or without `trailingIcon`
-- **THEN** the slot content shows in the trailing box, in place of the trailing icon
-- **AND** it is centered in the box (`inline-flex items-center justify-center`)
+- **THEN** the trailing box shows the slot, without the icon
+- **AND** the slot is centered in the box (`inline-flex items-center justify-center`)
