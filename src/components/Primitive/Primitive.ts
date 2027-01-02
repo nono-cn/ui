@@ -9,6 +9,7 @@ import {
   mergeProps,
   onMounted,
   onUpdated,
+  queuePostFlushCb,
   Text,
   warn,
   type Component,
@@ -76,8 +77,9 @@ function renderAsChild(attrs: Attrs, slot: unknown): VNode {
 function refreshRefs(primitive: ComponentInternalInstance) {
   let instance: ComponentInternalInstance | null = primitive
   while (instance) {
-    if (instance.type === primitive.type) instance.parent?.proxy?.$forceUpdate()
-    instance = instance.parent
+    const owner: ComponentInternalInstance | null = instance.parent
+    if (owner && instance.type === primitive.type) queuePostFlushCb(owner.update)
+    instance = owner
   }
 }
 
