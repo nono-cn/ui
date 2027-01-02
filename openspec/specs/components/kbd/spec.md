@@ -15,7 +15,7 @@ Every kbd MUST render as a `kbd` as wide as its content, with a border, rounded 
 - **WHEN** the kbd renders, whatever its props
 - **THEN** it is a `kbd`
 - **AND** page translators leave its text as it is (`translate="no"`)
-- **AND** it sits in a line of text (`inline-flex`)
+- **AND** it sits in a line of text, centered on it (`inline-flex align-middle`)
 - **AND** it is as wide as its content (`w-fit`)
 - **AND** it does not shrink (`shrink-0`)
 - **AND** it centers its content (`items-center justify-center`)
@@ -29,7 +29,7 @@ Every kbd MUST render as a `kbd` as wide as its content, with a border, rounded 
 
 ### Requirement: Prop shortcut
 
-The kbd MUST show `shortcut` as `useShortcut` writes it in `text`. Without `shortcut` or the default slot, it MUST be an empty kbd.
+The kbd MUST show `shortcut` as `useShortcut` writes it in `text`. With an empty or missing `shortcut`, it MUST be an empty kbd.
 
 #### Scenario: with shortcut
 
@@ -38,7 +38,7 @@ The kbd MUST show `shortcut` as `useShortcut` writes it in `text`. Without `shor
 
 #### Scenario: with shortcut empty
 
-- **WHEN** `shortcut` is empty or not given, without the default slot
+- **WHEN** `shortcut` is empty or not given
 - **THEN** it is an empty kbd, with no text
 
 ### Requirement: Prop variant
@@ -124,7 +124,7 @@ The kbd MUST take its color from the token named by `color`, neutral by default,
 
 ### Requirement: Prop size
 
-The kbd MUST set its height, minimum width and text size after `size`: `sm`, `md` or `lg`, md by default. An unknown size MUST fall back to md.
+The kbd MUST set its height, minimum width and text size, and the size of the icons it holds, whatever their own, after `size`: `sm`, `md` or `lg`, md by default. An unknown size MUST fall back to md.
 
 #### Scenario: with size sm
 
@@ -132,6 +132,7 @@ The kbd MUST set its height, minimum width and text size after `size`: `sm`, `md
 - **THEN** it is the smallest (`h-4`)
 - **AND** it is at least as wide as it is tall (`min-w-4`)
 - **AND** it has the tiniest text (`text-[0.625rem]`)
+- **AND** its icons are the smallest (`[&_svg]:size-3`)
 
 #### Scenario: with size md
 
@@ -139,6 +140,7 @@ The kbd MUST set its height, minimum width and text size after `size`: `sm`, `md
 - **THEN** it is medium (`h-5`)
 - **AND** it is at least as wide as it is tall (`min-w-5`)
 - **AND** it has tiny text (`text-[0.6875rem]`)
+- **AND** its icons are medium (`[&_svg]:size-3.5`)
 
 #### Scenario: with size lg
 
@@ -146,18 +148,37 @@ The kbd MUST set its height, minimum width and text size after `size`: `sm`, `md
 - **THEN** it is the largest (`h-6`)
 - **AND** it is at least as wide as it is tall (`min-w-6`)
 - **AND** it has extra small text (`text-xs`)
+- **AND** its icons are the largest (`[&_svg]:size-4`)
 
 #### Scenario: with size unknown
 
 - **WHEN** `size` is not given, or not a size, like `xxl`
 - **THEN** it looks like md
 
+### Requirement: Prop ui
+
+Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has.
+
+#### Scenario: with ui
+
+- **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
+- **THEN** `ui.root` reaches only the root
+
+### Requirement: Attrs
+
+Every attribute given to the kbd MUST reach its root, and no other node, over the one the root already has.
+
+#### Scenario: with attrs
+
+- **WHEN** the kbd is given attributes, new ones like `id` or ones its root already has like `translate`
+- **THEN** they reach only the root
+
 ### Requirement: Slot default
 
-The `default` slot MUST render in place of the shortcut text. The kbd MUST pass it the shortcut as it would show it, `text`.
+The kbd MUST show the `default` slot in place of `shortcut`, and without `shortcut` too. The slot MUST receive `text`, the shortcut as the kbd shows it without the slot.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `shortcut`
-- **THEN** the slot content shows in place of the shortcut text
-- **AND** it receives `text`, the shortcut as the kbd shows it without the slot
+- **THEN** the kbd shows the slot, without the shortcut
+- **AND** the slot receives `text`, the shortcut as the kbd shows it without the slot

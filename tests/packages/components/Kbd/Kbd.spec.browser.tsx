@@ -1,14 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { defineComponent } from 'vue'
-import { Kbd, themeColors, useShortcut, type KbdSize, type KbdState } from '@nono/ui'
+import { Icon, Kbd, themeColors, useShortcut, type KbdSize, type KbdState } from '@nono/ui'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { kbdText } from '@test/shared/looks'
 import { reactivityTests } from '@test/shared/reactivity'
 import {
   alpha,
-  expectCenteredRow,
   expectFitWidth,
   expectStyle,
   radius,
@@ -16,7 +15,7 @@ import {
   text,
   weight,
 } from '@test/shared/styles'
-import { attrsTests, uiTests } from '@test/shared/ui'
+import { attrsTest, uiTest } from '@test/shared/ui'
 
 const ROOT = '[data-ui="kbd-root"]'
 
@@ -32,7 +31,7 @@ const hintText = async (shortcut: string) => {
 
 type Line = [fact: string, styles: Parameters<typeof expectStyle>[1]]
 
-const sizes: { size: KbdSize; lines: Line[] }[] = [
+const sizes: { size: KbdSize; lines: Line[]; icons: [fact: string, side: string] }[] = [
   {
     size: 'sm',
     lines: [
@@ -40,6 +39,7 @@ const sizes: { size: KbdSize; lines: Line[] }[] = [
       ['it is at least as wide as it is tall', { minWidth: spacing(4) }],
       ['it has the tiniest text', { fontSize: '0.625rem' }],
     ],
+    icons: ['its icons are the smallest', spacing(3)],
   },
   {
     size: 'md',
@@ -48,6 +48,7 @@ const sizes: { size: KbdSize; lines: Line[] }[] = [
       ['it is at least as wide as it is tall', { minWidth: spacing(5) }],
       ['it has tiny text', { fontSize: '0.6875rem' }],
     ],
+    icons: ['its icons are medium', spacing(3.5)],
   },
   {
     size: 'lg',
@@ -56,22 +57,11 @@ const sizes: { size: KbdSize; lines: Line[] }[] = [
       ['it is at least as wide as it is tall', { minWidth: spacing(6) }],
       ['it has extra small text', { fontSize: text('xs') }],
     ],
+    icons: ['its icons are the largest', spacing(4)],
   },
 ]
 
 describe('Kbd', () => {
-  describe('Ui', () => {
-    uiTests({ name: 'kbd', nodes: ['root'], render: viewKbd })
-  })
-
-  describe('Attrs', () => {
-    attrsTests({ name: 'kbd', render: viewKbd })
-  })
-
-  describe('Reactivity', () => {
-    reactivityTests({ render: viewKbd, changes: { shortcut: ['k', 'j'] } })
-  })
-
   describe('Base', () => {
     describe('every kbd', () => {
       beforeEach(async () => {
@@ -86,8 +76,8 @@ describe('Kbd', () => {
         expect(one(ROOT)).toHaveAttribute('translate', 'no')
       })
 
-      it('it sits in a line of text', () => {
-        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
+      it('it sits in a line of text, centered on it', () => {
+        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex', verticalAlign: 'middle' })
       })
 
       it('it is as wide as its content', () => {
@@ -99,10 +89,7 @@ describe('Kbd', () => {
       })
 
       it('it centers its content', () => {
-        const root = one(ROOT) as HTMLElement
-        root.style.width = '10rem'
-        root.style.height = '10rem'
-        expectCenteredRow(ROOT, [`${ROOT} > b`])
+        expect(one(ROOT)).toHaveStyle({ alignItems: 'center', justifyContent: 'center' })
       })
 
       it('it sets the nodes it holds a little apart', () => {
@@ -265,10 +252,19 @@ describe('Kbd', () => {
   })
 
   describe('Prop size', () => {
-    describe.each(sizes)('with size $size', ({ size, lines }) => {
+    describe.each(sizes)('with size $size', ({ size, lines, icons: [iconsFact, side] }) => {
       it.each(lines)('%s', async (_, styles) => {
         await render(viewKbd({ size }))
         expectStyle(ROOT, styles)
+      })
+
+      it(iconsFact, async () => {
+        await render(() => (
+          <Kbd size={size}>
+            <Icon name="search" size="xl" />
+          </Kbd>
+        ))
+        expectStyle(`${ROOT} svg`, { width: side, height: side })
       })
     })
 
@@ -281,6 +277,18 @@ describe('Kbd', () => {
     })
   })
 
+  describe('Prop ui', () => {
+    describe('with ui', () => {
+      uiTest({ name: 'kbd', nodes: { root: [] }, render: viewKbd })
+    })
+  })
+
+  describe('Attrs', () => {
+    describe('with attrs', () => {
+      attrsTest({ name: 'kbd', render: viewKbd })
+    })
+  })
+
   describe('Slot default', () => {
     describe('with default slot', () => {
       const states: KbdState[] = []
@@ -290,7 +298,7 @@ describe('Kbd', () => {
       })
 
       it.each(['mod+k', undefined])(
-        'the slot content shows in place of the shortcut text, with shortcut %s',
+        'the kbd shows the slot, without the shortcut, with shortcut %s',
         async (shortcut) => {
           await render(() => <Kbd shortcut={shortcut}>{{ default: () => <b>Slot</b> }}</Kbd>)
           expect(one(ROOT)!.innerHTML).toBe('<b>Slot</b>')
@@ -298,7 +306,7 @@ describe('Kbd', () => {
       )
 
       it.each(['mod+k', undefined])(
-        'it receives text, the shortcut as the kbd shows it without the slot, with shortcut %s',
+        'the slot receives text, the shortcut as the kbd shows it without the slot, with shortcut %s',
         async (shortcut) => {
           const expected = await kbdText(shortcut ?? '')
           await render(() => (
@@ -315,5 +323,9 @@ describe('Kbd', () => {
         },
       )
     })
+  })
+
+  describe('Reactivity', () => {
+    reactivityTests({ render: viewKbd, changes: { shortcut: ['k', 'j'] } })
   })
 })
