@@ -45,11 +45,29 @@ The aspect ratio MUST set `ratio`, its width divided by its height, on its root 
 - **WHEN** `ratio` is not a finite number, like `Infinity`, `NaN` or the string `'16 / 9'`
 - **THEN** it looks like 1
 
+### Requirement: Prop ui
+
+Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has.
+
+#### Scenario: with ui
+
+- **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
+- **THEN** `ui.root` reaches only the root
+
+### Requirement: Attrs
+
+Every attribute given to the aspect ratio MUST reach its root, and no other node, over the one the root already has.
+
+#### Scenario: with attrs
+
+- **WHEN** the aspect ratio is given attributes, new ones like `id` or ones its root already has like `class`
+- **THEN** they reach only the root
+
 ### Requirement: Slot default
 
-The `default` slot MUST render inside the box.
+The aspect ratio MUST show the `default` slot inside its box.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given
-- **THEN** the slot content shows inside the box
+- **THEN** the box shows the slot

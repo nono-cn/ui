@@ -20,7 +20,7 @@ const ratio = computed(() =>
   Number.isFinite(props.ratio) && props.ratio > 0 ? props.ratio : aspectRatioDefaults.ratio,
 )
 
-const rootProps = computed(() =>
+const rootProps = () =>
   useUi({
     base: [
       { class: aspectRatioVariants(), style: { '--aspect-ratio': String(ratio.value) } },
@@ -28,12 +28,11 @@ const rootProps = computed(() =>
     ],
     ui: props.ui?.root?.(),
     exclude: aspectRatioUiExclude.root,
-  }),
-)
+  })
 </script>
 
 <template>
-  <AspectRatioRoot data-ui="aspect-ratio-root" v-bind="rootProps">
+  <AspectRatioRoot data-ui="aspect-ratio-root" v-bind="rootProps()">
     <slot />
   </AspectRatioRoot>
 </template>
