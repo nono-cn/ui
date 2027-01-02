@@ -3,22 +3,36 @@ import {
   Comment,
   defineComponent,
   Fragment,
+  getCurrentInstance,
   h,
+  isVNode,
   mergeProps,
+  onMounted,
+  onUpdated,
   Text,
+  warn,
   type Component,
+  type ComponentInternalInstance,
   type PropType,
   type VNode,
+  type VNodeArrayChildren,
 } from 'vue'
 
 type Attrs = Record<string, unknown>
 
 const isListener = (key: string) => /^on[A-Z]/.test(key)
 
-function flatten(nodes: VNode[]): VNode[] {
-  return nodes.flatMap((node) =>
-    node.type === Fragment ? flatten(node.children as VNode[]) : [node],
-  )
+function flatten(node: unknown): unknown[] {
+  if (Array.isArray(node)) return node.flatMap(flatten)
+  return isVNode(node) && node.type === Fragment ? flatten(node.children) : [node]
+}
+
+const isElement = (node: unknown): node is VNode =>
+  isVNode(node) && node.type !== Comment && node.type !== Text
+
+function isText(node: unknown) {
+  const text = isVNode(node) && node.type === Text ? node.children : node
+  return typeof text === 'number' || (typeof text === 'string' && text.trim() !== '')
 }
 
 function mergeAttrs(attrs: Attrs, own: Attrs): Attrs {
@@ -39,24 +53,58 @@ function mergeAttrs(attrs: Attrs, own: Attrs): Attrs {
   return merged
 }
 
-function renderAsChild(attrs: Attrs, nodes: VNode[]): VNode | null {
-  const child = flatten(nodes).find(({ type }) => type !== Comment && type !== Text)
-  if (!child) return null
+function renderAsChild(attrs: Attrs, slot: unknown): VNode {
+  const nodes = flatten(slot)
+  const child = nodes.find(isElement)
+
+  // ui-sdk fails without an element to bind to, even when there is nothing to show.
+  if (!child) {
+    return nodes.some(isText)
+      ? h('span', attrs, nodes as VNodeArrayChildren)
+      : h('span', { ...attrs, hidden: true })
+  }
+
+  if (nodes.some((node) => node !== child && (isElement(node) || isText(node)))) {
+    warn('This slot takes one element: the first one renders, and the rest is left out.')
+  }
 
   return cloneVNode({ ...child, props: {} }, mergeAttrs(attrs, child.props ?? {}))
+}
+
+// Vue does not call the ref of a component again when its element changes, and ui-sdk would stay
+// bound to the old one. Rendering its owner does, here and in the primitives around it.
+function refreshRefs(primitive: ComponentInternalInstance) {
+  let instance: ComponentInternalInstance | null = primitive
+  while (instance) {
+    if (instance.type === primitive.type) instance.parent?.proxy?.$forceUpdate()
+    instance = instance.parent
+  }
 }
 
 export default defineComponent({
   name: 'Primitive',
   inheritAttrs: false,
   props: {
-    as: { type: [String, Object, Function] as PropType<string | Component>, default: 'div' },
+    as: [String, Object, Function] as PropType<string | Component>,
     asChild: Boolean,
   },
   setup(props, { attrs, slots }) {
+    const instance = getCurrentInstance()!
+    let element: unknown
+
+    onMounted(() => {
+      element = instance.subTree.el
+    })
+
+    onUpdated(() => {
+      if (instance.subTree.el === element) return
+      element = instance.subTree.el
+      refreshRefs(instance)
+    })
+
     return () =>
       props.asChild
-        ? renderAsChild(attrs, slots.default?.() ?? [])
-        : h(props.as, attrs, { default: slots.default })
+        ? renderAsChild(attrs, slots.default?.())
+        : h(props.as || 'div', attrs, { default: slots.default })
   },
 })
