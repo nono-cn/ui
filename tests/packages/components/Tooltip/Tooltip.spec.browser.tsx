@@ -13,9 +13,9 @@ import { ref } from 'vue'
 import { Kbd, Tooltip, type TooltipContentState, type TooltipSlots } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { kbdText } from '@test/shared/looks'
-import { received } from '@test/shared/received'
+import { emitted, handed, received } from '@test/shared/received'
 import { color, expectStyle, radius, shadow, spacing, text } from '@test/shared/styles'
-import { attrsTests, uiTests } from '@test/shared/ui'
+import { attrsTest, uiTest } from '@test/shared/ui'
 
 const CONTENT = '[data-ui="tooltip-content"]'
 const SHORTCUT = '[data-ui="tooltip-shortcut"]'
@@ -43,30 +43,6 @@ const renderOpen = async (props: Record<string, unknown> = {}) => {
 }
 
 describe('Tooltip', () => {
-  describe('Ui', () => {
-    uiTests({
-      name: 'tooltip',
-      nodes: ['content', 'shortcut', 'arrow'],
-      kept: { content: ['id', 'role'] },
-      render: (props) => viewTooltip({ shortcut: 'mod+s', arrow: true, ...props }),
-    })
-  })
-
-  describe('Attrs', () => {
-    attrsTests({
-      name: 'tooltip',
-      node: 'trigger',
-      listeners: true,
-      render: (props) => (
-        <Tooltip text="Add to library" {...props}>
-          <button type="button" data-ui="tooltip-trigger">
-            Library
-          </button>
-        </Tooltip>
-      ),
-    })
-  })
-
   describe('Base', () => {
     describe('every tooltip', () => {
       beforeEach(async () => {
@@ -181,12 +157,12 @@ describe('Tooltip', () => {
       })
     })
 
-    describe('opening updates the model', () => {
-      it('it emits update:open once, with true', async () => {
+    describe('update:open', () => {
+      it('the tooltip emits it once, with the same value', async () => {
         const onUpdate = vi.fn()
         await render(() => viewTooltip({ 'onUpdate:open': onUpdate }))
-        await focusTrigger()
-        expect(onUpdate).toHaveBeenCalledExactlyOnceWith(true)
+        const values = emitted(CONTENT, TooltipRoot, 'update:open')
+        expect(onUpdate).toHaveBeenCalledExactlyOnceWith(...values)
       })
     })
   })
@@ -196,6 +172,13 @@ describe('Tooltip', () => {
       it("ui-sdk's Tooltip receives it", async () => {
         await render(() => viewTooltip({ defaultOpen: true }))
         expect(received(CONTENT, TooltipRoot)).toMatchObject({ props: { defaultOpen: true } })
+      })
+    })
+
+    describe('without defaultOpen', () => {
+      it("ui-sdk's Tooltip receives none", async () => {
+        await render(() => viewTooltip())
+        expect(received(CONTENT, TooltipRoot)!.props.defaultOpen).toBeUndefined()
       })
     })
   })
@@ -465,13 +448,42 @@ describe('Tooltip', () => {
     })
   })
 
+  describe('Prop ui', () => {
+    describe('with ui', () => {
+      uiTest({
+        name: 'tooltip',
+        nodes: { content: ['id', 'role'], shortcut: [Kbd], arrow: [] },
+        states: { content: TooltipContent, shortcut: TooltipShortcut, arrow: TooltipArrow },
+        render: (props) => viewTooltip({ shortcut: 'mod+s', arrow: true, ...props }),
+      })
+    })
+  })
+
+  describe('Attrs', () => {
+    describe('with attrs', () => {
+      attrsTest({
+        name: 'tooltip',
+        node: 'trigger',
+        exclude: ['type'],
+        listeners: true,
+        render: (props) => (
+          <Tooltip text="Add to library" {...props}>
+            <button type="button" data-ui="tooltip-trigger">
+              Library
+            </button>
+          </Tooltip>
+        ),
+      })
+    })
+  })
+
   describe('Emit openChange', () => {
     describe('openChange', () => {
       it('the tooltip emits it once, with the same values', async () => {
         const onOpenChange = vi.fn()
         await render(() => viewTooltip({ onOpenChange }))
-        await focusTrigger()
-        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true, expect.anything())
+        const values = emitted(CONTENT, TooltipRoot, 'openChange')
+        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(...values)
       })
     })
   })
@@ -481,8 +493,8 @@ describe('Tooltip', () => {
       it('the tooltip emits it once, with the same value', async () => {
         const onOpenChangeComplete = vi.fn()
         await render(() => viewTooltip({ onOpenChangeComplete }))
-        await focusTrigger()
-        await expect.poll(() => onOpenChangeComplete.mock.calls).toEqual([[true]])
+        const values = emitted(CONTENT, TooltipRoot, 'openChangeComplete')
+        expect(onOpenChangeComplete).toHaveBeenCalledExactlyOnceWith(...values)
       })
     })
   })
@@ -508,12 +520,14 @@ describe('Tooltip', () => {
         expect(received(TRIGGER, TooltipTrigger)).toBeDefined()
       })
 
-      it("the slot receives the state of ui-sdk's trigger (open)", () => {
-        expect(slotProps.at(-1)!.state).toBeDefined()
+      it("the slot receives the state of ui-sdk's trigger (open)", async () => {
+        const { state } = await handed(TRIGGER, TooltipTrigger)
+        expect(slotProps.at(-1)!.state).toBe(state)
       })
 
-      it("the slot receives the props of ui-sdk's trigger", () => {
-        expect(slotProps.at(-1)!.props).toBeDefined()
+      it("the slot receives the props of ui-sdk's trigger", async () => {
+        const { props } = await handed(TRIGGER, TooltipTrigger)
+        expect(slotProps.at(-1)!.props).toBe(props)
       })
     })
   })
@@ -541,8 +555,9 @@ describe('Tooltip', () => {
         expect(one(CONTENT)!.textContent).toBe('Slot')
       })
 
-      it("the slot receives the state of ui-sdk's content (open, instant, payload)", () => {
-        expect(states.at(-1)).toBeDefined()
+      it("the slot receives the state of ui-sdk's content (open, instant)", async () => {
+        const { state } = await handed(CONTENT, TooltipContent)
+        expect(states.at(-1)).toBe(state)
       })
     })
   })
@@ -574,12 +589,28 @@ describe('Tooltip', () => {
         expect(received(SHORTCUT, TooltipShortcut)).toBeDefined()
       })
 
-      it("the slot receives the state of ui-sdk's shortcut (text)", () => {
-        expect(slotProps.at(-1)!.state).toBeDefined()
+      it("the slot receives the state of ui-sdk's shortcut (text)", async () => {
+        const { state } = await handed(SHORTCUT, TooltipShortcut)
+        expect(slotProps.at(-1)!.state).toBe(state)
       })
 
-      it("the slot receives the props of ui-sdk's shortcut", () => {
-        expect(slotProps.at(-1)!.props).toBeDefined()
+      it("the slot receives the props of ui-sdk's shortcut", async () => {
+        const { props } = await handed(SHORTCUT, TooltipShortcut)
+        expect(slotProps.at(-1)!.props).toBe(props)
+      })
+    })
+
+    describe('with shortcut slot and without shortcut', () => {
+      it('there is no shortcut', async () => {
+        await render(() => (
+          <Tooltip text="Save">
+            {{
+              default: () => <button type="button">Save</button>,
+              shortcut: () => <b>Keys</b>,
+            }}
+          </Tooltip>
+        ))
+        expect(one(SHORTCUT)).toBeNull()
       })
     })
   })

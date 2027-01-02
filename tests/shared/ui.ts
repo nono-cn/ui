@@ -1,9 +1,28 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
-import type { VNodeChild } from 'vue'
+import type { Component, VNodeChild } from 'vue'
+import { all, one } from '@test/shared/dom'
+import { handed, received } from '@test/shared/received'
 
 type View = (props: Record<string, unknown>) => VNodeChild
 type Act = (container: HTMLElement) => Promise<void>
+
+type Excluded = readonly (string | Component)[]
+
+interface UiTestOptions {
+  name: string
+  nodes: Record<string, Excluded>
+  states?: Record<string, Component>
+  render: View
+}
+
+interface AttrsTestOptions {
+  name: string
+  node?: string
+  exclude?: Excluded
+  listeners?: boolean
+  render: View
+}
 
 interface UiTestsOptions {
   name: string
@@ -18,7 +37,6 @@ interface AttrsTestsOptions {
   render: View
   node?: string
   kept?: readonly string[]
-  listeners?: boolean
 }
 
 const overrides: Record<string, string> = {
@@ -114,6 +132,102 @@ function listenerCounts(element: Element): Record<string, number> {
 const exceptKept = (kept: readonly string[] = []) =>
   kept.length ? ` except the kept ones: [${kept.join(', ')}]` : ''
 
+const givenAttributes = ['id', 'aria-label', 'class', 'style', 'data-probe']
+
+const described = (component: Component) =>
+  component as { name?: string; __name?: string; props?: object }
+
+const nameOf = (component: Component) => described(component).name ?? described(component).__name
+
+const propNames = (component: Component) => Object.keys(described(component).props ?? {})
+
+const excludedLabel = (item: string | Component) =>
+  typeof item === 'string' ? item : `the props of ${nameOf(item)}`
+
+const exceptExcluded = (exclude: Excluded) =>
+  exclude.length ? `, except ${exclude.map(excludedLabel).join(', ')}` : ''
+
+// Not its marks without a value (`hidden`, `data-closed`), which have none to compare.
+const ownAttributes = (element: Element) =>
+  element
+    .getAttributeNames()
+    .filter((key) => !['data-ui', 'data-slot'].includes(key) && element.getAttribute(key) !== '')
+
+async function expectReachesOnly(
+  dataUi: string,
+  exclude: Excluded,
+  view: (given: Record<string, string>) => VNodeChild,
+) {
+  const selector = `[data-ui="${dataUi}"]`
+  const components = exclude.filter((item) => typeof item !== 'string')
+  const excluded = exclude.flatMap((item) => (typeof item === 'string' ? item : propNames(item)))
+  const { unmount } = await render(() => view({}))
+  const own = ownAttributes(one(selector)!)
+  await unmount()
+  const attributes = [...new Set([...givenAttributes, ...own, ...excluded])]
+  const given = Object.fromEntries(attributes.map((key) => [key, probeValue(key)]))
+  const reaches = (key: string) =>
+    isOverridden(one(selector) as HTMLElement, key) ||
+    components.some((component) => received(selector, component)!.props[key] === given[key])
+
+  await render(() => view(given))
+
+  expect(attributes.filter(reaches)).toEqual(attributes.filter((key) => !excluded.includes(key)))
+  expect(all('[data-probe]').map((element) => element.getAttribute('data-ui'))).toEqual([dataUi])
+}
+
+// `exclude`: what does not reach the node, an attribute or a component for all its props.
+// `states`: the ui-sdk part whose state each function receives.
+export function uiTest({ name, nodes, states = {}, render: view }: UiTestOptions) {
+  for (const [node, exclude] of Object.entries(nodes)) {
+    it(`ui.${node} reaches only its node${exceptExcluded(exclude)}`, async () => {
+      await expectReachesOnly(`${name}-${kebab(node)}`, exclude, (given) =>
+        view({ ui: { [node]: () => given } }),
+      )
+    })
+  }
+
+  for (const [node, part] of Object.entries(states)) {
+    it(`ui.${node} receives the state of ${nameOf(part)}`, async () => {
+      const resolver = vi.fn<(state: unknown) => object>(() => ({}))
+      await render(() => view({ ui: { [node]: resolver } }))
+      const { state } = await handed(`[data-ui="${name}-${kebab(node)}"]`, part)
+      expect(resolver.mock.lastCall![0]).toBe(state)
+    })
+  }
+}
+
+export function attrsTest({
+  name,
+  node = 'root',
+  exclude = [],
+  listeners = false,
+  render: view,
+}: AttrsTestOptions) {
+  const dataUi = `${name}-${kebab(node)}`
+
+  it(`they reach only the ${node}${exceptExcluded(exclude)}`, async () => {
+    await expectReachesOnly(dataUi, exclude, view)
+  })
+
+  if (listeners) {
+    it(`the ${node} keeps its own listeners, with the given ones`, async () => {
+      const count = async (props: Record<string, unknown>) => {
+        const { container } = await render(() => view(props))
+        return listenerCounts(container.querySelector(`[data-ui="${dataUi}"]`)!)
+      }
+      const own = await count({})
+      const given = Object.fromEntries(Object.keys(own).map((key) => [key, () => undefined]))
+
+      expect(own).not.toEqual({})
+      expect(await count(given)).toEqual(
+        Object.fromEntries(Object.entries(own).map(([key, total]) => [key, total + 1])),
+      )
+    })
+  }
+}
+
+/** @deprecated Use `uiTest`, with a `Prop ui` requirement in the spec. */
 export function uiTests({ name, nodes, render: view, kept = {}, act }: UiTestsOptions) {
   it.each(nodes)('ui.%s reaches only its node', async (node) => {
     const ui = { [node]: () => ({ 'data-probe': '' }) }
@@ -144,13 +258,8 @@ export function uiTests({ name, nodes, render: view, kept = {}, act }: UiTestsOp
   }
 }
 
-export function attrsTests({
-  name,
-  render: view,
-  node = 'root',
-  kept = [],
-  listeners = false,
-}: AttrsTestsOptions) {
+/** @deprecated Use `attrsTest`, with an `Attrs` requirement in the spec. */
+export function attrsTests({ name, render: view, node = 'root', kept = [] }: AttrsTestsOptions) {
   it(`reach only the ${node}`, async () => {
     expect(await probedNodes(view, { 'data-probe': '' })).toEqual([`${name}-${kebab(node)}`])
   })
@@ -162,20 +271,4 @@ export function attrsTests({
   it.each(kept)('keep %s when passed alone', async (attribute) => {
     await expectKept(view, (attributes) => attributes, `${name}-${kebab(node)}`, attribute)
   })
-
-  if (listeners) {
-    it(`keep the listeners of the ${node} when given the same ones`, async () => {
-      const count = async (props: Record<string, unknown>) => {
-        const { container } = await render(() => view(props))
-        return listenerCounts(container.querySelector(`[data-ui="${name}-${kebab(node)}"]`)!)
-      }
-      const own = await count({})
-      const given = Object.fromEntries(Object.keys(own).map((key) => [key, () => undefined]))
-
-      expect(own).not.toEqual({})
-      expect(await count(given)).toEqual(
-        Object.fromEntries(Object.entries(own).map(([key, total]) => [key, total + 1])),
-      )
-    })
-  }
 }

@@ -21,7 +21,6 @@ import type {
   TooltipContentState,
   TooltipEmits,
   TooltipExpose,
-  TooltipOpenChangeDetails,
   TooltipProps,
   TooltipShortcutState,
   TooltipSlots,
@@ -37,8 +36,6 @@ const props = withDefaults(defineProps<TooltipProps>(), {
   open: undefined,
   defaultOpen: undefined,
   closeOnPress: undefined,
-  side: tooltipDefaults.side,
-  align: tooltipDefaults.align,
 })
 const emit = defineEmits<TooltipEmits>()
 defineSlots<TooltipSlots>()
@@ -57,10 +54,10 @@ const rootProps = () => ({
   shortcut: props.shortcut,
   container: props.container,
   controller,
-  'onUpdate:open': (open: boolean) => emit('update:open', open),
-  onOpenChange: (open: boolean, details: TooltipOpenChangeDetails) =>
-    emit('openChange', open, details),
-  onOpenChangeComplete: (open: boolean) => emit('openChangeComplete', open),
+  'onUpdate:open': (...values: TooltipEmits['update:open']) => emit('update:open', ...values),
+  onOpenChange: (...values: TooltipEmits['openChange']) => emit('openChange', ...values),
+  onOpenChangeComplete: (...values: TooltipEmits['openChangeComplete']) =>
+    emit('openChangeComplete', ...values),
 })
 
 const positionProps = () => ({

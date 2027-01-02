@@ -44,10 +44,10 @@ What goes in them:
 - **Imports:**
   - The component, its constants and types from `@nono/ui`, like an external consumer.
   - The ui-sdk component from its own module (`import { Button as ButtonRoot } from '@ui-sdk/vue/button'`), and our own parts from `@/components/<Component>/anatomy`, to check what they receive.
-  - `received(selector, Component)` from `@test/shared/received`, for a part of ui-sdk or the anatomy and for an inner component of ours.
+  - `received(selector, Component)` from `@test/shared/received`, for a part of ui-sdk or the anatomy and for an inner component of ours, and `handed` and `emitted` from the same file, for what a ui-sdk part gives to us (see **Handed to ui-sdk or to the anatomy**).
   - In the anatomy test, the primitive (`stepper`) from `@/components/<Component>/anatomy`, and `mount`, `checkDirection` and `checkServer` from `@ui-sdk/core/testing`.
   - `render` from `vitest-browser-vue`, `userEvent` and `page` from `vitest/browser`.
-  - `uiTests` and `attrsTests` from `@test/shared/ui`, `reactivityTests` from `@test/shared/reactivity`.
+  - `uiTest` and `attrsTest` from `@test/shared/ui`, `reactivityTests` from `@test/shared/reactivity`.
   - DOM helpers from `@test/shared/dom`: `one` and `all` query the whole document (a node may render outside the container), `focused(selector)` tells whether that node has focus, `announced()` reads the polite live regions.
   - Colors from `@test/shared/colors`: `expectTokens(root, prefix, token)` checks that `--<prefix>-color`, its `-foreground` and its `-text` give the same colors as the token's, `expectFill(root, prefix, token)` only the fill. Both compare resolved colors, never a value of the theme. `customTokens` is the style of a parent that defines `--custom`.
   - The look from `@test/shared/styles`: `expectStyle(selector, styles)`, with `spacing(steps)`, `radius(size)`, `shadow(size)`, `text(size)`, `weight(name)`, `leading(name)`, `font(name)`, `headingTransform`, `color(name)` and `alpha(variable, percentage)` to write its values, `expectCenteredRow(container, nodes)`, `expectSquare(selector)`, `expectFitWidth(selector)`, `expectFullWidth(selector)`, `expectSameSize(selector, other)`, `expectCovers(selector, other)`, `topmostAt(selector)` and `boxOf(selector)`, its place and size on the page (see **How it looks**).
@@ -57,18 +57,10 @@ What goes in them:
 
 ## 3. Structure
 
-One `describe` per requirement of the spec, named after it and in its order, then one `describe` per scenario, named like it, with its `it`s inside. The `ui` and attrs tests come first.
+One `describe` per requirement of the spec, named after it and in its order, then one `describe` per scenario, named like it, with its `it`s inside.
 
 ```tsx
 describe('<Component>', () => {
-  describe('Ui', () => {
-    uiTests({ ... })
-  })
-
-  describe('Attrs', () => {
-    attrsTests({ ... })
-  })
-
   describe('Base', () => {
     describe('every <component>', () => {
       beforeEach(async () => {
@@ -93,7 +85,7 @@ describe('<Component>', () => {
 
 ## 4. The spec
 
-Every component with tests has a spec, `openspec/specs/components/<component>/spec.md` (kebab case). Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`). There is no `ui` requirement: the `ui` and attrs helpers cover it. A component with its own `anatomy.ts` that gives something has a second spec, `openspec/specs/components/<component>/anatomy/spec.md`, for what the anatomy does: first the anatomy as a whole (`Prop`, `Emit`, `Expose`, `Behavior`), then one `Part <name>` per part that gives something, with its fixed attributes, props and interactions, and no `Base`; one built on ui-sdk alone has none. Write or change the scenario first, then the test. No test reads the spec: keep both in step by hand.
+Every component with tests has a spec, `openspec/specs/components/<component>/spec.md` (kebab case). Its requirements follow the sections of `openspec/config.yaml` (`Base`, `Prop <name>`, `Attrs`, `Emit <name>`, `Slot <name>`, `Expose <name>`, `Context <Parent>`, `Behavior <topic>`). A component with its own `anatomy.ts` that gives something has a second spec, `openspec/specs/components/<component>/anatomy/spec.md`, for what the anatomy does: first the anatomy as a whole (`Prop`, `Emit`, `Expose`, `Behavior`), then one `Part <name>` per part that gives something, with its fixed attributes, props and interactions, and no `Base`; one built on ui-sdk alone has none. Write or change the scenario first, then the test. No test reads the spec: keep both in step by hand.
 
 ### Where a fact goes
 
@@ -121,16 +113,17 @@ The `THEN` and `AND` lines are short facts the test checks.
 
 ### `ui` and attrs
 
-Every component has both. They are contracts checked with probes.
+Every component has both. They are contracts checked with probes. In the spec they are the requirements `Prop ui`, with one line per node, and `Attrs`. Tooltip is the reference: the components without them still use `uiTests` and `attrsTests`, which are deprecated, and change when they are reviewed.
 
 - **`view<Component>`** (`viewAvatar`) returns the component with the props it receives and whatever else makes all its nodes render.
-- **What the helpers check:** each `ui` key and the attrs reach only their node and override `id`, `role`, `aria-label`, `aria-labelledby`, `class`, `style` and `data-*`. A kept attribute reaches no node at all.
-- **`kept`:** what `ui` cannot override, matching `kept` in the docs. Our `useUi` puts ui-sdk's attributes in the base layer, so `ui` overrides them unless the node's `exclude` lists them: AlertDialog keeps the dialog's `role` and the label and description `id` there, so it stays an `alertdialog` named and described by them. An inner `Icon` keeps `iconAttrsExclude`.
-  - `uiTests({ kept: { content: ['role'], icon: iconAttrsExclude } })`
-  - `attrsTests({ kept: ['role'] })`
-- **`node`:** pass it to `attrsTests` when the attrs go to a node other than the root.
-- **`listeners`:** pass `listeners: true` to `attrsTests` when the component merges the attrs with the ones ui-sdk gives the node (`mergeProps`). It checks that a listener given to the component is added to the node's own, not put in its place, which a spread would do.
-- **Nodes that show later**, like a loading icon: pass `act`, an action that receives the container, runs after rendering and waits until the node is there (`pressConfirm`).
+- **`uiTest`:** one test per node. Its function gives a sample (`id`, `aria-label`, `class`, `style`, `data-*`), the attributes with a value the node already has and everything it excludes: all of them reach that node and no other, over its own, but the excluded ones. It stands for every attribute, so do not test others one by one. `nodes` has each node with what it excludes, an attribute by its name or a component for all its props.
+  - `uiTest({ name: 'tooltip', nodes: { content: ['id', 'role'], shortcut: [Kbd], arrow: [] }, states: { content: TooltipContent, shortcut: TooltipShortcut, arrow: TooltipArrow }, render })`
+  - `states` has each function that receives the `state` of a ui-sdk part, with that part: one more test per function checks that it is that very object. A function that receives something our component builds (the `item` and `index` of a tab) is not there: it gets a test of its own, with the whole value.
+- **`attrsTest`:** the same for the attrs, which have one node: `node`, the root unless it says another, and `exclude`, written like in `nodes`. A native attribute that is a prop of the component and that the node has goes in `exclude` too, like the tooltip's `type`.
+  - `attrsTest({ name: 'tooltip', node: 'trigger', exclude: ['type'], listeners: true, render })`
+- **What a node excludes** is what `ui` or the attrs cannot override, matching `kept` in the docs. Our `useUi` puts ui-sdk's attributes in the base layer, so `ui` overrides them unless the node's `exclude` lists them: AlertDialog keeps the dialog's `role` and the label and description `id` there, so it stays an `alertdialog` named and described by them. An inner `Icon` keeps `iconAttrsExclude`.
+- **`listeners`:** pass `listeners: true` to `attrsTest` when the component merges the attrs with the ones ui-sdk gives the node (`mergeProps`). It checks that a listener given to the component is added to the node's own, not put in its place, which a spread would do.
+- **Nodes that show later**, like a loading icon: pass `act` (`uiTests` only; `uiTest` gets it with the first component that needs it), an action that receives the container, runs after rendering and waits until the node is there (`pressConfirm`).
 
 ### Handed to ui-sdk or to the anatomy
 
@@ -145,7 +138,13 @@ it("ui-sdk's Button receives it", async () => {
 
 - **One value per prop**, different from its default. Not each value of the prop, nor what each one does.
 - **A default of ours** is one more `it`, without the prop (`pendingAnnouncement` is `''`, not ui-sdk's default).
-- **An emit** is not among those props: make it happen once, the simplest way, and check that it arrives with its arguments.
+- **An emit** is not among those props: `emitted(selector, Part, event)` makes `Part` emit it with a new symbol for each value that `Part` declares in its `emits`, and returns them. Check that ours arrives once with them, so that a fixed `true` or a copy fails:
+  - `const values = emitted(CONTENT, TooltipRoot, 'openChange')`
+  - `expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(...values)`
+- **A slot that receives the `state` or the `props` of a ui-sdk part:** `await handed(selector, Part)` returns the `{ state, props }` that `Part` gives us in its `render` slot. The slot gets them as they are, never a copy: check with `toBe` that they are those very objects. Not with `toEqual`: the `state` is a Proxy with no visible keys, so any two are equal. Name its keys in parentheses in the spec and the test: `the slot receives the state of ui-sdk's trigger (open)`.
+  - `const { state } = await handed(TRIGGER, TooltipTrigger)`
+  - `expect(slotProps.at(-1)!.state).toBe(state)`
+- **A value our component adds** to a slot or a `ui` function goes next to the `state` (`{ state, index }`), never inside, and is tested in full, in a test of its own.
 - **An exposed member** is the controller's own function (`focus: controller.focus`, not a function that calls it): check that it is the same one as in the `controller` that `Part` received, with one `it.each` over the methods. Do not call it.
 - **Never mock** ui-sdk: the rest of the test needs the real one.
 

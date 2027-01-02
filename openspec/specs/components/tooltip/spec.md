@@ -64,19 +64,24 @@ The tooltip MUST show `text` in its content.
 - **WHEN** `open` is not given
 - **THEN** ui-sdk's `Tooltip` receives none
 
-#### Scenario: opening updates the model
+#### Scenario: update:open
 
-- **WHEN** the tooltip opens
-- **THEN** it emits `update:open` once, with `true`
+- **WHEN** ui-sdk's `Tooltip` emits `update:open`
+- **THEN** the tooltip emits it once, with the same value
 
 ### Requirement: Prop defaultOpen
 
-`defaultOpen` MUST be passed to ui-sdk's `Tooltip`.
+`defaultOpen` MUST be passed to ui-sdk's `Tooltip`. Without it, ui-sdk's `Tooltip` MUST receive none, not `false`, which would warn next to `open`.
 
 #### Scenario: with defaultOpen
 
 - **WHEN** `defaultOpen` is true
 - **THEN** ui-sdk's `Tooltip` receives it
+
+#### Scenario: without defaultOpen
+
+- **WHEN** `defaultOpen` is not given
+- **THEN** ui-sdk's `Tooltip` receives none
 
 ### Requirement: Prop delay
 
@@ -276,6 +281,30 @@ With `arrow`, the tooltip MUST show ui-sdk's `TooltipArrow` in its content: a sm
 - **WHEN** `container` is an element
 - **THEN** ui-sdk's `Tooltip` receives it
 
+### Requirement: Prop ui
+
+Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has. The ones a node excludes MUST NOT reach it. Each function MUST receive the `state` of its node's ui-sdk part.
+
+#### Scenario: with ui
+
+- **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
+- **THEN** `ui.content` reaches only ui-sdk's `TooltipContent`, except `id` and `role`
+- **AND** `ui.shortcut` reaches only our `Kbd`, except the props of `Kbd`
+- **AND** `ui.arrow` reaches only ui-sdk's `TooltipArrow`
+- **AND** `ui.content` receives the `state` of ui-sdk's content (`open`, `instant`)
+- **AND** `ui.shortcut` receives the `state` of ui-sdk's shortcut (`text`)
+- **AND** `ui.arrow` receives the `state` of ui-sdk's arrow (`open`)
+
+### Requirement: Attrs
+
+Every attribute given to the tooltip MUST reach its trigger, and no other node, over the one ui-sdk gives it. `type` MUST NOT, as it is a prop of the tooltip. A listener MUST be added to the trigger's own for the same event, not put in its place.
+
+#### Scenario: with attrs
+
+- **WHEN** the tooltip is given attributes, new ones like `id` or ones its trigger already has like `aria-describedby`, and listeners
+- **THEN** they reach only ui-sdk's `TooltipTrigger`, except `type`
+- **AND** the trigger keeps its own listeners, with the given ones
+
 ### Requirement: Emit openChange
 
 The tooltip MUST emit `openChange` when ui-sdk's `Tooltip` does, with the same values.
@@ -307,17 +336,17 @@ The element in the `default` slot MUST be ui-sdk's `TooltipTrigger`. The slot MU
 
 ### Requirement: Slot content
 
-The tooltip MUST show the `content` slot in its content, in place of `text`. The slot MUST receive the `state` (`open`, `instant`, `payload`) of ui-sdk's content.
+The tooltip MUST show the `content` slot in its content, in place of `text`. The slot MUST receive the `state` (`open`, `instant`) of ui-sdk's content.
 
 #### Scenario: with content slot
 
 - **WHEN** the content slot and `text` are given
 - **THEN** the content shows the slot, without the text
-- **AND** the slot receives the `state` of ui-sdk's content (`open`, `instant`, `payload`)
+- **AND** the slot receives the `state` of ui-sdk's content (`open`, `instant`)
 
 ### Requirement: Slot shortcut
 
-With `shortcut`, the element in the `shortcut` slot MUST be ui-sdk's `TooltipShortcut`, in place of the `Kbd`. The slot MUST receive the `state` (`text`) and the `props` of ui-sdk's shortcut.
+With `shortcut`, the element in the `shortcut` slot MUST be ui-sdk's `TooltipShortcut`, in place of the `Kbd`. The slot MUST receive the `state` (`text`) and the `props` of ui-sdk's shortcut. Without `shortcut`, the slot MUST NOT show.
 
 #### Scenario: with shortcut slot
 
@@ -327,12 +356,16 @@ With `shortcut`, the element in the `shortcut` slot MUST be ui-sdk's `TooltipSho
 - **AND** the slot receives the `state` of ui-sdk's shortcut (`text`)
 - **AND** the slot receives the `props` of ui-sdk's shortcut
 
+#### Scenario: with shortcut slot and without shortcut
+
+- **WHEN** the shortcut slot is given and `shortcut` is not
+- **THEN** there is no shortcut
+
 ### Requirement: Expose setOpen, close, toggle, isOpen and focus
 
 The tooltip MUST expose `setOpen(open, options?)`, `close(options?)`, `toggle(options?)`, `isOpen()` and `focus()`, the ones of the controller of ui-sdk's `Tooltip`.
 
 #### Scenario: the methods of the controller
 
-- **WHEN** any of them is called
-- **THEN** it calls the one of the controller, with the same arguments
-- **AND** it returns what that one returns
+- **WHEN** the tooltip renders
+- **THEN** each of them is the one of the controller that ui-sdk's `Tooltip` receives

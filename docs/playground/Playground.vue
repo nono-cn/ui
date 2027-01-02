@@ -230,7 +230,7 @@ const tooltip = ref<InstanceType<typeof Tooltip>>()
     <section>
       <h2>ui.content</h2>
       <div class="flex">
-        <Tooltip text="Styled" :ui="{ content: () => ({ class: 'bg-muted' }) }">
+        <Tooltip text="Styled" :ui="{ content: () => ({ class: 'bg-error' }) }">
           <Button label="Styled" variant="outline" />
         </Tooltip>
       </div>
@@ -242,7 +242,7 @@ const tooltip = ref<InstanceType<typeof Tooltip>>()
         <Tooltip
           text="Styled"
           shortcut="mod+s"
-          :ui="{ shortcut: () => ({ class: 'rounded-full' }) }"
+          :ui="{ shortcut: () => ({ class: 'rounded-full bg-success text-primary-foreground' }) }"
         >
           <Button label="Styled shortcut" variant="outline" />
         </Tooltip>
