@@ -8,7 +8,7 @@ A round dot that tells a state at a glance, with an optional ping ring and an ic
 
 ### Requirement: Base
 
-Every status MUST render as a `span` centered on its line of text: a round dot filled with its color, that centers what it holds and does not shrink. An icon placed right in it, from `icon` or the default slot, MUST be at 80% of its size, whatever its own size.
+Every status MUST render as a `span` centered on its line of text: a round dot filled with its color, that centers what it holds and does not shrink.
 
 #### Scenario: every status
 
@@ -20,11 +20,6 @@ Every status MUST render as a `span` centered on its line of text: a round dot f
 - **AND** it is round (`rounded-full`)
 - **AND** it is filled with the color (`bg-(--status-color)`)
 - **AND** its content is in the color's foreground (`text-(--status-color-foreground)`)
-
-#### Scenario: with an icon in it
-
-- **WHEN** the status holds an icon, from `icon` or an `Icon` with `size` `xl` in the default slot
-- **THEN** the icon is 80% of the size of the dot, not as big as its own size (`[&>svg]:size-4/5`)
 
 ### Requirement: Prop color
 
@@ -131,12 +126,13 @@ The status MUST show a ping ring over its dot and behind its content, in its col
 
 ### Requirement: Prop icon
 
-The status MUST show `icon` inside its dot. Without `icon`, there MUST be no icon.
+The status MUST show `icon` inside its dot, at 80% of the size of the dot. Without `icon`, there MUST be no icon.
 
 #### Scenario: with icon
 
 - **WHEN** `icon` is `check`
 - **THEN** the check icon shows inside the dot
+- **AND** it is 80% of the size of the dot (`size-4/5`)
 
 #### Scenario: with icon empty
 
@@ -166,9 +162,14 @@ Every attribute given to the status MUST reach its root, and no other node, over
 
 ### Requirement: Slot default
 
-The status MUST show the `default` slot inside its dot, in place of `icon`, and without `icon` too.
+The status MUST show the `default` slot inside its dot, in place of `icon`, and without `icon` too. An `Icon` in the slot MUST keep its own size.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `icon`
 - **THEN** the dot shows the slot, without the icon
+
+#### Scenario: with an Icon in the default slot
+
+- **WHEN** the default slot has an `Icon` with `size` `xl`
+- **THEN** the icon keeps its own size, whatever the `size` of the status

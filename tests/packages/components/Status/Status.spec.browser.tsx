@@ -5,6 +5,7 @@ import {
   iconAttrsExclude,
   Status,
   statusAttrsExclude,
+  statusSizes,
   themeColors,
   type IconName,
   type StatusSize,
@@ -72,18 +73,6 @@ describe('Status', () => {
 
       it("its content is in the color's foreground", () => {
         expectStyle(`${ROOT} > b`, { color: 'var(--status-color-foreground)' })
-      })
-    })
-
-    describe('with an icon in it', () => {
-      it('the icon is 80% of the size of the dot, not as big as its own size, from icon', async () => {
-        await render(Status, { props: { icon: 'check' } })
-        expectStyle(ICON, { width: '80%', height: '80%' })
-      })
-
-      it('the icon is 80% of the size of the dot, not as big as its own size, from the default slot', async () => {
-        await render(() => <Status>{{ default: () => <Icon name="check" size="xl" /> }}</Status>)
-        expectStyle(`${ROOT} > svg`, { width: '80%', height: '80%' })
       })
     })
   })
@@ -204,6 +193,10 @@ describe('Status', () => {
         expect(one(ROOT)).toContainElement(one(ICON) as HTMLElement)
         expect(received(ICON, Icon)).toMatchObject({ props: { name: 'check' } })
       })
+
+      it('it is 80% of the size of the dot', () => {
+        expectStyle(ICON, { width: '80%', height: '80%' })
+      })
     })
 
     describe('with icon empty', () => {
@@ -245,6 +238,17 @@ describe('Status', () => {
           expect(one(ICON)).toBeNull()
         },
       )
+    })
+
+    describe('with an Icon in the default slot', () => {
+      it.each(statusSizes)('the icon keeps its own size, with size %s', async (size) => {
+        await render(() => (
+          <Status size={size}>
+            <Icon name="check" size="xl" />
+          </Status>
+        ))
+        expectStyle(`${ROOT} > svg`, { width: spacing(7), height: spacing(7) })
+      })
     })
   })
 })

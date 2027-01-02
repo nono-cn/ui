@@ -7,9 +7,9 @@ export const kbdVariants = cva(
   {
     variants: {
       size: {
-        sm: 'h-4 min-w-4 text-[0.625rem] [&_svg]:size-3',
-        md: 'h-5 min-w-5 text-[0.6875rem] [&_svg]:size-3.5',
-        lg: 'h-6 min-w-6 text-xs [&_svg]:size-4',
+        sm: 'h-4 min-w-4 text-[0.625rem]',
+        md: 'h-5 min-w-5 text-[0.6875rem]',
+        lg: 'h-6 min-w-6 text-xs',
       } satisfies Record<KbdSize, string>,
       variant: {
         solid: 'border-transparent bg-(--kbd-color) text-(--kbd-color-foreground)',
