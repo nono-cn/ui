@@ -1,12 +1,8 @@
 import { cva } from 'class-variance-authority'
 
 export const tooltipContentVariants = cva([
-  'flex max-w-(--available-width) items-center gap-1.5 rounded-md',
-  'border border-border bg-popover px-2 py-1 text-xs text-balance text-popover-foreground shadow-md',
-  'origin-(--transform-origin) transition-[opacity,scale]',
-  'data-starting-style:opacity-0 motion-safe:data-starting-style:scale-95',
-  'data-ending-style:opacity-0 motion-safe:data-ending-style:scale-95',
-  'data-instant:transition-none',
+  'flex max-w-[min(16rem,var(--available-width))] items-center gap-1.5 rounded-md',
+  'border border-border bg-popover px-2 py-1 text-xs text-balance text-popover-foreground shadow-sm',
 ])
 
 export const tooltipArrowVariants = cva([

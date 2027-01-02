@@ -8,27 +8,21 @@ A short text over the page that names or describes the element it wraps, its tri
 
 ### Requirement: Base
 
-Every tooltip MUST show its content in ui-sdk's `TooltipContent`: a small raised box in the popover colors, never wider than the room there is. It MUST fade and grow from its trigger when it opens and the reverse when it closes, only fade when the user prefers reduced motion, and not animate when it opens at once, right after another tooltip.
+Every tooltip MUST show its content in ui-sdk's `TooltipContent`: a small raised box in the popover colors, never wider than 16rem nor than the room there is.
 
 #### Scenario: every tooltip
 
 - **WHEN** the tooltip renders, whatever its props
 - **THEN** its content is ui-sdk's `TooltipContent`
 - **AND** it is a row with a small gap, centered vertically (`flex items-center gap-1.5`)
-- **AND** it is never wider than the room there is (`max-w-(--available-width)`)
+- **AND** it is never wider than 16rem, nor than the room there is (`max-w-[min(16rem,var(--available-width))]`)
 - **AND** it has a small padding (`px-2 py-1`)
 - **AND** it has rounded corners (`rounded-md`)
 - **AND** it has a border in the border color (`border border-border`)
 - **AND** it has the popover background and text (`bg-popover text-popover-foreground`)
-- **AND** it has a medium shadow (`shadow-md`)
+- **AND** it has a small shadow (`shadow-sm`)
 - **AND** its text is extra small (`text-xs`)
 - **AND** its lines have a similar length (`text-balance`)
-- **AND** its opacity and its scale change smoothly (`transition-[opacity,scale]`)
-- **AND** it grows from its trigger (`origin-(--transform-origin)`)
-- **AND** it starts to open transparent and slightly smaller (`data-starting-style:opacity-0 motion-safe:data-starting-style:scale-95`)
-- **AND** it ends closing transparent and slightly smaller (`data-ending-style:opacity-0 motion-safe:data-ending-style:scale-95`)
-- **AND** it opens and closes at its full size when the user prefers reduced motion (`motion-safe:`)
-- **AND** it does not animate when it opens at once (`data-instant:transition-none`)
 
 ### Requirement: Prop text
 
@@ -53,7 +47,7 @@ The tooltip MUST show `text` in its content.
 
 #### Scenario: with shortcut empty
 
-- **WHEN** `shortcut` is empty or not given, with or without the shortcut slot
+- **WHEN** `shortcut` is empty or not given
 - **THEN** there is no shortcut
 
 ### Requirement: Prop open
@@ -70,19 +64,24 @@ The tooltip MUST show `text` in its content.
 - **WHEN** `open` is not given
 - **THEN** ui-sdk's `Tooltip` receives none
 
-#### Scenario: opening updates the model
+#### Scenario: update:open
 
-- **WHEN** the tooltip is closed and its trigger takes the keyboard focus
-- **THEN** it emits `update:open` once, with `true`
+- **WHEN** ui-sdk's `Tooltip` emits `update:open`
+- **THEN** the tooltip emits it once, with the same value
 
 ### Requirement: Prop defaultOpen
 
-`defaultOpen` MUST be passed to ui-sdk's `Tooltip`.
+`defaultOpen` MUST be passed to ui-sdk's `Tooltip`. Without it, ui-sdk's `Tooltip` MUST receive none, not `false`, which would warn next to `open`.
 
 #### Scenario: with defaultOpen
 
 - **WHEN** `defaultOpen` is true
 - **THEN** ui-sdk's `Tooltip` receives it
+
+#### Scenario: without defaultOpen
+
+- **WHEN** `defaultOpen` is not given
+- **THEN** ui-sdk's `Tooltip` receives none
 
 ### Requirement: Prop delay
 
@@ -90,7 +89,7 @@ The tooltip MUST show `text` in its content.
 
 #### Scenario: with delay
 
-- **WHEN** `delay` is `100`
+- **WHEN** `delay` is 100
 - **THEN** ui-sdk's `Tooltip` receives it
 
 ### Requirement: Prop closeDelay
@@ -99,7 +98,7 @@ The tooltip MUST show `text` in its content.
 
 #### Scenario: with closeDelay
 
-- **WHEN** `closeDelay` is `200`
+- **WHEN** `closeDelay` is 200
 - **THEN** ui-sdk's `Tooltip` receives it
 
 ### Requirement: Prop disabled
@@ -122,9 +121,9 @@ The tooltip MUST show `text` in its content.
 
 ### Requirement: Prop closeOnPress
 
-`closeOnPress` MUST be passed to ui-sdk's `Tooltip`. Without it, ui-sdk's `Tooltip` MUST receive none, not `false`, which would keep it open after a press.
+`closeOnPress` MUST be passed to ui-sdk's `Tooltip`. Without it, ui-sdk's `Tooltip` MUST receive none, not `false`, which would keep it open when its trigger is pressed.
 
-#### Scenario: with closeOnPress false
+#### Scenario: with closeOnPress
 
 - **WHEN** `closeOnPress` is false
 - **THEN** ui-sdk's `Tooltip` receives it
@@ -136,12 +135,17 @@ The tooltip MUST show `text` in its content.
 
 ### Requirement: Prop type
 
-`type` MUST be passed to ui-sdk's `Tooltip`.
+`type`, `label` or `description`, MUST be passed to ui-sdk's `Tooltip`. With an unknown type, ui-sdk's `Tooltip` MUST receive none.
 
 #### Scenario: with type
 
 - **WHEN** `type` is `label`
 - **THEN** ui-sdk's `Tooltip` receives it
+
+#### Scenario: with type unknown
+
+- **WHEN** `type` is not given, or not a type, like `title`
+- **THEN** ui-sdk's `Tooltip` receives none
 
 ### Requirement: Prop side
 
@@ -173,22 +177,22 @@ The tooltip MUST show `text` in its content.
 
 ### Requirement: Prop sideOffset
 
-`sideOffset` MUST be passed to ui-sdk's `TooltipContent`. Without it, ui-sdk's `TooltipContent` MUST receive `8` with `arrow`, which leaves room for the arrow, and none without it.
+`sideOffset` MUST be passed to ui-sdk's `TooltipContent`. Without it, ui-sdk's `TooltipContent` MUST receive 8 with `arrow`, which leaves room for the arrow, and none without it.
 
 #### Scenario: with sideOffset
 
-- **WHEN** `sideOffset` is `0` or `12`, with or without `arrow`
+- **WHEN** `sideOffset` is 12, or 0 with `arrow`
 - **THEN** ui-sdk's `TooltipContent` receives it
 
 #### Scenario: without sideOffset and with arrow
 
 - **WHEN** `sideOffset` is not given and `arrow` is true
-- **THEN** ui-sdk's `TooltipContent` receives `8`
+- **THEN** ui-sdk's `TooltipContent` receives 8
 
 #### Scenario: without sideOffset and arrow
 
 - **WHEN** neither `sideOffset` nor `arrow` is given
-- **THEN** ui-sdk's `TooltipContent` receives no `sideOffset`
+- **THEN** ui-sdk's `TooltipContent` receives none
 
 ### Requirement: Prop alignOffset
 
@@ -196,7 +200,7 @@ The tooltip MUST show `text` in its content.
 
 #### Scenario: with alignOffset
 
-- **WHEN** `alignOffset` is `12`
+- **WHEN** `alignOffset` is 12
 - **THEN** ui-sdk's `TooltipContent` receives it
 
 ### Requirement: Prop collisionPadding
@@ -205,30 +209,12 @@ The tooltip MUST show `text` in its content.
 
 #### Scenario: with collisionPadding
 
-- **WHEN** `collisionPadding` is `16`
+- **WHEN** `collisionPadding` is 16
 - **THEN** ui-sdk's `TooltipContent` receives it
-
-### Requirement: Prop anchor
-
-`anchor` MUST be passed to ui-sdk's `TooltipContent`.
-
-#### Scenario: with anchor
-
-- **WHEN** `anchor` is a CSS selector
-- **THEN** ui-sdk's `TooltipContent` receives it
-
-### Requirement: Prop container
-
-`container` MUST be passed to ui-sdk's `Tooltip`.
-
-#### Scenario: with container
-
-- **WHEN** `container` is an element
-- **THEN** ui-sdk's `Tooltip` receives it
 
 ### Requirement: Prop arrow
 
-With `arrow`, the tooltip MUST show ui-sdk's `TooltipArrow` in its content: a small tilted square with the background of the content, half out of the edge next to the trigger, with a border only on the two sides that stay out. The pointer MUST go through it. `arrowPadding`, which only tunes the arrow, MUST be passed to ui-sdk's `TooltipContent`. Without `arrow`, there MUST be none.
+With `arrow`, the tooltip MUST show ui-sdk's `TooltipArrow` in its content: a small tilted square with the background of the content, half out of the edge next to the trigger, with a border only on the two sides that stay out. The pointer MUST go through it. Without `arrow`, there MUST be none.
 
 #### Scenario: with arrow
 
@@ -263,15 +249,61 @@ With `arrow`, the tooltip MUST show ui-sdk's `TooltipArrow` in its content: a sm
 - **THEN** the arrow is half out of the content's right edge (`data-[side=left]:-right-[5px]`)
 - **AND** only its top and right sides show a border (`border border-transparent data-[side=left]:border-t-border data-[side=left]:border-r-border`)
 
-#### Scenario: with arrow and arrowPadding
-
-- **WHEN** `arrow` is true and `arrowPadding` is `12`
-- **THEN** ui-sdk's `TooltipContent` receives `arrowPadding`
-
 #### Scenario: without arrow
 
 - **WHEN** `arrow` is not given
 - **THEN** there is no arrow
+
+### Requirement: Prop arrowPadding
+
+`arrowPadding` MUST be passed to ui-sdk's `TooltipContent`.
+
+#### Scenario: with arrowPadding
+
+- **WHEN** `arrowPadding` is 12
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+### Requirement: Prop anchor
+
+`anchor` MUST be passed to ui-sdk's `TooltipContent`.
+
+#### Scenario: with anchor
+
+- **WHEN** `anchor` is a CSS selector
+- **THEN** ui-sdk's `TooltipContent` receives it
+
+### Requirement: Prop container
+
+`container` MUST be passed to ui-sdk's `Tooltip`.
+
+#### Scenario: with container
+
+- **WHEN** `container` is an element
+- **THEN** ui-sdk's `Tooltip` receives it
+
+### Requirement: Prop ui
+
+Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has. The ones a node excludes MUST NOT reach it. Each function MUST receive the `state` of its node's ui-sdk part.
+
+#### Scenario: with ui
+
+- **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
+- **THEN** `ui.content` reaches only ui-sdk's `TooltipContent`, except `id` and `role`
+- **AND** `ui.shortcut` reaches only our `Kbd`, except the props of `Kbd`
+- **AND** `ui.arrow` reaches only ui-sdk's `TooltipArrow`
+- **AND** `ui.content` receives the `state` of ui-sdk's content (`open`, `instant`)
+- **AND** `ui.shortcut` receives the `state` of ui-sdk's shortcut (`text`)
+- **AND** `ui.arrow` receives the `state` of ui-sdk's arrow (`open`)
+
+### Requirement: Attrs
+
+Every attribute given to the tooltip MUST reach its trigger, and no other node, over the one ui-sdk gives it. `type` MUST NOT, as it is a prop of the tooltip. A listener MUST be added to the trigger's own for the same event, not put in its place.
+
+#### Scenario: with attrs
+
+- **WHEN** the tooltip is given attributes, new ones like `id` or ones its trigger already has like `aria-describedby`, and listeners
+- **THEN** they reach only ui-sdk's `TooltipTrigger`, except `type`
+- **AND** the trigger keeps its own listeners, with the given ones
 
 ### Requirement: Emit openChange
 
@@ -293,50 +325,41 @@ The tooltip MUST emit `openChangeComplete` when ui-sdk's `Tooltip` does, with th
 
 ### Requirement: Slot default
 
-The element in the `default` slot MUST be ui-sdk's `TooltipTrigger`, with no element around it. It MUST keep its own `type`, and MUST NOT get the one that ui-sdk gives its trigger, which only suits a button. It MUST keep its own `aria-describedby`, with the tooltip's after it. The slot MUST receive `open`, whether the tooltip is open.
+The element in the `default` slot MUST be ui-sdk's `TooltipTrigger`. The slot MUST receive the `state` (`open`) and the `props` of ui-sdk's trigger.
 
 #### Scenario: with default slot
 
-- **WHEN** the default slot has a link
-- **THEN** the link is ui-sdk's `TooltipTrigger`
-- **AND** there is no element of the tooltip around it
-- **AND** it has no `type`
-
-#### Scenario: with default slot and a type
-
-- **WHEN** the default slot has a button with `type` `submit`
-- **THEN** the button keeps it
-
-#### Scenario: with default slot and an aria-describedby
-
-- **WHEN** the default slot has a button with its own `aria-describedby`
-- **THEN** the button is described by its own and by the content, in that order
-
-#### Scenario: with default slot and an open
-
-- **WHEN** the default slot is given and the tooltip opens
-- **THEN** it receives `open` as `false` before and as `true` after
+- **WHEN** the default slot is given
+- **THEN** its element is ui-sdk's `TooltipTrigger`
+- **AND** the slot receives the `state` of ui-sdk's trigger (`open`)
+- **AND** the slot receives the `props` of ui-sdk's trigger
 
 ### Requirement: Slot content
 
-The `content` slot MUST render in the content, in place of `text`. It MUST receive the same props as the `default` slot.
+The tooltip MUST show the `content` slot in its content, in place of `text`. The slot MUST receive the `state` (`open`, `instant`) of ui-sdk's content.
 
 #### Scenario: with content slot
 
-- **WHEN** the content slot is given, with or without `text`
-- **THEN** the slot content shows in the content, in place of the text
-- **AND** it receives the same props as the default slot
+- **WHEN** the content slot and `text` are given
+- **THEN** the content shows the slot, without the text
+- **AND** the slot receives the `state` of ui-sdk's content (`open`, `instant`)
 
 ### Requirement: Slot shortcut
 
-With `shortcut`, the element in the `shortcut` slot MUST be ui-sdk's `TooltipShortcut`, in place of the `Kbd`. The slot MUST receive `text`, the shortcut as ui-sdk's `TooltipShortcut` writes it for the platform.
+With `shortcut`, the element in the `shortcut` slot MUST be ui-sdk's `TooltipShortcut`, in place of the `Kbd`. The slot MUST receive the `state` (`text`) and the `props` of ui-sdk's shortcut. Without `shortcut`, the slot MUST NOT show.
 
 #### Scenario: with shortcut slot
 
-- **WHEN** the shortcut slot has a `span` and `shortcut` is `mod+s`
-- **THEN** the `span` shows in place of the `Kbd`
-- **AND** the `span` is ui-sdk's `TooltipShortcut`
-- **AND** the slot receives `text`, the shortcut as a `Kbd` shows it
+- **WHEN** the shortcut slot and `shortcut` are given
+- **THEN** its element shows in place of the `Kbd`
+- **AND** its element is ui-sdk's `TooltipShortcut`
+- **AND** the slot receives the `state` of ui-sdk's shortcut (`text`)
+- **AND** the slot receives the `props` of ui-sdk's shortcut
+
+#### Scenario: with shortcut slot and without shortcut
+
+- **WHEN** the shortcut slot is given and `shortcut` is not
+- **THEN** there is no shortcut
 
 ### Requirement: Expose setOpen, close, toggle, isOpen and focus
 
@@ -344,6 +367,5 @@ The tooltip MUST expose `setOpen(open, options?)`, `close(options?)`, `toggle(op
 
 #### Scenario: the methods of the controller
 
-- **WHEN** any of them is called
-- **THEN** it calls the one of the controller, with the same arguments
-- **AND** it returns what that one returns
+- **WHEN** the tooltip renders
+- **THEN** each of them is the one of the controller that ui-sdk's `Tooltip` receives

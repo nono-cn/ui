@@ -1,34 +1,35 @@
 import type { ChangeDetails, PortalProps, PositionProps } from '@ui-sdk/core'
-import type { TooltipController, TooltipOpenChangeReason } from '@ui-sdk/core/tooltip'
+import type {
+  TooltipArrowState,
+  TooltipContentState,
+  TooltipController,
+  TooltipOpenChangeReason,
+  TooltipShortcutState,
+  TooltipTriggerState,
+} from '@ui-sdk/core/tooltip'
 import type { tooltipAligns, tooltipSides, tooltipTypes } from '@/components/Tooltip/constants'
 import type { UiResolver } from '@/composables/useUi'
 
-export type { TooltipOpenChangeReason }
+export type {
+  TooltipArrowState,
+  TooltipContentState,
+  TooltipOpenChangeReason,
+  TooltipShortcutState,
+  TooltipTriggerState,
+}
+
+export type TooltipType = (typeof tooltipTypes)[number]
 
 export type TooltipSide = (typeof tooltipSides)[number]
 
 export type TooltipAlign = (typeof tooltipAligns)[number]
 
-export type TooltipType = (typeof tooltipTypes)[number]
-
 export type TooltipOpenChangeDetails = ChangeDetails<TooltipOpenChangeReason>
-
-export interface TooltipTriggerState {
-  open: boolean
-}
-
-export interface TooltipContentState {
-  open: boolean
-}
-
-export interface TooltipShortcutState {
-  text: string
-}
 
 export interface TooltipUi {
   content?: UiResolver<TooltipContentState>
-  shortcut?: UiResolver<TooltipContentState>
-  arrow?: UiResolver<TooltipContentState>
+  shortcut?: UiResolver<TooltipShortcutState>
+  arrow?: UiResolver<TooltipArrowState>
 }
 
 export interface TooltipProps {
@@ -47,10 +48,10 @@ export interface TooltipProps {
   sideOffset?: number
   alignOffset?: number
   collisionPadding?: number
+  arrow?: boolean
   arrowPadding?: number
   anchor?: PositionProps['anchor']
   container?: PortalProps['container']
-  arrow?: boolean
   ui?: TooltipUi
 }
 
@@ -61,9 +62,9 @@ export interface TooltipEmits {
 }
 
 export interface TooltipSlots {
-  default?(props: TooltipTriggerState): unknown
-  content?(props: TooltipContentState): unknown
-  shortcut?(props: TooltipShortcutState): unknown
+  default?(props: { state: TooltipTriggerState; props: Record<string, unknown> }): unknown
+  content?(props: { state: TooltipContentState }): unknown
+  shortcut?(props: { state: TooltipShortcutState; props: Record<string, unknown> }): unknown
 }
 
 export type TooltipExpose = Pick<
