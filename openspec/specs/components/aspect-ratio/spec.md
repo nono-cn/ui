@@ -47,12 +47,12 @@ The aspect ratio MUST set `ratio`, its width divided by its height, on its root 
 
 ### Requirement: Prop ui
 
-Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has.
+Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has. The ones a node excludes MUST NOT reach it.
 
 #### Scenario: with ui
 
 - **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
-- **THEN** `ui.root` reaches only the root
+- **THEN** `ui.root` reaches only the root, except the props of `AspectRatioRoot`
 
 ### Requirement: Attrs
 

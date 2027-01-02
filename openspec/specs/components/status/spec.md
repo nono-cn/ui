@@ -150,7 +150,7 @@ Every attribute a function of `ui` gives MUST reach its node, and no other, over
 #### Scenario: with ui
 
 - **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
-- **THEN** `ui.root` reaches only the root, except `role` and `aria-hidden`
+- **THEN** `ui.root` reaches only the root, except the props of `StatusRoot` other than `aria-label` and `aria-labelledby`
 - **AND** `ui.ping` reaches only the ping ring
 - **AND** `ui.icon` reaches only our `Icon`, except the props of `Icon`, `role` and `aria-hidden`
 

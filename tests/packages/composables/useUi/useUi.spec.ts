@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { propsOf, useUi, type UiAttributes } from '@/composables/useUi'
+import { propsExcept, propsOf, useUi, type UiAttributes } from '@/composables/useUi'
 
 const untyped = (value: Record<string, unknown>) => value as unknown as UiAttributes
 
@@ -90,5 +90,11 @@ describe('propsOf', () => {
 
   it('returns an empty list for a component without props', () => {
     expect(propsOf({})).toEqual([])
+  })
+})
+
+describe('propsExcept', () => {
+  it('returns the names of the props, without the given ones', () => {
+    expect(propsExcept({ props: ['a', 'b', 'c'] }, ['a', 'c'])).toEqual(['b'])
   })
 })

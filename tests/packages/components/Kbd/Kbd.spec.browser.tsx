@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { defineComponent } from 'vue'
 import { Icon, Kbd, themeColors, useShortcut, type KbdSize, type KbdState } from '@nono/ui'
+import { KbdRoot } from '@/components/Kbd/anatomy'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { kbdText } from '@test/shared/looks'
@@ -279,7 +280,7 @@ describe('Kbd', () => {
 
   describe('Prop ui', () => {
     describe('with ui', () => {
-      uiTest({ name: 'kbd', nodes: { root: [] }, render: viewKbd })
+      uiTest({ name: 'kbd', nodes: { root: [KbdRoot] }, render: viewKbd })
     })
   })
 

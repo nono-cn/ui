@@ -10,6 +10,7 @@ import {
   type BadgeSize,
   type IconName,
 } from '@nono/ui'
+import { BadgeRoot } from '@/components/Badge/anatomy'
 import { customTokens, expectFill, expectTokens } from '@test/shared/colors'
 import { one } from '@test/shared/dom'
 import { received } from '@test/shared/received'
@@ -403,7 +404,7 @@ describe('Badge', () => {
       uiTest({
         name: 'badge',
         nodes: {
-          root: [],
+          root: [BadgeRoot],
           leading: [],
           icon: [Icon, ...iconAttrsExclude],
           label: [],
