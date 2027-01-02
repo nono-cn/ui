@@ -1,41 +1,53 @@
 <script setup lang="ts">
-import { Badge, badgeSizes, badgeVariantNames, Button, themeColors } from '@nono/ui'
+import { Button, Icon, Kbd, kbdSizes, kbdVariantNames, themeColors, useShortcut } from '@nono/ui'
 import { ref } from 'vue'
 
-const count = ref(0)
+const shortcuts = ['k', 'mod+k', 'mod+shift+p', 'alt+enter', 'escape', 'arrowup', 'space']
+const shortcut = ref('mod+j')
+const pressed = ref(0)
+
+useShortcut(shortcut, () => pressed.value++)
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Badge</h1>
+    <h1 class="text-2xl font-semibold">Kbd</h1>
 
     <section>
-      <h2>label</h2>
+      <h2>In a line of text</h2>
       <p>
-        A badge sits in a line of text <Badge label="New" /> next to the words, with an icon
-        <Badge icon="check" label="Done" /> or without.
+        Press <Kbd shortcut="mod+k" /> to search, or <Kbd><Icon name="search" /></Kbd> with the
+        mouse.
       </p>
     </section>
 
     <section>
-      <h2>label: a number</h2>
+      <h2>shortcut</h2>
+      <div class="flex flex-wrap gap-3">
+        <Kbd v-for="keys in shortcuts" :key="keys" :shortcut="keys" />
+      </div>
+    </section>
+
+    <section>
+      <h2>A shortcut that changes, and works: pressed {{ pressed }} times</h2>
       <div class="flex items-center gap-3">
-        <Badge :label="count" color="error" />
-        <Button label="Add one" size="sm" variant="outline" @click="count++" />
+        <Kbd :shortcut="shortcut" />
+        <Button label="Use mod+j" size="sm" variant="outline" @click="shortcut = 'mod+j'" />
+        <Button label="Use alt+j" size="sm" variant="outline" @click="shortcut = 'alt+j'" />
       </div>
     </section>
 
     <section>
       <h2>variant and color</h2>
-      <div v-for="variant in badgeVariantNames" :key="variant" class="flex flex-wrap gap-3">
-        <Badge
+      <div v-for="variant in kbdVariantNames" :key="variant" class="flex flex-wrap gap-3">
+        <Kbd
           v-for="color in themeColors"
           :key="color"
           :variant="variant"
           :color="color"
-          :label="`${variant} ${color}`"
+          shortcut="mod+k"
         />
       </div>
     </section>
@@ -43,95 +55,45 @@ const count = ref(0)
     <section>
       <h2>color: a token of your own, and one that does not exist</h2>
       <div class="flex gap-3 [--brand:oklch(0.6_0.2_320)]">
-        <Badge color="brand" label="brand" />
-        <Badge color="brand" variant="soft" label="brand soft" />
-        <Badge color="missing" label="missing" />
+        <Kbd color="brand" shortcut="mod+k" />
+        <Kbd color="missing" shortcut="mod+k" />
       </div>
     </section>
 
     <section>
       <h2>size</h2>
-      <div class="flex flex-wrap items-center gap-3">
-        <Badge
-          v-for="size in badgeSizes"
-          :key="size"
-          :size="size"
-          :label="size"
-          icon="heart"
-          trailing-icon="chevronDown"
-        />
-      </div>
-    </section>
-
-    <section>
-      <h2>Only an icon: as tall as one with a label</h2>
-      <div v-for="size in badgeSizes" :key="size" class="flex items-start gap-3">
-        <Badge :size="size" icon="heart" />
-        <Badge :size="size" :label="size" />
-      </div>
-    </section>
-
-    <section>
-      <h2>icon and trailingIcon</h2>
-      <div class="flex gap-3">
-        <Badge icon="check" label="icon" color="success" variant="soft" />
-        <Badge trailing-icon="chevronDown" label="trailingIcon" variant="outline" />
+      <div class="flex items-center gap-3">
+        <template v-for="size in kbdSizes" :key="size">
+          <Kbd :size="size" shortcut="k" />
+          <Kbd :size="size" shortcut="mod+k" />
+          <Kbd :size="size"><Icon name="search" /></Kbd>
+        </template>
       </div>
     </section>
 
     <section>
       <h2>Slot default</h2>
-      <div class="flex">
-        <Badge label="Not shown">Own <em>content</em></Badge>
+      <div class="flex items-center gap-3">
+        <Kbd>Fn</Kbd>
+        <Kbd><Icon name="chevronUp" /></Kbd>
+        <Kbd shortcut="mod+k">
+          <template #default="{ text }">{{ text }} twice</template>
+        </Kbd>
       </div>
     </section>
 
     <section>
-      <h2>Slots leading and trailing</h2>
+      <h2>Without shortcut or slot: an empty key</h2>
       <div class="flex gap-3">
-        <Badge label="Online">
-          <template #leading><span v-if="false" /></template>
-        </Badge>
-
-        <Badge label="Online" variant="outline" color="success">
-          <template #leading><span class="size-2 rounded-full bg-success" /></template>
-        </Badge>
-        <Badge label="Messages" variant="subtle">
-          <template #trailing>{{ count }}</template>
-        </Badge>
+        <Kbd />
       </div>
     </section>
 
     <section>
-      <h2>Narrow places: a long text, and a badge with a fixed width</h2>
-      <div class="flex w-48 flex-col gap-3 rounded-md border p-2">
-        <Badge label="A label longer than the box it is in" icon="info" />
-        <Badge class="w-24" label="A long label" icon="info" trailing-icon="chevronDown" />
-      </div>
-    </section>
-
-    <section>
-      <h2>ui</h2>
+      <h2>ui and attrs: both reach the root</h2>
       <div class="flex gap-3">
-        <Badge label="ui.root" :ui="{ root: () => ({ class: 'rounded-full px-3' }) }" />
-        <Badge
-          label="ui.icon"
-          icon="heart"
-          variant="outline"
-          :ui="{ icon: () => ({ class: 'text-error' }) }"
-        />
-        <Badge
-          label="ui.label"
-          variant="soft"
-          :ui="{ label: () => ({ class: 'uppercase tracking-wide' }) }"
-        />
-      </div>
-    </section>
-
-    <section>
-      <h2>Attrs: they reach the root</h2>
-      <div class="flex">
-        <Badge id="badge" title="A title of its own" label="Hover me" class="shadow-md" />
+        <Kbd shortcut="mod+k" :ui="{ root: () => ({ class: 'rounded-full px-2' }) }" />
+        <Kbd shortcut="mod+k" title="Search" class="normal-case shadow-sm" />
       </div>
     </section>
   </main>
