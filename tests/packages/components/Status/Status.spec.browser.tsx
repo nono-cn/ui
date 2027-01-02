@@ -21,7 +21,7 @@ import {
   spacing,
   topmostAt,
 } from '@test/shared/styles'
-import { attrsTests, uiTests } from '@test/shared/ui'
+import { attrsTest, uiTest } from '@test/shared/ui'
 
 const ROOT = '[data-ui="status-root"]'
 const PING = '[data-ui="status-ping"]'
@@ -38,19 +38,6 @@ const sizes: { size: StatusSize; fact: string; side: string }[] = [
 ]
 
 describe('Status', () => {
-  describe('Ui', () => {
-    uiTests({
-      name: 'status',
-      nodes: ['root', 'ping', 'icon'],
-      render: viewStatus,
-      kept: { root: statusAttrsExclude, icon: iconAttrsExclude },
-    })
-  })
-
-  describe('Attrs', () => {
-    attrsTests({ name: 'status', render: viewStatus, kept: statusAttrsExclude })
-  })
-
   describe('Base', () => {
     describe('every status', () => {
       beforeEach(async () => {
@@ -62,8 +49,8 @@ describe('Status', () => {
         expect(one(ROOT)!.tagName).toBe('SPAN')
       })
 
-      it('it sits in a line of text', () => {
-        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex' })
+      it('it sits in a line of text, centered on it', () => {
+        expect(one(ROOT)).toHaveStyle({ display: 'inline-flex', verticalAlign: 'middle' })
       })
 
       it('it does not shrink', () => {
@@ -84,6 +71,18 @@ describe('Status', () => {
 
       it("its content is in the color's foreground", () => {
         expectStyle(`${ROOT} > b`, { color: 'var(--status-color-foreground)' })
+      })
+    })
+
+    describe('with an icon in it', () => {
+      it('the icon is 80% of the size of the dot, not as big as its own size, from icon', async () => {
+        await render(Status, { props: { icon: 'check' } })
+        expectStyle(ICON, { width: '80%', height: '80%' })
+      })
+
+      it('the icon is 80% of the size of the dot, not as big as its own size, from the default slot', async () => {
+        await render(() => <Status>{{ default: () => <Icon name="check" size="xl" /> }}</Status>)
+        expectStyle(`${ROOT} > svg`, { width: '80%', height: '80%' })
       })
     })
   })
@@ -204,10 +203,6 @@ describe('Status', () => {
         expect(one(ROOT)).toContainElement(one(ICON) as HTMLElement)
         expect(received(ICON, Icon)).toMatchObject({ props: { name: 'check' } })
       })
-
-      it('it is 80% of the size of the dot', () => {
-        expectStyle(ICON, { width: '80%', height: '80%' })
-      })
     })
 
     describe('with icon empty', () => {
@@ -219,10 +214,26 @@ describe('Status', () => {
     })
   })
 
+  describe('Prop ui', () => {
+    describe('with ui', () => {
+      uiTest({
+        name: 'status',
+        nodes: { root: statusAttrsExclude, ping: [], icon: [Icon, ...iconAttrsExclude] },
+        render: viewStatus,
+      })
+    })
+  })
+
+  describe('Attrs', () => {
+    describe('with attrs', () => {
+      attrsTest({ name: 'status', exclude: statusAttrsExclude, render: viewStatus })
+    })
+  })
+
   describe('Slot default', () => {
     describe('with default slot', () => {
       it.each<IconName | undefined>(['check', undefined])(
-        'the slot content shows inside the dot, in place of the icon, with icon %s',
+        'the dot shows the slot, without the icon, with icon %s',
         async (icon) => {
           await render(() => <Status icon={icon}>{{ default: () => <b>3</b> }}</Status>)
           expect(one(`${ROOT} > b`)).toHaveTextContent('3')

@@ -8,18 +8,23 @@ A round dot that tells a state at a glance, with an optional ping ring and an ic
 
 ### Requirement: Base
 
-Every status MUST render as a `span` in a line of text: a round dot filled with its color, that centers what it holds and does not shrink.
+Every status MUST render as a `span` centered on its line of text: a round dot filled with its color, that centers what it holds and does not shrink. An icon placed right in it, from `icon` or the default slot, MUST be at 80% of its size, whatever its own size.
 
 #### Scenario: every status
 
 - **WHEN** the status renders, whatever its props
 - **THEN** it is a `span`
-- **AND** it sits in a line of text (`inline-flex`)
+- **AND** it sits in a line of text, centered on it (`inline-flex align-middle`)
 - **AND** it does not shrink (`shrink-0`)
 - **AND** it centers its content (`items-center justify-center`)
 - **AND** it is round (`rounded-full`)
 - **AND** it is filled with the color (`bg-(--status-color)`)
 - **AND** its content is in the color's foreground (`text-(--status-color-foreground)`)
+
+#### Scenario: with an icon in it
+
+- **WHEN** the status holds an icon, from `icon` or an `Icon` with `size` `xl` in the default slot
+- **THEN** the icon is 80% of the size of the dot, not as big as its own size (`[&>svg]:size-4/5`)
 
 ### Requirement: Prop color
 
@@ -126,24 +131,43 @@ The status MUST show a ping ring over its dot and behind its content, in its col
 
 ### Requirement: Prop icon
 
-The status MUST show `icon` inside its dot, at 80% of its size. Without `icon`, there MUST be no icon.
+The status MUST show `icon` inside its dot. Without `icon`, there MUST be no icon.
 
 #### Scenario: with icon
 
 - **WHEN** `icon` is `check`
 - **THEN** the check icon shows inside the dot
-- **AND** it is 80% of the size of the dot (`size-4/5`)
 
 #### Scenario: with icon empty
 
 - **WHEN** `icon` is empty or not given
 - **THEN** there is no icon
 
+### Requirement: Prop ui
+
+Every attribute a function of `ui` gives MUST reach its node, and no other, over the one the node already has. The ones a node excludes MUST NOT reach it.
+
+#### Scenario: with ui
+
+- **WHEN** a function of `ui` gives attributes, new ones like `data-*` or ones its node already has
+- **THEN** `ui.root` reaches only the root, except `role` and `aria-hidden`
+- **AND** `ui.ping` reaches only the ping ring
+- **AND** `ui.icon` reaches only our `Icon`, except the props of `Icon`, `role` and `aria-hidden`
+
+### Requirement: Attrs
+
+Every attribute given to the status MUST reach its root, and no other node, over the one the root already has, except `role` and `aria-hidden`: the name of the root decides them.
+
+#### Scenario: with attrs
+
+- **WHEN** the status is given attributes, new ones like `id` or ones its root already has like `class`
+- **THEN** they reach only the root, except `role` and `aria-hidden`
+
 ### Requirement: Slot default
 
-The `default` slot MUST render inside the dot, in place of the icon.
+The status MUST show the `default` slot inside its dot, in place of `icon`, and without `icon` too.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `icon`
-- **THEN** the slot content shows inside the dot, in place of the icon
+- **THEN** the dot shows the slot, without the icon
