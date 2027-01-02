@@ -156,12 +156,13 @@ Every attribute a function of `ui` gives MUST reach its node, and no other, over
 
 ### Requirement: Attrs
 
-Every attribute given to the status MUST reach its root, and no other node, over the one the root already has, except `role` and `aria-hidden`: the name of the root decides them.
+Every attribute given to the status MUST reach its root, and no other node, over the one the root already has, except `role` and `aria-hidden`: the name of the root decides them. The ones of `ui.root` MUST win over them.
 
 #### Scenario: with attrs
 
 - **WHEN** the status is given attributes, new ones like `id` or ones its root already has like `class`
 - **THEN** they reach only the root, except `role` and `aria-hidden`
+- **AND** the ones that `ui.root` gives too are the ones of `ui.root`
 
 ### Requirement: Slot default
 

@@ -25,6 +25,7 @@ interface AttrsTestOptions {
   name: string
   node?: string
   exclude?: Excluded
+  ui?: boolean
   listeners?: boolean
   render: View
 }
@@ -223,10 +224,12 @@ export function uiTest({ name, nodes, states = {}, render: view }: UiTestOptions
   }
 }
 
+// `ui`: false when the node has no function in `ui`.
 export function attrsTest({
   name,
   node = 'root',
   exclude = [],
+  ui = true,
   listeners = false,
   render: view,
 }: AttrsTestOptions) {
@@ -235,6 +238,14 @@ export function attrsTest({
   it(`they reach only the ${node}${exceptExcluded(exclude)}`, async () => {
     await expectReachesOnly(dataUi, exclude, view)
   })
+
+  if (ui) {
+    it(`the ones that ui.${node} gives too are the ones of ui.${node}`, async () => {
+      const given = { 'data-probe': 'attrs', ui: { [node]: () => ({ 'data-probe': 'ui' }) } }
+      await render(() => view(given))
+      expect(one(`[data-ui="${dataUi}"]`)).toHaveAttribute('data-probe', 'ui')
+    })
+  }
 
   if (listeners) {
     it(`the ${node} keeps its own listeners, with the given ones`, async () => {

@@ -14,6 +14,7 @@ export interface AnnouncementUi {
   root?: UiResolver
   badge?: UiResolver
   icon?: UiResolver
+  badgeLabel?: UiResolver
   label?: UiResolver
 }
 
