@@ -28,19 +28,22 @@ export const badgeVariants = cva(
   },
 )
 
-export const badgeBoxVariants = cva('inline-flex shrink-0 items-center justify-center', {
-  variants: {
-    size: {
-      xs: 'size-3',
-      sm: 'size-4',
-      md: 'size-5',
-      lg: 'size-6',
-      xl: 'size-7',
-    } satisfies Record<BadgeSize, string>,
+export const badgeBoxVariants = cva(
+  'inline-flex shrink-0 items-center justify-center empty:hidden',
+  {
+    variants: {
+      size: {
+        xs: 'size-3',
+        sm: 'size-4',
+        md: 'size-5',
+        lg: 'size-6',
+        xl: 'size-7',
+      } satisfies Record<BadgeSize, string>,
+    },
+    defaultVariants: { size: badgeDefaults.size },
   },
-  defaultVariants: { size: badgeDefaults.size },
-})
+)
 
 export const badgeIconVariants = cva('size-full')
 
-export const badgeLabelVariants = cva('truncate')
+export const badgeLabelVariants = cva('truncate empty:hidden')

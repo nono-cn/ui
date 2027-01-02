@@ -431,6 +431,13 @@ describe('Badge', () => {
         },
       )
     })
+
+    describe('with default slot empty', () => {
+      it('the label is hidden and leaves no space', async () => {
+        await render(() => <Badge icon="heart">{{ default: () => null }}</Badge>)
+        expect(one(LABEL)).toHaveStyle({ display: 'none' })
+      })
+    })
   })
 
   describe('Slot leading', () => {
@@ -449,6 +456,13 @@ describe('Badge', () => {
         expectCenteredRow(LEADING, [`${LEADING} > b`])
       })
     })
+
+    describe('with leading slot empty', () => {
+      it('the leading box is hidden and leaves no space', async () => {
+        await render(() => <Badge label="Badge">{{ leading: () => null }}</Badge>)
+        expect(one(LEADING)).toHaveStyle({ display: 'none' })
+      })
+    })
   })
 
   describe('Slot trailing', () => {
@@ -465,6 +479,13 @@ describe('Badge', () => {
         const half = 'width: 50%; height: 50%'
         await render(() => <Badge>{{ trailing: () => <b style={half} /> }}</Badge>)
         expectCenteredRow(TRAILING, [`${TRAILING} > b`])
+      })
+    })
+
+    describe('with trailing slot empty', () => {
+      it('the trailing box is hidden and leaves no space', async () => {
+        await render(() => <Badge label="Badge">{{ trailing: () => null }}</Badge>)
+        expect(one(TRAILING)).toHaveStyle({ display: 'none' })
       })
     })
   })

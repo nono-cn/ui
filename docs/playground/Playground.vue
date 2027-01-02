@@ -89,6 +89,10 @@ const count = ref(0)
     <section>
       <h2>Slots leading and trailing</h2>
       <div class="flex gap-3">
+        <Badge label="Online">
+          <template #leading><span v-if="false" /></template>
+        </Badge>
+
         <Badge label="Online" variant="outline" color="success">
           <template #leading><span class="size-2 rounded-full bg-success" /></template>
         </Badge>

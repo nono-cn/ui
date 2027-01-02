@@ -243,16 +243,21 @@ Every attribute given to the badge MUST reach its root, and no other node, over 
 
 ### Requirement: Slot default
 
-The badge MUST show the `default` slot in its label, in place of `label`, and without `label` too.
+The badge MUST show the `default` slot in its label, in place of `label`, and without `label` too. A slot that shows nothing, without `label`, MUST leave no space.
 
 #### Scenario: with default slot
 
 - **WHEN** the default slot is given, with or without `label`
 - **THEN** the label shows the slot, without the text
 
+#### Scenario: with default slot empty
+
+- **WHEN** the default slot shows nothing and `label` is not given
+- **THEN** the label is hidden and leaves no space (`empty:hidden`)
+
 ### Requirement: Slot leading
 
-The badge MUST show the `leading` slot centered in the leading box, in place of `icon`, and without `icon` too.
+The badge MUST show the `leading` slot centered in the leading box, in place of `icon`, and without `icon` too. A slot that shows nothing, without `icon`, MUST leave no space.
 
 #### Scenario: with leading slot
 
@@ -260,12 +265,22 @@ The badge MUST show the `leading` slot centered in the leading box, in place of 
 - **THEN** the leading box shows the slot, without the icon
 - **AND** the slot is centered in the box (`inline-flex items-center justify-center`)
 
+#### Scenario: with leading slot empty
+
+- **WHEN** the leading slot shows nothing and `icon` is not given
+- **THEN** the leading box is hidden and leaves no space (`empty:hidden`)
+
 ### Requirement: Slot trailing
 
-The badge MUST show the `trailing` slot centered in the trailing box, in place of `trailingIcon`, and without `trailingIcon` too.
+The badge MUST show the `trailing` slot centered in the trailing box, in place of `trailingIcon`, and without `trailingIcon` too. A slot that shows nothing, without `trailingIcon`, MUST leave no space.
 
 #### Scenario: with trailing slot
 
 - **WHEN** the trailing slot is given, with or without `trailingIcon`
 - **THEN** the trailing box shows the slot, without the icon
 - **AND** the slot is centered in the box (`inline-flex items-center justify-center`)
+
+#### Scenario: with trailing slot empty
+
+- **WHEN** the trailing slot shows nothing and `trailingIcon` is not given
+- **THEN** the trailing box is hidden and leaves no space (`empty:hidden`)
