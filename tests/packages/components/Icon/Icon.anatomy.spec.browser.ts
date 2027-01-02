@@ -11,8 +11,8 @@ describe('Icon anatomy', () => {
     view.unmount()
   })
 
-  describe('Prop root ariaLabel and ariaLabelledby', () => {
-    describe('with root ariaLabel', () => {
+  describe('Part root', () => {
+    describe('with ariaLabel', () => {
       it.each([
         '<root aria-label="Verified"></root>',
         '<root aria-label="Verified" aria-labelledby=""></root>',
@@ -24,7 +24,7 @@ describe('Icon anatomy', () => {
       })
     })
 
-    describe('with root ariaLabelledby', () => {
+    describe('with ariaLabelledby', () => {
       it.each([
         '<root aria-labelledby="icon-name"></root>',
         '<root aria-labelledby="icon-name" aria-label=""></root>',
@@ -48,10 +48,8 @@ describe('Icon anatomy', () => {
         },
       )
     })
-  })
 
-  describe('Prop root role and ariaHidden', () => {
-    describe('with root role and ariaHidden, and a name', () => {
+    describe('with role and ariaHidden, and a name', () => {
       it('the root is still an image, not hidden from screen readers', () => {
         view = mount(
           icon,
@@ -63,7 +61,7 @@ describe('Icon anatomy', () => {
       })
     })
 
-    describe('with root role and ariaHidden, without a name', () => {
+    describe('with role and ariaHidden, without a name', () => {
       it('the root still has no role and is still hidden from screen readers', () => {
         view = mount(icon, {}, '<root role="status" aria-hidden="false"></root>')
         expect(view.root).not.toHaveAttribute('role')

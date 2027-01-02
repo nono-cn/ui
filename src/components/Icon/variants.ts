@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 import { iconDefaults } from '@/components/Icon/constants'
 import type { IconSize } from '@/components/Icon/types'
 
-export const iconVariants = cva('shrink-0', {
+export const iconVariants = cva('inline-block shrink-0 align-middle', {
   variants: {
     size: {
       xs: 'size-3',

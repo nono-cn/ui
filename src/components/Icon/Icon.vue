@@ -21,36 +21,34 @@ const attrs = useAttrs()
 
 const node = computed(() => icons[props.name] ?? [])
 
-const rootAttrs = computed(() => {
+const rootProps = () => {
   const color = getColorToken(props.color, iconDefaults.color)
   const inherit = color === 'currentColor'
   const stroke = Number(props.stroke)
 
-  return {
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    'stroke-width': Number.isFinite(stroke) && stroke > 0 ? stroke : iconDefaults.stroke,
-    'stroke-linecap': 'round' as const,
-    'stroke-linejoin': 'round' as const,
-    ...useUi({
-      base: [
-        {
-          class: iconVariants({ size: oneOf(props.size, iconSizes, iconDefaults.size), inherit }),
-          // No other fallback: a token the theme lacks leaves the text color.
-          style: inherit ? {} : getColorVariables(color, 'icon', color),
-        },
-        attrs,
-      ],
-      ui: props.ui?.root?.(),
-      exclude: iconUiExclude.root,
-    }),
-  }
-})
+  return useUi({
+    base: [
+      {
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': Number.isFinite(stroke) && stroke > 0 ? stroke : iconDefaults.stroke,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        class: iconVariants({ size: oneOf(props.size, iconSizes, iconDefaults.size), inherit }),
+        // No other fallback: a token the theme lacks leaves the text color.
+        style: inherit ? {} : getColorVariables(color, 'icon', color),
+      },
+      attrs,
+    ],
+    ui: props.ui?.root?.(),
+    exclude: iconUiExclude.root,
+  })
+}
 </script>
 
 <template>
-  <IconRoot data-ui="icon-root" v-bind="rootAttrs">
+  <IconRoot data-ui="icon-root" v-bind="rootProps()">
     <component
       :is="tag"
       v-for="([tag, nodeAttrs], index) in node"

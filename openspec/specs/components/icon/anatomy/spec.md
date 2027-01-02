@@ -6,18 +6,18 @@ The one part of an icon: a root that is an image when it has a name and hidden f
 
 ## Requirements
 
-### Requirement: Prop root ariaLabel and ariaLabelledby
+### Requirement: Part root
 
-With an `ariaLabel` or an `ariaLabelledby`, the root MUST be an image named by it. Without either, it MUST be hidden from screen readers. An empty one MUST count as not given.
+With an `ariaLabel` or an `ariaLabelledby`, the root MUST be an image named by it. Without either, it MUST be hidden from screen readers. An empty one MUST count as not given. The root MUST ignore a `role` or `ariaHidden` it is given: only its name decides whether it is an image or hidden.
 
-#### Scenario: with root ariaLabel
+#### Scenario: with ariaLabel
 
 - **WHEN** the root's `ariaLabel` is `Verified`, and its `ariaLabelledby` is empty or not given
 - **THEN** the root is an image (`role="img"`)
 - **AND** it is named by it (`aria-label="Verified"`)
 - **AND** it is not hidden from screen readers (no `aria-hidden`)
 
-#### Scenario: with root ariaLabelledby
+#### Scenario: with ariaLabelledby
 
 - **WHEN** the root's `ariaLabelledby` is the id of an element, and its `ariaLabel` is empty or not given
 - **THEN** the root is an image (`role="img"`)
@@ -31,17 +31,13 @@ With an `ariaLabel` or an `ariaLabelledby`, the root MUST be an image named by i
 - **AND** it has no role
 - **AND** it has no `aria-label` or `aria-labelledby`
 
-### Requirement: Prop root role and ariaHidden
-
-The root MUST ignore a `role` or `ariaHidden` it is given: only its name decides whether it is an image or hidden.
-
-#### Scenario: with root role and ariaHidden, and a name
+#### Scenario: with role and ariaHidden, and a name
 
 - **WHEN** the root's `role` is `status` and its `ariaHidden` is `true`, with an `ariaLabel`
 - **THEN** the root is still an image (`role="img"`)
 - **AND** it is still not hidden from screen readers (no `aria-hidden`)
 
-#### Scenario: with root role and ariaHidden, without a name
+#### Scenario: with role and ariaHidden, without a name
 
 - **WHEN** the root's `role` is `status` and its `ariaHidden` is `false`, without `ariaLabel` or `ariaLabelledby`
 - **THEN** the root still has no role
