@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-vue'
 import { AspectRatio } from '@nono/ui'
 import { one } from '@test/shared/dom'
 import { boxOf, expectCovers, expectSquare, expectStyle } from '@test/shared/styles'
-import { attrsTests, uiTests } from '@test/shared/ui'
+import { attrsTest, uiTest } from '@test/shared/ui'
 
 const ROOT = '[data-ui="aspect-ratio-root"]'
 
@@ -21,14 +21,6 @@ const expectLooksLike1 = async (ratio: unknown) => {
 }
 
 describe('AspectRatio', () => {
-  describe('Ui', () => {
-    uiTests({ name: 'aspect-ratio', nodes: ['root'], render: viewAspectRatio })
-  })
-
-  describe('Attrs', () => {
-    attrsTests({ name: 'aspect-ratio', render: viewAspectRatio })
-  })
-
   describe('Base', () => {
     describe('every aspect ratio', () => {
       it('it is a div', async () => {
@@ -113,9 +105,21 @@ describe('AspectRatio', () => {
     })
   })
 
+  describe('Prop ui', () => {
+    describe('with ui', () => {
+      uiTest({ name: 'aspect-ratio', nodes: { root: [] }, render: viewAspectRatio })
+    })
+  })
+
+  describe('Attrs', () => {
+    describe('with attrs', () => {
+      attrsTest({ name: 'aspect-ratio', render: viewAspectRatio })
+    })
+  })
+
   describe('Slot default', () => {
     describe('with default slot', () => {
-      it('the slot content shows inside the box', async () => {
+      it('the box shows the slot', async () => {
         await render(() => <AspectRatio>{{ default: () => <b>Slot</b> }}</AspectRatio>)
         expect(one(ROOT)!.innerHTML).toBe('<b>Slot</b>')
       })
