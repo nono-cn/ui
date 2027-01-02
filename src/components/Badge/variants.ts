@@ -3,7 +3,7 @@ import { badgeDefaults } from '@/components/Badge/constants'
 import type { BadgeSize, BadgeVariant } from '@/components/Badge/types'
 
 export const badgeVariants = cva(
-  'inline-flex min-h-[calc(1lh+2px)] w-fit items-center rounded-md border font-medium whitespace-nowrap',
+  'inline-flex min-h-[calc(1lh+2px)] w-fit max-w-full items-center rounded-md border align-middle font-medium whitespace-nowrap',
   {
     variants: {
       size: {
@@ -28,22 +28,22 @@ export const badgeVariants = cva(
   },
 )
 
-const slotSizes = {
-  xs: 'size-3',
-  sm: 'size-4',
-  md: 'size-5',
-  lg: 'size-6',
-  xl: 'size-7',
-} satisfies Record<BadgeSize, string>
-
-export const badgeLeadingVariants = cva('inline-flex items-center justify-center', {
-  variants: { size: slotSizes },
-  defaultVariants: { size: badgeDefaults.size },
-})
-
-export const badgeTrailingVariants = cva('inline-flex items-center justify-center', {
-  variants: { size: slotSizes },
-  defaultVariants: { size: badgeDefaults.size },
-})
+export const badgeBoxVariants = cva(
+  'inline-flex shrink-0 items-center justify-center empty:hidden',
+  {
+    variants: {
+      size: {
+        xs: 'size-3',
+        sm: 'size-4',
+        md: 'size-5',
+        lg: 'size-6',
+        xl: 'size-7',
+      } satisfies Record<BadgeSize, string>,
+    },
+    defaultVariants: { size: badgeDefaults.size },
+  },
+)
 
 export const badgeIconVariants = cva('size-full')
+
+export const badgeLabelVariants = cva('truncate empty:hidden')

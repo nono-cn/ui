@@ -1,10 +1,9 @@
 import { propsOf } from '@/composables/useUi'
 import type { BadgeUi } from '@/components/Badge/types'
-import { BadgeRoot } from '@/components/Badge/anatomy'
 import Icon from '@/components/Icon/Icon.vue'
 
 export const badgeUiExclude = {
-  root: propsOf(BadgeRoot),
+  root: [],
   leading: [],
   icon: propsOf(Icon),
   label: [],

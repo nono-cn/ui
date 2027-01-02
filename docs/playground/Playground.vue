@@ -1,260 +1,137 @@
 <script setup lang="ts">
+import { Badge, badgeSizes, badgeVariantNames, Button, themeColors } from '@nono/ui'
 import { ref } from 'vue'
-import { Button, Icon, Tooltip, tooltipAligns, tooltipSides } from '@nono/ui'
 
-const longText =
-  'A tooltip is never wider than the room there is on the page, so a text as long as this one wraps into lines of a similar length instead of leaving a single word alone on the last one, which would be harder to read, whatever the width of the window it opens in.'
-
-const open = ref(false)
-const container = ref<HTMLElement | null>(null)
-const tooltip = ref<InstanceType<typeof Tooltip>>()
+const count = ref(0)
 </script>
 
 <template>
   <main
     class="docs-preview mx-auto flex max-w-6xl flex-col gap-12 p-8 text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_section]:flex [&_section]:flex-col [&_section]:gap-4"
   >
-    <h1 class="text-2xl font-semibold">Tooltip</h1>
+    <h1 class="text-2xl font-semibold">Badge</h1>
 
     <section>
-      <h2>text</h2>
-      <div class="flex">
-        <Tooltip text="Add to library">
-          <Button label="Hover or focus me" variant="outline" />
-        </Tooltip>
-      </div>
+      <h2>label</h2>
+      <p>
+        A badge sits in a line of text <Badge label="New" /> next to the words, with an icon
+        <Badge icon="check" label="Done" /> or without.
+      </p>
     </section>
 
     <section>
-      <h2>Long text</h2>
-      <div class="flex">
-        <Tooltip :text="longText">
-          <Button label="Long text" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>shortcut</h2>
-      <div class="flex gap-3">
-        <Tooltip text="Save" shortcut="mod+s">
-          <Button icon="check" variant="outline" />
-        </Tooltip>
-        <Tooltip text="Share with your team" shortcut="mod+shift+e">
-          <Button label="Share" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>open: {{ open }}</h2>
+      <h2>label: a number</h2>
       <div class="flex items-center gap-3">
-        <Tooltip v-model:open="open" text="Opened with v-model:open">
-          <Button label="Trigger" variant="outline" />
-        </Tooltip>
-        <Button label="Open it from here" variant="plain" @click="open = true" />
+        <Badge :label="count" color="error" />
+        <Button label="Add one" size="sm" variant="outline" @click="count++" />
       </div>
     </section>
 
     <section>
-      <h2>defaultOpen</h2>
-      <div class="flex">
-        <Tooltip default-open text="Open from the start">
-          <Button label="Trigger" variant="outline" />
-        </Tooltip>
+      <h2>variant and color</h2>
+      <div v-for="variant in badgeVariantNames" :key="variant" class="flex flex-wrap gap-3">
+        <Badge
+          v-for="color in themeColors"
+          :key="color"
+          :variant="variant"
+          :color="color"
+          :label="`${variant} ${color}`"
+        />
       </div>
     </section>
 
     <section>
-      <h2>delay and closeDelay</h2>
+      <h2>color: a token of your own, and one that does not exist</h2>
+      <div class="flex gap-3 [--brand:oklch(0.6_0.2_320)]">
+        <Badge color="brand" label="brand" />
+        <Badge color="brand" variant="soft" label="brand soft" />
+        <Badge color="missing" label="missing" />
+      </div>
+    </section>
+
+    <section>
+      <h2>size</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <Badge
+          v-for="size in badgeSizes"
+          :key="size"
+          :size="size"
+          :label="size"
+          icon="heart"
+          trailing-icon="chevronDown"
+        />
+      </div>
+    </section>
+
+    <section>
+      <h2>Only an icon: as tall as one with a label</h2>
+      <div v-for="size in badgeSizes" :key="size" class="flex items-start gap-3">
+        <Badge :size="size" icon="heart" />
+        <Badge :size="size" :label="size" />
+      </div>
+    </section>
+
+    <section>
+      <h2>icon and trailingIcon</h2>
       <div class="flex gap-3">
-        <Tooltip text="Opens at once" :delay="0">
-          <Button label="delay 0" variant="outline" />
-        </Tooltip>
-        <Tooltip text="Stays for a second" :close-delay="1000">
-          <Button label="closeDelay 1000" variant="outline" />
-        </Tooltip>
+        <Badge icon="check" label="icon" color="success" variant="soft" />
+        <Badge trailing-icon="chevronDown" label="trailingIcon" variant="outline" />
       </div>
     </section>
 
     <section>
-      <h2>disabled</h2>
+      <h2>Slot default</h2>
       <div class="flex">
-        <Tooltip disabled text="Never shown">
-          <Button label="No tooltip" variant="outline" />
-        </Tooltip>
+        <Badge label="Not shown">Own <em>content</em></Badge>
       </div>
     </section>
 
     <section>
-      <h2>toggleable and closeOnPress</h2>
+      <h2>Slots leading and trailing</h2>
       <div class="flex gap-3">
-        <Tooltip toggleable text="A press opens and closes it">
-          <Button label="toggleable" variant="outline" />
-        </Tooltip>
-        <Tooltip :close-on-press="false" text="A press leaves it open">
-          <Button label="closeOnPress false" variant="outline" />
-        </Tooltip>
+        <Badge label="Online">
+          <template #leading><span v-if="false" /></template>
+        </Badge>
+
+        <Badge label="Online" variant="outline" color="success">
+          <template #leading><span class="size-2 rounded-full bg-success" /></template>
+        </Badge>
+        <Badge label="Messages" variant="subtle">
+          <template #trailing>{{ count }}</template>
+        </Badge>
       </div>
     </section>
 
     <section>
-      <h2>type</h2>
+      <h2>Narrow places: a long text, and a badge with a fixed width</h2>
+      <div class="flex w-48 flex-col gap-3 rounded-md border p-2">
+        <Badge label="A label longer than the box it is in" icon="info" />
+        <Badge class="w-24" label="A long label" icon="info" trailing-icon="chevronDown" />
+      </div>
+    </section>
+
+    <section>
+      <h2>ui</h2>
       <div class="flex gap-3">
-        <Tooltip text="Names the button, which has only an icon">
-          <Button icon="check" variant="outline" />
-        </Tooltip>
-        <Tooltip text="Describes the button, which has a text">
-          <Button label="Without type" variant="outline" />
-        </Tooltip>
-        <Tooltip type="label" text="Names the button, in place of its text">
-          <Button label="type label" variant="outline" />
-        </Tooltip>
+        <Badge label="ui.root" :ui="{ root: () => ({ class: 'rounded-full px-3' }) }" />
+        <Badge
+          label="ui.icon"
+          icon="heart"
+          variant="outline"
+          :ui="{ icon: () => ({ class: 'text-error' }) }"
+        />
+        <Badge
+          label="ui.label"
+          variant="soft"
+          :ui="{ label: () => ({ class: 'uppercase tracking-wide' }) }"
+        />
       </div>
     </section>
 
     <section>
-      <h2>side</h2>
-      <div class="flex justify-center gap-3">
-        <Tooltip v-for="side in tooltipSides" :key="side" :side="side" text="Tooltip">
-          <Button :label="side" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>align</h2>
-      <div class="flex justify-center gap-3">
-        <Tooltip v-for="align in tooltipAligns" :key="align" :align="align" text="Tooltip">
-          <Button :label="`${align} of a wide button`" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>sideOffset, alignOffset and collisionPadding</h2>
-      <div class="flex gap-3">
-        <Tooltip :side-offset="24" text="Far from it">
-          <Button label="sideOffset 24" variant="outline" />
-        </Tooltip>
-        <Tooltip align="start" :align-offset="24" text="Shifted">
-          <Button label="alignOffset 24" variant="outline" />
-        </Tooltip>
-        <Tooltip :collision-padding="100" :text="longText">
-          <Button label="collisionPadding 100" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>arrow</h2>
-      <div class="flex justify-center gap-3">
-        <Tooltip v-for="side in tooltipSides" :key="side" :side="side" arrow text="Tooltip">
-          <Button :label="`arrow ${side}`" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>arrowPadding</h2>
-      <div class="flex gap-3">
-        <Tooltip align="start" arrow text="The arrow points at the middle of the button">
-          <Button icon="info" aria-label="Without arrowPadding" variant="outline" />
-        </Tooltip>
-        <Tooltip
-          align="start"
-          arrow
-          :arrow-padding="40"
-          text="The arrow stays 40 px from the corner"
-        >
-          <Button icon="info" aria-label="arrowPadding 40" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>anchor</h2>
-      <div id="anchor" class="flex w-96 items-center justify-between rounded-md border p-2">
-        The tooltip opens from this box
-        <Tooltip anchor="#anchor" side="bottom" align="start" text="Lined up with the box">
-          <Button icon="info" aria-label="About the box" variant="plain" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>container</h2>
+      <h2>Attrs: they reach the root</h2>
       <div class="flex">
-        <Tooltip :container="container" text="Rendered in the div under the button">
-          <Button label="See it in the inspector" variant="outline" />
-        </Tooltip>
-      </div>
-      <div ref="container" />
-    </section>
-
-    <section>
-      <h2>Slot content</h2>
-      <div class="flex">
-        <Tooltip>
-          <Button label="Own content" variant="outline" />
-          <template #content><Icon name="check" /> Saved <strong>just now</strong></template>
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>Slot shortcut</h2>
-      <div class="flex">
-        <Tooltip text="Save" shortcut="mod+s">
-          <Button label="Own shortcut" variant="outline" />
-          <template #shortcut="{ state }">
-            <span class="text-muted-foreground">({{ state.text }})</span>
-          </template>
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>Expose: use the keyboard, a press outside already closes it</h2>
-      <div class="flex gap-3">
-        <Tooltip ref="tooltip" text="Opened from code">
-          <Button label="Trigger" variant="outline" />
-        </Tooltip>
-        <Button label="setOpen(true)" variant="plain" @click="tooltip?.setOpen(true)" />
-        <Button label="close()" variant="plain" @click="tooltip?.close()" />
-        <Button label="toggle()" variant="plain" @click="tooltip?.toggle()" />
-        <Button label="focus()" variant="plain" @click="tooltip?.focus()" />
-      </div>
-    </section>
-
-    <section>
-      <h2>ui.content</h2>
-      <div class="flex">
-        <Tooltip text="Styled" :ui="{ content: () => ({ class: 'bg-error' }) }">
-          <Button label="Styled" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>ui.shortcut</h2>
-      <div class="flex">
-        <Tooltip
-          text="Styled"
-          shortcut="mod+s"
-          :ui="{ shortcut: () => ({ class: 'rounded-full bg-success text-primary-foreground' }) }"
-        >
-          <Button label="Styled shortcut" variant="outline" />
-        </Tooltip>
-      </div>
-    </section>
-
-    <section>
-      <h2>ui.arrow</h2>
-      <div class="flex">
-        <Tooltip text="Styled" arrow :ui="{ arrow: () => ({ class: 'bg-muted' }) }">
-          <Button label="Styled arrow" variant="outline" />
-        </Tooltip>
+        <Badge id="badge" title="A title of its own" label="Hover me" class="shadow-md" />
       </div>
     </section>
   </main>
